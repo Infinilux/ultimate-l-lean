@@ -1,4 +1,5 @@
 import UltimateL
+import UltimateL_SteelRecodedComplement
 import UltimateL_SteelAssembly
 import UltimateL_SteelCofinal
 import UltimateL_SteelCriterion
@@ -279,3 +280,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms no_obstruction_of_coded_descent
 #print axioms cor38_of_coded_descent
 #print axioms cor39_of_coded_descent
+
+#check UltimateL.Sealing.Measure.rq_ground_pair_forcing
+#check UltimateL.Sealing.Measure.treeBaire_of_measured_presentations
