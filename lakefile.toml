@@ -175,6 +175,7 @@ globs = [
   "UltimateL_WoodinGHPairMap",
   "UltimateL_WoodinGHMarkedMap",
   "UltimateL_WoodinGHMarkedGraph",
+  "UltimateL_WoodinGHMarkedReduction",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",

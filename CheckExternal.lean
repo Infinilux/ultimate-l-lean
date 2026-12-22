@@ -163,6 +163,7 @@ import UltimateL_WoodinGHSectionScale
 import UltimateL_WoodinGHPairMap
 import UltimateL_WoodinGHMarkedMap
 import UltimateL_WoodinGHMarkedGraph
+import UltimateL_WoodinGHMarkedReduction
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1322,6 +1323,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_marked_reads_real
 #check UltimateL.Intro.RankMarker.gh_marked_graph_exists
 #print axioms UltimateL.Intro.RankMarker.gh_marked_graph_exists
+#check UltimateL.Intro.RankMarker.gh_marked_column_reduces
+#print axioms UltimateL.Intro.RankMarker.gh_marked_column_reduces
+#check UltimateL.Intro.RankMarker.gh_code_trace_read
+#print axioms UltimateL.Intro.RankMarker.gh_code_trace_read
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
