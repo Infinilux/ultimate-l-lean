@@ -388,10 +388,10 @@ globs = [
   "UltimateL_TdComplete",
   "UltimateL_TdDescRepsPullback",
   "UltimateL_TdMeasuredAssemble",
+  "UltimateL_TdSections",
   "UltimateL_TdMeasuredPresentation",
   "UltimateL_TdProjectionOfBaseHit",
   "UltimateL_TdRejectionSupport",
-  "UltimateL_TdSections",
   "UltimateL_TdSupportedTree",
   "UltimateL_TdTowerBuild",
 ]
