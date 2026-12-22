@@ -7,6 +7,19 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHImageRelation
+import UltimateL_WoodinGHDenseChart
+import UltimateL_WoodinGHDenseEval
+import UltimateL_WoodinGHImageResponses
+import UltimateL_WoodinGHPackedExtension
+import UltimateL_WoodinGHPackedPath
+import UltimateL_WoodinGHFixedSplit
+import UltimateL_WoodinGHFixedInstructions
+import UltimateL_WoodinGHImageInterpreter
+import UltimateL_WoodinGHImageCoding
+import UltimateL_WoodinGHBoundedCoding
+import UltimateL_WoodinGHCodedTransfer
+import UltimateL_WoodinGHCodedDerivation
 import UltimateL_WoodinGHWordSlots
 import UltimateL_WoodinGHPackedLetters
 import UltimateL_WoodinGHClosedJoin
@@ -3049,3 +3062,69 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHProjectionDerivation.
 #print axioms UltimateL.Intro.RankMarker.gh_closure_derivation
+
+-- Audited declarations in UltimateL_WoodinGHImageRelation.
+#print axioms UltimateL.Intro.RankMarker.gh_image_relation
+
+-- Audited declarations in UltimateL_WoodinGHDenseChart.
+#print axioms UltimateL.Intro.RankMarker.gh_dense_chart
+
+-- Audited declarations in UltimateL_WoodinGHDenseEval.
+#print axioms UltimateL.Intro.RankMarker.ghDenseEval_delta
+#print axioms UltimateL.Intro.RankMarker.gh_dense_codes
+
+-- Audited declarations in UltimateL_WoodinGHImageResponses.
+#print axioms UltimateL.Intro.RankMarker.ghDenseRun_delta
+#print axioms UltimateL.Intro.RankMarker.gh_image_product
+#print axioms UltimateL.Intro.RankMarker.gh_image_responses
+
+-- Audited declarations in UltimateL_WoodinGHPackedExtension.
+#print axioms UltimateL.Intro.RankMarker.gh_packed_extend
+#print axioms UltimateL.Intro.RankMarker.gh_succ_below
+
+-- Audited declarations in UltimateL_WoodinGHPackedPath.
+#print axioms UltimateL.Intro.RankMarker.ghPackedPath_delta
+#print axioms UltimateL.Intro.RankMarker.gh_packed_path
+#print axioms UltimateL.Intro.RankMarker.gh_image_rows
+
+-- Audited declarations in UltimateL_WoodinGHFixedSplit.
+#print axioms UltimateL.Intro.RankMarker.ghReadPart_delta
+#print axioms UltimateL.Intro.RankMarker.gh_read_part
+#print axioms UltimateL.Intro.RankMarker.ghFixedSplit_delta
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_split
+#print axioms UltimateL.Intro.RankMarker.ghFixedTag_delta
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_tag
+#print axioms UltimateL.Intro.RankMarker.ghFixedRun_delta
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_run
+
+-- Audited declarations in UltimateL_WoodinGHFixedInstructions.
+#print axioms UltimateL.Intro.RankMarker.ghFixedReply_delta
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_reply
+#print axioms UltimateL.Intro.RankMarker.ghFixedEmit_delta
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_emit
+#print axioms UltimateL.Intro.RankMarker.ghFixedGo_delta
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_go
+
+-- Audited declarations in UltimateL_WoodinGHImageInterpreter.
+#print axioms UltimateL.Intro.RankMarker.gh_image_clock
+#print axioms UltimateL.Intro.RankMarker.gh_image_tags
+#print axioms UltimateL.Intro.RankMarker.gh_image_interpreter
+
+-- Audited declarations in UltimateL_WoodinGHImageCoding.
+#print axioms UltimateL.Intro.RankMarker.gh_image_moschovakis
+#print axioms UltimateL.Intro.RankMarker.ghFixedNorm_delta
+#print axioms UltimateL.Intro.RankMarker.gh_image_norm
+#print axioms UltimateL.Intro.RankMarker.ghFixedDecoder_delta
+#print axioms UltimateL.Intro.RankMarker.gh_image_decoder
+
+-- Audited declarations in UltimateL_WoodinGHBoundedCoding.
+#print axioms UltimateL.Intro.RankMarker.gh_bounded_coding
+
+-- Audited declarations in UltimateL_WoodinGHCodedTransfer.
+#print axioms UltimateL.Intro.RankMarker.gh_coded_powerset_ad
+#print axioms UltimateL.Intro.RankMarker.gh_coded_measure_ad
+#print axioms UltimateL.Intro.RankMarker.gh_coded_thread_ad
+
+-- Audited declarations in UltimateL_WoodinGHCodedDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_relative_power_ad
+#print axioms UltimateL.Intro.RankMarker.gh_relative_power_derivation
