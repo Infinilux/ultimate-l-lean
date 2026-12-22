@@ -22,6 +22,7 @@ import UltimateL_WoodinGHCodedMeasureTower
 import UltimateL_WoodinGHCodedPowerset
 import UltimateL_WoodinGHCodingChart
 import UltimateL_WoodinGHCodedPresentation
+import UltimateL_WoodinHCMeasureCode
 import UltimateL_WoodinHODProjection
 import UltimateL_WoodinRemark44JensenCover
 import UltimateL_WoodinRemark44RealSkolem
@@ -996,3 +997,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
+
+#check UltimateL.Intro.RankMarker.hod_negative_hc_presentation
+#print axioms UltimateL.Intro.RankMarker.hod_negative_hc_presentation
+
+#check UltimateL.Intro.RankMarker.hod_hc_code_of_negative_systems
+#print axioms UltimateL.Intro.RankMarker.hod_hc_code_of_negative_systems
