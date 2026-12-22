@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - main
-      - codex/woodin-steel
+      - references
   pull_request:
     branches:
       - main
@@ -23,6 +23,9 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Check module registration and documentation links
+        run: python3 scripts/check_layout.py
 
       - name: Install elan
         shell: bash
