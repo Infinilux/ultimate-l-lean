@@ -1,4 +1,5 @@
 import UltimateL_WoodinGHMarkedStrict
+import UltimateL_WoodinGHTraceMinimum
 
 /-! A single graph sentence in HOD suffices. This direction never
 requires elementary agreement for other formulas or named sections. -/
@@ -44,8 +45,7 @@ variable (k : K.Models ZFC)
 local_alias "D" => ZFC.models_zf_l k
 
 set_option maxHeartbeats 900000 in
-theorem gh_descent_of_trace_graph (minimum : GhUBMinimum)
-    (count : ∃ f : Nat → H.Domain, Function.Surjective f) (ult : Ultimate D)
+theorem gh_descent_of_trace_graph_in (minimum : GhMinimumIn k)
     {w r x : K.Domain} (real : Baire_d (pairs k) w r)
     {E f g : H.Domain} (idx : Kc_index_d I w.val f g)
     {φ : Formula 1 2} (cl : φ.FreeClosed)
@@ -60,14 +60,25 @@ theorem gh_descent_of_trace_graph (minimum : GhUBMinimum)
   have choice := gh_choice_of_full_reals W (hod_zfc Z) e up up
   obtain ⟨U,G,B,T,low,sb,st,⟨tu,rd⟩,od,red⟩ := gh_native_marked_parameter W up idx choice code mark
   have cert := localUBAt_of_reduces W d up red ub
-  have small := gh_count_submodel (V := H) (N := K) count Subtype.val (fun _ _ h => Subtype.ext h)
   refine gh_coded_witness W d D (B := B) (T := T) (f := G) real sb cert st
     (fn0_function_l (ZF.modelsKP W) low.function) low.onto low.transitive tu rd od ?_
   intro b r' t eb er _ u
   obtain rfl : r' = r := Subtype.ext er
   subst B
-  exact minimum K k small ult.woodins real (fun z hz => sb z.val hz) (cut_ub_local W d D cert) u
+  exact minimum real (fun z hz => sb z.val hz) (cut_ub_local W d D cert) u
 
+theorem gh_descent_of_trace_graph (minimum : GhUBMinimum)
+    (count : ∃ f : Nat → H.Domain, Function.Surjective f) (ult : Ultimate D)
+    {w r x : K.Domain} (real : Baire_d (pairs k) w r)
+    {E f g : H.Domain} (idx : Kc_index_d I w.val f g)
+    {φ : Formula 1 2} (cl : φ.FreeClosed)
+    (graph : GhTraceGraph W w.val r.val f g x.val E φ)
+    (ub : LocalUBAt W d w.val r.val E) :
+    CodedWitness W d D w r x := by
+  have small := gh_count_submodel (V := H) (N := K) count Subtype.val (fun _ _ h => Subtype.ext h)
+  exact gh_descent_of_trace_graph_in Z d k (minimum K k small ult.woodins) real idx cl graph ub
+
+#print axioms gh_descent_of_trace_graph_in
 #print axioms gh_native_marked_parameter
 #print axioms gh_descent_of_trace_graph
 end UltimateL.Intro.RankMarker

@@ -16,12 +16,26 @@ local_alias "J" => kp_pair_l (ZF.modelsKP Z)
 open UltimateL.Intro.WeakCollapse
 universe v
 
+/-- The Wadge minimum is needed only in the named smaller model. -/
+def GhLocalDescent : Prop :=
+  ∀ (V : Structure.{0}) (C : V.Models ZFC),
+    (∃ f : Nat → V.Domain, Function.Surjective f) → Ultimate (ZFC.models_zf_l C) →
+    ∀ w R A S, Baire_d (pairs C) w R → V.MemberSubset A R →
+      UniversalBaire (M := V) w R A → ∀ t : Seed (M := V) A R S,
+      let Z := ZFC.models_zf_l C
+      let H := ZFC.models_zf_l (relativeHOD_zfc Z t.transitive)
+      ∀ d : RankCut H, ∀ k : (d.model H).Models ZFC, Ultimate (ZFC.models_zf_l k) →
+        GhMinimumIn k → ∀ v r, Baire_d (pairs k) v r → ∀ x, (d.model H).mem x r →
+          ¬ L_d (M := d.model H) x → V.mem x.val.val.val R →
+          Od_d (M := relativeModel Z S) x.val.val →
+          CodedWitness H d (ZFC.models_zf_l k) v r x
+
 variable (minimum : GhUBMinimum) (basis : GhFiniteBasis) (systems : GhCodeSystems)
-include minimum basis systems
+include basis systems
 
 set_option maxHeartbeats 2400000 in
-theorem gh_finite_coded_descent : CodedDescent := by
-  intro V C count u ω R A S hr sub ub t D HZ d k uk v r real x xr _ out od
+theorem gh_finite_local_descent : GhLocalDescent := by
+  intro V C count u ω R A S hr sub ub t D HZ d k uk minimum v r real x xr _ out od
   let B := la_model_zf_l S D t.transitive
   let K := hod_model_l B
   have small := gh_count_submodel (V := V) (N := K) count
@@ -73,7 +87,16 @@ theorem gh_finite_coded_descent : CodedDescent := by
     ⟨fun h => ⟨y,h,rfl⟩,fun ⟨_,h,eq'⟩ => eq' ▸ h⟩⟩
   have tr : K.MemberSubset T r.val := fun b bh => ((trace b).mp bh).1
   have graph := (gh_trace_real_truth HZ (hod_zfc B) refl lower lower idx tr xr φ cl).mp hit
-  exact gh_descent_of_trace_graph B d k minimum small uk real idx cl graph cert
+  exact gh_descent_of_trace_graph_in B d k minimum real idx cl graph cert
+
+include minimum
+
+theorem gh_finite_coded_descent : CodedDescent := by
+  intro V C count u ω R A S hr sub ub t D HZ d k uk
+  have small := gh_count_submodel (V := V) (N := d.model HZ) count
+    (fun a => a.val.val.val) (fun _ _ h => Subtype.ext (Subtype.ext (Subtype.ext h)))
+  exact gh_finite_local_descent basis systems V C count u ω R A S hr sub ub t d k uk
+    (minimum _ k small uk.woodins)
 
 theorem gh_finite_pointwise : Derives ultimateZFC pointwiseSentence :=
   pointwise_of_coded_descent (gh_finite_coded_descent minimum basis systems)
@@ -90,6 +113,7 @@ theorem gh_finite_strict {V : Structure.{v}} (C : V.Models ZFC) (u : Ultimate (Z
   Remark44.strict C u real good s (FirstOrderSemantics.sound_l
     (models_ultimateZFC.mpr ⟨C,u⟩) (gh_finite_pointwise minimum basis systems))
 
+#print axioms gh_finite_local_descent
 #print axioms gh_finite_coded_descent
 #print axioms gh_finite_pointwise
 #print axioms gh_finite_separation

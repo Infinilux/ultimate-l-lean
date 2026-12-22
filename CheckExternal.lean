@@ -266,6 +266,7 @@ import UltimateL_WoodinGHFiniteReal
 import UltimateL_WoodinGHRealPin
 import UltimateL_WoodinGHFiniteBasis
 import UltimateL_WoodinGHFiniteStrict
+import UltimateL_WoodinGHTraceStrict
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1495,6 +1496,16 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ordered_turns
 #check UltimateL.Intro.RankMarker.gh_minimum_in_of_trace
 #print axioms UltimateL.Intro.RankMarker.gh_minimum_in_of_trace
+#check UltimateL.Intro.RankMarker.gh_trace_strict
+#print axioms UltimateL.Intro.RankMarker.gh_trace_strict
+#check UltimateL.Intro.RankMarker.gh_trace_separation
+#print axioms UltimateL.Intro.RankMarker.gh_trace_separation
+#check UltimateL.Intro.RankMarker.gh_separation_of_local_descent
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_local_descent
+#check UltimateL.Intro.RankMarker.gh_finite_local_descent
+#print axioms UltimateL.Intro.RankMarker.gh_finite_local_descent
+#check UltimateL.Intro.RankMarker.gh_descent_of_trace_graph_in
+#print axioms UltimateL.Intro.RankMarker.gh_descent_of_trace_graph_in
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
