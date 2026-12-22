@@ -31,6 +31,7 @@ import UltimateL_WoodinCodedHelpers
 import UltimateL_WoodinDescentEndToEnd
 import UltimateL_SteelOneTest
 import UltimateL_SteelPullback
+import UltimateL_SteelOuterPairs
 
 /-! Print the open assumptions as well as the kernel dependencies.
 A clean axiom report does not supply an argument of a theorem. -/
@@ -237,6 +238,12 @@ run_cmd do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{decl} depends on unexpected axiom {ax}"
 
+#print axioms pull_ordinal_injection
+#print axioms countable_ordinal_preimage
+#print axioms outer_countable_tree_pair
+#check mem_countable_gamma_of_outer_pairs
+#print axioms mem_countable_gamma_of_outer_pairs
+
 #check countable_real_cover
 #check countable_pullback_subset
 #check countable_tree_pair_preimages
@@ -294,8 +301,8 @@ run_cmd do
 universe u
 example (s : Measure.GroundSound.{u}) (r : Measure.ExtensionRepresentation.{u}) : WFSteel.{u} :=
   Measure.steel_of_systems s r
-example : WFSteel.{u} ↔ OneLocalTest.{u} := wfSteel_iff_one_local_test
 example (sel : CountableTowerTreeSelection.{u}) : WFSteel.{u} := steel_of_selection sel
+example : WFSteel.{u} ↔ OneLocalTest.{u} := wfSteel_iff_one_local_test
 example (h : ¬ Obstruction) : Derives ultimateZFC pointwiseSentence :=
   pointwise_iff_derives.mp (woodin_iff_no_obstruction.mpr h)
 example (h : GroundCofinal.{u}) : WFSteel.{u} := steel_of_ground_cofinal h
