@@ -1,4 +1,5 @@
 import UltimateL
+import UltimateL_TdSupportedTree
 import UltimateL_TdRejectionSupport
 import UltimateL_TdProjectionOfBaseHit
 import UltimateL_SteelRecodedComplement
@@ -293,3 +294,5 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check UltimateL.Sealing.Measure.common_rejection_support
 #check UltimateL.Sealing.Measure.rejection_support_table
 #check UltimateL.Sealing.Measure.InternalRealTower.no_thread_through_rejection_support
+
+#check UltimateL.Sealing.Measure.exists_supported_tree
