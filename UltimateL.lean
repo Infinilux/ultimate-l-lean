@@ -74,6 +74,7 @@ import UltimateL_NativeInternal
 import UltimateL_NativeProjected
 import UltimateL_NativeRestriction
 import UltimateL_NativeTrace
+import UltimateL_NativeUpsilon
 import UltimateL_OldFiber
 import UltimateL_Prelim
 import UltimateL_PrelimAlgebras
