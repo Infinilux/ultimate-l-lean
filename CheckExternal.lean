@@ -230,6 +230,7 @@ import UltimateL_WoodinGHRootSyntax
 import UltimateL_WoodinGHTraceSyntax
 import UltimateL_WoodinGHTraceReal
 import UltimateL_WoodinGHFiniteReal
+import UltimateL_WoodinGHRealPin
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1437,6 +1438,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_four_real_truth
 #check UltimateL.Intro.RankMarker.gh_finite_real_truth
 #print axioms UltimateL.Intro.RankMarker.gh_finite_real_truth
+#check UltimateL.Intro.RankMarker.gh_hod_real_of_od
+#print axioms UltimateL.Intro.RankMarker.gh_hod_real_of_od
+#check UltimateL.Intro.RankMarker.gh_od_of_real_pin
+#print axioms UltimateL.Intro.RankMarker.gh_od_of_real_pin
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
