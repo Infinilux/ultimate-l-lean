@@ -7,6 +7,12 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHBinaryClub
+import UltimateL_WoodinGHOmegaBlocks
+import UltimateL_WoodinGHBlockOrder
+import UltimateL_WoodinGHBlockJoin
+import UltimateL_WoodinGHWeakPartition
+import UltimateL_WoodinGHRelativeDC
 import UltimateL_WoodinGHClubPatterns
 import UltimateL_WoodinGHClubImages
 import UltimateL_WoodinGHClubRows
@@ -2367,3 +2373,39 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_quotient_escape
 #print axioms UltimateL.Intro.RankMarker.gh_quotient_map
 #print axioms UltimateL.Intro.RankMarker.gh_quotient_measure
+
+-- Audited declarations in UltimateL_WoodinGHBinaryClub.
+#print axioms UltimateL.Intro.RankMarker.gh_cofinal_color
+#print axioms UltimateL.Intro.RankMarker.gh_partition_of_pairs
+
+-- Audited declarations in UltimateL_WoodinGHOmegaBlocks.
+#print axioms UltimateL.Intro.RankMarker.gh_limit_spacing
+#print axioms UltimateL.Intro.RankMarker.gh_omega_ladders
+#print axioms UltimateL.Intro.RankMarker.gh_correct_of_rank
+#print axioms UltimateL.Intro.RankMarker.gh_small_order_rank
+#print axioms UltimateL.Intro.RankMarker.gh_small_assignment_bound
+#print axioms UltimateL.Intro.RankMarker.gh_small_correct_rich
+#print axioms UltimateL.Intro.RankMarker.gh_small_correct_partition
+
+-- Audited declarations in UltimateL_WoodinGHBlockOrder.
+#print axioms UltimateL.Intro.RankMarker.gh_block_order
+#print axioms UltimateL.Intro.RankMarker.gh_blocks_small
+
+-- Audited declarations in UltimateL_WoodinGHBlockJoin.
+#print axioms UltimateL.Intro.RankMarker.gh_block_unique
+#print axioms UltimateL.Intro.RankMarker.gh_join_graph
+#print axioms UltimateL.Intro.RankMarker.gh_join_correct
+
+-- Audited declarations in UltimateL_WoodinGHWeakPartition.
+#print axioms UltimateL.Intro.RankMarker.gh_weak_pairs
+#print axioms UltimateL.Intro.RankMarker.gh_weak_all_colors
+#print axioms UltimateL.Intro.RankMarker.gh_weak_measure
+#print axioms UltimateL.Intro.RankMarker.gh_weak_quotient
+
+-- Audited declarations in UltimateL_WoodinGHRelativeDC.
+#print axioms UltimateL.Intro.RankMarker.gh_serial_hull
+#print axioms UltimateL.Intro.RankMarker.gh_dc_via_hulls
+#print axioms UltimateL.Intro.RankMarker.gh_relative_dc
+#print axioms UltimateL.Intro.RankMarker.gh_relative_dc_iff
+#print axioms UltimateL.Intro.RankMarker.gh_relative_dc_derivation
+#print axioms UltimateL.Intro.RankMarker.gh_relative_zfdc
