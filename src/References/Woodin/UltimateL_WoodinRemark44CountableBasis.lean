@@ -12,7 +12,7 @@ variable {M : Structure.{u}} (Z : M.Models ZF)
 local_alias "I" => kp_pair_l (ZF.modelsKP Z)
 include Z
 
-private theorem countable_pair_enclosure {ω A : M.Domain}
+theorem countable_pair_enclosure {ω A : M.Domain}
     (hw : M.IsOmega ω) (trA : M.TransitiveSet A) (small : M.CardinalLessOrEqual I A ω) :
     ∃ C, M.TransitiveSet C ∧ M.CardinalLessOrEqual I C ω ∧ M.MemberSubset A C ∧
       (∀ p x y, M.mem x A → M.mem y A → KPair_d M p x y → M.mem p C) := by
@@ -58,7 +58,7 @@ private theorem countable_pair_enclosure {ω A : M.Domain}
         fun u => (st u).trans ⟨Or.inl,fun h => h.elim id id⟩⟩))))
     · exact (hC s).mpr (.inl ((hB s).mpr (.inr ((uMem s).mpr ⟨x,hx,y,hy,dt⟩))))
 
-private theorem countable_transitive_insert {ω A a : M.Domain}
+theorem countable_transitive_insert {ω A a : M.Domain}
     (hw : M.IsOmega ω) (trA : M.TransitiveSet A)
     (count : M.CardinalLessOrEqual I A ω) (sub : M.MemberSubset a A) :
     ∃ B, M.TransitiveSet B ∧ M.CardinalLessOrEqual I B ω ∧

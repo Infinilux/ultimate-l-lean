@@ -151,6 +151,7 @@ globs = [
   "UltimateL_WoodinGHLimitOD",
   "UltimateL_WoodinGHLimitCapture",
   "UltimateL_WoodinGHSeedTest",
+  "UltimateL_WoodinGHRealCover",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",
