@@ -518,6 +518,8 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHTraceScope
+import UltimateL_WoodinGHTraceHeight
 import UltimateL_WoodinGHScottBound
 import UltimateL_WoodinGHScottLeast
 import UltimateL_WoodinGHScottOnto

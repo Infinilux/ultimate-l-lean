@@ -432,6 +432,8 @@ globs = [
   "UltimateL_WoodinGHLeastODCandidate",
   "UltimateL_WoodinGHLeftmostOD",
   "UltimateL_WoodinGHMarkedLiftSystems",
+  "UltimateL_WoodinGHTraceScope",
+  "UltimateL_WoodinGHTraceHeight",
   "UltimateL_WoodinGHScottBound",
   "UltimateL_WoodinGHScottLeast",
   "UltimateL_WoodinGHScottOnto",

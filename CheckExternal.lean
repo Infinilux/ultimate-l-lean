@@ -7,6 +7,8 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHTraceHeight
+import UltimateL_WoodinGHTraceScope
 import UltimateL_WoodinGHRealRows
 import UltimateL_WoodinGHAlmostChoice
 import UltimateL_WoodinGHAlmostLos
@@ -2708,3 +2710,11 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHScottBound.
 #print axioms UltimateL.Intro.RankMarker.gh_scott_bound
 #print axioms UltimateL.Intro.RankMarker.gh_hod_bound
+
+-- Audited declarations in UltimateL_WoodinGHTraceHeight.
+#print axioms UltimateL.Intro.RankMarker.gh_trace_height
+#print axioms UltimateL.Intro.RankMarker.gh_trace_ad
+#print axioms UltimateL.Intro.RankMarker.gh_weak_of_codes
+
+-- Audited declarations in UltimateL_WoodinGHTraceScope.
+#print axioms UltimateL.Intro.RankMarker.gh_trace_separation_of_codes
