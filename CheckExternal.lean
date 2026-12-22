@@ -48,6 +48,7 @@ import UltimateL_SteelHomogeneousBridge
 import UltimateL_SteelWFBridge
 import UltimateL_WoodinCodedHelpers
 import UltimateL_WoodinDescentEndToEnd
+import UltimateL_DownstreamMaster
 
 /-! Print the open assumptions as well as the kernel dependencies.
 A clean axiom report does not supply an argument of a theorem. -/
@@ -930,3 +931,31 @@ run_cmd do
 #print axioms WeakCollapse.open_coordinate
 #print axioms WeakCollapse.labels_exist
 #print axioms WeakCollapse.path_exists
+
+/- Check the inputs as well as all six conclusions: no extension representation
+may be required by either constructor. Consistency remains local to §3.9. -/
+section
+open UltimateL.DownstreamMaster
+open InnerModel Internal Descriptive LargeCardinal Stationary
+
+example (gap : CodedDescentAtGap) :
+    WFFullSteel.{0} ∧ WFSteel.{0} ∧ WFComparison.{0} ∧ WoodinPointwise ∧
+    Derives ultimateZFC (negative supercompactSentence) ∧
+    (Consistent conjectureTheory →
+      ¬ ∃ χ : UnarySchema 1, ProvesCandidate conjectureTheory χ) :=
+  MinimalObligations.all_main_results ⟨gap⟩
+
+example (build : UniformCodedBuilder) : MinimalObligations :=
+  CodedBuilderObligations.toMinimal ⟨build⟩
+
+open Lean in
+run_cmd do
+  for n in [``MinimalObligations.all_main_results,
+      ``CodedBuilderObligations.all_main_results] do
+    for ax in ← Lean.collectAxioms n do
+      unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{n} depends on unexpected axiom {ax}"
+
+#print axioms MinimalObligations.all_main_results
+#print axioms CodedBuilderObligations.all_main_results
+end
