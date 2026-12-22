@@ -1,3 +1,13 @@
+import UltimateL_WoodinNormVectorScaleTree
+import UltimateL_WoodinSameRealsSequences
+import UltimateL_WoodinSharedBirthComparison
+import UltimateL_WoodinSteelBuildHeightTower
+import UltimateL_WoodinSteelCapturedRejection
+import UltimateL_WoodinSteelCommonProbeRejection
+import UltimateL_WoodinSteelInternalRoot
+import UltimateL_WoodinSteelOuterSubpoolRead
+import UltimateL_WoodinSteelRejectedFullCatalog
+import UltimateL_WoodinSteelRejectedRawCatalog
 import UltimateL_WoodinSteelAlignedChecks
 import UltimateL_WoodinSteelAlignedProjection
 import UltimateL_WoodinSteelAlignedThreads
@@ -1681,3 +1691,41 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinSteelSmallProbeMixed.
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_small_probe_mixed_exact
+
+-- Audited declarations in UltimateL_WoodinNormVectorScaleTree.
+#print axioms UltimateL.Intro.WeakCollapse.od_tree_of_norm_graph
+#print axioms UltimateL.Intro.WeakCollapse.od_scale_tree_for_canonical_witness
+#print axioms UltimateL.Intro.WeakCollapse.tree_of_internal_norm_vectors
+
+-- Audited declarations in UltimateL_WoodinSameRealsSequences.
+#print axioms UltimateL.Intro.WeakCollapse.real_sequence_image_of_same_reals
+
+-- Audited declarations in UltimateL_WoodinSharedBirthComparison.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.shared_checked_birth_of_prefix
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.target_checked_prefix_of_equal_lower_filters
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.gamma_image_subset_of_aligned_checked_prefixes
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.gamma_images_eq_of_aligned_checked_prefixes
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.target_birth_of_exact_signed_sections
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.hom_star_transfer_of_shared_checked_births
+
+-- Audited declarations in UltimateL_WoodinSteelBuildHeightTower.
+#print axioms UltimateL.Intro.WeakCollapse.steel_build_height_tower
+
+-- Audited declarations in UltimateL_WoodinSteelCapturedRejection.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_captured_rejection_outer_labels
+
+-- Audited declarations in UltimateL_WoodinSteelCommonProbeRejection.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_common_probe_all_rejections
+
+-- Audited declarations in UltimateL_WoodinSteelInternalRoot.
+#print axioms UltimateL.Intro.WeakCollapse.steel_native_root_rigidity
+
+-- Audited declarations in UltimateL_WoodinSteelOuterSubpoolRead.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_read_outer_subpool
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_intermediate_candidate
+
+-- Audited declarations in UltimateL_WoodinSteelRejectedFullCatalog.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_rejected_full_catalog
+
+-- Audited declarations in UltimateL_WoodinSteelRejectedRawCatalog.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_rejected_raw_catalog
