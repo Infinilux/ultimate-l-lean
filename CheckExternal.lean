@@ -7,6 +7,19 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHRealRows
+import UltimateL_WoodinGHAlmostChoice
+import UltimateL_WoodinGHAlmostLos
+import UltimateL_WoodinGHScottModel
+import UltimateL_WoodinGHScottOrder
+import UltimateL_WoodinGHScottValues
+import UltimateL_WoodinGHScottGlue
+import UltimateL_WoodinGHScottMap
+import UltimateL_WoodinGHScottOrdinals
+import UltimateL_WoodinGHScottFixed
+import UltimateL_WoodinGHScottOnto
+import UltimateL_WoodinGHScottLeast
+import UltimateL_WoodinGHScottBound
 import UltimateL_WoodinGHTaggedSeed
 import UltimateL_WoodinGHRealParameter
 import UltimateL_WoodinGHProfileRows
@@ -2628,3 +2641,70 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_upward_complete
 #print axioms UltimateL.Intro.RankMarker.gh_upward_nonprincipal
 #print axioms UltimateL.Intro.RankMarker.gh_hod_extension
+
+-- Audited declarations in UltimateL_WoodinGHRealRows.
+#print axioms UltimateL.Intro.RankMarker.gh_scott_row
+#print axioms UltimateL.Intro.RankMarker.gh_real_same
+#print axioms UltimateL.Intro.RankMarker.gh_real_compare
+#print axioms UltimateL.Intro.RankMarker.gh_constant_rows
+
+-- Audited declarations in UltimateL_WoodinGHAlmostChoice.
+#print axioms UltimateL.Intro.RankMarker.gh_least_value
+#print axioms UltimateL.Intro.RankMarker.gh_least_value_unique
+#print axioms UltimateL.Intro.RankMarker.gh_almost_choice
+
+-- Audited declarations in UltimateL_WoodinGHAlmostLos.
+#print axioms UltimateL.Intro.RankMarker.gh_nu_witness
+#print axioms UltimateL.Intro.RankMarker.gh_nu_exists
+#print axioms UltimateL.Intro.RankMarker.gh_nu_all
+#print axioms UltimateL.Intro.RankMarker.gh_nu_los_rep
+
+-- Audited declarations in UltimateL_WoodinGHScottModel.
+#print axioms UltimateL.Intro.RankMarker.gh_nu_los
+#print axioms UltimateL.Intro.RankMarker.gh_nu_extensional
+#print axioms UltimateL.Intro.RankMarker.gh_nu_zf
+#print axioms UltimateL.Intro.RankMarker.gh_nu_elementary
+#print axioms UltimateL.Intro.RankMarker.gh_nu_project
+
+-- Audited declarations in UltimateL_WoodinGHScottOrder.
+#print axioms UltimateL.Intro.RankMarker.gh_nu_eq_iff
+#print axioms UltimateL.Intro.RankMarker.gh_nu_wf
+
+-- Audited declarations in UltimateL_WoodinGHScottValues.
+#print axioms UltimateL.Intro.RankMarker.gh_nu_rep
+#print axioms UltimateL.Intro.RankMarker.gh_nu_value
+#print axioms UltimateL.Intro.RankMarker.gh_shorten_rep
+#print axioms UltimateL.Intro.RankMarker.gh_nu_down
+#print axioms UltimateL.Intro.RankMarker.gh_nu_up
+
+-- Audited declarations in UltimateL_WoodinGHScottGlue.
+#print axioms UltimateL.Intro.RankMarker.gh_nu_compare
+#print axioms UltimateL.Intro.RankMarker.gh_nu_correct
+
+-- Audited declarations in UltimateL_WoodinGHScottMap.
+#print axioms UltimateL.Intro.RankMarker.gh_nu_map
+
+-- Audited declarations in UltimateL_WoodinGHScottOrdinals.
+#print axioms UltimateL.Intro.RankMarker.gh_shift_iff
+#print axioms UltimateL.Intro.RankMarker.gh_nu_ord
+#print axioms UltimateL.Intro.RankMarker.gh_nu_covers_ord
+
+-- Audited declarations in UltimateL_WoodinGHScottFixed.
+#print axioms UltimateL.Intro.RankMarker.gh_nu_fixed
+#print axioms UltimateL.Intro.RankMarker.gh_small_fiber
+#print axioms UltimateL.Intro.RankMarker.gh_nu_moves
+
+-- Audited declarations in UltimateL_WoodinGHScottOnto.
+#print axioms UltimateL.Intro.RankMarker.gh_chart_fiber
+#print axioms UltimateL.Intro.RankMarker.gh_nu_seed
+#print axioms UltimateL.Intro.RankMarker.gh_nu_onto
+
+-- Audited declarations in UltimateL_WoodinGHScottLeast.
+#print axioms UltimateL.Intro.RankMarker.gh_onto_truth
+#print axioms UltimateL.Intro.RankMarker.gh_first_exists
+#print axioms UltimateL.Intro.RankMarker.gh_first_unique
+#print axioms UltimateL.Intro.RankMarker.gh_first_impossible
+
+-- Audited declarations in UltimateL_WoodinGHScottBound.
+#print axioms UltimateL.Intro.RankMarker.gh_scott_bound
+#print axioms UltimateL.Intro.RankMarker.gh_hod_bound
