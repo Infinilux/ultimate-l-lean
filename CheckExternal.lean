@@ -298,3 +298,4 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check UltimateL.Sealing.Measure.exists_supported_tree
 #check UltimateL.Sealing.Measure.InternalRealTower.mem_of_supported_projection
 #check UltimateL.Sealing.Measure.CompleteOn.of_index_injection
+#check UltimateL.Sealing.Measure.exists_supported_positive_tree
