@@ -180,6 +180,7 @@ import UltimateL_Intro_WeakQuery
 import UltimateL_Intro_WeakSingle
 import UltimateL_Intro_Wellorder
 import UltimateL_LevyChain
+import UltimateL_LevyInitialSegments
 import UltimateL_LevyCollapse
 import UltimateL_LocalGeneric
 import UltimateL_LocalTower
