@@ -13,8 +13,8 @@
 | §3.2 | [theorem32_exact](../src/Paper/Section3/UltimateL_TreeComplement.lean) | 对 ZFC 模型中的实数子集，连接拓扑定义与强迫互补树。 |
 | §3.3 | [lemma33_forced_at](../src/Paper/Section3/UltimateL_TopologicalPreservation.lean) | 局部化到单个强迫条件。 |
 | §3.4、注 3.5 | [remark35_wf 与 theorem34_wf](../src/Paper/Section3/UltimateL_WellFoundedSealing.lean) | 正向包含可单独使用。两塔等式的反向需要下表的 Steel 输入。 |
-| §3.7 | [theorem37_wf](../src/Paper/Section3/UltimateL_WellFoundedTrace.lean) | 外部良基版依赖 `WFComparison`，含可数塔反向、匹配和弱封闭。 |
-| §3.8、§3.9 | [cor38_of_pointwise 与 cor39_of_pointwise](../src/Paper/Section3/UltimateL_Intro_TraceCapture.lean) | 需要 `NativeInputs` 和点态捕获。§3.9 还需要相应的一致性前提。 |
+| §3.7 | [GroundedMatchInputs.theorem37](../src/Integration/UltimateL_OriginalFinalInference.lean) | 适用于任意 ZFC 基模型；极大性已证，仍需实际匹配的数据、可数塔的 Steel 反向包含和 Woodin 4.9(2)。 |
+| §3.8、§3.9 | [GroundedMatchInputs.cor38_and_cor39](../src/Integration/UltimateL_OriginalFinalInference.lean) | 在上一行条件上加入 Woodin 注 4.4 的选择公理结论；得到 §3.8 和任意模型中不存在候选内模型。关于一致理论不能证明统一可定义候选的结论保留其一致性前提。不另设 `TraceTests` 或点态捕获。 |
 
 **两个范围要分开。** [TraceTests](../src/Paper/Section3/UltimateL_WoodinSealing.lean) 覆盖任意外部可数模型。外部良基模型上的比较结果只覆盖其中一部分。
 

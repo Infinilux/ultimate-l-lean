@@ -1,4 +1,5 @@
 import UltimateL
+import UltimateL_OriginalFinalInference
 import UltimateL_OriginalTowerSealing
 import UltimateL_SteelAssembly
 import UltimateL_SteelCofinal
@@ -288,3 +289,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.TowerCopy.theorem_2_1
 #print axioms theorem34_full_sc
 #print axioms theorem34_sc_of_countable_steel
+
+-- Author-side final deductions, conditional on the grounded comparison and citations.
+#check @GroundedMatchInputs.theorem37
+#check @GroundedMatchInputs.cor38_and_cor39
+#print axioms GroundedMatchInputs.cor38_and_cor39
