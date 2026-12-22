@@ -7,6 +7,13 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHSmallCharts
+import UltimateL_WoodinGHSmallAlphabet
+import UltimateL_WoodinGHThinRows
+import UltimateL_WoodinGHThinLifts
+import UltimateL_WoodinGHFiniteTests
+import UltimateL_WoodinGHBareTower
+import UltimateL_WoodinGHFlip
 import UltimateL_WoodinGHConeOperations
 import UltimateL_WoodinGHConeTerms
 import UltimateL_WoodinGHConeUnique
@@ -2945,3 +2952,31 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_word_numbering
 #print axioms UltimateL.Intro.RankMarker.gh_kunen_words
 #print axioms UltimateL.Intro.RankMarker.gh_kunen_words_derivation
+
+-- Audited declarations in UltimateL_WoodinGHSmallCharts.
+#print axioms UltimateL.Intro.RankMarker.gh_small_powerset
+#print axioms UltimateL.Intro.RankMarker.gh_rep_chart
+
+-- Audited declarations in UltimateL_WoodinGHSmallAlphabet.
+#print axioms UltimateL.Intro.RankMarker.gh_prefix_chart
+#print axioms UltimateL.Intro.RankMarker.gh_small_alphabet
+
+-- Audited declarations in UltimateL_WoodinGHThinRows.
+#print axioms UltimateL.Intro.RankMarker.gh_thin_encoding
+#print axioms UltimateL.Intro.RankMarker.gh_thin_image
+
+-- Audited declarations in UltimateL_WoodinGHThinLifts.
+#print axioms UltimateL.Intro.RankMarker.gh_thin_projects
+#print axioms UltimateL.Intro.RankMarker.gh_thin_lift
+
+-- Audited declarations in UltimateL_WoodinGHFiniteTests.
+#print axioms UltimateL.Intro.RankMarker.gh_word_cut
+#print axioms UltimateL.Intro.RankMarker.gh_finite_tests
+#print axioms UltimateL.Intro.RankMarker.gh_failed_tree
+
+-- Audited declarations in UltimateL_WoodinGHBareTower.
+#print axioms UltimateL.Intro.RankMarker.gh_bare_sound
+#print axioms UltimateL.Intro.RankMarker.gh_row_cc
+
+-- Audited declarations in UltimateL_WoodinGHFlip.
+#print axioms UltimateL.Intro.RankMarker.gh_flip
