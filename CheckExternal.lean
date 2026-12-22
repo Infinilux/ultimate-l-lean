@@ -36,6 +36,6 @@ open UltimateL.Sealing UltimateL.Intro UltimateL.Intro.RankMarker
 #print axioms gap_witness
 
 universe u
-example (sel : TowerTreeSelection.{u}) : WFSteel.{u} := steel_of_selection sel
+example (sel : CountableTowerTreeSelection.{u}) : WFSteel.{u} := steel_of_selection sel
 example (h : ¬ Obstruction) : Derives ultimateZFC pointwiseSentence :=
   pointwise_iff_derives.mp (woodin_iff_no_obstruction.mpr h)
