@@ -1,4 +1,5 @@
 import UltimateL
+import UltimateL_TdRejectionSupport
 import UltimateL_TdProjectionOfBaseHit
 import UltimateL_SteelRecodedComplement
 import UltimateL_SteelAssembly
@@ -287,3 +288,5 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Sealing.Measure.InternalRealTower.measureTower_of_pushforward_rows
 #check UltimateL.Sealing.Measure.InternalRealTower.complete_tower_for_projection
+
+#check UltimateL.Sealing.Measure.exists_rejection_table
