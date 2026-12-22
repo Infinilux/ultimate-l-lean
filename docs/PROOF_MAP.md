@@ -26,7 +26,7 @@
 | --- | --- | --- |
 | [Steel 推论 4.6](https://math.berkeley.edu/~steel/papers/dm.pdf#page=23) | §3.4 的反向，即扩张中的普遍贝尔集属于原集合族的塔像。项目在 [SteelInclusion](../src/Paper/Section3/UltimateL_CountableSealing.lean) 单列这个目标。 | [full_steel](../src/References/Steel/UltimateL_SteelFullProof.lean) 已覆盖给定完整塔呈示及超紧性等假设的情形。[可数塔](../src/References/Steel/UltimateL_SteelCriterion.lean) 仍需完成。 |
 | [Woodin 定理 4.9(2)](https://imsarchives.nus.edu.sg/oldwww2/events/2019/logicss/files/woodin.pdf#page=35) | §3.7 所用的弱封闭结论。 | [theorem37_checked](../src/Paper/Section3/UltimateL_PovedaWeakSealingCitation.lean) 将 `Derives ZFC WeakCollapse.weakSentence` 与塔和匹配条件分开。 |
-| [Woodin 注 4.4](https://imsarchives.nus.edu.sg/oldwww2/events/2019/logicss/files/woodin.pdf#page=33) | §3.8 用到的实数幂集与普遍贝尔集族不相等。 | [cor38_and_cor39_checked](../src/Paper/Section3/UltimateL_PovedaCitation.lean) 从 `WoodinChoice` 和 `TraceTests` 得到条件推论。 |
+| [Woodin 注 4.4](https://imsarchives.nus.edu.sg/oldwww2/events/2019/logicss/files/woodin.pdf#page=33) | §3.8 用到的实数幂集与普遍贝尔集族不相等。 | [cor38_and_cor39_checked](../src/Paper/Section3/UltimateL_PovedaCitation.lean) 从 `WoodinChoice` 和 `TraceTests` 得到条件推论。 [等价归约](../src/References/Woodin/UltimateL_WoodinChoiceGamma.lean) 已把此处的选择公理结论化为实际模型 L(ℝ,Γ) 内从 Γ 到序数的单个注入，尚未从 V = Ultimate-L 构造该注入。 |
 | [Woodin 2019 年讲义，第 29 页，定理 2.7(1)](https://imsarchives.nus.edu.sg/oldwww2/events/2019/logicss/files/woodin.pdf#page=29) | 项目另选的上游证明路线。在 V = Ultimate-L 下，每个实数 x 都有某个可随 x 变化的普遍贝尔参数 A，使 x 属于 HODᴸ⁽ᴬ˒ℝ⁾。 | [目标句](../src/Support/Descriptive/UltimateL_Intro_PointwiseSentence.lean) 与点态捕获等价。[当前路线](../src/References/Woodin/UltimateL_WoodinBridge.lean) 需要 `CodedDescent`。 |
 
 ## 三、项目为 Lean 补写的证明
