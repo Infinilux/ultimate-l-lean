@@ -40,3 +40,17 @@ jobs:
 
       - name: Check proof interfaces and axioms
         run: lake env lean -DwarningAsError=true CheckExternal.lean
+  source-archive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out exact repository revision
+        uses: actions/checkout@v4
+      - name: Package complete source tree
+        run: zip -r ultimate-l-lean-source.zip . -x '.git/*' '.lake/*'
+      - name: Upload repository archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: ultimate-l-lean-source
+          path: ultimate-l-lean-source.zip
+          if-no-files-found: error
+          retention-days: 7
