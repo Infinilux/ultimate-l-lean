@@ -166,6 +166,7 @@ globs = [
   "UltimateL_WoodinGHRelativeCode",
   "UltimateL_WoodinGHStrict",
   "UltimateL_WoodinGHGraphWF",
+  "UltimateL_WoodinGHGraphTest",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",
