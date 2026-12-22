@@ -146,6 +146,7 @@ import UltimateL_WoodinGHStrict
 import UltimateL_WoodinGHGraphWF
 import UltimateL_WoodinGHGraphTest
 import UltimateL_WoodinGHGraphBasis
+import UltimateL_WoodinGHNameSupport
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1271,6 +1272,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_graph_separation
 #check UltimateL.Intro.RankMarker.gh_basis_of_graph_basis
 #print axioms UltimateL.Intro.RankMarker.gh_basis_of_graph_basis
+#check UltimateL.Intro.RankMarker.gh_iso_support
+#print axioms UltimateL.Intro.RankMarker.gh_iso_support
+#check UltimateL.Intro.RankMarker.gh_counted_range
+#print axioms UltimateL.Intro.RankMarker.gh_counted_range
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
