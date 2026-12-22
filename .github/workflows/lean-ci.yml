@@ -3,11 +3,11 @@ name: Lean CI
 on:
   push:
     branches:
+      - main
       - codex/woodin-steel
   pull_request:
     branches:
       - main
-      - countable-steel-v10
   workflow_dispatch:
 
 permissions:

@@ -1,6 +1,6 @@
 # Ultimate-L 的 Lean 4 形式化
 
-这里是 Alejandro Poveda《The Failure of the Ultimate-L Conjecture》的形式化协作分支。**论文主结论仍有未证前提。** 本轮 PR 请选 `countable-steel-v10` 为目标分支。
+本项目用 Lean 4 形式化 Alejandro Poveda 的《The Failure of the Ultimate-L Conjecture》。**论文主结论仍有未证前提。** 请从 `main` 创建工作分支，并向 `main` 提交 PR。
 
 [参与协作](CONTRIBUTING.md) · [交接说明](HANDOFF.md) · [Lean 总入口](UltimateL.lean) · [接口和公理检查](CheckExternal.lean) · [全部模块](docs/MODULES.md)
 

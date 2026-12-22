@@ -10,4 +10,4 @@
 - 关键定理的 `#print axioms` 输出
 - 未运行的检查或遗留问题
 
-提交 v10 工作时，请确认目标分支为 `countable-steel-v10`。
+请确认 PR 的目标分支为 `main`。
