@@ -1,0 +1,35 @@
+import UltimateL
+
+/-! Print the open assumptions as well as the kernel dependencies.
+A clean axiom report does not supply an argument of a theorem. -/
+open YesMetaZFC.SetTheory
+open Definitional.Project
+open UltimateL.Sealing UltimateL.Intro UltimateL.Intro.RankMarker
+
+#check steel_of_selection
+#check countable_steel_of_range
+#check full_steel_iff_tree
+#check woodin_iff_no_obstruction
+#check gap_witness
+#check pointwise_iff_derives
+
+#print axioms recover_projection
+#print axioms countable_steel_iff_trees
+#print axioms full_subset_lift
+#print axioms full_steel_iff_tree
+#print axioms force_cover_down
+#print axioms localTrees_of_range
+#print axioms countable_steel_of_range
+#print axioms tower_ordinals
+#print axioms steel_of_selection
+#print axioms woodin_iff_no_obstruction
+#print axioms od_iff_boundedCode
+#print axioms uniform_rank
+#print axioms constructible_in_hod
+#print axioms capture_constructible
+#print axioms gap_witness
+
+universe u
+example (sel : TowerTreeSelection.{u}) : WFSteel.{u} := steel_of_selection sel
+example (h : ¬ Obstruction) : Derives ultimateZFC pointwiseSentence :=
+  pointwise_iff_derives.mp (woodin_iff_no_obstruction.mpr h)
