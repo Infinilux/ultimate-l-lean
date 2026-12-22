@@ -160,6 +160,7 @@ globs = [
   "UltimateL_WoodinThetaBuild",
   "UltimateL_WoodinThetaCut",
   "UltimateL_WoodinUniform",
+  "UltimateL_WoodinWeakCollapseTrees",
 ]
 
 [[lean_lib]]

@@ -113,3 +113,4 @@ import UltimateL_WoodinThetaBridge
 import UltimateL_WoodinThetaBuild
 import UltimateL_WoodinThetaCut
 import UltimateL_WoodinUniform
+import UltimateL_WoodinWeakCollapseTrees

@@ -1,4 +1,5 @@
 import UltimateL_WoodinChoiceGamma
+import UltimateL_WoodinWeakCollapseTrees
 import UltimateL
 import UltimateL_SteelAssembly
 import UltimateL_SteelCofinal
@@ -415,3 +416,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check @UltimateL.Intro.choice_iff_gamma_injects
 #check @UltimateL.Intro.woodinChoice_iff_gammaOrdinal
 #print axioms UltimateL.Intro.woodinChoice_iff_gammaOrdinal
+
+#check UltimateL.Intro.WeakCollapse.force_cover_of_collapse
+#check UltimateL.Intro.WeakCollapse.test_of_generate_collapse_probes
+#print axioms UltimateL.Intro.WeakCollapse.test_of_generate_collapse_probes
