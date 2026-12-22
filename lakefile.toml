@@ -130,6 +130,7 @@ globs = [
   "UltimateL_WoodinChoiceGamma",
   "UltimateL_WoodinRemark44",
   "UltimateL_WoodinRemarkGame",
+  "UltimateL_WoodinRemark44JensenCover",
   "UltimateL_WoodinRemarkFinite",
   "UltimateL_WoodinCodedBuild",
   "UltimateL_WoodinCodedCut",
