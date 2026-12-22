@@ -2,6 +2,9 @@ import UltimateL_SteelEndToEndAudit
 import UltimateL_WoodinObstructionBuild
 import UltimateL_WoodinCodedBuild
 import UltimateL_SteelWFMatching
+import UltimateL_MatchingUB
+import UltimateL_Woodin49
+import UltimateL_TdGroundSound
 
 /-!
 # Unified Master Downstream Pipeline
@@ -14,8 +17,11 @@ minimal isolated obligations all the way to:
 - **Corollary 3.8**: `Derives ultimateZFC (negative supercompactSentence)`
 - **Corollary 3.9**: `Consistent conjectureTheory → ¬ ∃ χ, ProvesCandidate conjectureTheory χ`
 
-All remaining open inputs are exposed as explicit named hypothesis fields in
-`MinimalObligations` and `CodedBuilderObligations`.
+The ground measure bridge, matching UB, weak sealing, and trace tests are
+discharged unconditionally in §2 (`groundMeasured_proved`, `matchingUB_proved`,
+`wfWeak_proved`, `traceTests_proved`). The only remaining open inputs are
+`ExtensionRepresentation` and gap-scoped coded descent, exposed as explicit
+named hypothesis fields in `MinimalObligations` and `CodedBuilderObligations`.
 -/
 namespace UltimateL.DownstreamMaster
 
@@ -50,55 +56,66 @@ theorem master_equivalences :
    obstruction_iff_uniformObstruction,
    woodinPointwise_iff_codedDescentAtGap⟩
 
-/-! ## 2. Minimal Named Hypothesis Records -/
+/-! ## 2. Discharged Obligations and Minimal Named Hypothesis Records -/
 
-/-- Minimal isolated obligations covering both the well-founded branch
-(`Theorem 3.4` / `Theorem 3.7`) and the arbitrary countable-model branch
-(`Corollary 3.8` / `Corollary 3.9`). -/
+/-- The ground-side measure bridge is discharged by
+`UltimateL.Sealing.Measure.groundSound` via
+`groundMeasuredBridge_iff_groundSound`. -/
+theorem groundMeasured_proved : GroundMeasuredBridge.{0} :=
+  UltimateL.Sealing.Measure.groundMeasuredBridge_iff_groundSound.mpr
+    UltimateL.Sealing.Measure.groundSound
+
+/-- The presentation-free matching UB condition is discharged by
+`UltimateL.Sealing.matchingUB`. -/
+theorem matchingUB_proved : MatchingUB.{0} :=
+  UltimateL.Sealing.matchingUB
+
+/-- The arbitrary countable-model trace tests are discharged by
+`UltimateL.Intro.WeakCollapse.trace_tests`. -/
+theorem traceTests_proved : TraceTests.{0} :=
+  UltimateL.Intro.WeakCollapse.trace_tests
+
+/-- Weak sealing for well-founded comparison follows from the `weak` field
+of `UltimateL.Intro.WeakCollapse.trace_tests`, which already applies
+without a well-foundedness hypothesis. -/
+theorem wfWeak_proved : WFWeak.{0} :=
+  fun c _ h w R Γ real good =>
+    traceTests_proved.weak c h w R Γ real good
+
+/-- The two remaining isolated obligations covering both the well-founded
+branch (`Theorem 3.4` / `Theorem 3.7`) and the arbitrary countable-model
+branch (`Corollary 3.8` / `Corollary 3.9`).
+
+`GroundMeasuredBridge`, `MatchingUB`, `WFWeak`, and `TraceTests` are
+discharged unconditionally by the theorems above. -/
 structure MinimalObligations : Prop where
-  /-- Ground-side measure bridge (`↔ GroundTreeBaire ↔ GroundSound`). -/
-  groundMeasured : GroundMeasuredBridge.{0}
   /-- Generic-extension measure representation for countable towers. -/
   extensionRep : ExtensionRepresentation.{0}
-  /-- Presentation-free matching UB condition (`↔ WFMatching`). -/
-  matchingUB : MatchingUB.{0}
-  /-- Weak sealing input for well-founded comparison. -/
-  wfWeak : WFWeak.{0}
-  /-- Arbitrary countable-model trace tests needed for Corollaries 3.8 & 3.9. -/
-  traceTests : TraceTests.{0}
   /-- Gap-scoped Woodin §2.7(1) descent (`↔ ¬ Obstruction ↔ WoodinPointwise`). -/
   codedDescentAtGap : CodedDescentAtGap
 
-/-- Alternative obligation record supplying `UniformCodedBuilder` (and thus
-`CodedDescent` via `codedDescent_of_uniformCodedBuilder`) instead of
-`CodedDescentAtGap`. -/
+/-- Alternative two-field obligation record supplying `UniformCodedBuilder`,
+which yields `CodedDescentAtGap` via `codedDescent_of_uniformCodedBuilder`
+and `codedDescentAtGap_of_codedDescent`. -/
 structure CodedBuilderObligations : Prop where
-  groundMeasured : GroundMeasuredBridge.{0}
+  /-- Generic-extension measure representation for countable towers. -/
   extensionRep : ExtensionRepresentation.{0}
-  matchingUB : MatchingUB.{0}
-  wfWeak : WFWeak.{0}
-  traceTests : TraceTests.{0}
+  /-- Uniform coded builder yielding Woodin §2.7(1) descent. -/
   codedBuilder : UniformCodedBuilder
 
-/-- Convert `CodedBuilderObligations` to `MinimalObligations`. -/
+/-- Convert `CodedBuilderObligations` to `MinimalObligations` by deriving
+gap-scoped descent from the uniform coded builder. -/
 theorem CodedBuilderObligations.toMinimal (h : CodedBuilderObligations) :
     MinimalObligations :=
-  { groundMeasured := h.groundMeasured
-    extensionRep := h.extensionRep
-    matchingUB := h.matchingUB
-    wfWeak := h.wfWeak
-    traceTests := h.traceTests
+  { extensionRep := h.extensionRep
     codedDescentAtGap :=
-      codedDescentAtGap_of_codedDescent (codedDescent_of_uniformCodedBuilder h.codedBuilder) }
+      codedDescentAtGap_of_codedDescent
+        (codedDescent_of_uniformCodedBuilder h.codedBuilder) }
 
-/-- Convert the audit record `OpenHypotheses` (`UltimateL_SteelEndToEndAudit`)
-to `MinimalObligations`. -/
+/-- Extract the two remaining obligations from the audit record
+`OpenHypotheses` (`UltimateL_SteelEndToEndAudit`). -/
 theorem ofOpenHypotheses (h : OpenHypotheses) : MinimalObligations :=
-  { groundMeasured := h.groundMeasured
-    extensionRep := h.extensionRep
-    matchingUB := WFMatching.toMatchingUB h.wfMatching
-    wfWeak := h.wfWeak
-    traceTests := h.traceTests
+  { extensionRep := h.extensionRep
     codedDescentAtGap := codedDescentAtGap_of_codedDescent h.codedDescent }
 
 /-! ## 3. Theorem 3.4: Full-Tower Forced Sealing (Unconditional) & `WFSteel` -/
@@ -179,13 +196,20 @@ theorem master_cor39_of_builder (tests : TraceTests.{0}) (build : UniformCodedBu
 
 /-! ## 6. Unified Master Conclusions -/
 
-/-- From `MinimalObligations`, deduce the entire downstream suite:
+/-- From the two remaining inputs `ExtensionRepresentation.{0}` and
+`CodedDescentAtGap` bundled in `MinimalObligations`, deduce the entire
+downstream suite.
+
 - `WFFullSteel.{0}` (unconditional)
 - `WFSteel.{0}` (Theorem 3.4 countable + full)
 - `WFComparison.{0}` (Theorem 3.7)
 - `WoodinPointwise` (Woodin §2.7(1))
 - `Derives ultimateZFC (negative supercompactSentence)` (Corollary 3.8)
-- `Consistent conjectureTheory → ¬ ∃ χ, ProvesCandidate conjectureTheory χ` (Corollary 3.9). -/
+- `Consistent conjectureTheory → ¬ ∃ χ, ProvesCandidate conjectureTheory χ`
+  (Corollary 3.9).
+
+The ground measure bridge, matching UB, weak sealing, and trace tests
+are supplied by the unconditional theorems in §2. -/
 theorem MinimalObligations.all_main_results (h : MinimalObligations) :
     WFFullSteel.{0} ∧
     WFSteel.{0} ∧
@@ -195,11 +219,12 @@ theorem MinimalObligations.all_main_results (h : MinimalObligations) :
     (Consistent conjectureTheory →
       ¬ ∃ χ : UnarySchema 1, ProvesCandidate conjectureTheory χ) :=
   ⟨full_reverse_wf,
-   master_wfSteel_of_ground_and_extension h.groundMeasured h.extensionRep,
-   master_wfComparison h.groundMeasured h.extensionRep h.matchingUB h.wfWeak,
+   master_wfSteel_of_ground_and_extension groundMeasured_proved h.extensionRep,
+   master_wfComparison groundMeasured_proved h.extensionRep
+     matchingUB_proved wfWeak_proved,
    woodinPointwise_iff_codedDescentAtGap.mpr h.codedDescentAtGap,
-   master_cor38_of_gap h.traceTests h.codedDescentAtGap,
-   fun con => master_cor39_of_gap h.traceTests h.codedDescentAtGap con⟩
+   master_cor38_of_gap traceTests_proved h.codedDescentAtGap,
+   fun con => master_cor39_of_gap traceTests_proved h.codedDescentAtGap con⟩
 
 /-- Same master conclusion starting from `CodedBuilderObligations`. -/
 theorem CodedBuilderObligations.all_main_results (h : CodedBuilderObligations) :
@@ -213,6 +238,10 @@ theorem CodedBuilderObligations.all_main_results (h : CodedBuilderObligations) :
   h.toMinimal.all_main_results
 
 #print axioms master_equivalences
+#print axioms groundMeasured_proved
+#print axioms matchingUB_proved
+#print axioms traceTests_proved
+#print axioms wfWeak_proved
 #print axioms master_theorem34_full_wf
 #print axioms master_wfSteel_of_ground_and_extension
 #print axioms master_wfSteel_of_countable
