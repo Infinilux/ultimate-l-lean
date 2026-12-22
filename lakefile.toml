@@ -136,6 +136,7 @@ globs = [
   "UltimateL_WoodinLevelCapture",
   "UltimateL_WoodinLocalUB",
   "UltimateL_WoodinLocalUBBuild",
+  "UltimateL_WoodinPartialLevel",
   "UltimateL_WoodinTaggedCode",
   "UltimateL_WoodinLocalAbsolute",
   "UltimateL_WoodinLocalWadge",
