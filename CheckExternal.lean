@@ -1,6 +1,7 @@
 import UltimateL
 import UltimateL_SteelAssembly
 import UltimateL_SteelOneTest
+import UltimateL_SteelPullback
 
 /-! Print the open assumptions as well as the kernel dependencies.
 A clean axiom report does not supply an argument of a theorem. -/
@@ -8,6 +9,16 @@ open YesMetaZFC.SetTheory
 open Definitional.Project
 open UltimateL.Sealing UltimateL.Intro UltimateL.Intro.RankMarker
 
+#check countable_real_cover
+#check countable_pullback_subset
+#check countable_tree_pair_preimages
+#print axioms countable_outer_trees
+#print axioms realCover_subset_omega
+#print axioms realCover_subset_coded
+#print axioms realCover_subset_countable
+#print axioms countable_real_cover
+#print axioms countable_pullback_subset
+#print axioms countable_tree_pair_preimages
 #check countable_presentation_unique
 #check wfSteel_iff_one_local_test
 #print axioms countable_presentation_unique
