@@ -22,3 +22,11 @@
 3. `#print axioms` 只输出依赖，不会自动按白名单拒绝。逐项检查公理输出与定理签名，区分公理依赖和 `GroundSound`、`ExtensionRepresentation`、`CodedDescent` 等显式前提。带前提的桥接引理通过检查，不代表相应前提已构造。记录精确 SHA 和运行链接。
 
 [验收入口](../CheckExternal.lean) · [工作流](../.github/workflows/lean-ci.yml)
+
+## 去重复核：`codex/ground-sound-downstream@a3c189a`
+
+相对上面记录的 `41f9a67`，该分支又增加了 3 个提交；在这次固定的快照中，[分支头](https://github.com/Infinilux/ultimate-l-lean/commit/a3c189a57e737d2dbb2b75cfdb71647ed9f95cae)领先 `main@0b73ea9` 14 个提交、落后 0 个。
+
+- [`UltimateL_SteelRelabel.lean`](https://github.com/Infinilux/ultimate-l-lean/blob/a3c189a57e737d2dbb2b75cfdb71647ed9f95cae/UltimateL_SteelRelabel.lean) 已有两种有限串编号之间的内部置换 `exists_label_permutation`，以及 `SameLabel.step_iff`。接手前先看这些引理，不要另写一套编号搬运。
+- [`CheckExternal.lean`](https://github.com/Infinilux/ultimate-l-lean/blob/a3c189a57e737d2dbb2b75cfdb71647ed9f95cae/CheckExternal.lean) 检查了测度呈示入口，但把 `GroundSound` 和 `ExtensionRepresentation` 接到 `WFSteel` 的示例仍把两者作为参数。以这个快照不能宣称可数塔反向包含已经闭合。
+- 此 SHA 未查到由 push、pull_request 或 workflow_dispatch 触发的 Actions 运行。继续工作前先比较最新分支，再复验所选 SHA。
