@@ -1,4 +1,5 @@
 import UltimateL_WoodinElementaryOD
+import UltimateL_WoodinHODProjection
 import UltimateL_WoodinRemark44JensenCover
 import UltimateL_WoodinChoiceGamma
 import UltimateL_WoodinWeakCollapseTrees
@@ -555,3 +556,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.Remark44.Bounded.ja_below_theta_surjected_by_reals
 #print axioms UltimateL.Intro.Remark44.Bounded.ja_below_theta_surjected_by_reals
+
+#check UltimateL.Intro.RankMarker.projection_trace_of_inner_tree
+#print axioms UltimateL.Intro.RankMarker.projection_trace_of_inner_tree
+
+#check UltimateL.Intro.RankMarker.hod_projection_trace
+#print axioms UltimateL.Intro.RankMarker.hod_projection_trace
+
+#check UltimateL.Intro.RankMarker.hod_witness_of_od_tree
+#print axioms UltimateL.Intro.RankMarker.hod_witness_of_od_tree
