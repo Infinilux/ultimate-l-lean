@@ -1,3 +1,8 @@
+import UltimateL_WoodinNativePrefixComparison
+import UltimateL_WoodinMovedPrefixProbe
+import UltimateL_WoodinRealizedPrefixOrder
+import UltimateL_WoodinFixedSeedOldSigns
+import UltimateL_WoodinCofinalNamedWilson
 import UltimateL_WoodinChartProbeBudgets
 import UltimateL_WoodinSteelSmallForcingUnion
 import UltimateL_WoodinPositiveQueryStages
@@ -1236,3 +1241,24 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinChartProbeBudgets.
 #print axioms UltimateL.Intro.WeakCollapse.chart_restriction_realizes_probe_budgets
+
+-- Audited declarations in UltimateL_WoodinWilsonExactPair.
+
+-- Audited declarations in UltimateL_WoodinNativeOldSigns.
+
+-- Audited declarations in UltimateL_WoodinCofinalNamedWilson.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.full_named_wilson_from_clean_prefixes
+
+-- Audited declarations in UltimateL_WoodinFixedSeedOldSigns.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.fixed_seed_wilson_at_clean_prefixes
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.fixed_seed_named_full_wilson
+
+-- Audited declarations in UltimateL_WoodinRealizedPrefixOrder.
+#print axioms UltimateL.Intro.WeakCollapse.realized_bounded_prefix_order_quotients
+
+-- Audited declarations in UltimateL_WoodinMovedPrefixProbe.
+#print axioms UltimateL.Intro.WeakCollapse.realized_prefix_filter_push
+#print axioms UltimateL.Intro.WeakCollapse.realized_named_probe_lift_on_moved_order
+
+-- Audited declarations in UltimateL_WoodinNativePrefixComparison.
+#print axioms UltimateL.Intro.WeakCollapse.realized_native_prefix_comparison
