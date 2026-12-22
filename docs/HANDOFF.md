@@ -22,6 +22,6 @@
 2. 另一条路线中，[Woodin 点态捕获](../src/References/Woodin/UltimateL_WoodinBridge.lean) 的最终目标为 `Derives ultimateZFC pointwiseSentence`。当前路线需要 `CodedDescent`，不能附加外部良基性。
 3. `steel_of_systems` 路线还保留扩张侧的 `ExtensionRepresentation` 输入；可数塔的独立证明不依赖它。
 
-代码整理（已做）：[下游组装](../src/Integration/UltimateL_DownstreamMaster.lean) 的 `MinimalObligations` 已瘦身到只剩 `extensionRep` 与 `codedDescentAtGap`（`CodedBuilderObligations` 只剩 `extensionRep` 与 `codedBuilder`）；`groundMeasured`、`matchingUB`、`traceTests`、`wfWeak` 分别由 `groundMeasured_proved`（经 `Measure.groundSound`）、`matchingUB_proved`（`Sealing.matchingUB`）、`traceTests_proved`（`WeakCollapse.trace_tests`）、`wfWeak_proved`（`trace_tests.weak`）无条件解除。
+[下游组装](../src/Integration/UltimateL_DownstreamMaster.lean) 的 `MinimalObligations` 只需 `codedDescentAtGap`，另一入口只需 `codedBuilder`。`Sealing.wf_steel` 和 `WeakCollapse.trace_tests` 分别给出 `WFSteel` 与 `WFComparison`，绕开而非证明 `ExtensionRepresentation`。第 3.9 节仍保留一致性前提。[接口检查](../CheckExternal.lean) 从单个参数构造记录，核对六项结论与两条入口的公理依赖。
 
 [旧日志](../verification) 记录的是导入版本。当下的验证以对应提交的 CI 为准。
