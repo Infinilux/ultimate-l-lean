@@ -4,7 +4,12 @@ import UltimateL_WoodinWeakCodeCalibration
 import UltimateL_WoodinWeakQueryTrees
 import UltimateL_WoodinSmallForcingClosure
 import UltimateL_WoodinSeedCutForcing
+import UltimateL_WoodinCommonTail
+import UltimateL_WoodinCommonSmallCover
+import UltimateL_WoodinActualSeedTriangle
+import UltimateL_WoodinWilsonExactPair
 import UltimateL_WoodinGroundUltrapowerLink
+import UltimateL_WoodinSharedCutSelection
 import UltimateL_WoodinBoundedHC
 import UltimateL_WoodinSeedFirstSquare
 import UltimateL_WoodinWilsonCheckedChart
@@ -469,3 +474,23 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Sealing.Levy.CheckedRows.hc_union_at_inaccessible
 #print axioms UltimateL.Sealing.Levy.CheckedRows.hc_union_at_inaccessible
+
+#check UltimateL.Intro.WeakCollapse.fine_seed_actual_shared_interval
+#print axioms UltimateL.Intro.WeakCollapse.fine_seed_actual_shared_interval
+#check UltimateL.Intro.WeakCollapse.supercompact_exact_ground_cut
+#print axioms UltimateL.Intro.WeakCollapse.supercompact_exact_ground_cut
+
+#check UltimateL.Intro.WeakCollapse.realized_stage_triangle
+#print axioms UltimateL.Intro.WeakCollapse.realized_stage_triangle
+
+#check UltimateL.Intro.WeakCollapse.force_cover_up_small
+#print axioms UltimateL.Intro.WeakCollapse.force_cover_up_small
+
+#check UltimateL.Intro.WeakCollapse.force_complement_up_small
+#print axioms UltimateL.Intro.WeakCollapse.force_complement_up_small
+
+#check UltimateL.Intro.WeakCollapse.wilson_exact_pair_in_common_probe
+#print axioms UltimateL.Intro.WeakCollapse.wilson_exact_pair_in_common_probe
+
+#check UltimateL.Intro.WeakCollapse.fine_seed_ground_forcing_triangle
+#print axioms UltimateL.Intro.WeakCollapse.fine_seed_ground_forcing_triangle

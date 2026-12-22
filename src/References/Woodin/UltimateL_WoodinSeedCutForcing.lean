@@ -28,11 +28,12 @@ include O gen
 outer model lifts to a full inclusion for the same forcing and filter.
 Neither external well-foundedness nor elementarity of the inclusion
 itself is used. The lift identifies actual ground-name values. -/
-theorem common_lift_of_set_range {X : N.Domain}
+theorem common_set_lift_of_set_range {X : N.Domain}
     (range : ∀ y, N.mem y X ↔ ∃ x, e.map x = y)
     (j : M.Domain → L.Domain) (gj : ∀ a, Gval_d M B R z G a (j a))
     (k : N.Domain → E.Domain) (gk : ∀ a, Gval_d N (e.map B) (e.map R) (e.map z) H a (k a)) :
-    ∃ i : FullMap L E, (∀ a, i.map (j a) = k (e.map a)) ∧
+    ∃ (i : FullMap L E) (Y : E.Domain), (∀ y, E.mem y Y ↔ ∃ d, i.map d = y) ∧
+      (∀ a, i.map (j a) = k (e.map a)) ∧
       ∀ τ x, Qval_d M B R z G τ x → Qval_d N (e.map B) (e.map R) (e.map z) H (e.map τ) (i.map x) := by
   let I := kp_pair_l (ZF.modelsKP W)
   have tr : N.TransitiveSet X := by
@@ -70,7 +71,7 @@ theorem common_lift_of_set_range {X : N.Domain}
   obtain ⟨k₀,kc,kf,ki⟩ := check_map_l ON W gen hp
   have eqk : k₀ = k := funext fun a => (gval_check_map_l ON W gen hp k₀ kc a (k a)).mp (gk a)
   subst k₀
-  obtain ⟨_,_,h,_,hi,_,hf,hv,_⟩ := local_ground_extension_l W src tr ZA OA gen k ki kf gk
+  obtain ⟨Y,_,h,_,hi,ran,hf,hv,_⟩ := local_ground_extension_l W src tr ZA OA gen k ki kf gk
   obtain ⟨l,li,le,lv,lo⟩ := em_lift_same_l Z ZA f el rfl rfl rfl O g gA (fun _ accepted => accepted)
   have ls := lo onto
   have lm (x y : L.Domain) : L.mem x y ↔ (extension_l A ZA (f B) (f R) (f z) hA).mem (l x) (l y) := by
@@ -84,11 +85,26 @@ theorem common_lift_of_set_range {X : N.Domain}
   have vals τ x (vx : Qval_d M B R z G τ x) :
       Qval_d N (e.map B) (e.map R) (e.map z) H (e.map τ) (i.map x) :=
     hv (f τ) _ (lv _ _ vx)
-  refine ⟨i,fun a => ?_,vals⟩
+  have ran' (y : E.Domain) : E.mem y Y ↔ ∃ d, i.map d = y := (ran y).trans ⟨
+    fun ⟨v,eq⟩ => by
+      obtain ⟨d,rfl⟩ := ls v
+      exact ⟨d,eq⟩,
+    fun ⟨d,eq⟩ => ⟨l d,eq⟩⟩
+  refine ⟨i,Y,ran',fun a => ?_,vals⟩
   obtain ⟨b,t,hb,check,val⟩ := gj a
   exact ((gk (e.map a)).unique_l ON W gen ⟨e.map b,e.map t,hb,
     image_check_l e.map e.inj e.full (ZF.modelsKP Z) W.1 check,vals _ _ val⟩).symm
 
+
+/-- Forget the set bound when only the value-preserving lift is needed. -/
+theorem common_lift_of_set_range {X : N.Domain}
+    (range : ∀ y, N.mem y X ↔ ∃ x, e.map x = y)
+    (j : M.Domain → L.Domain) (gj : ∀ a, Gval_d M B R z G a (j a))
+    (k : N.Domain → E.Domain) (gk : ∀ a, Gval_d N (e.map B) (e.map R) (e.map z) H a (k a)) :
+    ∃ i : FullMap L E, (∀ a, i.map (j a) = k (e.map a)) ∧
+      ∀ τ x, Qval_d M B R z G τ x → Qval_d N (e.map B) (e.map R) (e.map z) H (e.map τ) (i.map x) := by
+  obtain ⟨i,_,_,com,val⟩ := common_set_lift_of_set_range Z W e O gen range j gj k gk
+  exact ⟨i,com,val⟩
 
 omit O gen
 
