@@ -72,6 +72,7 @@ import UltimateL_WoodinGHLimitRud
 import UltimateL_WoodinGHRealSeed
 import UltimateL_WoodinGHLimitPreimage
 import UltimateL_WoodinGHSelectedLimit
+import UltimateL_WoodinGHDegree
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1109,6 +1110,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.Remark44.Bounded.gh_ready_limit
 #check UltimateL.Intro.Remark44.Bounded.gh_select_od_limit
 #print axioms UltimateL.Intro.Remark44.Bounded.gh_select_od_limit
+#check UltimateL.Intro.Remark44.Bounded.gh_degree_compare
+#print axioms UltimateL.Intro.Remark44.Bounded.gh_degree_compare
+#check UltimateL.Intro.Remark44.Bounded.gh_degree_exists
+#print axioms UltimateL.Intro.Remark44.Bounded.gh_degree_exists
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample

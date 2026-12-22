@@ -147,6 +147,7 @@ globs = [
   "UltimateL_WoodinGHRealSeed",
   "UltimateL_WoodinGHLimitPreimage",
   "UltimateL_WoodinGHSelectedLimit",
+  "UltimateL_WoodinGHDegree",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",
