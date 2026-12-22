@@ -192,6 +192,7 @@ globs = [
   "UltimateL_WoodinGHFiniteBasis",
   "UltimateL_WoodinGHFiniteStrict",
   "UltimateL_WoodinGHTraceStrict",
+  "UltimateL_WoodinGHSharedPair",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",

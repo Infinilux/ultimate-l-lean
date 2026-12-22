@@ -269,6 +269,7 @@ import UltimateL_WoodinGHRealPin
 import UltimateL_WoodinGHFiniteBasis
 import UltimateL_WoodinGHFiniteStrict
 import UltimateL_WoodinGHTraceStrict
+import UltimateL_WoodinGHSharedPair
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1524,6 +1525,16 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_local_code_of_map_cover
 #check UltimateL.Intro.RankMarker.gh_low_trace
 #print axioms UltimateL.Intro.RankMarker.gh_low_trace
+#check UltimateL.Intro.RankMarker.gh_separation_of_no_missing_pair
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_no_missing_pair
+#check UltimateL.Intro.RankMarker.gh_missing_pair_of_trace
+#print axioms UltimateL.Intro.RankMarker.gh_missing_pair_of_trace
+#check UltimateL.Intro.RankMarker.gh_pair_obstruction
+#print axioms UltimateL.Intro.RankMarker.gh_pair_obstruction
+#check UltimateL.Intro.RankMarker.gh_ub_of_shared_pairs
+#print axioms UltimateL.Intro.RankMarker.gh_ub_of_shared_pairs
+#check UltimateL.Intro.RankMarker.gh_finite_trace_ready
+#print axioms UltimateL.Intro.RankMarker.gh_finite_trace_ready
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
