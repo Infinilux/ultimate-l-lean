@@ -16,33 +16,6 @@ variable {M : Structure.{u}} (Z : M.Models ZF)
 local_alias "K" => ZF.modelsKP Z
 local_alias "I" => kp_pair_l K
 
-private theorem gh_first_follows_prefix {w T σ a b n : M.Domain}
-    (hw : M.IsOmega w)
-    (fn : M.IsSetFunctionFromTo I σ T w) (fa : M.IsSetFunctionFromTo I a w w)
-    (fb : M.IsSetFunctionFromTo I b w w)
-    (ha : Gm_follows_d I true w σ a) (hb : Gm_follows_d I true w σ b)
-    (nw : M.mem n w)
-    (opp : ∀ i, M.mem i n → Gm_turn_d I false w i → MatchAt (M:=M) i a b) :
-    ∀ i, M.mem i n → MatchAt (M:=M) i a b := by
-  intro i ni c ia
-  apply Classical.byContradiction
-  intro miss
-  obtainₛ Bad,read := ⟪j ∈ n | ∃ d, rd_entry0_sat_l(j,d,a) ∧ ¬ rd_entry0_sat_l(j,d,b)⟫
-  obtain ⟨j,hj,min⟩ := KP.mem_minimal_exists_d K ⟨i,(read i).mpr ⟨ni,c,ia,miss⟩⟩
-  obtain ⟨jn,d,jd,ne⟩ := (read j).mp hj
-  have jw := (hw.isOrdinal K).transitive n nw j jn
-  have agree k (kj : M.mem k j) e (ke : Rd_entry_d (M:=M) k e a) : Rd_entry_d (M:=M) k e b := by
-    apply Classical.byContradiction
-    intro no
-    exact min k ((read k).mpr ⟨(hw.members_areOrdinals K n nw).transitive j jn k kj,e,ke,no⟩) kj
-  by_cases turn : Gm_turn_d I true w j
-  · obtain ⟨s,_,sa,_⟩ := ds_prefix_l I Z hw fa jw
-    have sb := transfer_cut Z hw jw fa fb sa agree
-    obtain ⟨e,_,je⟩ := fb.2.2 j jw
-    have eq := fn.1.2 s d e (ha j jw turn s sa d jd) (hb j jw turn s sb e je)
-    exact ne (eq.symm ▸ je)
-  · exact ne (opp j jn turn d jd)
-
 set_predicate GhOneDelay / ghOneDelay_m (w R f) in M using I :=
   ⟪Formula.satisfies_isFunctionFromTo_iff(f,R,R) ∧
     ∀ p ∈ w, ∀ q ∈ w, Formula.satisfies_isSuccessor_iff(q,p) →
@@ -72,7 +45,7 @@ theorem gh_first_response_one_delay {w R T L H σ : M.Domain}
   obtain ⟨m,mn,mw⟩ := real.1.1.2 n nw
   obtain ⟨r,rr,ry,rx,hr⟩ := ((read y x).mp yx).2.2
   obtain ⟨r',rr',ry',rx',hr'⟩ := ((read y' x').mp yx').2.2
-  have agree := gh_first_follows_prefix Z real.1 fn ((real.2 r).mp rr) ((real.2 r').mp rr') hr hr' mw (by
+  have agree := follow_agrees_on_prefix Z true real.1 fn ((real.2 r).mp rr) ((real.2 r').mp rr') hr hr' mw (by
     intro j jm turn a ja
     obtain ⟨i,ij⟩ := cover j ((real.1.isOrdinal K).transitive m mw j jm) turn
     have ip := clock.right_prefix Z mn pn ij jm
