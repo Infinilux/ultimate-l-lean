@@ -89,6 +89,7 @@ import UltimateL_WoodinLevel
 import UltimateL_WoodinLevelCapture
 import UltimateL_WoodinLocalUB
 import UltimateL_WoodinLocalUBBuild
+import UltimateL_WoodinADObstruction
 import UltimateL_WoodinADCapture
 import UltimateL_WoodinADTransfer
 import UltimateL_WoodinCutGames
