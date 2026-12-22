@@ -26,6 +26,7 @@ import UltimateL_TailWindow
 import UltimateL_RealizeAbsorption
 import UltimateL_LevyLocalCapture
 import UltimateL_MatchingUB
+import UltimateL_ClubSentence
 import UltimateL_OriginalFinalInference
 import UltimateL_OriginalTowerSealing
 import UltimateL_SteelAssembly
@@ -689,3 +690,175 @@ run_cmd do
 #print axioms traceTests_of_woodin49
 #print axioms theorem37_of_woodin49
 #print axioms cor38_and_cor39_of_woodin
+
+/- Woodin 4.9(2). Audit the two object-level comparisons separately
+   from the open goals weakSentence and localSentence. -/
+#check (WeakCollapse.comparison_derivation : Derives ZFC WeakCollapse.comparisonSentence)
+#check (WeakCollapse.local_comparison_derivation : Derives ZFC WeakCollapse.localComparison)
+#check @WeakCollapse.selected_club_read
+#check @WeakCollapse.derives_iff_local
+
+open Lean in
+run_cmd do
+  for n in [``Levy.diagonal_stages_from,
+      ``Levy.aligned_visible_collapse_from,
+      ``WeakCollapse.visible_through,
+      ``WeakCollapse.tower_trace_iff,
+      ``WeakCollapse.collapse_through_iff,
+      ``WeakCollapse.sentence_of_cones,
+      ``WeakCollapse.trace_collapse_iff,
+      ``WeakCollapse.test_ground_iff,
+      ``WeakCollapse.derives_iff_ground,
+      ``WeakCollapse.ground_read,
+      ``WeakCollapse.ground_equivalence,
+      ``WeakCollapse.comparison_derivation,
+      ``WeakCollapse.derives_iff_trace,
+      ``WeakCollapse.first_exists,
+      ``WeakCollapse.first_unique,
+      ``WeakCollapse.selected_exists,
+      ``WeakCollapse.selected_unique,
+      ``WeakCollapse.selected_sub,
+      ``WeakCollapse.selected_subset,
+      ``WeakCollapse.trace_iff_single,
+      ``WeakCollapse.real_space_small,
+      ``WeakCollapse.trace_iff_small,
+      ``WeakCollapse.derives_iff_small,
+      ``WeakCollapse.pick_closed,
+      ``WeakCollapse.marked_closed,
+      ``WeakCollapse.marked_elementary,
+      ``WeakCollapse.marked_read,
+      ``WeakCollapse.marked_inputs,
+      ``WeakCollapse.marked_of_selected,
+      ``WeakCollapse.selected_of_marked,
+      ``WeakCollapse.marked_unique,
+      ``WeakCollapse.common_class,
+      ``WeakCollapse.marked_transfer,
+      ``WeakCollapse.tower_marked,
+      ``WeakCollapse.matched_marked,
+      ``WeakCollapse.lift_checked_projection,
+      ``WeakCollapse.tower_interpretation,
+      ``WeakCollapse.parameter_trees,
+      ``WeakCollapse.checked_tree_absolute,
+      ``WeakCollapse.matched_parameter,
+      ``WeakCollapse.matched_selection,
+      ``WeakCollapse.query_closed,
+      ``WeakCollapse.query_sat,
+      ``WeakCollapse.query_iff,
+      ``WeakCollapse.matched_query,
+      ``WeakCollapse.signed_closed,
+      ``WeakCollapse.forcing_decision,
+      ``WeakCollapse.decisions_on_chain,
+      ``WeakCollapse.visible_decision,
+      ``WeakCollapse.accepted_seed,
+      ``WeakCollapse.visible_trace,
+      ``WeakCollapse.seed_generic,
+      ``WeakCollapse.table_name,
+      ``WeakCollapse.omega_pairs,
+      ``WeakCollapse.seed_entries,
+      ``WeakCollapse.seed_value,
+      ``WeakCollapse.seed_correct,
+      ``WeakCollapse.wrong_nonstationary,
+      ``WeakCollapse.club_decision,
+      ``WeakCollapse.TableName.enlarge,
+      ``WeakCollapse.decide_below,
+      ``WeakCollapse.bounded_above,
+      ``WeakCollapse.small_support,
+      ``WeakCollapse.marked_club_read,
+      ``WeakCollapse.selected_club_read,
+      ``WeakCollapse.pieces_exist,
+      ``WeakCollapse.patched_open,
+      ``WeakCollapse.patched_sequence,
+      ``WeakCollapse.Pieces.certificate,
+      ``WeakCollapse.local_certificate,
+      ``WeakCollapse.local_read,
+      ``WeakCollapse.read_code,
+      ``WeakCollapse.code_read,
+      ``WeakCollapse.local_iff_rank,
+      ``WeakCollapse.instance_of_weak,
+      ``WeakCollapse.trace_of_local,
+      ``WeakCollapse.local_equivalence,
+      ``WeakCollapse.local_comparison_derivation,
+      ``WeakCollapse.derives_iff_local] do
+    for ax in ← Lean.collectAxioms n do
+      unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{n} depends on unexpected axiom {ax}"
+
+#print axioms Levy.diagonal_stages_from
+#print axioms Levy.aligned_visible_collapse_from
+#print axioms WeakCollapse.visible_through
+#print axioms WeakCollapse.tower_trace_iff
+#print axioms WeakCollapse.collapse_through_iff
+#print axioms WeakCollapse.sentence_of_cones
+#print axioms WeakCollapse.trace_collapse_iff
+#print axioms WeakCollapse.test_ground_iff
+#print axioms WeakCollapse.derives_iff_ground
+#print axioms WeakCollapse.ground_read
+#print axioms WeakCollapse.ground_equivalence
+#print axioms WeakCollapse.comparison_derivation
+#print axioms WeakCollapse.derives_iff_trace
+#print axioms WeakCollapse.first_exists
+#print axioms WeakCollapse.first_unique
+#print axioms WeakCollapse.selected_exists
+#print axioms WeakCollapse.selected_unique
+#print axioms WeakCollapse.selected_sub
+#print axioms WeakCollapse.selected_subset
+#print axioms WeakCollapse.trace_iff_single
+#print axioms WeakCollapse.real_space_small
+#print axioms WeakCollapse.trace_iff_small
+#print axioms WeakCollapse.derives_iff_small
+#print axioms WeakCollapse.pick_closed
+#print axioms WeakCollapse.marked_closed
+#print axioms WeakCollapse.marked_elementary
+#print axioms WeakCollapse.marked_read
+#print axioms WeakCollapse.marked_inputs
+#print axioms WeakCollapse.marked_of_selected
+#print axioms WeakCollapse.selected_of_marked
+#print axioms WeakCollapse.marked_unique
+#print axioms WeakCollapse.common_class
+#print axioms WeakCollapse.marked_transfer
+#print axioms WeakCollapse.tower_marked
+#print axioms WeakCollapse.matched_marked
+#print axioms WeakCollapse.lift_checked_projection
+#print axioms WeakCollapse.tower_interpretation
+#print axioms WeakCollapse.parameter_trees
+#print axioms WeakCollapse.checked_tree_absolute
+#print axioms WeakCollapse.matched_parameter
+#print axioms WeakCollapse.matched_selection
+#print axioms WeakCollapse.query_closed
+#print axioms WeakCollapse.query_sat
+#print axioms WeakCollapse.query_iff
+#print axioms WeakCollapse.matched_query
+#print axioms WeakCollapse.signed_closed
+#print axioms WeakCollapse.forcing_decision
+#print axioms WeakCollapse.decisions_on_chain
+#print axioms WeakCollapse.visible_decision
+#print axioms WeakCollapse.accepted_seed
+#print axioms WeakCollapse.visible_trace
+#print axioms WeakCollapse.seed_generic
+#print axioms WeakCollapse.table_name
+#print axioms WeakCollapse.omega_pairs
+#print axioms WeakCollapse.seed_entries
+#print axioms WeakCollapse.seed_value
+#print axioms WeakCollapse.seed_correct
+#print axioms WeakCollapse.wrong_nonstationary
+#print axioms WeakCollapse.club_decision
+#print axioms WeakCollapse.TableName.enlarge
+#print axioms WeakCollapse.decide_below
+#print axioms WeakCollapse.bounded_above
+#print axioms WeakCollapse.small_support
+#print axioms WeakCollapse.marked_club_read
+#print axioms WeakCollapse.selected_club_read
+#print axioms WeakCollapse.pieces_exist
+#print axioms WeakCollapse.patched_open
+#print axioms WeakCollapse.patched_sequence
+#print axioms WeakCollapse.Pieces.certificate
+#print axioms WeakCollapse.local_certificate
+#print axioms WeakCollapse.local_read
+#print axioms WeakCollapse.read_code
+#print axioms WeakCollapse.code_read
+#print axioms WeakCollapse.local_iff_rank
+#print axioms WeakCollapse.instance_of_weak
+#print axioms WeakCollapse.trace_of_local
+#print axioms WeakCollapse.local_equivalence
+#print axioms WeakCollapse.local_comparison_derivation
+#print axioms WeakCollapse.derives_iff_local
