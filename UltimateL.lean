@@ -28,6 +28,7 @@ import UltimateL_CapturedMeet
 import UltimateL_CollapseHeight
 import UltimateL_CollapseRank
 import UltimateL_CollapseTrace
+import UltimateL_CollapseUpsilon
 import UltimateL_CountableCoding
 import UltimateL_CountableSealing
 import UltimateL_Covering
