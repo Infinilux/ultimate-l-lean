@@ -164,7 +164,9 @@ globs = [
   "UltimateL_WoodinWeakCodeCalibration",
   "UltimateL_WoodinWeakQueryTrees",
   "UltimateL_WoodinSmallForcingClosure",
+  "UltimateL_WoodinSeedCutForcing",
   "UltimateL_WoodinWilsonBranchLift",
+  "UltimateL_WoodinWilsonSeedChart",
 ]
 
 [[lean_lib]]
@@ -294,6 +296,9 @@ globs = [
   "UltimateL_BoundedHits",
   "UltimateL_BoundedLevyRows",
   "UltimateL_LevySolovayTrace",
+  "UltimateL_LevySolovayRows",
+  "UltimateL_LevySolovayCoherence",
+  "UltimateL_LevySolovayDescent",
   "UltimateL_BoxConflict",
   "UltimateL_BranchName",
   "UltimateL_BranchUpsilon",
