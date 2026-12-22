@@ -1,5 +1,6 @@
 import YesMetaZFC.SetTheory.LargeCardinal.Cardinals.SourceProjection
 import YesMetaZFC.SetTheory.Card.ChoiceCardinality
+import YesMetaZFC.SetTheory.InnerModel.TransitiveClass
 
 /-!
 # Transitive inclusion of two models and the size cut
@@ -44,193 +45,69 @@ structure Inclusion (N : Structure.{u}) (V : Structure.{v}) where
   inside : N.Models ZFC
   outside : V.Models ZFC
   map : N.Domain → V.Domain
-  injective : ∀ {a b}, map a = map b → a = b
-  mem : ∀ {a b}, V.mem (map a) (map b) ↔ N.mem a b
-  preimage : ∀ {a y}, V.mem y (map a) → ∃ x, N.mem x a ∧ map x = y
-
-private theorem ordinal_of_linear (k : M.Models KP) {a : M.Domain}
-    (h : M.TransitiveSet a) (l : M.MembershipLinearOrder a) : M.IsOrdinal a := by
-  refine ⟨h, l, ?_⟩
-  intro s sub ne
-  obtain ⟨m, hm, hmin⟩ := KP.mem_minimal_exists_d k ne
-  refine ⟨m, hm, ?_⟩
-  intro x hx
-  rcases l.compare m (sub _ hm) x (sub _ hx) with hmx | hmx | hxm
-  · exact Or.inl hmx
-  · exact Or.inr hmx
-  · exact (hmin x hx hxm).elim
+  injective : Function.Injective map
+  full : ∀ a y, V.mem y (map a) ↔ ∃ x, N.mem x a ∧ map x = y
 
 namespace Inclusion
-
 variable (e : Inclusion N V)
 
+/-- The standard YesMetaZFC notion of an inner model also has all ordinals.
+This extra clause will follow from the weak extender condition itself. -/
+def ofInner (n : N.Models ZFC) (v : V.Models ZFC) {f : N.Domain → V.Domain}
+    (h : Im_d (M := V) (N := N) f) : Inclusion N V :=
+  ⟨n, v, f, h.inj, h.full⟩
+
+theorem inKP (e : Inclusion N V) : N.Models KP := ZF.modelsKP (ZFC.models_zf_l e.inside)
+theorem outKP (e : Inclusion N V) : V.Models KP := ZF.modelsKP (ZFC.models_zf_l e.outside)
+
+theorem mem {a b} : V.mem (e.map a) (e.map b) ↔ N.mem a b :=
+  KP.kp_mem_image_l e.map e.injective e.full
+
+theorem preimage {a y} (h : V.mem y (e.map a)) : ∃ x, N.mem x a ∧ e.map x = y :=
+  (e.full _ _).mp h
+
 theorem subset {a b} (h : N.MemberSubset a b) :
-    V.MemberSubset (e.map a) (e.map b) := by
-  intro y hy
-  obtain ⟨x, hx, rfl⟩ := e.preimage hy
-  exact e.mem.mpr (h x hx)
+    V.MemberSubset (e.map a) (e.map b) :=
+  KP.kp_sub_image_l e.map e.full h
 
 theorem subset_iff {a b} : V.MemberSubset (e.map a) (e.map b) ↔ N.MemberSubset a b :=
   ⟨fun h _ hx => e.mem.mp (h _ (e.mem.mpr hx)), e.subset⟩
 
-theorem transitive_iff {a} : V.TransitiveSet (e.map a) ↔ N.TransitiveSet a := by
-  constructor
-  · exact fun h x hx => e.subset_iff.mp (h _ (e.mem.mpr hx))
-  · intro h y hy
-    obtain ⟨x, hx, rfl⟩ := e.preimage hy
-    exact e.subset (h _ hx)
-
-theorem ordinal_iff {a} : V.IsOrdinal (e.map a) ↔ N.IsOrdinal a := by
-  have n := ZF.modelsKP (ZFC.models_zf_l e.inside)
-  have v := ZF.modelsKP (ZFC.models_zf_l e.outside)
-  constructor
-  · intro h
-    have l := h.wellOrder.linear
-    refine ordinal_of_linear n (e.transitive_iff.mp h.transitive)
-      ⟨fun x _ => KP.mem_irrefl_d n x, ?_, ?_⟩
-    · intro x hx y hy z hz xy yz
-      exact e.mem.mp (l.trans _ (e.mem.mpr hx) _ (e.mem.mpr hy) _ (e.mem.mpr hz)
-        (e.mem.mpr xy) (e.mem.mpr yz))
-    · intro x hx y hy
-      rcases l.compare _ (e.mem.mpr hx) _ (e.mem.mpr hy) with eq | xy | yx
-      · have he : x = y := e.injective (v.1.eq_of_same_members _ _ eq)
-        subst y
-        exact Or.inl (fun _ => Iff.rfl)
-      · exact Or.inr (Or.inl (e.mem.mp xy))
-      · exact Or.inr (Or.inr (e.mem.mp yx))
-  · intro h
-    have l := h.wellOrder.linear
-    refine ordinal_of_linear v (e.transitive_iff.mpr h.transitive)
-      ⟨fun x _ => KP.mem_irrefl_d v x, ?_, ?_⟩
-    · intro x hx y hy z hz xy yz
-      obtain ⟨x', hx', rfl⟩ := e.preimage hx
-      obtain ⟨y', hy', rfl⟩ := e.preimage hy
-      obtain ⟨z', hz', rfl⟩ := e.preimage hz
-      exact e.mem.mpr (l.trans _ hx' _ hy' _ hz' (e.mem.mp xy) (e.mem.mp yz))
-    · intro x hx y hy
-      obtain ⟨x', hx', rfl⟩ := e.preimage hx
-      obtain ⟨y', hy', rfl⟩ := e.preimage hy
-      rcases l.compare x' hx' y' hy' with eq | xy | yx
-      · have he : x' = y' := n.1.eq_of_same_members _ _ eq
-        subst y'
-        exact Or.inl (fun _ => Iff.rfl)
-      · exact Or.inr (Or.inl (e.mem.mpr xy))
-      · exact Or.inr (Or.inr (e.mem.mpr yx))
-
-theorem limit_down {a} (h : V.IsLimitOrdinal (e.map a)) : N.IsLimitOrdinal a := by
-  obtain ⟨y, hy⟩ := h.2.1
-  obtain ⟨b, hb, _⟩ := e.preimage hy
-  refine ⟨e.ordinal_iff.mp h.1, ⟨b, hb⟩, ?_⟩
-  intro c hc
-  obtain ⟨d, hd, hcd⟩ := h.2.2 _ (e.mem.mpr hc)
-  obtain ⟨d', hd', rfl⟩ := e.preimage hd
-  exact ⟨d', hd', e.mem.mp hcd⟩
-
-theorem pair {p a b} (h : Pair_d N p a b) :
-    Pair_d V (e.map p) (e.map a) (e.map b) := by
-  intro z
-  constructor
-  · intro hz
-    obtain ⟨z', hz', rfl⟩ := e.preimage hz
-    exact ((h _).mp hz').imp (congrArg e.map) (congrArg e.map)
-  · rintro (rfl | rfl)
-    · exact e.mem.mpr ((h _).mpr (Or.inl rfl))
-    · exact e.mem.mpr ((h _).mpr (Or.inr rfl))
-
-theorem kpair {p a b} (h : KPair_d N p a b) :
-    KPair_d V (e.map p) (e.map a) (e.map b) := by
-  obtain ⟨s, t, hs, ht, hp⟩ := h
-  refine ⟨e.map s, e.map t, ?_, e.pair ht, e.pair hp⟩
-  intro z
-  constructor
-  · intro hz
-    obtain ⟨z', hz', rfl⟩ := e.preimage hz
-    exact congrArg e.map ((hs _).mp hz')
-  · rintro rfl
-    exact e.mem.mpr ((hs _).mpr rfl)
+theorem ordinal_iff {a} : V.IsOrdinal (e.map a) ↔ N.IsOrdinal a :=
+  (KP.kp_ord_image_l e.inKP e.outKP e.map e.injective e.full).symm
 
 theorem entry {i s f} (h : Rd_entry_d (M := N) i s f) :
-    Rd_entry_d (M := V) (e.map i) (e.map s) (e.map f) := by
-  obtain ⟨p, hp, hf⟩ := h
-  exact ⟨e.map p, e.kpair hp, e.mem.mpr hf⟩
+    Rd_entry_d (M := V) (e.map i) (e.map s) (e.map f) :=
+  KP.kp_edge_image_l e.inKP e.outKP e.map e.injective e.full h
 
-/-- Any external entry of a mapped function graph comes from an internal
-entry, even if the ambient codomain has extra members. -/
-theorem entry_preimage {a b f i s} (hf : Fn0_d (M := N) a b f)
-    (h : Rd_entry_d (M := V) i s (e.map f)) :
-    ∃ i' s', N.mem i' a ∧ N.mem s' b ∧ Rd_entry_d (M := N) i' s' f ∧
-      e.map i' = i ∧ e.map s' = s := by
-  obtain ⟨p, hp, hpf⟩ := h
-  obtain ⟨p', hp', rfl⟩ := e.preimage hpf
-  obtain ⟨i', hi', s', hs', hk⟩ := hf.1 _ hp'
-  obtain ⟨hi, hs⟩ := kpair_injective_l V (e.kpair hk) hp
-  exact ⟨i', s', hi', hs', ⟨p', hk, hp'⟩, hi, hs⟩
-
-theorem entry_down {a b f i s} (hf : Fn0_d (M := N) a b f)
-    (h : Rd_entry_d (M := V) (e.map i) (e.map s) (e.map f)) :
-    Rd_entry_d (M := N) i s f := by
-  obtain ⟨i', s', _, _, h', hi, hs⟩ := e.entry_preimage hf h
-  cases e.injective hi
-  cases e.injective hs
-  exact h'
-
+/-- Internal sequences of measure-one sets still take values in the
+ambient measure, even when that measure has more members. -/
 theorem function_into {a b f B} (hf : Fn0_d (M := N) a b f)
     (hb : V.MemberSubset (e.map b) B) :
     Fn0_d (M := V) (e.map a) B (e.map f) := by
-  refine ⟨?_, ?_, ?_⟩
-  · intro p hp
-    obtain ⟨p', hp', rfl⟩ := e.preimage hp
-    obtain ⟨i, hi, s, hs, hk⟩ := hf.1 _ hp'
-    exact ⟨e.map i, e.mem.mpr hi, e.map s, hb _ (e.mem.mpr hs), e.kpair hk⟩
-  · intro x hx
-    obtain ⟨i, hi, rfl⟩ := e.preimage hx
-    obtain ⟨s, hs, h⟩ := hf.2.1 _ hi
-    exact ⟨e.map s, hb _ (e.mem.mpr hs), e.entry h⟩
-  · intro x _ y _ z _ hxy hxz
-    obtain ⟨i, s, hi, hs, h, rfl, rfl⟩ := e.entry_preimage hf hxy
-    obtain ⟨j, t, _, ht, k, hji, rfl⟩ := e.entry_preimage hf hxz
-    cases e.injective hji
-    exact congrArg e.map (hf.2.2 _ hi _ hs _ ht h k)
-
-theorem injection {a b f} (hf : N.IsSetInjectionFromTo (pairs e.inside) f a b) :
-    V.IsSetInjectionFromTo (pairs e.outside) (e.map f) (e.map a) (e.map b) := by
-  have h := fn0_of_function_l (ZF.modelsKP (ZFC.models_zf_l e.inside)) hf.1
-  refine ⟨fn0_function_l _ (e.function_into h (fun _ hx => hx)), ?_⟩
-  intro x y z hx hy
-  obtain ⟨i, s, _, _, h₁, rfl, rfl⟩ := e.entry_preimage h hx
-  obtain ⟨j, t, _, _, h₂, rfl, eq⟩ := e.entry_preimage h hy
-  cases e.injective eq
-  exact congrArg e.map (hf.2 _ _ _ h₁ h₂)
+  have g := KP.kp_function_from_to_image_l e.inKP e.outKP e.map e.injective e.full
+    (fn0_function_l e.inKP hf)
+  refine fn0_of_function_l e.outKP ⟨g.1, g.2.1, ?_⟩
+  intro x hx
+  obtain ⟨v, hv, h⟩ := g.2.2 x hx
+  exact ⟨v, hb _ hv, h⟩
 
 theorem equinumerous {a b} (h : N.Equinumerous (pairs e.inside) a b) :
     V.Equinumerous (pairs e.outside) (e.map a) (e.map b) := by
-  obtain ⟨f, hf, onto⟩ := h
-  refine ⟨e.map f, e.injection hf, ?_⟩
-  intro y hy
-  obtain ⟨y', hy', rfl⟩ := e.preimage hy
-  obtain ⟨i, hi, h'⟩ := onto _ hy'
-  exact ⟨e.map i, e.mem.mpr hi, e.entry h'⟩
+  obtain ⟨f, hf⟩ := h
+  exact ⟨e.map f, KP.kp_bijection_image_l e.inKP e.outKP e.map e.injective e.full hf⟩
 
 theorem cardinal_down {κ} (h : V.IsCardinal (pairs e.outside) (e.map κ)) :
     N.IsCardinal (pairs e.inside) κ :=
-  ⟨e.ordinal_iff.mp h.1, fun _ hα he => h.2 _ (e.mem.mpr hα) (e.equinumerous he)⟩
+  KP.kp_cardinal_reflect_l e.inKP e.outKP e.map e.injective e.full h
 
 /-- Uncountability descends; the ordinals of the models need not be standard. -/
 theorem uncountable_down {κ ω} (hω : V.IsOmega ω)
     (hκ : V.IsUncountableCardinal (pairs e.outside) ω (e.map κ)) :
     ∃ w, N.IsOmega w ∧ N.IsUncountableCardinal (pairs e.inside) w κ := by
-  obtain ⟨u, hu, rfl⟩ := e.preimage hκ.2
-  have hZF := ZFC.models_zf_l e.inside
-  have k := ZF.modelsKP hZF
-  have lim := e.limit_down (hω.isLimitOrdinal (ZF.modelsKP (ZFC.models_zf_l e.outside)))
-  obtain ⟨w, hw⟩ := ZF.exists_omega hZF
-  have sub := hw.subset_limitOrdinal k lim
-  have hc := e.cardinal_down hκ.1
-  refine ⟨w, hw, hc, ?_⟩
-  rcases KP.ordinal_trichotomy_l k (hw.isOrdinal k) lim.1 with eq | lt | gt
-  · exact eq.symm ▸ hu
-  · exact hc.1.transitive _ hu _ lt
-  · exact (KP.mem_irrefl_d k u (sub _ gt)).elim
+  obtain ⟨w, hw⟩ := ZF.exists_omega (ZFC.models_zf_l e.inside)
+  have eq := KP.kp_omega_image_eq_l e.inKP e.outKP e.map e.injective e.full hw hω
+  exact ⟨w, hw, e.cardinal_down hκ.1, e.mem.mp (eq.symm ▸ hκ.2)⟩
 
 /-- If κ remains a cardinal outside, no internal set changes sides of
 the cut “cardinality < κ”. The proof allows collapsing smaller cardinals. -/

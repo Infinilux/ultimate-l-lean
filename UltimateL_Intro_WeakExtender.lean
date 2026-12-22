@@ -70,6 +70,27 @@ theorem trace_of_intersection {u W}
 
 variable {e} {κ : N.Domain}
 
+/-- Transitivity plus the concentration and fineness clauses already imply
+that the image contains every ordinal. No ordinals-in-range axiom is needed. -/
+theorem WeakExtender.inner (h : e.WeakExtender κ) :
+    Im_d (M := V) (N := N) e.map := by
+  refine ⟨e.injective, e.full, ?_⟩
+  intro α ha
+  obtain ⟨_, _, hc, _⟩ := h.1
+  rcases KP.ordinal_trichotomy_l e.outKP hc.1 ha with eq | lt | gt
+  · exact ⟨κ, eq⟩
+  · obtain ⟨γ, hγ, hs⟩ := KP.ordinal_successor_l e.outKP ha
+    have ag := hs.predecessor_mem
+    obtain ⟨_, _, A, _, _, hw, hA, hA', _⟩ := h.2 γ hγ (hγ.transitive _ ag _ lt)
+    obtain ⟨Y, hy, hy'⟩ := hw.2.1 α ag
+    obtain ⟨C, hc, ca, cy⟩ := hw.1.1.2.2.2 A Y hA hy
+    obtain ⟨x, hx⟩ := hw.1.2.1 C hc
+    obtain ⟨x', hxx'⟩ := ((hA' x).mp (ca x hx)).2
+    obtain ⟨a, _, eqa⟩ := e.preimage (hxx'.symm ▸ ((hy' x).mp (cy x hx)).2)
+    exact ⟨a, eqa⟩
+  · obtain ⟨a, _, ea⟩ := e.preimage gt
+    exact ⟨a, ea⟩
+
 theorem WeakExtender.outside_supercompact (h : e.WeakExtender κ) :
     SupercompactAt (pairs e.outside) (e.map κ) := by
   refine ⟨h.1, ?_⟩
