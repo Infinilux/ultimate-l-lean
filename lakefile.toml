@@ -371,6 +371,7 @@ globs = [
   "UltimateL_WoodinSteelOrdinalCut",
   "UltimateL_WoodinSteelRankedCut",
   "UltimateL_WoodinWadgeAD",
+  "UltimateL_WoodinGHOrderedTurns",
   "UltimateL_WoodinWadgeOrdinalQuotient",
   "UltimateL_WoodinWadgeRealDC",
   "UltimateL_WoodinDerivedODDefinition",

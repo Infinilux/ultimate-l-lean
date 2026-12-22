@@ -17,7 +17,7 @@ local_alias "I" => kp_pair_l K
 
 section Prefix
 variable {w T σ a b n : M.Domain}
-private theorem follow_agrees_on_prefix (player : Bool) (hw : M.IsOmega w)
+theorem follow_agrees_on_prefix (player : Bool) (hw : M.IsOmega w)
     (fn : M.IsSetFunctionFromTo I σ T w) (fa : M.IsSetFunctionFromTo I a w w)
     (fb : M.IsSetFunctionFromTo I b w w)
     (ha : Gm_follows_d I player w σ a) (hb : Gm_follows_d I player w σ b)
