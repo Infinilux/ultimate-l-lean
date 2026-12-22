@@ -13,6 +13,10 @@ import UltimateL_WoodinSharedCutSelection
 import UltimateL_WoodinProbeBudget
 import UltimateL_WoodinRelativizedStageLift
 import UltimateL_WoodinCriticalStageJoin
+import UltimateL_WoodinWilsonRealizedProbe
+import UltimateL_WoodinWilsonLiftedCover
+import UltimateL_WoodinWilsonProductCover
+import UltimateL_WoodinWilsonCombinedBudget
 import UltimateL_WoodinProductDescent
 import UltimateL_WoodinBoundedHC
 import UltimateL_WoodinSeedFirstSquare
@@ -519,3 +523,18 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.WeakCollapse.wilson_exact_pair_with_literal_chart
 #print axioms UltimateL.Intro.WeakCollapse.wilson_exact_pair_with_literal_chart
+
+#check UltimateL.Intro.WeakCollapse.wilson_pair_from_realized_seed_chart
+#print axioms UltimateL.Intro.WeakCollapse.wilson_pair_from_realized_seed_chart
+
+#check UltimateL.Intro.WeakCollapse.wilson_cover_below_elementary
+#print axioms UltimateL.Intro.WeakCollapse.wilson_cover_below_elementary
+
+#check UltimateL.Intro.WeakCollapse.lifted_pair_covers_actual_common_probe
+#print axioms UltimateL.Intro.WeakCollapse.lifted_pair_covers_actual_common_probe
+
+#check UltimateL.Intro.WeakCollapse.actual_wilson_product_cover
+#print axioms UltimateL.Intro.WeakCollapse.actual_wilson_product_cover
+
+#check UltimateL.Intro.WeakCollapse.lifted_wilson_combined_product_cover
+#print axioms UltimateL.Intro.WeakCollapse.lifted_wilson_combined_product_cover

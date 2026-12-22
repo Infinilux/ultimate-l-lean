@@ -24,7 +24,7 @@
 - `finite_definitions` 已证。假设每个相关局部模型都有这样的公式。如果没有有限列表覆盖全部模型，就可让任意有限批公式在同一个标记的种子处全部失败。用带一个参数的紧致性得到所有公式都失败的模型，与假设冲突。
 - `representatives` 已证。固定 A，对列表中每个在包含 A 的局部模型里有效的公式，选一个这样的代表模型。有限次使用带标签的并集，得到同时包含所有代表参数和 A 的局部模型。
 - `replay` 已证。若见证 B 属于 L(A,ℝ)，则任何包含 A 并认可相应定义的代表模型都可以重读这个有界见证，推出 x 属于该代表模型的 HOD。
-- **尚待组合。** 在上述公共模型中用 `omitted` 选 x，再取捕获 x 的模型 L(D,ℝ)。Wadge 比较使其包含 A。对在该模型有效的 φ，若能选到局部可定义的见证 B，则 B 不可能属于 L(A,ℝ)，否则 `replay` 与遗漏性矛盾。由 `recover` 得 A ∈ L(B,ℝ)。此路线仍需证明 `LocalDefinitions` 和 `RealParameterBasis`，也仍需决定性与点态捕获。
+- **组合已证。** `finite_local_generator` 在公共 AD 模型中用 `omitted` 选实数 x。若捕获 x 的 D 属于 L(A,ℝ)，则 D 也属于公共模型，违背遗漏性；由 `recover` 得 A ∈ L(D,ℝ)。在 L(D,ℝ) 中选出对 x 有效、可由 x 和序数定义的有界见证 B。若 B 属于 L(A,ℝ)，`replay` 会将同一个 x 放进预选代表模型的 HOD，再次违背遗漏性。再次应用 `recover` 得 A ∈ L(B,ℝ)，由 `choice_of_ad_finite` 得到 `WoodinChoice`。这里仍显式假设 `LocalDefinitions`、`RealParameterBasis`、`WoodinAD` 和 `WoodinPointwise`，没有证明无条件的注 4.4。
 
 ## 如何接入原工程
 
