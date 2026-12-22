@@ -1,3 +1,12 @@
+import UltimateL_WoodinCoordinateScaleClosure
+import UltimateL_WoodinLeftmostScaleNorms
+import UltimateL_WoodinOrdinalFamilyScale
+import UltimateL_WoodinPointwiseODScale
+import UltimateL_WoodinSteelExactCommonComplement
+import UltimateL_WoodinSteelFullHeightSeed
+import UltimateL_WoodinSteelFullHeightWindow
+import UltimateL_WoodinSteelMatchedNativeJensen
+import UltimateL_WoodinSteelMatchedOrdinalHeight
 import UltimateL_WoodinSteelActualPositiveWindow
 import UltimateL_WoodinSteelGluedSeedCandidate
 import UltimateL_WoodinSteelInternalRestrictionTable
@@ -2119,3 +2128,43 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_ordinary_node_concentrates
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_tree_tag_section_image
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_tagged_positive_section
+
+-- Audited declarations in UltimateL_WoodinCoordinateScaleClosure.
+#print axioms UltimateL.Intro.WeakCollapse.scale_reindex_by_least_cutoffs
+#print axioms UltimateL.Intro.WeakCollapse.scale_coordinate_limit_of_diagonal
+
+-- Audited declarations in UltimateL_WoodinLeftmostScaleNorms.
+#print axioms UltimateL.Intro.WeakCollapse.leftmost_norm_vector_graph
+#print axioms UltimateL.Intro.WeakCollapse.leftmost_norm_diagonal_law
+#print axioms UltimateL.Intro.WeakCollapse.od_leftmost_norms_for_ordinal_tree
+
+-- Audited declarations in UltimateL_WoodinOrdinalFamilyScale.
+#print axioms UltimateL.Intro.WeakCollapse.ordinal_tagged_tree_sum
+#print axioms UltimateL.Intro.WeakCollapse.ordinal_sum_is_od
+#print axioms UltimateL.Intro.WeakCollapse.od_norms_from_ordinal_tree_family
+
+-- Audited declarations in UltimateL_WoodinPointwiseODScale.
+#print axioms UltimateL.Intro.WeakCollapse.od_norms_from_pointwise_same_model_od_trees
+#print axioms UltimateL.Intro.WeakCollapse.od_norms_from_unbounded_pointwise_same_model_od_trees
+
+-- Audited declarations in UltimateL_WoodinSteelExactCommonComplement.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_common_probe_exact_tree
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_common_probe_exact_labels
+
+-- Audited declarations in UltimateL_WoodinSteelFullHeightSeed.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_moved_tree_node_concentrates
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_full_native_seed_spaces
+
+-- Audited declarations in UltimateL_WoodinSteelFullHeightWindow.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_actual_full_height_window
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_projection_gives_through
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_full_height_finite_candidate
+
+-- Audited declarations in UltimateL_WoodinSteelMatchedNativeJensen.
+#print axioms UltimateL.Intro.WeakCollapse.steel_native_jensen_chart
+#print axioms UltimateL.Intro.WeakCollapse.steel_native_jensen_isomorphism
+#print axioms UltimateL.Intro.WeakCollapse.steel_native_read_relative_birth
+
+-- Audited declarations in UltimateL_WoodinSteelMatchedOrdinalHeight.
+#print axioms UltimateL.Intro.WeakCollapse.steel_single_tower_ordinal_table
+#print axioms UltimateL.Intro.WeakCollapse.steel_single_tower_hits_old_ordinal
