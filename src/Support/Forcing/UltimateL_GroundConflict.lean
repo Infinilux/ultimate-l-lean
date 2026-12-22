@@ -1,5 +1,6 @@
 import UltimateL_BoxConflict
 import UltimateL_PrelimTransfer
+import UltimateL_PrelimInternalTransfer
 
 /-!
 # The ground forcing contradiction for both tower orders
@@ -80,20 +81,20 @@ theorem order_congr (data : a.RankData Ig) :
     (ft_le_native_l Zg (v_transitive_l Ig data.middleRank) s.z.na n u v).symm)
 
 
-theorem name_iff (wf : WellFounded D.mem) (data : a.RankData Ig) (τ : (Mc).Domain) :
+theorem name_iff (data : a.RankData Ig) (τ : (Mc).Domain) :
     Name_d Mc s.z.p τ ↔ Name_d D a.tower (s.z.j τ).val := by
   have n := s.target_zf data
   have inj : Function.Injective (Subtype.val : (Vθ).Domain → D.Domain) :=
     fun _ _ e => Subtype.ext e
-  have acc := wellFounded_preimage (N := Vθ) Subtype.val inj (s.target_full data) wf
   rw [← s.z.jp,elementary_name Zc n s.z.j s.z.pe]
   exact ⟨full_name n Zg Subtype.val inj (s.target_full data),
-    pull_name n Zg Subtype.val inj (s.target_full data) (acc.apply _).transGen⟩
+    internal_name n Zg Subtype.val inj (s.target_full data)
+      (rank_subsetLift data.middleRank s.z.na)⟩
 
 /-- The failure supplied by the original forcing theorem is now
 enough: this is an assertion about the actual ground forcing relation
 at p, not an extra hypothesis about the collapsed model's truth. -/
-theorem no_rejection (wf : WellFounded D.mem) {φ : Matrix} (data : a.RankData Ig)
+theorem no_rejection {φ : Matrix} (data : a.RankData Ig)
     (limit : D.IsLimitOrdinal a.lam)
     {V : D.Domain} (base : V_d Ig a.lam V) (small : CutSmall Ig a.lam V)
     (bound : ClosureAt C a κ) (box : MatrixDirectedBox C φ κ b)
@@ -106,7 +107,7 @@ theorem no_rejection (wf : WellFounded D.mem) {φ : Matrix} (data : a.RankData I
   have n := s.target_zf data
   have inj : Function.Injective (Subtype.val : (Vθ).Domain → D.Domain) :=
     fun _ _ e => Subtype.ext e
-  have nt := (s.name_iff wf data τ).mp (qval_name_l ta)
+  have nt := (s.name_iff data τ).mp (qval_name_l ta)
   have args : ∀ t : Term 2, Name_d D a.tower (t.eval (argumentPair D (s.z.j τ).val w)) :=
     name_push (ρ := ⟨fun _ => (s.z.j τ).val,fun _ => (s.z.j τ).val⟩)
       (fun t => by cases t <;> exact nt) hw
@@ -121,11 +122,16 @@ theorem no_rejection (wf : WellFounded D.mem) {φ : Matrix} (data : a.RankData I
   rw [←s.z.jp,←s.hb] at f'
   rw [←s.z.jp] at hw
   rw [←eq] at wv
-  obtain ⟨σ,sv,x,sx,bad⟩ := negative_witness Zc n Zg s.z.j s.z.pe Subtype.val inj
-    (s.target_full data) wf s.z.tower.order order s.z.g s.gb φ ta (V := L) wv hw f'
+  obtain ⟨σ,sv,x,sx,bad⟩ := internal_negative_witness Zc n Zg s.z.j s.z.pe Subtype.val inj
+    (s.target_full data) (rank_subsetLift data.middleRank s.z.na)
+    s.z.tower.order order s.z.g s.gb φ ta (V := L) wv hw f'
   rw [eq] at sv
   exact s.names_conflict data limit base small bound box tv sv ta sx matchArg
     (fun _ _ y _ => bad y)
 
+#print axioms name_iff
+#print axioms no_rejection
+
 end Start
+
 end UltimateL.CoveringInternal
