@@ -7,6 +7,18 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHWordSlots
+import UltimateL_WoodinGHPackedLetters
+import UltimateL_WoodinGHClosedJoin
+import UltimateL_WoodinGHScheduledDigits
+import UltimateL_WoodinGHBatchWords
+import UltimateL_WoodinGHBatchMaps
+import UltimateL_WoodinGHBatchProjection
+import UltimateL_WoodinGHBatchThread
+import UltimateL_WoodinGHBatchDrop
+import UltimateL_WoodinGHClosedProjection
+import UltimateL_WoodinGHSmallComplement
+import UltimateL_WoodinGHProjectionDerivation
 import UltimateL_WoodinGHSmallCharts
 import UltimateL_WoodinGHSmallAlphabet
 import UltimateL_WoodinGHThinRows
@@ -2980,3 +2992,60 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHFlip.
 #print axioms UltimateL.Intro.RankMarker.gh_flip
+
+-- Audited declarations in UltimateL_WoodinGHWordSlots.
+#print axioms UltimateL.Intro.RankMarker.gh_slots
+#print axioms UltimateL.Intro.RankMarker.gh_schedule
+
+-- Audited declarations in UltimateL_WoodinGHPackedLetters.
+#print axioms UltimateL.Intro.RankMarker.gh_packed_letters
+#print axioms UltimateL.Intro.RankMarker.gh_unpack
+#print axioms UltimateL.Intro.RankMarker.gh_packed_limit
+
+-- Audited declarations in UltimateL_WoodinGHClosedJoin.
+#print axioms UltimateL.Intro.RankMarker.gh_join_tree
+#print axioms UltimateL.Intro.RankMarker.gh_join_projects
+#print axioms UltimateL.Intro.RankMarker.gh_join_mem
+
+-- Audited declarations in UltimateL_WoodinGHScheduledDigits.
+#print axioms UltimateL.Intro.RankMarker.gh_packed_value
+#print axioms UltimateL.Intro.RankMarker.gh_scheduled_exists
+#print axioms UltimateL.Intro.RankMarker.gh_scheduled_unique
+
+-- Audited declarations in UltimateL_WoodinGHBatchWords.
+#print axioms UltimateL.Intro.RankMarker.gh_batch_word
+#print axioms UltimateL.Intro.RankMarker.gh_batch_unique
+#print axioms UltimateL.Intro.RankMarker.gh_batch_restrict
+#print axioms UltimateL.Intro.RankMarker.gh_batch_read
+#print axioms UltimateL.Intro.RankMarker.gh_batch
+
+-- Audited declarations in UltimateL_WoodinGHBatchMaps.
+#print axioms UltimateL.Intro.RankMarker.gh_batch_eq
+#print axioms UltimateL.Intro.RankMarker.gh_batch_maps
+#print axioms UltimateL.Intro.RankMarker.gh_batch_assignments
+
+-- Audited declarations in UltimateL_WoodinGHBatchProjection.
+#print axioms UltimateL.Intro.RankMarker.gh_batch_row
+#print axioms UltimateL.Intro.RankMarker.gh_batch_projects
+#print axioms UltimateL.Intro.RankMarker.gh_batch_coherent
+#print axioms UltimateL.Intro.RankMarker.gh_batch_joint
+
+-- Audited declarations in UltimateL_WoodinGHBatchThread.
+#print axioms UltimateL.Intro.RankMarker.gh_approx_thread
+#print axioms UltimateL.Intro.RankMarker.gh_seen_labels
+#print axioms UltimateL.Intro.RankMarker.gh_later
+#print axioms UltimateL.Intro.RankMarker.gh_read_packed
+
+-- Audited declarations in UltimateL_WoodinGHBatchDrop.
+#print axioms UltimateL.Intro.RankMarker.gh_batch_drop
+#print axioms UltimateL.Intro.RankMarker.gh_batch_obstruction
+
+-- Audited declarations in UltimateL_WoodinGHClosedProjection.
+#print axioms UltimateL.Intro.RankMarker.gh_no_witness_tower
+#print axioms UltimateL.Intro.RankMarker.gh_closed_projection
+
+-- Audited declarations in UltimateL_WoodinGHSmallComplement.
+#print axioms UltimateL.Intro.RankMarker.gh_small_complement
+
+-- Audited declarations in UltimateL_WoodinGHProjectionDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_closure_derivation
