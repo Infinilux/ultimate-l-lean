@@ -2,6 +2,10 @@
 
 [证明路线](PROOF_MAP.md) · [提交 PR](../CONTRIBUTING.md) · [早期记录](history)
 
+## 分支
+
+从 `main` 开分支并向 `main` 提 PR。[后续证明分支](https://github.com/Infinilux/ultimate-l-lean/compare/main...codex/ground-sound-downstream) 包含尚未并入主线的工作。旧的 `countable-steel-v10` 保留导入历史。
+
 ## BaseHit 协作入口
 
 从 [TdBaseHit](../src/Support/MeasuredTrees/UltimateL_TdBaseHit.lean) 的 `InternalRealTower.sections_iff_buildTdTower_base_preimage` 开始。相关构造见 [TdSections](../src/Support/MeasuredTrees/UltimateL_TdSections.lean) 和 [TdTowerBuild](../src/Support/MeasuredTrees/UltimateL_TdTowerBuild.lean)。
