@@ -1,4 +1,5 @@
 import UltimateL
+import UltimateL_TdMeasuredPresentation
 import UltimateL_TdSupportedTree
 import UltimateL_TdRejectionSupport
 import UltimateL_TdProjectionOfBaseHit
@@ -300,3 +301,5 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check UltimateL.Sealing.Measure.CompleteOn.of_index_injection
 #check UltimateL.Sealing.Measure.exists_supported_positive_tree
 #check UltimateL.Sealing.Measure.orbit_pool_eq
+
+#check UltimateL.Sealing.Measure.measured_presentation_of_base_preimages
