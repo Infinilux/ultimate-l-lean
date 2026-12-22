@@ -158,6 +158,7 @@ import UltimateL_WoodinGHGraphTest
 import UltimateL_WoodinGHGraphBasis
 import UltimateL_WoodinGHNameSupport
 import UltimateL_WoodinGHNamedFormula
+import UltimateL_WoodinGHSemiscale
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1291,6 +1292,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_named_hc_iff
 #check UltimateL.Intro.RankMarker.gh_root_hc_truth
 #print axioms UltimateL.Intro.RankMarker.gh_root_hc_truth
+#check UltimateL.Intro.RankMarker.gh_norm_tree_od
+#print axioms UltimateL.Intro.RankMarker.gh_norm_tree_od
+#check UltimateL.Intro.RankMarker.gh_norm_tree_projection
+#print axioms UltimateL.Intro.RankMarker.gh_norm_tree_projection
+#check UltimateL.Intro.RankMarker.gh_norm_tree
+#print axioms UltimateL.Intro.RankMarker.gh_norm_tree
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample

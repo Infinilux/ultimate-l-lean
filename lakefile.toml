@@ -170,6 +170,7 @@ globs = [
   "UltimateL_WoodinGHGraphBasis",
   "UltimateL_WoodinGHNameSupport",
   "UltimateL_WoodinGHNamedFormula",
+  "UltimateL_WoodinGHSemiscale",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",
