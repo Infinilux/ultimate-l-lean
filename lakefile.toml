@@ -432,6 +432,8 @@ globs = [
   "UltimateL_WoodinGHLeastODCandidate",
   "UltimateL_WoodinGHLeftmostOD",
   "UltimateL_WoodinGHMarkedLiftSystems",
+  "UltimateL_WoodinGHPositiveDescent",
+  "UltimateL_WoodinGHRootDiffuse",
   "UltimateL_WoodinGHHomogeneousComplement",
   "UltimateL_WoodinGHLabelLift",
   "UltimateL_WoodinGHStageTables",

@@ -7,6 +7,8 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHRootDiffuse
+import UltimateL_WoodinGHPositiveDescent
 import UltimateL_WoodinGHKleeneBrouwer
 import UltimateL_WoodinGHLeastWords
 import UltimateL_WoodinGHSectionOrder
@@ -2498,3 +2500,18 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_words_od
 #print axioms UltimateL.Intro.RankMarker.gh_homogeneous_complement
 #print axioms UltimateL.Intro.RankMarker.gh_homogeneous_systems
+
+-- Audited declarations in UltimateL_WoodinGHRootDiffuse.
+#print axioms UltimateL.Intro.RankMarker.gh_empty_word
+#print axioms UltimateL.Intro.RankMarker.gh_same_root
+#print axioms UltimateL.Intro.RankMarker.gh_selected_nonempty
+#print axioms UltimateL.Intro.RankMarker.gh_diffuse_row
+
+-- Audited declarations in UltimateL_WoodinGHHomogeneousComplement.
+#print axioms UltimateL.Intro.RankMarker.gh_homogeneous_witness
+
+-- Audited declarations in UltimateL_WoodinGHPositiveDescent.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_below_theta
+#print axioms UltimateL.Intro.RankMarker.gh_negative_of_positive
+#print axioms UltimateL.Intro.RankMarker.gh_code_systems_of_positive
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_positive
