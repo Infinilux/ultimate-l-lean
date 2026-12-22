@@ -17,6 +17,7 @@ import UltimateL_CaptureDcl
 import UltimateL_CaptureDirected
 import UltimateL_CaptureEval
 import UltimateL_CaptureExact
+import UltimateL_CaptureFinal
 import UltimateL_CaptureFixed
 import UltimateL_CaptureHull
 import UltimateL_CaptureImage
@@ -28,12 +29,14 @@ import UltimateL_CaptureNamed
 import UltimateL_CaptureNative
 import UltimateL_CapturePack
 import UltimateL_CapturePresentation
+import UltimateL_CaptureProducts
 import UltimateL_CaptureRanks
 import UltimateL_CaptureReflection
 import UltimateL_CaptureRestricted
 import UltimateL_CaptureSeed
 import UltimateL_CaptureSeparation
 import UltimateL_CaptureSkolem
+import UltimateL_CaptureStationary
 import UltimateL_CaptureTheorem
 import UltimateL_CaptureWindows
 import UltimateL_CaptureZFC
