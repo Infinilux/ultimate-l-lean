@@ -14,7 +14,7 @@
 * 可数塔 Q<δ：`WFSteel.countable` 的结论是 `SteelInclusion c.C s.order s.generic a (w := c.w) R Γ`。见 [CountableSealing](UltimateL_CountableSealing.lean)。
 * 完整塔 P<δ：这一项已有更强的证明。`UltimateL_SteelFullProof.lean` 中的 `full_steel` 直接构造 `FullSteel c.C order g c.omega rank carrier a R Γ`，只需 `SupercompactAt` 与 `TopGamma`，不要求外部良基性，也不依赖 `TowerTreeSelection`。因此 `WFSteel.full` 可由它直接提供；不要把完整塔再列为待证义务。
 
-`Context` 已含外部可数、ZFC、超紧 δ 和真类 Woodin；外部可数不代表外部良基。若只能给良基版本，请明确标注。良基版正向已有 `remark35_wf`，§3.7 另需匹配坍缩与弱封闭。一般版仍需相应的可数塔 Steel 证明；极大性是独立输入，不属于反向包含本身。当前 `TowerTreeSelection` 对所有塔统一量化，是一个偏强的充分条件；后续应优先只处理 `k = .countable` 的实例。
+`Context` 已含外部可数、ZFC、超紧 δ 和真类 Woodin；外部可数不代表外部良基。若只能给良基版本，请明确标注。良基版正向已有 `remark35_wf`，§3.7 另需匹配坍缩与弱封闭。一般版仍需相应的可数塔 Steel 证明；极大性是独立输入，不属于反向包含本身。已新增 `CountableTowerTreeSelection` 与 `countable_steel_of_selection`，把充分条件精确限制到可数塔实例；这只是把开放义务收窄并显式化，**并未证明该选择性质**。后续应直接攻克这个 countable-only 接口，而不是再处理完整塔。
 
 ## 二、Woodin 2.7(1) 点态捕获
 
