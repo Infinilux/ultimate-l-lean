@@ -1,3 +1,7 @@
+import UltimateL_WoodinAlignedPrefixValues
+import UltimateL_WoodinSteelFixedOrdinalPair
+import UltimateL_WoodinSteelClosedPool
+import UltimateL_WoodinSteelNativePool
 import UltimateL_WoodinNativeFixedProbeCover
 import UltimateL_WoodinNamedProbeProduct
 import UltimateL_WoodinRealizedProbeBudget
@@ -1201,3 +1205,20 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinNativeFixedProbeCover.
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.fixed_probe_forces_native_lift
+
+-- Audited declarations in UltimateL_WoodinSteelNativePool.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_native_row_quotient_after_probe
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.native_ed_complete_of_outer
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.native_maximal_of_outer
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.native_pool_rows_of_outer
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.native_copied_complete_measure
+
+-- Audited declarations in UltimateL_WoodinSteelClosedPool.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_closed_reflecting_pool
+
+-- Audited declarations in UltimateL_WoodinSteelFixedOrdinalPair.
+#print axioms UltimateL.Intro.WeakCollapse.steel_fixed_ordinal_pair
+
+-- Audited declarations in UltimateL_WoodinAlignedPrefixValues.
+#print axioms UltimateL.Intro.WeakCollapse.realized_budget_named_probe_lift_with_values
+#print axioms UltimateL.Intro.WeakCollapse.realized_named_prefix_equalities
