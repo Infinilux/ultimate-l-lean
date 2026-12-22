@@ -31,7 +31,7 @@ def Gap (C' : K.Models ZFC) : Prop :=
 theorem gap_of_failure (real : Baire_d (pairs C) w R) (C' : K.Models ZFC)
     (bad : ¬ K.SatisfiesSentence pointwiseSentence) : Gap C s d C' := by
   obtain ⟨v,r,g,hr,hg⟩ := topGround (ZFC.models_zf_l C')
-  have miss := mt (pointwise_iff_od _ hr hg).mpr bad
+  have miss := mt (pointwise_iff_od (ZFC.models_zf_l C') hr hg).mpr bad
   obtain ⟨x,hx,no⟩ : ∃ x, K.mem x r ∧ ¬ ODCapture (ZFC.models_zf_l C') r g x := by
     apply Classical.byContradiction
     exact fun h => miss (fun x hx => Classical.byContradiction (fun n => h ⟨x,hx,n⟩))
