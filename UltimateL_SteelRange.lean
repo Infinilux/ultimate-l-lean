@@ -2,7 +2,7 @@ import UltimateL_SteelPull
 
 /-! A sufficient condition stated entirely on the outer complementing
 trees. The forcing assertion, the real set and the sections are external.
-Only the ordinal alphabet and the two trees must be in the range.
+Only the two trees must be in the range when the map covers ordinals.
 No assumption that the set itself has a preimage is made. -/
 namespace UltimateL.Sealing
 open YesMetaZFC.SetTheory
@@ -27,15 +27,17 @@ def RangePairs (w : N.Domain) (A : D.Domain) : Prop :=
         (Tp_projection_d J (i.map w) (i.map w) Y F T x ↔ D.mem x A) ∧
         (Tp_projection_d J (i.map w) (i.map w) Y F S x ↔ ¬ D.mem x A)) ∧
       Cr_force_cover_d (M := D) (i.map P) (i.map Q) (i.map w) Y F T S ∧
-      (∃ h, i.map h = H) ∧ (∃ t, i.map t = T) ∧ ∃ s, i.map s = S
+      (∃ t, i.map t = T) ∧ ∃ s, i.map s = S
 
 theorem localTrees_of_range (wf : WellFounded N.mem)
     (cnt : ∃ f : Nat → D.Domain, Function.Surjective f)
+    (ordinals : ∀ H, D.IsOrdinal H → ∃ h, i.map h = H)
     {w : N.Domain} {A : D.Domain} (hw : N.IsOmega w) (pairs : RangePairs CD i w A) :
     LocalTrees Z i w A := by
   have om := image_omega_kp_l i.map i.inj i.full Z (ZF.modelsKP ZD) hw
   intro P Q ord
-  obtain ⟨_,Y,F,_,_,oh,prod,space,pos,neg,sec,cov,⟨h,rfl⟩,⟨t,rfl⟩,s,rfl⟩ := pairs P Q ord
+  obtain ⟨H,Y,F,_,_,oh,prod,space,pos,neg,sec,cov,⟨t,rfl⟩,s,rfl⟩ := pairs P Q ord
+  obtain ⟨h,rfl⟩ := ordinals H oh
   obtain ⟨y,py⟩ := ZF.exists_cartesianProduct Z I w h
   have p' := image_product_l (hEN := ZD.1) (hPN := KP.exists_pair (ZF.modelsKP ZD))
     i.map i.inj i.full py
@@ -80,6 +82,7 @@ local_alias "CN" => ft_models_zfc_l CM hw rank (Ct_carrier_d.refines_l I carrier
 include hw rank in
 theorem countable_steel_of_range (wf : WellFounded M.mem)
     (cnt : ∃ f : Nat → M.Domain, Function.Surjective f)
+    (ordinals : ∀ H, D.IsOrdinal H → ∃ h, a.i.map h = H)
     {R Γ : M.Domain} (real : Baire_d I w R) (good : TopGamma (M := M) w R Γ)
     (pairs : ∀ A, D.MemberSubset A (a.i.map (a.j R)) →
       UniversalBaire (M := D) (a.i.map (a.j w)) (a.i.map (a.j R)) A →
@@ -95,7 +98,7 @@ theorem countable_steel_of_range (wf : WellFounded M.mem)
   have we := RankTransfer.extension_wf Z O g wf
   exact localTrees_of_range CN CD a.i
     (Subrelation.wf (fun {_ _} h => a.i.mem.mpr h) (InvImage.wf a.i.map we))
-    ext rn.1 (pairs A sub ub)
+    ext ordinals rn.1 (pairs A sub ub)
 end Countable
 #print axioms countable_steel_of_range
 end UltimateL.Sealing
