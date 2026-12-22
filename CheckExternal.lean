@@ -71,6 +71,7 @@ import UltimateL_WoodinGHLimitCross
 import UltimateL_WoodinGHLimitRud
 import UltimateL_WoodinGHRealSeed
 import UltimateL_WoodinGHLimitPreimage
+import UltimateL_WoodinGHSelectedLimit
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1102,6 +1103,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.Remark44.Bounded.gh_limit_seed_of_signed_preimage
 #check UltimateL.Intro.Remark44.Bounded.gh_limit_eq_of_native_mutual
 #print axioms UltimateL.Intro.Remark44.Bounded.gh_limit_eq_of_native_mutual
+#check UltimateL.Intro.Remark44.Bounded.jensen_ready_limit_height
+#print axioms UltimateL.Intro.Remark44.Bounded.jensen_ready_limit_height
+#check UltimateL.Intro.Remark44.Bounded.gh_ready_limit
+#print axioms UltimateL.Intro.Remark44.Bounded.gh_ready_limit
+#check UltimateL.Intro.Remark44.Bounded.gh_select_od_limit
+#print axioms UltimateL.Intro.Remark44.Bounded.gh_select_od_limit
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
