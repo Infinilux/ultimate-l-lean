@@ -1,0 +1,55 @@
+ℹ [2483/2499] Replayed UltimateL_SteelCountable
+info: UltimateL_SteelCountable.lean:103:0: 'UltimateL.Sealing.recover_projection' depends on axioms: [propext, Quot.sound]
+info: UltimateL_SteelCountable.lean:104:0: 'UltimateL.Sealing.countable_steel_iff_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2487/2499] Replayed UltimateL_SteelPull
+info: UltimateL_SteelPull.lean:98:0: 'UltimateL.Sealing.force_cover_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2489/2499] Replayed UltimateL_SteelRange
+info: UltimateL_SteelRange.lean:103:0: 'UltimateL.Sealing.countable_steel_of_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2517/3431] Replayed UltimateL_SteelFull
+info: UltimateL_SteelFull.lean:80:0: 'UltimateL.Sealing.full_subset_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UltimateL_SteelFull.lean:81:0: 'UltimateL.Sealing.full_steel_iff_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3139/3431] Replayed UltimateL_SteelBoth
+info: UltimateL_SteelBoth.lean:69:0: 'UltimateL.Sealing.tower_ordinals' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3854/3918] Replayed UltimateL_WoodinDescent
+info: UltimateL_WoodinDescent.lean:77:0: 'UltimateL.Intro.RankMarker.woodin_iff_no_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3856/3918] Replayed UltimateL_WoodinRankCode
+info: UltimateL_WoodinRankCode.lean:83:0: 'UltimateL.Intro.RankMarker.od_iff_boundedCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3858/3918] Replayed UltimateL_WoodinUniform
+info: UltimateL_WoodinUniform.lean:60:0: 'UltimateL.Intro.RankMarker.uniform_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3864/3918] Replayed UltimateL_WoodinCut
+info: UltimateL_WoodinCut.lean:77:0: 'UltimateL.Intro.RankMarker.capture_constructible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UltimateL_WoodinCut.lean:78:0: 'UltimateL.Intro.RankMarker.gap_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3866/3918] Replayed UltimateL_WoodinThetaCut
+info: UltimateL_WoodinThetaCut.lean:73:0: 'UltimateL.Intro.RankMarker.theta_below_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3868/3918] Replayed UltimateL_SteelSpaces
+info: UltimateL_SteelSpaces.lean:92:0: 'UltimateL.Sealing.compare_test' depends on axioms: [propext, Quot.sound]
+ℹ [3870/3918] Replayed UltimateL_SteelSupercompact
+info: UltimateL_SteelSupercompact.lean:76:0: 'UltimateL.Sealing.ub_of_supercompact_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3872/3918] Replayed UltimateL_WoodinBaireCut
+info: UltimateL_WoodinBaireCut.lean:107:0: 'UltimateL.Intro.RankMarker.cut_ub_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3874/3918] Replayed UltimateL_WoodinCodedCut
+info: UltimateL_WoodinCodedCut.lean:110:0: 'UltimateL.Intro.RankMarker.coded_set_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3876/3918] Replayed UltimateL_WoodinLevel
+info: UltimateL_WoodinLevel.lean:99:0: 'UltimateL.Intro.RankMarker.od_of_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UltimateL_WoodinLevel.lean:100:0: 'UltimateL.Intro.RankMarker.level_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3878/3918] Replayed UltimateL_WoodinLevelCapture
+info: UltimateL_WoodinLevelCapture.lean:80:0: 'UltimateL.Intro.RankMarker.level_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UltimateL_WoodinLevelCapture.lean:81:0: 'UltimateL.Intro.RankMarker.capture_from_coded_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3880/3918] Replayed UltimateL_WoodinBridge
+info: UltimateL_WoodinBridge.lean:63:0: 'UltimateL.Intro.RankMarker.pointwise_of_coded_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3882/3918] Replayed UltimateL_SteelContinuous
+info: UltimateL_SteelContinuous.lean:118:0: 'UltimateL.Sealing.Reduction.ub_preimage' depends on axioms: [propext, Quot.sound]
+ℹ [3884/3918] Replayed UltimateL_SteelGraph
+info: UltimateL_SteelGraph.lean:126:0: 'UltimateL.Sealing.Reduction.map_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3886/3918] Replayed UltimateL_SteelWadge
+info: UltimateL_SteelWadge.lean:101:0: 'UltimateL.Sealing.countable_wadge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UltimateL_SteelWadge.lean:102:0: 'UltimateL.Sealing.countable_steel_of_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3904/3918] Replayed UltimateL_SteelFullProof
+info: UltimateL_SteelFullProof.lean:75:0: 'UltimateL.Sealing.full_steel' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3906/3918] Replayed UltimateL_SteelFullForced
+info: UltimateL_SteelFullForced.lean:31:0: 'UltimateL.Sealing.theorem34_full_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3914/3918] Replayed UltimateL_SteelCofinal
+info: UltimateL_SteelCofinal.lean:38:0: 'UltimateL.Sealing.steel_of_ground_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3916/3918] Replayed UltimateL_SteelAssembly
+info: UltimateL_SteelAssembly.lean:16:0: 'UltimateL.Sealing.steel_of_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3918 jobs).

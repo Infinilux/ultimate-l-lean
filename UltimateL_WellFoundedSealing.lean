@@ -103,6 +103,21 @@ structure WFSteel : Prop where
       FullSteel c.C order g c.omega rank carrier a R Γ
 
 
+/-- The full tower part of WFSteel, independent of the countable tower. -/
+def WFFullSteel : Prop := ∀ (c : Context.{u}), WellFounded c.M.mem → ∀ {V P U : c.M.Domain} {J : c.M.Domain → Prop}
+    (order : ∀ a b, Entry_d c.M a b U ↔ c.M.mem a P ∧ c.M.mem b P ∧ Ft_le_d (M := c.M) a b)
+    (g : Generic_d c.M P U P J) (rank : V_d (pairs c.C) c.δ V)
+    (carrier : Ft_carrier_d (pairs c.C) c.w V P)
+    (a : FullPresentation c.C order g c.omega rank carrier) (R Γ : c.M.Domain),
+    Baire_d (pairs c.C) c.w R → TopGamma (M := c.M) c.w R Γ →
+      FullSteel c.C order g c.omega rank carrier a R Γ
+
+/-- If W is Vδ, only a full-tower test can occur. For the countable
+tower the diagram lives in a strictly taller rank. This distinction
+survives passage to the countable elementary hull. -/
+def ReverseAt (δ W : M.Domain) : Prop :=
+  WFSteel.{u} ∨ (V_d I δ W ∧ WFFullSteel.{u})
+
 theorem Context.high (c : Context.{u}) : UnboundedInaccessibles c.C :=
   high_of_woodins c.C c.omega ((wd_proper_axiom_sat_l (pairs c.C) c.C.1).mpr c.pc)
 
@@ -113,10 +128,11 @@ local_alias "D" => extension_l M Z P U P J
 local_alias "ZD" => preserves_zf_l ord Z g
 
 include ord g in
-theorem image_generic (both : Bool) (steel : both = true → WFSteel.{u})
+theorem image_generic_at (both : Bool)
     (wf : WellFounded M.mem)
     (count : ∃ l : Nat → M.Domain, Function.Surjective l)
-    {w δ W T R Γ p n t₁ t₂ t₃ : M.Domain} (data : Hypotheses C w δ P U W T R Γ)
+    {w δ W T R Γ p n t₁ t₂ t₃ : M.Domain}
+    (steel : both = true → ReverseAt C δ W) (data : Hypotheses C w δ P U W T R Γ)
     (names : NameData (M := M) P W T Γ p n t₁ t₂ t₃) (gp : J p)
     (ξ : Env D 4)
     (val : ∀ i, Qval_d M P U P J ([n,t₁,t₂,t₃].get i) (ξ.bound i)) :
@@ -162,7 +178,10 @@ theorem image_generic (both : Bool) (steel : both = true → WFSteel.{u})
       regular.isLimitOrdinal rank go (a.image Γ) _).mpr (a.copy x)
     exact image_sat ZD both ξ eq (allowed_iff Z ZD a.e hH a.quotient)
       (diagram_of_collapse Z ZD g a.e hH table a.quotient a.iso) read re fw
-      (fun hb => (steel hb).full c wf order g rank car a R Γ real good u r x rfl rfl rfl)
+      (fun hb => by
+        rcases steel hb with all | ⟨_,full⟩
+        · exact all.full c wf order g rank car a R Γ real good u r x rfl rfl rfl
+        · exact full c wf order g rank car a R Γ real good u r x rfl rfl rfl)
   · let s : Window c := ⟨V,rank,P,U,car,order,J,g⟩
     let a := actualTower C order g real.1 c.woodin rank car
     have max := countable_maximality_with_inaccessibles C wf enum onto c.high sc order g
@@ -190,18 +209,34 @@ theorem image_generic (both : Bool) (steel : both = true → WFSteel.{u})
       reg.isLimitOrdinal rW (sub Γ go) (a.image Γ) _).mpr cx
     exact image_sat ZD both ξ eq (allowed_iff Z ZD a.e hH quot)
       (diagram_of_collapse Z ZD g a.e hH table quot iso) read re fwCt
-      (fun hb => (steel hb).countable c wf s a R Γ real good)
+      (fun hb => by
+        rcases steel hb with all | ⟨smallRank,_⟩
+        · exact all.countable c wf s a R Γ real good
+        · exact False.elim (KP.mem_irrefl_d (ZF.modelsKP Z) W
+            (ZF.v_mem_l I Z smallRank rW lt)))
+
+include ord g in
+theorem image_generic (both : Bool) (steel : both = true → WFSteel.{u})
+    (wf : WellFounded M.mem)
+    (count : ∃ l : Nat → M.Domain, Function.Surjective l)
+    {w δ W T R Γ p n t₁ t₂ t₃ : M.Domain} (data : Hypotheses C w δ P U W T R Γ)
+    (names : NameData (M := M) P W T Γ p n t₁ t₂ t₃) (gp : J p)
+    (ξ : Env D 4)
+    (val : ∀ i, Qval_d M P U P J ([n,t₁,t₂,t₃].get i) (ξ.bound i)) :
+    Formula.satisfies ξ (imageFormula both) := by
+  exact image_generic_at C ord g both wf count (fun h => .inl (steel h)) data names gp ξ val
 end Generics
 
 section Forcing
 variable {P U : M.Domain}
     (wf : WellFounded M.mem) (both : Bool) (steel : both = true → WFSteel.{u})
     (ord : Cond_order_d M P U P)
-include wf steel ord in
+include wf ord in
 /-- Lift the generic argument to the original, possibly uncountable
 well-founded ground. The names and the ground table are reflected
 simultaneously with the forcing formula. -/
-theorem image_forced {w δ W T R Γ p n t₁ t₂ t₃ : M.Domain} (data : Hypotheses C w δ P U W T R Γ)
+theorem image_forced_at {w δ W T R Γ p n t₁ t₂ t₃ : M.Domain}
+    (reverse : both = true → ReverseAt C δ W) (data : Hypotheses C w δ P U W T R Γ)
     (names : NameData (M := M) P W T Γ p n t₁ t₂ t₃)
     (gen : Name_d M P n) (hp : M.mem p P) :
     Forces_d M P U P (imageFormula both) ⟨fun i => [n,t₁,t₂,t₃].get i,fun _ => p⟩ p := by
@@ -228,8 +263,15 @@ theorem image_forced {w δ W T R Γ p n t₁ t₂ t₃ : M.Domain} (data : Hypot
     (Formula.satisfies_mem_iff η (.bound 8) (.bound 2)).mp
       ((tr _ (by simp only [Definitional.Formula.FreeClosed]; exact ⟨rfl,rfl⟩)).mp
         ((Formula.satisfies_mem_iff ρ (.bound 8) (.bound 2)).mpr hp))
+  have tests : both = true → ReverseAt CN (η.bound 1) (η.bound 4) := by
+    intro h
+    rcases reverse h with all | ⟨low,full⟩
+    · exact .inl all
+    · have sat := (v_sat_l I Z.1 ρ (.bound 1) (.bound 4)).mpr low
+      exact .inr ⟨(v_sat_l (pairs CN) ne η (.bound 1) (.bound 4)).mp
+        ((tr _ (v_m_freeClosed _ _ _ rfl rfl)).mp sat),full⟩
   have forced := forces_countable CN o cnt _ cl _ hs hq (fun J g gj ξ values =>
-    image_generic CN o g both steel wn cnt d hd gj ξ
+    image_generic_at CN o g both wn cnt tests d hd gj ξ
       (Fin.cases (values 0) (Fin.cases (values 1)
         (Fin.cases (values 2) (Fin.cases (values 3) (fun k => k.elim0))))))
   have res := (force_at_sat_l _ ρ ns (.bound 2) (.bound 3) (.bound 2) (.bound 8)).mp
@@ -240,13 +282,21 @@ theorem image_forced {w δ W T R Γ p n t₁ t₂ t₃ : M.Domain} (data : Hypot
     funext (Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun k => k.elim0)))))
   exact (forces_env_l Z.1 _ cl _ _ (congrFun eq) _).mp res
 
+include wf steel ord in
+theorem image_forced {w δ W T R Γ p n t₁ t₂ t₃ : M.Domain} (data : Hypotheses C w δ P U W T R Γ)
+    (names : NameData (M := M) P W T Γ p n t₁ t₂ t₃)
+    (gen : Name_d M P n) (hp : M.mem p P) :
+    Forces_d M P U P (imageFormula both) ⟨fun i => [n,t₁,t₂,t₃].get i,fun _ => p⟩ p := by
+  exact image_forced_at C wf both ord (fun h => .inl (steel h)) data names gen hp
+
 def ForcedImage (both : Bool) (P U W Γ : M.Domain) : Prop :=
   ∃ T, Table C P W T ∧ ∀ p, M.mem p P →
     ∃ n t₁ t₂ t₃, Name_d M P n ∧ NameData (M := M) P W T Γ p n t₁ t₂ t₃ ∧
       Forces_d M P U P (imageFormula both) ⟨fun i => [n,t₁,t₂,t₃].get i,fun _ => p⟩ p
 
-include wf steel ord in
-theorem forced_image {w δ W R Γ : M.Domain}
+include wf ord in
+theorem forced_image_at {w δ W R Γ : M.Domain}
+    (reverse : both = true → ReverseAt C δ W)
     (sc : SupercompactAt I δ) (pc : Wd_proper_d I)
     (real : Baire_d I w R) (good : TopGamma (M := M) w R Γ)
     (data : TowerData C w δ P U W) : ForcedImage C both P U W Γ := by
@@ -258,8 +308,15 @@ theorem forced_image {w δ W R Γ : M.Domain}
   obtain ⟨t₂,h₂,_,_⟩ := zf_check_l M Z hp T
   obtain ⟨t₃,h₃,_,_⟩ := zf_check_l M Z hp Γ
   have names : NameData (M := M) P W T Γ p n t₁ t₂ t₃ := ⟨entry,h₁,h₂,h₃⟩
-  exact ⟨n,t₁,t₂,t₃,name,names,image_forced C wf both steel ord
-    (δ := δ) (w := w) (R := R) ⟨sc,pc,real,good,data,table⟩ names name hp⟩
+  exact ⟨n,t₁,t₂,t₃,name,names,image_forced_at C wf both ord
+    (δ := δ) (w := w) (R := R) reverse ⟨sc,pc,real,good,data,table⟩ names name hp⟩
+
+include wf steel ord in
+theorem forced_image {w δ W R Γ : M.Domain}
+    (sc : SupercompactAt I δ) (pc : Wd_proper_d I)
+    (real : Baire_d I w R) (good : TopGamma (M := M) w R Γ)
+    (data : TowerData C w δ P U W) : ForcedImage C both P U W Γ := by
+  exact forced_image_at C wf both ord (fun h => .inl (steel h)) sc pc real good data
 
 include wf steel in
 /-- Theorem 3.4, both towers, internal forcing form. Given the explicit

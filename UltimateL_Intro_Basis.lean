@@ -72,20 +72,26 @@ theorem reflect_reals {r : N.Domain}
   exact ⟨fun h => fn0_function_l _ (move.mpr (fn0_of_function_l _ h)),
     KP.kp_function_from_to_image_l _ _ e inner.inj inner.full⟩
 
-include inner in
-theorem Basis.Valid.map {b : Basis N} {r : N.Domain} (h : b.Valid ZN r)
+theorem Basis.Valid.map_full (inj : Function.Injective e)
+    (full : ∀ a y, M.mem y (e a) ↔ ∃ x, N.mem x a ∧ e x = y)
+    {b : Basis N} {r : N.Domain} (h : b.Valid ZN r)
     (reals : Baire_d (kp_pair_l (ZF.modelsKP Z)) w (e r)) : (b.map e).Valid Z (e r) := by
   obtain rfl := reals.1.eq_l Z.1
-    (image_omega_kp_l e inner.inj inner.full ZN (ZF.modelsKP Z) h.reals.1)
+    (image_omega_kp_l e inj full ZN (ZF.modelsKP Z) h.reals.1)
   let ρ : Env N 3 := ⟨fun i => [b.w,r,b.T].get i, fun _ => r⟩
   have move : Gs_space_d b.w r b.T ↔ Gs_space_d (e b.w) (e r) (e b.T) :=
     (gs_space_sat_l ZN.1 ρ (.bound 0) (.bound 1) (.bound 2)).symm.trans
-      ((delta0_image_l e inner.inj inner.full (gs_space_delta_l ..) ρ).trans
+      ((delta0_image_l e inj full (gs_space_delta_l ..) ρ).trans
         (gs_space_sat_l Z.1 (image_env_l e ρ) (.bound 0) (.bound 1) (.bound 2)))
   exact ⟨reals,(gs_space_iff_l Z reals).mp (move.mp ((gs_space_iff_l ZN h.reals).mpr h.finite)),
-    image_product_l e inner.inj inner.full h.two,
-    image_product_l e inner.inj inner.full h.three,
-    image_injection_l e inner.inj inner.full h.index,
-    (image_member_l e inner.inj inner.full).mpr h.digit⟩
+    image_product_l e inj full h.two,
+    image_product_l e inj full h.three,
+    image_injection_l e inj full h.index,
+    (image_member_l e inj full).mpr h.digit⟩
+
+include inner in
+theorem Basis.Valid.map {b : Basis N} {r : N.Domain} (h : b.Valid ZN r)
+    (reals : Baire_d (kp_pair_l (ZF.modelsKP Z)) w (e r)) : (b.map e).Valid Z (e r) :=
+  h.map_full Z ZN inner.inj inner.full reals
 
 end UltimateL.Intro.Wadge

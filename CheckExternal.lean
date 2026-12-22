@@ -1,11 +1,133 @@
 import UltimateL
 import UltimateL_SteelAssembly
+import UltimateL_SteelCofinal
+import UltimateL_SteelCriterion
+import UltimateL_SteelRQAdapter
+import UltimateL_SteelRQProjection
+import UltimateL_SteelOrbitAlgebra
+import UltimateL_SteelGroundSound
+import UltimateL_WoodinBridge
+import UltimateL_SteelOrbitRecursion
+import UltimateL_SteelInternalOrbit
+import UltimateL_SteelOrbitPool
+import UltimateL_SteelLabelTower
+import UltimateL_SteelExtRep
+import UltimateL_SteelCofinalHelpers
+import UltimateL_SteelHomogeneousBridge
+import UltimateL_SteelWFBridge
+import UltimateL_WoodinCodedHelpers
+import UltimateL_WoodinDescentEndToEnd
 
 /-! Print the open assumptions as well as the kernel dependencies.
 A clean axiom report does not supply an argument of a theorem. -/
 open YesMetaZFC.SetTheory
 open Definitional.Project
 open UltimateL.Sealing UltimateL.Intro UltimateL.Intro.RankMarker
+
+#check Measure.ground_core
+#check Measure.restriction
+#check Measure.old_trace
+#check Measure.OldTrace.maximal
+#check Measure.OldTrace.complete
+#check Measure.old_function
+#check Measure.descent_up
+#check Measure.descent_down
+#check Measure.trace_list
+#check Measure.trace_projects
+#check Measure.lift_list
+#check Measure.branch_iff
+#check Measure.recover_system
+#check Measure.recover_all
+#check Measure.steel_of_homogeneity
+#check Measure.enough
+#check Measure.steel_of_systems
+#check Measure.sound_iff_treeBaire
+#check Measure.sound_of_treeBaire
+#check Measure.GroundTreeBaire
+#check Measure.groundSound_iff_groundTreeBaire
+#check Measure.chosenMeasure_edge
+#check Measure.CompleteOn.toEdComplete
+#check Measure.RQNodeData.pushforward_complete
+#check Measure.RQOrbitPoolData
+#check Measure.RQOrbitPoolData.toCompletePool
+#check Measure.RQOrbitPoolData.toBadCandidateLabels
+#check YesMetaZFC.SetTheory.LargeCardinal.rq_pool_quotients_l
+#check YesMetaZFC.SetTheory.LargeCardinal.rq_bad_candidate_labels_l
+#check YesMetaZFC.SetTheory.LargeCardinal.rq_complement_tree_l
+#check Measure.Represents.toRQNodeData
+#check Measure.RQNodeData.measure_code
+#check Measure.RQNodeData.badBranch_iff_descent
+#check Measure.RQNodeData.mem_iff_no_descent
+#check Measure.RQNodeData.descent_of_not_mem
+#check Measure.RQNodeData.chain_data
+#check Measure.Projects.comp
+#check Measure.Projects.toEdPush
+#check Measure.Projects.toRqProjectAt
+#check Measure.Projects.iffRqProjectAt
+#check Measure.Projects.iffEdPush
+#check Measure.Ed_push_d.toProjects
+#check Measure.RQNodeData.projects_iterate
+
+#print Measure.CompleteOn
+#print Measure.Coded
+#print Measure.Descent
+#print Measure.Step
+#print Measure.BadBranch
+#print Measure.Labels
+#print Measure.Represents
+#print Measure.Sound
+#print Measure.Normalized
+#print Measure.GroundSound
+#print Measure.ExtensionRepresentation
+
+#print axioms Measure.ground_core
+#print axioms Measure.restriction
+#print axioms Measure.old_trace
+#print axioms Measure.OldTrace.maximal
+#print axioms Measure.OldTrace.complete
+#print axioms Measure.old_function
+#print axioms Measure.descent_up
+#print axioms Measure.descent_down
+#print axioms Measure.trace_list
+#print axioms Measure.trace_projects
+#print axioms Measure.lift_list
+#print axioms Measure.branch_iff
+#print axioms Measure.recover_system
+#print axioms Measure.recover_all
+#print axioms Measure.Projects.toEdPush
+#print axioms Measure.Projects.toRqProjectAt
+#print axioms Measure.Projects.iffRqProjectAt
+#print axioms Measure.Projects.iffEdPush
+#print axioms Measure.Ed_push_d.toProjects
+#print axioms Measure.RQNodeData.projects_iterate
+#print axioms Measure.steel_of_homogeneity
+#print axioms Measure.enough
+#print axioms Measure.steel_of_systems
+#print axioms Measure.sound_iff_treeBaire
+#print axioms Measure.sound_of_treeBaire
+#print axioms Measure.groundSound_iff_groundTreeBaire
+#print axioms Measure.Represents.toRQNodeData
+#print axioms Measure.CompleteOn.toEdComplete
+#print axioms Measure.RQNodeData.pushforward_complete
+#print axioms Measure.RQOrbitPoolData.toCompletePool
+#print axioms Measure.RQOrbitPoolData.toBadCandidateLabels
+#print axioms Measure.RQNodeData.badBranch_iff_descent
+#print axioms Measure.RQNodeData.mem_iff_no_descent
+#print axioms Measure.RQNodeData.chain_data
+#print axioms Measure.Projects.comp
+
+#check theorem34_full_wf
+#check Reduction.ub_preimage
+#check Reduction.map_down
+#check image_closed_preimage
+#check countable_wadge
+#check countable_steel_of_cofinal
+#check steel_of_ground_cofinal
+#check coded_set_down
+#check level_down
+#check od_of_level
+#check capture_from_coded_level
+#check pointwise_of_coded_descent
 
 #check CountableTowerTreeSelection
 #check countable_steel_of_selection
@@ -17,6 +139,18 @@ open UltimateL.Sealing UltimateL.Intro UltimateL.Intro.RankMarker
 #check gap_witness
 #check pointwise_iff_derives
 
+#print axioms theorem34_full_wf
+#print axioms Reduction.ub_preimage
+#print axioms Reduction.map_down
+#print axioms image_closed_preimage
+#print axioms countable_wadge
+#print axioms countable_steel_of_cofinal
+#print axioms steel_of_ground_cofinal
+#print axioms coded_set_down
+#print axioms level_down
+#print axioms od_of_level
+#print axioms capture_from_coded_level
+#print axioms pointwise_of_coded_descent
 #print axioms recover_projection
 #print axioms countable_steel_iff_trees
 #print axioms full_subset_lift
@@ -36,6 +170,112 @@ open UltimateL.Sealing UltimateL.Intro UltimateL.Intro.RankMarker
 #print axioms gap_witness
 
 universe u
+example (s : Measure.GroundSound.{u}) (r : Measure.ExtensionRepresentation.{u}) : WFSteel.{u} :=
+  Measure.steel_of_systems s r
 example (sel : CountableTowerTreeSelection.{u}) : WFSteel.{u} := steel_of_selection sel
 example (h : ¬ Obstruction) : Derives ultimateZFC pointwiseSentence :=
   pointwise_iff_derives.mp (woodin_iff_no_obstruction.mpr h)
+example (h : GroundCofinal.{u}) : WFSteel.{u} := steel_of_ground_cofinal h
+example (h : CodedDescent) : Derives ultimateZFC pointwiseSentence :=
+  pointwise_of_coded_descent h
+
+-- Inspect the sufficient conditions themselves, including the level OD test.
+#print GroundCofinal
+#print CodedDescent
+#print CodedWitness
+#print LevelODAt
+example (tests : TraceTests.{0}) (descent : CodedDescent) :
+    Derives ultimateZFC (negative supercompactSentence) :=
+  cor38_of_pointwise tests.inputs
+    (pointwise_iff_derives.mpr (pointwise_of_coded_descent descent))
+
+#check @UltimateL.Sealing.Measure.Projects.toEdPush
+#check @UltimateL.Sealing.Measure.Projects.toRqProjectAt
+#check @UltimateL.Sealing.Measure.RQNodeData.projects_iterate
+
+
+#check Measure.OrbitAlgebra.orbitMap_prefix
+#check Measure.OrbitAlgebra.orbitMeasure_prefix
+#check Measure.OrbitAlgebra.orbitMeasure_coherent
+#check Measure.RQNodeData.chain_step_ed_pushforward
+#check Measure.RQNodeData.chain_iterated_ed_pushforward
+
+#print axioms Measure.OrbitAlgebra.orbitMap_prefix
+#print axioms Measure.OrbitAlgebra.orbitMeasure_prefix
+#print axioms Measure.OrbitAlgebra.orbitMeasure_coherent
+#print axioms Measure.RQNodeData.chain_step_ed_pushforward
+#print axioms Measure.RQNodeData.chain_iterated_ed_pushforward
+
+-- v7 additions (source-level, compile via `lake --wfail build ExternalProofs && lake env lean -DwarningAsError=true CheckExternal.lean`)
+#check Measure.orbitIter_exists
+#check Measure.orbitIter_comm
+#check Measure.internal_orbit_family_exists
+#check Measure.internal_orbit_prefix_eq
+#check Measure.internal_orbit_measure_prefix_ed_push
+#check Measure.internal_orbit_measure_prefix_rq_project
+#check Measure.BoundedOrbitFamily.toRQOrbitPoolData
+#check Measure.pool_small_of_surjection
+#check Measure.rq_bad_candidate_cardinality_setup
+#check Measure.exists_rq_kappa_budget
+#check Measure.InternalLabelMaps.buildRealTower
+#check Measure.InternalRealTower.step_succ
+#check Measure.InternalRealTower.tower_projects
+#check Measure.InternalRealTower.tower_ed_pushforward
+#check Measure.completeOn_pushforward
+#check Measure.projects_of_intertwine
+#check Measure.tagged_layer_support_exists
+#check Measure.labels_exists_of_isOmega
+#check Measure.labels_exists_in_tower
+#check Reduction.map_id_of_baire
+#check Reduction.reduces_trans
+#check ub_compl
+#check ground_compl
+#check ground_cofinal_of_either
+#check Measure.not_descent_of_commonBranch
+#check Measure.not_badBranch_of_commonBranch
+#check rangePairs_of_dominates
+#check countable_steel_of_selection_on
+#check WFComparison.ofSteel
+#check theorem37_wf_of_steel
+#check TraceTests.toWFComparison
+#check cor38_of_traceTests
+#check cor39_of_traceTests
+#check trim_surjection_to_subset
+#check surjection_to_rank_height
+#check coded_level_down_of_transitive
+#check capture_from_coded_transitive_level
+#check levelODAt_of_definable_ordinal
+#check levelODAt_of_ja_ordinal
+#check codedWitness_of_level_surjection
+#check no_obstruction_of_coded_descent
+#check woodinPointwise_of_coded_descent
+#check pointwise_of_coded_descent_factored
+#check gap_not_constructible
+#check cor38_of_coded_descent
+#check cor39_of_coded_descent
+
+#print axioms Measure.orbitIter_exists
+#print axioms Measure.orbitIter_comm
+#print axioms Measure.internal_orbit_family_exists
+#print axioms Measure.internal_orbit_measure_prefix_ed_push
+#print axioms Measure.internal_orbit_measure_prefix_rq_project
+#print axioms Measure.pool_small_of_surjection
+#print axioms Measure.rq_bad_candidate_cardinality_setup
+#print axioms Measure.exists_rq_kappa_budget
+#print axioms Measure.InternalLabelMaps.buildRealTower
+#print axioms Measure.InternalRealTower.tower_ed_pushforward
+#print axioms Measure.completeOn_pushforward
+#print axioms Measure.tagged_layer_support_exists
+#print axioms Measure.labels_exists_of_isOmega
+#print axioms ub_compl
+#print axioms ground_cofinal_of_either
+#print axioms Measure.not_badBranch_of_commonBranch
+#print axioms countable_steel_of_selection_on
+#print axioms theorem37_wf_of_steel
+#print axioms cor38_of_traceTests
+#print axioms cor39_of_traceTests
+#print axioms coded_level_down_of_transitive
+#print axioms codedWitness_of_level_surjection
+#print axioms no_obstruction_of_coded_descent
+#print axioms cor38_of_coded_descent
+#print axioms cor39_of_coded_descent

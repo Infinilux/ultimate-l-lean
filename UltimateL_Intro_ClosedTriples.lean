@@ -106,15 +106,41 @@ end Coding
 variable (Z : M.Models ZF) (ZN : N.Models ZF) {e : N.Domain → M.Domain} (inner : Im_d e)
     {b : Basis N} {r : N.Domain} {w T H : M.Domain}
 
-include Z ZN inner in
-theorem read_absolute (b : Basis N) (c x y z : N.Domain) :
+include Z ZN in
+theorem read_absolute_full (inj : Function.Injective e)
+    (full : ∀ a y, M.mem y (e a) ↔ ∃ x, N.mem x a ∧ e x = y)
+    (b : Basis N) (c x y z : N.Domain) :
     Read b c x y z ↔ Read (b.map e) (e c) (e x) (e y) (e z) := by
   let ρ : Env N 10 := ⟨fun i => [b.w,b.T,b.U,b.V,b.E,b.d,c,x,y,z].get i, fun _ => c⟩
   exact (decodes_sat_l ZN.1 ρ (.bound 0) (.bound 1) (.bound 2) (.bound 3) (.bound 4)
       (.bound 5) (.bound 6) (.bound 7) (.bound 8) (.bound 9)).symm.trans
-    ((delta0_image_l e inner.inj inner.full (decodes_delta ..) ρ).trans
+    ((delta0_image_l e inj full (decodes_delta ..) ρ).trans
       (decodes_sat_l Z.1 (image_env_l e ρ) (.bound 0) (.bound 1) (.bound 2) (.bound 3)
         (.bound 4) (.bound 5) (.bound 6) (.bound 7) (.bound 8) (.bound 9)))
+
+include Z ZN inner in
+theorem read_absolute (b : Basis N) (c x y z : N.Domain) :
+    Read b c x y z ↔ Read (b.map e) (e c) (e x) (e y) (e z) :=
+  read_absolute_full Z ZN inner.inj inner.full b c x y z
+
+/-- The code is a real of the smaller model, even though the ambient
+closed set H is not assumed to be the image of anything. -/
+theorem read_closed_full (inj : Function.Injective e)
+    (full : ∀ a y, M.mem y (e a) ↔ ∃ x, N.mem x a ∧ e x = y)
+    (h : b.Valid ZN r)
+    (reals : Baire_d (kp_pair_l (ZF.modelsKP Z)) w (e r))
+    (finite : Fseq_space_d (kp_pair_l (ZF.modelsKP Z)) w w T)
+    (closed : Closed (M := M) (e r) T H) :
+    ∃ c, N.mem c r ∧ ∀ x, N.mem x r → ∀ y, N.mem y r → ∀ z, N.mem z r →
+      (Read b c x y z ↔ Triple (M := M) H (e x) (e y) (e z)) := by
+  have k := h.map_full Z ZN inj full reals
+  obtain rfl := reals.1.eq_l Z.1 k.reals.1
+  obtain rfl := Z.1.eq_of_same_members T (e b.T) (fun t => (finite t).trans (k.finite t).symm)
+  obtain ⟨c,hc,law⟩ := code_closed k closed
+  obtain ⟨d,hd,rfl⟩ := (full r c).mp hc
+  have mem {x} (hx : N.mem x r) := (image_member_l e inj full).mpr hx
+  exact ⟨d,hd,fun x hx y hy z hz => (read_absolute_full Z ZN inj full b d x y z).trans
+    (law (e x) (mem hx) (e y) (mem hy) (e z) (mem hz))⟩
 
 include inner in
 /-- The code is a real of the smaller model, even though the ambient
@@ -124,14 +150,7 @@ theorem read_closed (h : b.Valid ZN r)
     (finite : Fseq_space_d (kp_pair_l (ZF.modelsKP Z)) w w T)
     (closed : Closed (M := M) (e r) T H) :
     ∃ c, N.mem c r ∧ ∀ x, N.mem x r → ∀ y, N.mem y r → ∀ z, N.mem z r →
-      (Read b c x y z ↔ Triple (M := M) H (e x) (e y) (e z)) := by
-  have k := h.map Z ZN inner reals
-  obtain rfl := reals.1.eq_l Z.1 k.reals.1
-  obtain rfl := Z.1.eq_of_same_members T (e b.T) (fun t => (finite t).trans (k.finite t).symm)
-  obtain ⟨c,hc,law⟩ := code_closed k closed
-  obtain ⟨d,hd,rfl⟩ := (inner.full r c).mp hc
-  have mem {x} (hx : N.mem x r) := (image_member_l e inner.inj inner.full).mpr hx
-  exact ⟨d,hd,fun x hx y hy z hz => (read_absolute Z ZN inner b d x y z).trans
-    (law (e x) (mem hx) (e y) (mem hy) (e z) (mem hz))⟩
+      (Read b c x y z ↔ Triple (M := M) H (e x) (e y) (e z)) :=
+  read_closed_full Z ZN inner.inj inner.full h reals finite closed
 
 end UltimateL.Intro.Wadge

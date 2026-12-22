@@ -1,8 +1,6 @@
 import YesMetaZFC.SetTheory.Stationary.FullP
 import YesMetaZFC.SetTheory.Stationary.SingleTowerWellFounded
 import YesMetaZFC.SetTheory.Stationary.CaptureCondition
-import UltimateL_SteelBoth
-import UltimateL_WoodinCut
 import UltimateL_ActualGeneric
 import UltimateL_BoundedHits
 import UltimateL_BoxConflict
@@ -339,3 +337,4 @@ These upstream theorem checks do not establish any theorem of Poveda's paper.
 #check @YesMetaZFC.SetTheory.Stationary.sh14_condition_l
 #check @YesMetaZFC.SetTheory.Stationary.ct_seed_fetch_l
 #check @YesMetaZFC.SetTheory.Stationary.Ct_fetch_d.unique_l
+
