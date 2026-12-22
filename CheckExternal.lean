@@ -7,6 +7,15 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHFiniteModulus
+import UltimateL_WoodinGHSwitchRows
+import UltimateL_WoodinGHSwitchTower
+import UltimateL_WoodinGHOperations
+import UltimateL_WoodinGHSwitchOperator
+import UltimateL_WoodinGHTailGuard
+import UltimateL_WoodinGHTailDigits
+import UltimateL_WoodinGHConjunction
+import UltimateL_WoodinGHBooleanDerivation
 import UltimateL_WoodinGHFiniteSupport
 import UltimateL_WoodinGHJoinRestriction
 import UltimateL_WoodinGHProjectionRow
@@ -3270,3 +3279,61 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHQuantifierDerivation.
 #print axioms UltimateL.Intro.RankMarker.gh_exists_map
 #print axioms UltimateL.Intro.RankMarker.gh_quantifier_derivation
+
+-- Audited declarations in UltimateL_WoodinGHFlipOperator.
+#print axioms UltimateL.Intro.RankMarker.gh_flip_graph_above
+
+-- Audited declarations in UltimateL_WoodinGHFiniteModulus.
+#print axioms UltimateL.Intro.RankMarker.gh_max_nat
+#print axioms UltimateL.Intro.RankMarker.gh_reindex_slots
+#print axioms UltimateL.Intro.RankMarker.gh_local_uniform
+#print axioms UltimateL.Intro.RankMarker.gh_uniform_chain
+#print axioms UltimateL.Intro.RankMarker.gh_finite_uniform
+
+-- Audited declarations in UltimateL_WoodinGHSwitchRows.
+#print axioms UltimateL.Intro.RankMarker.gh_root_filter
+#print axioms UltimateL.Intro.RankMarker.gh_switch_table
+#print axioms UltimateL.Intro.RankMarker.gh_switch_eq
+#print axioms UltimateL.Intro.RankMarker.gh_switch_prefix
+
+-- Audited declarations in UltimateL_WoodinGHSwitchTower.
+#print axioms UltimateL.Intro.RankMarker.gh_at_congr
+#print axioms UltimateL.Intro.RankMarker.gh_switch_path
+#print axioms UltimateL.Intro.RankMarker.gh_switch_tower
+#print axioms UltimateL.Intro.RankMarker.gh_switch_accept
+#print axioms UltimateL.Intro.RankMarker.gh_switch_agree
+#print axioms UltimateL.Intro.RankMarker.gh_switch_uniform
+
+-- Audited declarations in UltimateL_WoodinGHOperations.
+#print axioms UltimateL.Intro.RankMarker.gh_operation_out
+#print axioms UltimateL.Intro.RankMarker.gh_operation_value
+#print axioms UltimateL.Intro.RankMarker.gh_operation_chain
+#print axioms UltimateL.Intro.RankMarker.gh_negate_above
+#print axioms UltimateL.Intro.RankMarker.gh_negate
+#print axioms UltimateL.Intro.RankMarker.gh_universal
+#print axioms UltimateL.Intro.RankMarker.gh_existential
+
+-- Audited declarations in UltimateL_WoodinGHSwitchOperator.
+#print axioms UltimateL.Intro.RankMarker.gh_switch_graph
+#print axioms UltimateL.Intro.RankMarker.gh_switch_negative
+
+-- Audited declarations in UltimateL_WoodinGHTailGuard.
+#print axioms UltimateL.Intro.RankMarker.gh_tail_graphs
+#print axioms UltimateL.Intro.RankMarker.gh_tail_local
+
+-- Audited declarations in UltimateL_WoodinGHTailDigits.
+#print axioms UltimateL.Intro.RankMarker.gh_tail_guards
+#print axioms UltimateL.Intro.RankMarker.gh_tail_eq
+#print axioms UltimateL.Intro.RankMarker.gh_cons
+
+-- Audited declarations in UltimateL_WoodinGHConjunction.
+#print axioms UltimateL.Intro.RankMarker.gh_compute_congr
+#print axioms UltimateL.Intro.RankMarker.gh_compute_tail
+#print axioms UltimateL.Intro.RankMarker.gh_tail_test
+#print axioms UltimateL.Intro.RankMarker.gh_compute_and
+
+-- Audited declarations in UltimateL_WoodinGHBooleanDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_evaluates_iff
+#print axioms UltimateL.Intro.RankMarker.gh_compute_eval
+#print axioms UltimateL.Intro.RankMarker.gh_conjoin
+#print axioms UltimateL.Intro.RankMarker.gh_boolean_derivation

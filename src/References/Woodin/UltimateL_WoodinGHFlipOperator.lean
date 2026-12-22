@@ -46,15 +46,25 @@ theorem gh_flip_unique {Q H κ B : M.Domain}
 
 include real ad dc th pt index in
 set_option maxHeartbeats 2200000 in
-theorem gh_flip_graph (num : GhNumbered Z θ D) (ox : Od_d X)
+theorem gh_flip_graph_above (num : GhNumbered Z θ D) (ox : Od_d X)
     (fam : GhFamily (M := M) w P I D X) :
-    ∃ p T Y, M.mem p θ ∧ Fn0_d X Y T ∧ Od_d T ∧
+    ∃ r, M.mem r θ ∧ ∀ p, M.mem p θ → M.MemberSubset r p →
+      ∃ T Y, Fn0_d X Y T ∧ Od_d T ∧
       (∀ F A, Rd_entry_d F A T → GhPresentation (M := M) w p I A ∧
         GhSupported Z w p A ∧ ∀ x, Fn0_d w w x → (GhAccept (M := M) w p A x ↔ ¬ GhAccept (M := M) w P F x)) ∧
       ∀ F A G B s, Rd_entry_d F A T → Rd_entry_d G B T →
         GhAgrees (M := M) s F G → GhAgrees (M := M) s A B := by
-  obtain ⟨κ,kt,p,small,Q,H,pair,space,op,loc⟩ :=
-    gh_flip_family Z real ad dc th pt index (gh_numbered_cover Z real th num)
+  obtain ⟨G,gf,onto⟩ := gh_numbered_cover Z real th num
+  obtain ⟨ν,_,pv,wv,vt,_⟩ := gh_reflecting_ranks Z real th pt P
+  obtain ⟨κ,vk,kt,reg,weak⟩ := gh_cofinal_weak Z real ad th ν vt
+  have ok := reg.isCardinal.1
+  have wk := ok.transitive ν vk w wv
+  have pk := ok.transitive ν vk P pv
+  obtain ⟨r,rt,alpha⟩ := gh_pool_alphabet Z real th ad dc pt wk kt gf onto
+  refine ⟨r,rt,?_⟩
+  intro p small rp
+  obtainₛ Q,pair := ⟪w × P⟫ using J
+  obtain ⟨H,space⟩ := ZF.fseq_space_exists_l J Z real.1 Q
   have hw := real.1
   have ow := od_ordinal_l Z (hw.isOrdinal K)
   have oi := gh_words_od Z hw ow index
@@ -74,18 +84,39 @@ theorem gh_flip_graph (num : GhNumbered Z θ D) (ox : Od_d X)
       (Fin.cases (od_ordinal_l Z (th.1.mem small)) (fun i => i.elim0)))))))
   have total F (fx : M.mem F X) : ∃ A, GhLocalOutput Z w P I Q H κ F p A := by
     obtain ⟨fn,h⟩ := (fam F).mp fx
-    exact op F (fun _ _ su => (fn.bound_l su).2) h
+    apply gh_local_flip Z hw dc wk reg weak (th.1.mem pt) pk index pair space h
+    intro s n U nw sf su
+    obtain ⟨L,B,δ,q,ls,chart,bd⟩ :=
+      alpha F (fun _ _ hit => (fn.bound_l hit).2) h.2.1 s n U nw sf su
+    exact ⟨L,B,δ,q,ls,chart,fun i hi => rp i (bd i hi)⟩
   obtain ⟨Y,T,tf,ot,read⟩ := gh_table Z φ hw ρ _ sat ox od total
     (fun _ _ _ _ => gh_flip_unique Z)
-  refine ⟨p,T,Y,small,tf,ot,?_,?_⟩
+  refine ⟨T,Y,tf,ot,?_,?_⟩
   · intro F A fa
     have a := ((read F A).mp fa).2
     have pres := ((fam F).mp ((read F A).mp fa).1).2
     exact ⟨a.1,gh_supported_flip Z hw (th.1.mem kt) pres space a,a.2.2.1⟩
-  · exact fun F A G B s fa gb =>
-      loc F A G B s ((read F A).mp fa).2 ((read G B).mp gb).2
+  · intro F A F' B s fa gb eq v U vs
+    have l := ((read F A).mp fa).2.2.1 v U
+    have g := ((read F' B).mp gb).2.2.1 v U
+    exact l.trans ((and_congr Iff.rfl
+      (gh_local_congr (fun t W tv => eq t W fun i hi => vs i (tv i hi)))).trans g.symm)
+
+include real ad dc th pt index in
+set_option maxHeartbeats 2200000 in
+theorem gh_flip_graph (num : GhNumbered Z θ D) (ox : Od_d X)
+    (fam : GhFamily (M := M) w P I D X) :
+    ∃ p T Y, M.mem p θ ∧ Fn0_d X Y T ∧ Od_d T ∧
+      (∀ F A, Rd_entry_d F A T → GhPresentation (M := M) w p I A ∧
+        GhSupported Z w p A ∧ ∀ x, Fn0_d w w x → (GhAccept (M := M) w p A x ↔ ¬ GhAccept (M := M) w P F x)) ∧
+      ∀ F A G B s, Rd_entry_d F A T → Rd_entry_d G B T →
+        GhAgrees (M := M) s F G → GhAgrees (M := M) s A B := by
+  obtain ⟨r,rt,next⟩ := gh_flip_graph_above Z real ad dc th pt index num ox fam
+  obtain ⟨T,Y,h⟩ := next r rt (fun _ h => h)
+  exact ⟨r,T,Y,rt,h⟩
 
 #print axioms gh_numbered_cover
 #print axioms gh_flip_unique
 #print axioms gh_flip_graph
+#print axioms gh_flip_graph_above
 end UltimateL.Intro.RankMarker
