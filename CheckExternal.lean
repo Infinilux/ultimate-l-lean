@@ -1,3 +1,17 @@
+import UltimateL_WoodinAnalyticHomStar
+import UltimateL_WoodinBoundedFilterColumn
+import UltimateL_WoodinBoundedFilterQueries
+import UltimateL_WoodinDerivedParameterRead
+import UltimateL_WoodinHomStarQuerySlice
+import UltimateL_WoodinHomStarQueryTransport
+import UltimateL_WoodinNumberIndexedClosure
+import UltimateL_WoodinSteelNativeCodeWitness
+import UltimateL_WoodinSteelNativeHeightRead
+import UltimateL_WoodinSteelOuterSchedule
+import UltimateL_WoodinSteelTwoWindowWitness
+import UltimateL_WoodinSteelWFAdmissible
+import UltimateL_WoodinSteelWFCollection
+import UltimateL_WoodinSteelWindowCanonicalIndex
 import UltimateL_WoodinBoundedPositiveBirth
 import UltimateL_WoodinHomStarCatalog
 import UltimateL_WoodinNumberedHomStarBirth
@@ -1532,3 +1546,73 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.WeakCollapse.hom_star_of_internal_reducible_query
 #print axioms UltimateL.Intro.WeakCollapse.hom_star_of_internal_section_query
 #print axioms UltimateL.Intro.WeakCollapse.internal_section_has_canonical_query_and_witness
+
+-- Audited declarations in UltimateL_WoodinAnalyticHomStar.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.hom_star_of_coanalytic_in_full_collapse
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.analytic_tree_has_real_code
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.actual_stage_of_real_coded_tree
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.hom_star_of_analytic_in_full_collapse
+
+-- Audited declarations in UltimateL_WoodinBoundedFilterColumn.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.negative_filter_column_has_wilson_births
+#print axioms UltimateL.Intro.WeakCollapse.bounded_filter_one_code_for_pointclass
+#print axioms UltimateL.Intro.WeakCollapse.bounded_catalog_with_filter_column
+#print axioms UltimateL.Intro.WeakCollapse.relative_catalog_with_filter_column
+#print axioms UltimateL.Intro.WeakCollapse.BoundedFilterColumn.lookup
+#print axioms UltimateL.Intro.WeakCollapse.BoundedFilterColumn.row_value
+#print axioms UltimateL.Intro.WeakCollapse.paired_bounded_filter_catalog_lookup
+
+-- Audited declarations in UltimateL_WoodinBoundedFilterQueries.
+#print axioms UltimateL.Intro.WeakCollapse.bounded_filter_query_align
+#print axioms UltimateL.Intro.WeakCollapse.bounded_filter_answer_align
+#print axioms UltimateL.Intro.WeakCollapse.negative_filter_query_is_complement
+#print axioms UltimateL.Intro.WeakCollapse.exists_bounded_filter_code
+#print axioms UltimateL.Intro.WeakCollapse.bounded_filter_codes_available
+#print axioms UltimateL.Intro.WeakCollapse.query_of_bounded_filter_code
+
+-- Audited declarations in UltimateL_WoodinDerivedParameterRead.
+#print axioms UltimateL.Intro.WeakCollapse.bounded_omega_eq_of_same_baire_reals
+#print axioms UltimateL.Intro.WeakCollapse.bounded_real_parameters_of_same_baire_reals
+#print axioms UltimateL.Intro.WeakCollapse.bounded_ordinal_parameter_of_common_ceiling
+#print axioms UltimateL.Intro.WeakCollapse.bounded_baire_eq_of_common_real_rows
+
+-- Audited declarations in UltimateL_WoodinHomStarQuerySlice.
+#print axioms UltimateL.Intro.WeakCollapse.relative_output_graph_in_one_jensen_slice
+
+-- Audited declarations in UltimateL_WoodinHomStarQueryTransport.
+#print axioms UltimateL.Intro.WeakCollapse.output_answer_images_eq
+#print axioms UltimateL.Intro.WeakCollapse.output_graph_images_eq
+
+-- Audited declarations in UltimateL_WoodinNumberIndexedClosure.
+#print axioms UltimateL.Sealing.ub_countable_intersection_of_graph
+#print axioms UltimateL.Sealing.ub_countable_union_of_graph
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.hom_star_of_internal_natural_family
+
+-- Audited declarations in UltimateL_WoodinSteelNativeCodeWitness.
+#print axioms UltimateL.Intro.WeakCollapse.steel_native_witness_from_codes
+
+-- Audited declarations in UltimateL_WoodinSteelNativeHeightRead.
+#print axioms UltimateL.Intro.WeakCollapse.steel_code_match_member
+#print axioms UltimateL.Intro.WeakCollapse.steel_elementary_point_from_height
+
+-- Audited declarations in UltimateL_WoodinSteelOuterSchedule.
+#print axioms UltimateL.Intro.WeakCollapse.steel_ground_woodin_height_set
+#print axioms UltimateL.Intro.WeakCollapse.steel_checkpoint_stays_in_ground_rank
+#print axioms UltimateL.Intro.WeakCollapse.steel_outer_collapse_schedules_ground_woodins
+
+-- Audited declarations in UltimateL_WoodinSteelTwoWindowWitness.
+#print axioms UltimateL.Intro.WeakCollapse.steel_two_window_hc_truth
+#print axioms UltimateL.Intro.WeakCollapse.steel_witness_via_two_windows
+
+-- Audited declarations in UltimateL_WoodinSteelWFAdmissible.
+#print axioms UltimateL.Intro.WeakCollapse.steel_wf_part_admissible
+#print axioms UltimateL.Intro.WeakCollapse.steel_wf_part_jensen
+
+-- Audited declarations in UltimateL_WoodinSteelWFCollection.
+#print axioms UltimateL.Intro.WeakCollapse.steel_rank_acc_iff
+#print axioms UltimateL.Intro.WeakCollapse.steel_collect_accessible_outputs
+
+-- Audited declarations in UltimateL_WoodinSteelWindowCanonicalIndex.
+#print axioms UltimateL.Intro.WeakCollapse.steel_window_index_standard
+#print axioms UltimateL.Intro.WeakCollapse.steel_window_coordinates_eq
+#print axioms UltimateL.Intro.WeakCollapse.steel_hc_truth_from_same_real_set
