@@ -307,6 +307,7 @@ globs = [
   "UltimateL_InternalFilter",
   "UltimateL_InternalUpsilon",
   "UltimateL_LevyChain",
+  "UltimateL_LevyInitialSegments",
   "UltimateL_LevyCollapse",
   "UltimateL_LocalGeneric",
   "UltimateL_LocalTower",
