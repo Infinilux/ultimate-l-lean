@@ -7,6 +7,14 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHCoverGame
+import UltimateL_WoodinGHReachRows
+import UltimateL_WoodinGHProgramCodes
+import UltimateL_WoodinGHProgramGraph
+import UltimateL_WoodinGHProgramSteps
+import UltimateL_WoodinGHMoschovakis
+import UltimateL_WoodinGHCodingChoices
+import UltimateL_WoodinGHCodingDerivation
 import UltimateL_WoodinGHTraceHeight
 import UltimateL_WoodinGHTraceScope
 import UltimateL_WoodinGHRealRows
@@ -2718,3 +2726,40 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHTraceScope.
 #print axioms UltimateL.Intro.RankMarker.gh_trace_separation_of_codes
+
+-- Audited declarations in UltimateL_WoodinGHCoverGame.
+#print axioms UltimateL.Intro.RankMarker.gh_cover_game
+#print axioms UltimateL.Intro.RankMarker.gh_collect_cover
+#print axioms UltimateL.Intro.RankMarker.gh_diagonal_cover
+#print axioms UltimateL.Intro.RankMarker.gh_cover_of_ops
+
+-- Audited declarations in UltimateL_WoodinGHReachRows.
+#print axioms UltimateL.Intro.RankMarker.gh_program_rows
+
+-- Audited declarations in UltimateL_WoodinGHProgramCodes.
+#print axioms UltimateL.Intro.RankMarker.gh_responses
+#print axioms UltimateL.Intro.RankMarker.gh_tags
+
+-- Audited declarations in UltimateL_WoodinGHProgramGraph.
+#print axioms UltimateL.Intro.RankMarker.gh_programs
+#print axioms UltimateL.Intro.RankMarker.gh_tag_pair
+#print axioms UltimateL.Intro.RankMarker.gh_tag_pair_eq
+#print axioms UltimateL.Intro.RankMarker.gh_tag_ne
+
+-- Audited declarations in UltimateL_WoodinGHProgramSteps.
+#print axioms UltimateL.Intro.RankMarker.gh_program_add
+#print axioms UltimateL.Intro.RankMarker.gh_program_collect
+#print axioms UltimateL.Intro.RankMarker.gh_program_final
+#print axioms UltimateL.Intro.RankMarker.gh_program_before
+
+-- Audited declarations in UltimateL_WoodinGHMoschovakis.
+#print axioms UltimateL.Intro.RankMarker.gh_program_ops
+#print axioms UltimateL.Intro.RankMarker.gh_moschovakis
+
+-- Audited declarations in UltimateL_WoodinGHCodingChoices.
+#print axioms UltimateL.Intro.RankMarker.gh_coding_choices
+#print axioms UltimateL.Intro.RankMarker.gh_subset_chart
+
+-- Audited declarations in UltimateL_WoodinGHCodingDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_coding_derivation
+#print axioms UltimateL.Intro.RankMarker.gh_subset_surjection
