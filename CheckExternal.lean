@@ -1,4 +1,5 @@
 import UltimateL_WoodinElementaryOD
+import UltimateL_WoodinHCGuardTrack
 import UltimateL_WoodinHODQueryWitness
 import UltimateL_WoodinHODProjection
 import UltimateL_WoodinRemark44JensenCover
@@ -694,3 +695,27 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.WeakCollapse.ReflectingMeasures.woodin_weak_pair_of_tower_cover
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.woodin_weak_pair_of_tower_cover
+
+#check UltimateL.Intro.RankMarker.kc_extensionality_witness_track
+#print axioms UltimateL.Intro.RankMarker.kc_extensionality_witness_track
+
+#check UltimateL.Intro.RankMarker.hc_guard_iff_bounded_ranking
+#print axioms UltimateL.Intro.RankMarker.hc_guard_iff_bounded_ranking
+
+#check UltimateL.Intro.RankMarker.hc_guard_synchronized_branch
+#print axioms UltimateL.Intro.RankMarker.hc_guard_synchronized_branch
+
+#check UltimateL.Intro.RankMarker.kc_validity_projected_tree
+#print axioms UltimateL.Intro.RankMarker.kc_validity_projected_tree
+
+#check UltimateL.Intro.RankMarker.hc_ordinal_witness_alphabet
+#print axioms UltimateL.Intro.RankMarker.hc_ordinal_witness_alphabet
+
+#check UltimateL.Intro.RankMarker.kc_validity_ordinal_projected_tree
+#print axioms UltimateL.Intro.RankMarker.kc_validity_ordinal_projected_tree
+
+#check UltimateL.Intro.RankMarker.kc_validity_od_ordinal_projected_tree
+#print axioms UltimateL.Intro.RankMarker.kc_validity_od_ordinal_projected_tree
+
+#check UltimateL.Intro.RankMarker.kc_basic_validity_od_tree
+#print axioms UltimateL.Intro.RankMarker.kc_basic_validity_od_tree
