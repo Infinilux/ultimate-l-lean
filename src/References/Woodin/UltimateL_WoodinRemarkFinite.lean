@@ -235,8 +235,101 @@ theorem replay {x B D Y : M.Domain} (real : Baire_d I w R) (hx : M.mem x R)
   have fn := fn0_of_function_l (ZF.modelsKP W) ((hv.2 y).mp hy)
   exact ⟨⟨y,(hod_iff_od_real W hv.1 fn).mpr od⟩,ey⟩
 
+
+/-- A single common AD model omits a real from the HODs of all previously
+chosen representatives. A capture of that real lies above the target A.
+The selected bounded witness must lie outside L(A,ℝ), or it can be
+replayed in the corresponding representative's HOD. -/
+theorem finite_local_generator (M : Structure.{0}) (C : M.Models ZFC)
+    (count : ∃ e : Nat → M.Domain, Function.Surjective e)
+    (ult : Ultimate (ZFC.models_zf_l C)) {w R Γ A : M.Domain}
+    (real : Baire_d (pairs C) w R) (good : TopGamma (M := M) w R Γ)
+    (hA : M.mem A Γ) (pair : WoodinPairAD) (capture : WoodinPointwise)
+    (basis : RealParameterBasis) (L : List Test)
+    (defines : ∀ S, ReflectSeed (ZFC.models_zf_l C) S →
+      ∃ φ, φ ∈ L ∧ (relativeModel (ZFC.models_zf_l C) S).SatisfiesSentence (statement φ)) :
+    ∃ B T, M.MemberSubset B R ∧ LocalOD (ZFC.models_zf_l C) R Γ B ∧
+      Seed (M := M) B R T ∧ La_d T A := by
+  let Z := ZFC.models_zf_l C
+  obtain ⟨S,s⟩ := seed_exists Z A R
+  obtain ⟨E,W,hE,e,aW,represent⟩ := representatives Z real good hA L
+  obtain ⟨_,V,v,eV,_,ad⟩ := pair M C count ult.woodins real good hE hE
+  obtain ⟨x,hx,miss⟩ := omitted Z real v ad
+  obtain ⟨D,U,hD,d,z,zx⟩ := capture M C count ult real good x hx
+  obtain ⟨sd,ud⟩ := (good D).mp hD
+  have outD : ¬La_d S D := by
+    intro h
+    exact miss D U sd d ⟨z,zx⟩
+      (subsets Z e v eV D (subsets Z s e aW D h))
+  obtain ⟨_,K,k,ak,dk,det⟩ := pair M C count ult.woodins real good hA hD
+  have sa := ((good A).mp hA).1
+  have aU : La_d U A :=
+    recover Z real s d d k ak dk det sa sd (d.contains_left Z) outD
+  have seedD : ReflectSeed Z U := by
+    obtain ⟨p,hp,ht⟩ := d
+    exact ⟨w,R,D,p,real,sd,ud,hp,ht⟩
+  obtain ⟨φ,φL,test⟩ := defines U seedD
+  let ZU := la_model_zf_l U Z d.transitive
+  let j := la_inner_l Z d.transitive
+  obtain ⟨ω,hω⟩ := Wadge.reflect_reals Z ZU j (r := d.real Z) real
+  have zR : (relativeModel Z U).mem z.val (d.real Z) := by
+    change M.mem z.val.val R
+    rw [zx]
+    exact hx
+  have existsB := ((statement_iff ZU φ).mp test ω (d.real Z) hω z.val zR).mp
+    (hod_od_l z.property)
+  obtain ⟨b,sub,hb,ob⟩ := basis M C ult.woodins seedD d.transitive hω φ z.val zR existsB
+  have subB : M.MemberSubset b.val R := (image_subset_iff_l _ j.inj j.full).mpr sub
+  have eqω := real.1.eq_l Z.1 (image_omega_kp_l Subtype.val j.inj j.full ZU (ZF.modelsKP Z) hω.1)
+  have hk := (absolute j φ ω (d.real Z) z.val b).mp hb
+  rw [←eqω,zx] at hk
+  obtain ⟨D',U',above,dW⟩ := represent φ φL ⟨D,U,hD,d,aU,test⟩
+  obtain ⟨hD',d',aU',test'⟩ := above
+  have outB : ¬La_d S b.val := by
+    intro h
+    obtain ⟨z',hz'⟩ := replay Z real hx s subB h hk d' aU' test'
+    exact miss D' U' ((good D').mp hD').1 d' ⟨z',hz'⟩ (subsets Z e v eV D' dW)
+  obtain ⟨T,t⟩ := seed_exists Z b.val R
+  exact ⟨b.val,T,subB,⟨D,U,hD,d,z.val,b,zR,rfl,ob⟩,t,
+    recover Z real s d t k ak dk det sa subB b.property outB⟩
+
+/-- The finite-test proof of Remark 4.4. The two local principles remain
+explicit hypotheses; the argument does not require a single test to work
+in all models or a basis consisting of universally Baire sets. -/
+theorem choice_of_pair_finite (pair : WoodinPairAD) (capture : WoodinPointwise)
+    (defs : LocalDefinitions) (basis : RealParameterBasis) : WoodinChoice := by
+  obtain ⟨L,tests⟩ := finite_definitions defs
+  intro M C count ult w R Γ real good
+  let Z := ZFC.models_zf_l C
+  obtain ⟨S,s⟩ := seed_exists Z Γ R
+  let W := la_model_zf_l S Z s.transitive
+  obtain ⟨p,hp⟩ := (kp_pair_l (ZF.modelsKP W)).total (s.real Z) (WeakCollapse.gamma Z s)
+  have sep : ThetaSeparates Z R Γ := pair.wadge.theta M C count ult.woodins real good
+  refine ⟨S,flip s,choice_of_local Z real good s sep ?_
+    (ob_pair_components_l W p (ob_parameter_l W p) hp).2 ?_⟩
+  · intro A hA
+    exact finite_local_generator M C count ult real good hA pair capture basis L
+      (tests M C ult.woodins)
+  · intro x hx
+    exact RelativeCode.ob_of_capture Z W (la_inner_l Z s.transitive) hp hx sep
+      (capture M C count ult real good x.val hx)
+
+theorem choice_of_ad_finite (ad : WoodinAD) (capture : WoodinPointwise)
+    (defs : LocalDefinitions) (basis : RealParameterBasis) : WoodinChoice :=
+  choice_of_pair_finite ad.pair capture defs basis
+
+open Lean in
+run_cmd do
+  for n in [``finite_local_generator, ``choice_of_pair_finite, ``choice_of_ad_finite] do
+    if (← Lean.collectAxioms n).contains ``sorryAx then
+      throwError "Incomplete proof of {n}"
+
 end UltimateL.Intro.Remark44.Bounded
 
 #print axioms UltimateL.Intro.Remark44.Bounded.finite_definitions
 #print axioms UltimateL.Intro.Remark44.Bounded.representatives
 #print axioms UltimateL.Intro.Remark44.Bounded.replay
+
+#print axioms UltimateL.Intro.Remark44.Bounded.finite_local_generator
+#print axioms UltimateL.Intro.Remark44.Bounded.choice_of_pair_finite
+#print axioms UltimateL.Intro.Remark44.Bounded.choice_of_ad_finite
