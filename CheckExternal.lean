@@ -50,6 +50,7 @@ import UltimateL_WoodinHCPackedPairTree
 import UltimateL_WoodinHCChartLeastStep
 import UltimateL_WoodinHCChartMatrixAddress
 import UltimateL_WoodinHCChartMatrixTree
+import UltimateL_WoodinHCChartAtomTreeFamily
 import UltimateL_WoodinHCSharedQuery
 import UltimateL_WoodinHCAnchorSyntax
 import UltimateL_WoodinHCValueTransport
@@ -936,6 +937,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_chart_matrix_projection_complete
 #check UltimateL.Intro.RankMarker.gh_chart_matrix_od_projection
 #print axioms UltimateL.Intro.RankMarker.gh_chart_matrix_od_projection
+#check UltimateL.Intro.RankMarker.gh_chart_atom_tree_family
+#print axioms UltimateL.Intro.RankMarker.gh_chart_atom_tree_family
+#check UltimateL.Intro.RankMarker.gh_chart_atom_table_od
+#print axioms UltimateL.Intro.RankMarker.gh_chart_atom_table_od
+#check UltimateL.Intro.RankMarker.gh_chart_atom_od_tree_family
+#print axioms UltimateL.Intro.RankMarker.gh_chart_atom_od_tree_family
 
 -- Both projected trees descend into a single ordinary bounded stage.
 #check UltimateL.Sealing.LevySolovay.generated_subtree_exists
