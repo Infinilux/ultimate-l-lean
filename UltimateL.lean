@@ -28,10 +28,15 @@ import UltimateL_GenericWindow
 import UltimateL_InducedGeneric
 import UltimateL_Intro_Baire
 import UltimateL_Intro_BaireMatrix
+import UltimateL_Intro_ClassMap
+import UltimateL_Intro_Compactness
 import UltimateL_Intro_Conjecture
+import UltimateL_Intro_Definable
 import UltimateL_Intro_Extendible
+import UltimateL_Intro_Finite
 import UltimateL_Intro_Inclusion
 import UltimateL_Intro_Measure
+import UltimateL_Intro_ReflectionSchema
 import UltimateL_Intro_Ultimate
 import UltimateL_Intro_WeakExtender
 import UltimateL_LocalGeneric
