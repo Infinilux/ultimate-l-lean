@@ -159,6 +159,7 @@ import UltimateL_WoodinGHGraphBasis
 import UltimateL_WoodinGHNameSupport
 import UltimateL_WoodinGHNamedFormula
 import UltimateL_WoodinGHSemiscale
+import UltimateL_WoodinGHSectionScale
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1298,6 +1299,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_norm_tree_projection
 #check UltimateL.Intro.RankMarker.gh_norm_tree
 #print axioms UltimateL.Intro.RankMarker.gh_norm_tree
+#check UltimateL.Intro.RankMarker.gh_separation_of_scales
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_scales
+#check UltimateL.Intro.RankMarker.gh_sections_of_scales
+#print axioms UltimateL.Intro.RankMarker.gh_sections_of_scales
+#check UltimateL.Intro.RankMarker.gh_tree_of_semiscale
+#print axioms UltimateL.Intro.RankMarker.gh_tree_of_semiscale
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
