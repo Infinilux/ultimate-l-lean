@@ -14,6 +14,22 @@ open UltimateL.Prelim UltimateL.Maximality UltimateL.Intro UltimateL.CoveringInt
 open UltimateL.Seed
 universe u
 
+theorem tower_ordinals {M : Structure.{u}} (C : M.Models ZFC)
+    (wf : WellFounded M.mem) {w δ V P U : M.Domain} {J : M.Domain → Prop} {k : Kind}
+    (t : Tower (pairs C) k w δ V P U) (g : Generic_d M P U P J)
+    (i : FullMap (ft_structure_l (ZFC.models_zf_l C) t.graph g)
+      (extension_l M (ZFC.models_zf_l C) P U P J)) :
+    ∀ H, (extension_l M (ZFC.models_zf_l C) P U P J).IsOrdinal H →
+      ∃ h, i.map h = H := by
+  let Z := ZFC.models_zf_l C
+  intro H oh
+  obtain ⟨b,hb⟩ := g.inhabited
+  obtain ⟨e,ck,_,_,old⟩ := check_map_ordinals_l t.order Z g hb
+  obtain ⟨x,ox,rfl⟩ := (old H).mp oh
+  obtain ⟨p,im⟩ := ft_image_total_l Z t.graph g x
+  obtain ⟨l,hl⟩ := (ordinal_comparison C t g wf i ox im).1
+  exact ⟨l,((gval_check_map_l t.order Z g hb e ck x (i.map l)).mp hl).symm⟩
+
 /-- Select outer witnesses in the unbounded collapse range for
 each forcing in the generic ultrapower. No parameter Γ occurs. -/
 def TowerTreeSelection : Prop :=
@@ -39,7 +55,7 @@ theorem steel_of_selection (sel : TowerTreeSelection.{u}) : WFSteel.{u} := by
       ⟨c.omega,(inaccessible c.C c.sc).2.2,s.rank,s.carrier,s.order,
         ct_order_l Z s.carrier s.order,⟨p,(s.generic.proper p hp).1⟩⟩
     exact countable_steel_of_range c.C s.order s.generic c.omega s.rank s.carrier a wf
-      c.count real good (sel c wf t s.generic a.i _ _ R (a.image c.w) (a.image R) real)
+      c.count (tower_ordinals c.C wf t s.generic a.i) real good (sel c wf t s.generic a.i _ _ R (a.image c.w) (a.image R) real)
   · intro c wf V P U J order g rank car a R Γ real good
     obtain ⟨p,hp⟩ := g.inhabited
     let Z := ZFC.models_zf_l c.C
@@ -76,7 +92,8 @@ theorem steel_of_selection (sel : TowerTreeSelection.{u}) : WFSteel.{u} := by
     rw [eq x,hx]
     have pair := sel c wf t g i _ _ R (a.image c.w) (a.image R) real A sub ub
     exact (mem_iff_local_trees _ i (ZFC.models_zf_l CD).1 rn gn sub).mpr
-      (localTrees_of_range CN CD i wn cnt rn.1 pair)
+      (localTrees_of_range CN CD i wn cnt (tower_ordinals c.C wf t g i) rn.1 pair)
 
+#print axioms tower_ordinals
 #print axioms steel_of_selection
 end UltimateL.Sealing
