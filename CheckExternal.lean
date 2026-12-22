@@ -303,3 +303,5 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check UltimateL.Sealing.Measure.orbit_pool_eq
 
 #check UltimateL.Sealing.Measure.measured_presentation_of_base_preimages
+#check UltimateL.Sealing.Measure.groundSound_of_supported_base_hit
+#check UltimateL.Sealing.Measure.wfSteel_of_supported_base_hit
