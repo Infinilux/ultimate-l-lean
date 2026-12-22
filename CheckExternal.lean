@@ -32,6 +32,7 @@ import UltimateL_WoodinHCNameForward
 import UltimateL_WoodinHCJensenDescent
 import UltimateL_WoodinHCAnchorChart
 import UltimateL_WoodinHCPackedAnchor
+import UltimateL_WoodinHCPackedPairTree
 import UltimateL_WoodinChoiceGamma
 import UltimateL_WoodinWeakCollapseTrees
 import UltimateL_WoodinReflectingMeasures
@@ -860,6 +861,16 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.RankMarker.gh_hc_atomic_od_fibre
 #print axioms UltimateL.Intro.RankMarker.gh_hc_atomic_od_fibre
+#check UltimateL.Intro.RankMarker.hc_ordinal_product_chart
+#print axioms UltimateL.Intro.RankMarker.hc_ordinal_product_chart
+#check UltimateL.Intro.RankMarker.od_hc_ordinal_relabel
+#print axioms UltimateL.Intro.RankMarker.od_hc_ordinal_relabel
+#check UltimateL.Intro.RankMarker.gh_packed_pair_tree_projection
+#print axioms UltimateL.Intro.RankMarker.gh_packed_pair_tree_projection
+#check UltimateL.Intro.RankMarker.gh_hc_packed_pair_od_section
+#print axioms UltimateL.Intro.RankMarker.gh_hc_packed_pair_od_section
+#check UltimateL.Intro.RankMarker.gh_hc_packed_pair_ordinal_section
+#print axioms UltimateL.Intro.RankMarker.gh_hc_packed_pair_ordinal_section
 
 -- Both projected trees descend into a single ordinary bounded stage.
 #check UltimateL.Sealing.LevySolovay.generated_subtree_exists

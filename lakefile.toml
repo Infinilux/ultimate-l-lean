@@ -150,6 +150,7 @@ globs = [
   "UltimateL_WoodinHCJensenDescent",
   "UltimateL_WoodinHCAnchorChart",
   "UltimateL_WoodinHCPackedAnchor",
+  "UltimateL_WoodinHCPackedPairTree",
   "UltimateL_WoodinRemarkFinite",
   "UltimateL_WoodinCodedBuild",
   "UltimateL_WoodinCodedCut",
