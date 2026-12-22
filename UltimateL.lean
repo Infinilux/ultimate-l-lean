@@ -143,6 +143,7 @@ import UltimateL_Intro_Ultimate
 import UltimateL_Intro_WadgeCover
 import UltimateL_Intro_WadgeReduction
 import UltimateL_Intro_WadgeTheta
+import UltimateL_Intro_WeakCollapse
 import UltimateL_Intro_WeakExtender
 import UltimateL_Intro_Wellorder
 import UltimateL_LevyCollapse
@@ -196,6 +197,7 @@ import UltimateL_PrelimElem
 import UltimateL_PrelimElementaryTable
 import UltimateL_PrelimForces
 import UltimateL_PrelimForcing
+import UltimateL_PrelimGraphFull
 import UltimateL_PrelimGraphSeed
 import UltimateL_PrelimHeights
 import UltimateL_PrelimImage
@@ -242,6 +244,9 @@ import UltimateL_SeedBox
 import UltimateL_SeedChart
 import UltimateL_SeedDelta
 import UltimateL_SeedDeltaHeight
+import UltimateL_SeedDescent
+import UltimateL_SeedDescentNames
+import UltimateL_SeedDescentReflection
 import UltimateL_SeedTable
 import UltimateL_SeedUpsilon
 import UltimateL_SeedValue
@@ -254,6 +259,8 @@ import UltimateL_StableCapture
 import UltimateL_StationaryChain
 import UltimateL_StationarySlices
 import UltimateL_TopologicalPreservation
+import UltimateL_TowerCopy
+import UltimateL_TowerMaximalityWF
 import UltimateL_TowerReduction
 import UltimateL_TowerSealing
 import UltimateL_TraceFinite
