@@ -26,6 +26,8 @@ import UltimateL_SteelHomogeneousBridge
 import UltimateL_SteelWFBridge
 import UltimateL_WoodinCodedHelpers
 import UltimateL_WoodinDescentEndToEnd
+import UltimateL_SteelOneTest
+import UltimateL_SteelPullback
 
 /-! Print the open assumptions as well as the kernel dependencies.
 A clean axiom report does not supply an argument of a theorem. -/
@@ -138,6 +140,20 @@ open UltimateL.Sealing UltimateL.Intro UltimateL.Intro.RankMarker
 #check capture_from_coded_level
 #check pointwise_of_coded_descent
 
+#check countable_real_cover
+#check countable_pullback_subset
+#check countable_tree_pair_preimages
+#print axioms countable_outer_trees
+#print axioms realCover_subset_omega
+#print axioms realCover_subset_coded
+#print axioms realCover_subset_countable
+#print axioms countable_real_cover
+#print axioms countable_pullback_subset
+#print axioms countable_tree_pair_preimages
+#check countable_presentation_unique
+#check wfSteel_iff_one_local_test
+#print axioms countable_presentation_unique
+#print axioms wfSteel_iff_one_local_test
 #check CountableTowerTreeSelection
 #check countable_steel_of_selection
 #check steel_of_selection
@@ -181,6 +197,7 @@ open UltimateL.Sealing UltimateL.Intro UltimateL.Intro.RankMarker
 universe u
 example (s : Measure.GroundSound.{u}) (r : Measure.ExtensionRepresentation.{u}) : WFSteel.{u} :=
   Measure.steel_of_systems s r
+example : WFSteel.{u} ↔ OneLocalTest.{u} := wfSteel_iff_one_local_test
 example (sel : CountableTowerTreeSelection.{u}) : WFSteel.{u} := steel_of_selection sel
 example (h : ¬ Obstruction) : Derives ultimateZFC pointwiseSentence :=
   pointwise_iff_derives.mp (woodin_iff_no_obstruction.mpr h)
