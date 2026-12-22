@@ -100,18 +100,18 @@ def CountableMaximality : Prop :=
 inclusion or matching collapse is used. The conclusion is *topological*;
 there is no FMW assumption on the tower extension D. -/
 theorem countable_forward
-    (groundFMW : FMW Z) (fmw : GenericFMW.{u})
+    (groundFMW : TopTree Z)
     (max : CountableMaximality CM order g hw rank carrier a)
     {R Γ : M.Domain} (real : Baire_d I w R) (good : TopGamma (M := M) w R Γ) :
     TopPhi (M := D) (a.i.map (a.j w)) (a.i.map (a.j R)) (a.i.map (a.j Γ)) := by
   have el : Elementary a.j := countable_elementary CM order g hw rank carrier a
-  have gamma := (topGamma_iff_gamma Z real groundFMW).mp good
+  have gamma := (topGamma_iff_gamma Z real (fmw_of_topTree CM groundFMW)).mp good
   obtain ⟨rn,gn⟩ := gamma_elementary Z ZN a.j el real gamma
   obtain ⟨κ,hκ,_⟩ := ZF.cardinalSuccessor_existsUnique ZN IN
     (rn.1.isOrdinal (ZF.modelsKP ZN))
   obtain ⟨b,hb⟩ := args_exists ZN (a.j w) (a.j R) (a.j Γ)
   have bx := box_of_phi CN rn (Γ := a.j Γ) (fun A => (gn A).mp)
-  have forced := matrix_box CN fmw hb rn bx
+  have forced := matrix_box CN hb rn bx
   have dir := directed_box CN rn.1 hκ.2.1 forced
   have sat := max κ hκ (a.i.map b) ⟨b,rfl⟩ ⟨b,rfl,dir⟩
   obtain ⟨p,hp,hb'⟩ := hb
@@ -131,13 +131,13 @@ def SteelInclusion (R Γ : M.Domain) : Prop :=
 include wd in
 /-- §3.4, countable-tower instance. The real agreement is a conclusion
 alongside the equality expressed by the exact membership criterion. -/
-theorem countable_sealing (groundFMW : FMW Z) (fmw : GenericFMW.{u})
+theorem countable_sealing (groundFMW : TopTree Z)
     (max : CountableMaximality CM order g hw rank carrier a)
     {R Γ : M.Domain} (real : Baire_d I w R) (good : TopGamma (M := M) w R Γ)
     (steel : SteelInclusion CM order g a (w := w) R Γ) :
     Baire_d (kp_pair_l (ZF.modelsKP ZD)) (a.i.map (a.j w)) (a.i.map (a.j R)) ∧
       TopGamma (M := D) (a.i.map (a.j w)) (a.i.map (a.j R)) (a.i.map (a.j Γ)) := by
-  have forward := countable_forward CM order g hw rank carrier a groundFMW fmw max real good
+  have forward := countable_forward CM order g hw rank carrier a groundFMW max real good
   exact ⟨countable_reals CM order g hw wd rank carrier a real,
     fun A => ⟨forward A,fun h => steel A h.1 h.2⟩⟩
 
@@ -152,13 +152,12 @@ local_alias "T" => actualTower CM order g hw wd rank carrier
 
 /-- Native countable tower version without any assumed embedding,
 collapse, agreement on reals, or target-model axiom. -/
-theorem actual_countable_sealing (groundFMW : FMW Z) (fmw : GenericFMW.{u})
+theorem actual_countable_sealing (groundFMW : TopTree Z)
     (max : CountableMaximality CM order g hw rank carrier T)
     {R Γ : M.Domain} (real : Baire_d I w R) (good : TopGamma (M := M) w R Γ)
     (steel : SteelInclusion CM order g T (w := w) R Γ) :
     Baire_d (kp_pair_l (ZF.modelsKP ZD)) (T.i.map (T.j w)) (T.i.map (T.j R)) ∧
       TopGamma (M := D) (T.i.map (T.j w)) (T.i.map (T.j R)) (T.i.map (T.j Γ)) :=
-  countable_sealing CM order g hw wd rank carrier T groundFMW fmw max real good steel
+  countable_sealing CM order g hw wd rank carrier T groundFMW max real good steel
 
 end UltimateL.Sealing
-

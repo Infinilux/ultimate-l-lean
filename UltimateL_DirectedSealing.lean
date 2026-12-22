@@ -97,28 +97,28 @@ theorem matrix_maximality_of_directed {κ ω : M.Domain}
 
 theorem phi_maximality_of_directed
     (full : ∀ a y, D.mem y (i a) ↔ ∃ b, M.mem b a ∧ i b = y)
-    (fmw : GenericFMW.{u}) (target : FMW ZD)
+    (target : FMW ZD)
     {κ ω : M.Domain} (hw : M.IsOmega ω) (lt : M.mem ω κ)
     (max : DirectedMaximality CM i κ) : PhiMaximality CM ZD i :=
-  phi_maximality_of_matrix CM ZD i full fmw target
+  phi_maximality_of_matrix CM ZD i full target
     (matrix_maximality_of_directed CM i hw lt max)
 
 /-- The tree criterion and Theorem 3.2 give the ground box needed for
 either of the directed-closure bounds in Theorem 2.1. -/
-theorem directed_box_ground (fmw : GenericFMW.{u}) (ground : FMW Z)
+theorem directed_box_ground (ground : TopTree Z)
     {w R Γ b κ : M.Domain} (real : Baire_d I w R)
     (good : TopGamma (M := M) w R Γ) (args : Args b w R Γ)
     (lt : M.mem w κ) : DirectedBox CM κ b := by
-  have gamma := (topGamma_iff_gamma Z real ground).mp good
+  have gamma := (topGamma_iff_gamma Z real (fmw_of_topTree CM ground)).mp good
   have bx := box_of_phi CM real (Γ := Γ) (fun A => (gamma A).mp)
-  exact directed_box CM real.1 lt (matrix_box CM fmw args real bx)
+  exact directed_box CM real.1 lt (matrix_box CM args real bx)
 
 /-- §3.4 with the directed-closure box and a genuine Π₂ matrix. Only
 the requested instance of the tower theorem is assumed. -/
 theorem theorem34_directed {V : Structure.{u}}
     (ZV : V.Models ZF) (j : V.Domain → M.Domain) (el : Elementary j)
     (full : ∀ a y, D.mem y (i a) ↔ ∃ b, M.mem b a ∧ i b = y)
-    (ground : FMW ZV) (fmw : GenericFMW.{u}) (target : FMW ZD)
+    (ground : FMW ZV) (target : FMW ZD)
     {w R Γ : V.Domain} {κ : M.Domain}
     (lt : M.mem (j w) κ) (max : DirectedMaximality CM i κ)
     (real : Baire_d (kp_pair_l (ZF.modelsKP ZV)) w R)
@@ -128,8 +128,7 @@ theorem theorem34_directed {V : Structure.{u}}
     (steel : D.MemberSubset Γ' (i (j Γ))) : i (j Γ) = Γ' := by
   have rn := (gamma_elementary ZV Z j el real
     ((topGamma_iff_gamma ZV real ground).mp good)).1
-  exact theorem34_matrix CM ZD i ZV j el full ground fmw target
+  exact theorem34_matrix CM ZD i ZV j el full ground target
     (matrix_maximality_of_directed CM i rn.1 lt max) real good realD allD steel
 
 end UltimateL.Sealing
-

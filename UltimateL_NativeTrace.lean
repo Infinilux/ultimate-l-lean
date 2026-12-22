@@ -106,14 +106,13 @@ structure Match (k : FullMap c.M D) (r g : D.Domain) where
   reals : e.map r = f.map RH
   collections : e.map g = f.map ΓH
 
-/-- Concrete residual obligations. The first two are instances of FMW;
-the third bridges the ultrafilter presentation of supercompactness to
+/-- Concrete residual obligations. The first is topology-to-tree FMW;
+the second bridges the ultrafilter presentation of supercompactness to
 the Woodin bound used by the library. The other four are, respectively,
 2.1 for the specific Π₂ code, Steel, the matching collapse, and Woodin
 weak sealing. No field assumes a ground-model trace equality. -/
 structure NativeInputs : Prop where
-  groundFMW : ∀ c : Context.{u}, FMW (ZFC.models_zf_l c.C)
-  genericFMW : GenericFMW.{u}
+  groundFMW : ∀ c : Context.{u}, TopTree (ZFC.models_zf_l c.C)
   woodin : ∀ c : Context.{u}, Woodin_d (pairs c.C) c.δ
   maximality : ∀ (c : Context.{u}) (w : Window c)
     (a : CountablePresentation c.C w.order w.generic),
@@ -147,7 +146,7 @@ theorem countable_trace (h : NativeInputs.{u}) {R Γ : c.M.Domain}
   have el : Elementary a.j :=
     countable_elementary c.C w.order w.generic c.omega w.rank w.carrier a
   obtain ⟨realJ,allJ⟩ := countable_sealing c.C w.order w.generic c.omega wd w.rank w.carrier a
-    (h.groundFMW c) h.genericFMW (h.maximality c w a) real good (h.steel c w a R Γ real good)
+    (h.groundFMW c) (h.maximality c w a) real good (h.steel c w a R Γ real good)
   obtain ⟨m⟩ := h.matching c w a _ _ realJ allJ
   let L := Collapse.zf c m.h
   let ord := ct_order_l Z w.carrier w.order
@@ -197,4 +196,3 @@ theorem native_trace (externalInputs : NativeInputs.{u}) {δ : M.Domain}
 
 end Reflection
 end UltimateL.Sealing
-

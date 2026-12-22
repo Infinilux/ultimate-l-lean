@@ -11,7 +11,7 @@ are in j(Vδ), and its range is Vδ in the actual extension. The box is
 evaluated in the untruncated tower model. Neither global well-foundedness
 of the raw quotient nor an abstract collapse is postulated.
 
-As in CountableSealing, the residual inputs are the FMW conversion, the
+As in CountableSealing, the residual inputs are topology-to-tree FMW, the
 specific instance of Theorem 2.1 and Steel's reverse inclusion. These
 results apply separately to every given generic and are not an internal
 forcing assertion about names.
@@ -210,14 +210,14 @@ def FullSteel (R Γ : M.Domain) : Prop :=
 
 /-- Bounding the parameter b does not require any size estimate on
 generic forcing names. Choose the two ordered pairs *inside* the cut. -/
-theorem full_forward (ground : FMW Z) (fmw : GenericFMW.{u})
+theorem full_forward (ground : TopTree Z)
     (max : FullMaximality CM order g hw rank carrier a)
     {R Γ : M.Domain} (real : Baire_d I w R) (good : TopGamma (M := M) w R Γ)
     (u r x : B.Domain) (hu : u.val = a.j w) (hr : r.val = a.j R) (hx : x.val = a.j Γ) :
     Baire_d (kp_pair_l (ZF.modelsKP ZD)) (a.i.map u) (a.i.map r) ∧
       TopPhi (M := D) (a.i.map u) (a.i.map r) (a.i.map x) := by
   have el : Elementary a.j := full_elementary CM order g hw rank carrier a
-  have gamma := (topGamma_iff_gamma Z real ground).mp good
+  have gamma := (topGamma_iff_gamma Z real (fmw_of_topTree CM ground)).mp good
   obtain ⟨rn,gn⟩ := gamma_elementary Z ZN a.j el real gamma
   rw [← hu,← hr] at rn
   rw [← hu,← hr,← hx] at gn
@@ -228,7 +228,7 @@ theorem full_forward (ground : FMW Z) (fmw : GenericFMW.{u})
     ⟨p.val,image_kpair_l up (rank_inclusion a.trans a.ne) hp,
       image_kpair_l up (rank_inclusion a.trans a.ne) hb⟩
   have bx := box_of_phi CN rn (Γ := x.val) (fun A => (gn A).mp)
-  have forced := matrix_box CN fmw args rn bx
+  have forced := matrix_box CN args rn bx
   obtain ⟨κ,hκ,_⟩ := ZF.cardinalSuccessor_existsUnique ZN IN
     (rn.1.isOrdinal (ZF.modelsKP ZN))
   have dir := directed_box CN rn.1 hκ.2.1 forced
@@ -243,7 +243,7 @@ include wd in
 /-- Theorem 3.4 for the full tower in a fixed generic extension. The
 three displayed images are actual Mostowski values. In particular,
 the real-space agreement is proved, not part of the Steel input. -/
-theorem full_sealing (ground : FMW Z) (fmw : GenericFMW.{u})
+theorem full_sealing (ground : TopTree Z)
     (max : FullMaximality CM order g hw rank carrier a)
     {R Γ : M.Domain} (real : Baire_d I w R) (good : TopGamma (M := M) w R Γ)
     (steel : FullSteel CM order g hw rank carrier a R Γ) :
@@ -260,7 +260,7 @@ theorem full_sealing (ground : FMW Z) (fmw : GenericFMW.{u})
   let u := low CM order g hw rank carrier a w wo
   let r := low CM order g hw rank carrier a R ro
   let x := low CM order g hw rank carrier a Γ go
-  obtain ⟨re,fw⟩ := full_forward CM order g hw rank carrier a ground fmw max
+  obtain ⟨re,fw⟩ := full_forward CM order g hw rank carrier a ground max
     real good u r x rfl rfl rfl
   exact ⟨_,_,_,a.copy u,a.copy r,a.copy x,re,
     fun A => ⟨fw A,fun h => steel u r x rfl rfl rfl A h.1 h.2⟩⟩
@@ -276,7 +276,7 @@ local_alias "T" => actualFull CM order g hw wd rank carrier
 
 /-- Native full-tower version with the collapse constructed from the
 tower and the given generic. -/
-theorem actual_full_sealing (ground : FMW Z) (fmw : GenericFMW.{u})
+theorem actual_full_sealing (ground : TopTree Z)
     (max : FullMaximality CM order g hw rank carrier T)
     {R Γ : M.Domain} (real : Baire_d I w R) (good : TopGamma (M := M) w R Γ)
     (steel : FullSteel CM order g hw rank carrier T R Γ) :
@@ -285,8 +285,7 @@ theorem actual_full_sealing (ground : FMW Z) (fmw : GenericFMW.{u})
       Fe_collapse_d Z order g T.e.map V T.q T.f (T.j R) r ∧
       Fe_collapse_d Z order g T.e.map V T.q T.f (T.j Γ) x ∧
       Baire_d (kp_pair_l (ZF.modelsKP ZD)) u r ∧ TopGamma (M := D) u r x :=
-  full_sealing CM order g hw wd rank carrier T ground fmw max real good steel
+  full_sealing CM order g hw wd rank carrier T ground max real good steel
 
 end FullTower
 end UltimateL.Sealing
-

@@ -2,6 +2,7 @@ import YesMetaZFC.SetTheory.Stationary.FullP
 import YesMetaZFC.SetTheory.Stationary.SingleTowerWellFounded
 import YesMetaZFC.SetTheory.Stationary.CaptureCondition
 import UltimateL_BranchName
+import UltimateL_CanonicalCover
 import UltimateL_Capture
 import UltimateL_CaptureAbsolute
 import UltimateL_CaptureCanonical
@@ -130,6 +131,7 @@ import UltimateL_SeedUpsilon
 import UltimateL_SideClosed
 import UltimateL_SideDistributive
 import UltimateL_SideGenericSet
+import UltimateL_SingleGraph
 import UltimateL_StationaryChain
 import UltimateL_TowerSealing
 import UltimateL_TraceFinite
