@@ -7,6 +7,14 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHDegreeClass
+import UltimateL_WoodinGHRealSplit
+import UltimateL_WoodinGHConeRead
+import UltimateL_WoodinGHMeasureClasses
+import UltimateL_WoodinGHConeComparison
+import UltimateL_WoodinGHConeBound
+import UltimateL_WoodinGHHodComparison
+import UltimateL_WoodinGHHodConcentration
 import UltimateL_WoodinGHCodingGame
 import UltimateL_WoodinGHCodingBounds
 import UltimateL_WoodinGHCodingLadders
@@ -2541,3 +2549,42 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHMartinPartition.
 #print axioms UltimateL.Intro.RankMarker.gh_martin_club
 #print axioms UltimateL.Intro.RankMarker.gh_martin_weak
+
+-- Audited declarations in UltimateL_WoodinGHDegreeClass.
+#print axioms UltimateL.Intro.RankMarker.gh_od_basis
+#print axioms UltimateL.Intro.RankMarker.gh_degree_class
+
+-- Audited declarations in UltimateL_WoodinGHRealSplit.
+#print axioms UltimateL.Intro.RankMarker.gh_digits_eq
+#print axioms UltimateL.Intro.RankMarker.gh_split_eq
+#print axioms UltimateL.Intro.RankMarker.gh_split_pair
+
+-- Audited declarations in UltimateL_WoodinGHConeRead.
+#print axioms UltimateL.Intro.RankMarker.gh_choose_flag
+#print axioms UltimateL.Intro.RankMarker.gh_read_cone
+#print axioms UltimateL.Intro.RankMarker.gh_read_cone_unique
+
+-- Audited declarations in UltimateL_WoodinGHMeasureClasses.
+#print axioms UltimateL.Intro.RankMarker.gh_avoid_rows
+#print axioms UltimateL.Intro.RankMarker.gh_many_classes
+#print axioms UltimateL.Intro.RankMarker.gh_bounded_classes
+
+-- Audited declarations in UltimateL_WoodinGHConeComparison.
+#print axioms UltimateL.Intro.RankMarker.gh_cone_pull
+#print axioms UltimateL.Intro.RankMarker.gh_cone_faithful
+#print axioms UltimateL.Intro.RankMarker.gh_pair_degrees
+#print axioms UltimateL.Intro.RankMarker.gh_cone_comparable
+
+-- Audited declarations in UltimateL_WoodinGHConeBound.
+#print axioms UltimateL.Intro.RankMarker.gh_row_name_eq
+#print axioms UltimateL.Intro.RankMarker.gh_row_name_exists
+#print axioms UltimateL.Intro.RankMarker.gh_no_real_hit
+#print axioms UltimateL.Intro.RankMarker.gh_no_bounded_classes
+
+-- Audited declarations in UltimateL_WoodinGHHodComparison.
+#print axioms UltimateL.Intro.RankMarker.gh_hod_relation
+#print axioms UltimateL.Intro.RankMarker.gh_same_relation
+#print axioms UltimateL.Intro.RankMarker.gh_cone_relation
+
+-- Audited declarations in UltimateL_WoodinGHHodConcentration.
+#print axioms UltimateL.Intro.RankMarker.gh_hod_concentration
