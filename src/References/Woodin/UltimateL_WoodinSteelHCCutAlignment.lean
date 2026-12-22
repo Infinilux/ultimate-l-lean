@@ -1,4 +1,5 @@
 import UltimateL_WoodinSteelHCCutPacket
+import UltimateL_WoodinSteelInternalRoot
 import YesMetaZFC.SetTheory.Pmax.Parameter.HCNativeCollapse
 
 /-! # Equal real sets identify the hereditarily countable parts of two bounded copies
@@ -98,10 +99,16 @@ private theorem SteelHCWindow.decode (s : SteelHCWindow K M V) {b : K.Domain} (b
 
 variable {L : Structure.{u'}} {N : Structure.{v'}}
 
+/-- Uniqueness of the root of two set-coded collapses of the same real.
+Internal ZF suffices, even if the host membership relation is ill-founded. -/
+abbrev SteelRootRigid (V : Structure.{z}) : Prop :=
+  ∀ {ω z f g b D T F x D' T' G y : V.Domain},
+    Kc_iso_d ω z f g b D T F x → Kc_iso_d ω z f g b D' T' G y → x = y
+
 /-- Each actual HC object has the same image as an actual HC object of
 the other model. No ZF on either window and no pre-aligned HC carrier. -/
-theorem steel_bounded_hc_transfer (a : SteelHCWindow K M V) (b : SteelHCWindow L N V)
-    (ext : Extensional V) (wf : WellFounded V.mem)
+theorem steel_bounded_hc_transfer_of_rigid (a : SteelHCWindow K M V) (b : SteelHCWindow L N V)
+    (ext : Extensional V) (rigid : SteelRootRigid V)
     (w : a.out.map a.w = b.out.map b.w) (zero : a.out.map a.zero = b.out.map b.zero)
     (f : a.out.map a.f = b.out.map b.f) (g : a.out.map a.g = b.out.map b.g)
     (rs : a.out.map a.R = b.out.map b.R)
@@ -119,7 +126,19 @@ theorem steel_bounded_hc_transfer (a : SteelHCWindow K M V) (b : SteelHCWindow L
   obtain ⟨y,D',T',F',counted,other⟩ := b.decode dR bok
   have top := (hc_rooted_code_in_full_cut a.out ext).mp cert
   rw [w,zero,f,g,← dc] at top
-  exact ⟨x₀,y,eq,top.root_eq_l ext wf ((hc_rooted_code_in_full_cut b.out ext).mp other),counted⟩
+  exact ⟨x₀,y,eq,rigid top ((hc_rooted_code_in_full_cut b.out ext).mp other),counted⟩
+
+/-- Each actual HC object has the same image as an actual HC object of
+the other model. No ZF on either window and no pre-aligned HC carrier. -/
+theorem steel_bounded_hc_transfer (a : SteelHCWindow K M V) (b : SteelHCWindow L N V)
+    (ext : Extensional V) (wf : WellFounded V.mem)
+    (w : a.out.map a.w = b.out.map b.w) (zero : a.out.map a.zero = b.out.map b.zero)
+    (f : a.out.map a.f = b.out.map b.f) (g : a.out.map a.g = b.out.map b.g)
+    (rs : a.out.map a.R = b.out.map b.R)
+    (x : M.Domain) (hx : Kh_counted_d (a.inside.map a.w) x) :
+    ∃ x₀ : K.Domain, ∃ y : L.Domain, a.inside.map x₀ = x ∧ a.out.map x₀ = b.out.map y ∧
+      Kh_counted_d (b.inside.map b.w) (b.inside.map y) := by
+  exact steel_bounded_hc_transfer_of_rigid a b ext (fun h k => h.root_eq_l ext wf k) w zero f g rs x hx
 
 /-- Two actual set-coded HC carriers coincide in the comparison ambient
 from equal real sets and fixed real-coding coordinates. -/

@@ -1,3 +1,11 @@
+import UltimateL_WoodinScaleSameRealsLimit
+import UltimateL_WoodinSteelBuildNativeHeightChart
+import UltimateL_WoodinSteelCanonicalAmbientRead
+import UltimateL_WoodinSteelGoodCutCatalog
+import UltimateL_WoodinSteelInternalRankWitness
+import UltimateL_WoodinSteelPrescribedCollapseHeight
+import UltimateL_WoodinSteelRankWindow
+import UltimateL_WoodinSteelStrengthJointTower
 import UltimateL_WoodinNormVectorScaleTree
 import UltimateL_WoodinSameRealsSequences
 import UltimateL_WoodinSharedBirthComparison
@@ -1765,3 +1773,35 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinSteelRejectedRawCatalog.
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_rejected_raw_catalog
+
+-- Audited declarations in UltimateL_WoodinScaleSameRealsLimit.
+#print axioms UltimateL.Intro.WeakCollapse.scale_limit_of_same_reals
+
+-- Audited declarations in UltimateL_WoodinSteelBuildNativeHeightChart.
+#print axioms UltimateL.Intro.WeakCollapse.steel_build_native_height_chart
+
+-- Audited declarations in UltimateL_WoodinSteelCanonicalAmbientRead.
+#print axioms UltimateL.Intro.WeakCollapse.canonical_bounded_images_eq_of_ambient_images_eq
+#print axioms UltimateL.Intro.WeakCollapse.actual_tower_rank_full_chart
+
+-- Audited declarations in UltimateL_WoodinSteelGoodCutCatalog.
+#print axioms UltimateL.Intro.WeakCollapse.steel_good_cut_catalog
+
+-- Audited declarations in UltimateL_WoodinSteelInternalRankWitness.
+#print axioms UltimateL.Intro.WeakCollapse.steel_native_rank_window
+#print axioms UltimateL.Intro.WeakCollapse.steel_native_chart_reads_witness
+
+-- Audited declarations in UltimateL_WoodinSteelPrescribedCollapseHeight.
+#print axioms UltimateL.Intro.WeakCollapse.steel_native_measurable_budget
+#print axioms UltimateL.Intro.WeakCollapse.steel_tower_at_prescribed_collapse_ordinal
+
+-- Audited declarations in UltimateL_WoodinSteelRankWindow.
+#print axioms UltimateL.Intro.WeakCollapse.steel_rank_hc_window
+#print axioms UltimateL.Intro.WeakCollapse.steel_inaccessible_cut_levels
+
+-- Audited declarations in UltimateL_WoodinSteelStrengthJointTower.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_elementary_joint_tower
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_strength_joint_tower
+#print axioms UltimateL.Intro.WeakCollapse.steel_bounded_hc_transfer_of_rigid
+#print axioms UltimateL.Intro.WeakCollapse.steel_two_window_hc_truth_of_rigid
+#print axioms UltimateL.Intro.WeakCollapse.steel_witness_via_native_windows
