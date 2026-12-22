@@ -167,6 +167,12 @@ globs = [
   "UltimateL_WoodinSeedCutForcing",
   "UltimateL_WoodinWilsonBranchLift",
   "UltimateL_WoodinWilsonSeedChart",
+  "UltimateL_WoodinGroundUltrapower",
+  "UltimateL_WoodinGroundUltrapowerLink",
+  "UltimateL_WoodinBoundedHC",
+  "UltimateL_WoodinSeedPosetAlignment",
+  "UltimateL_WoodinSeedFirstSquare",
+  "UltimateL_WoodinWilsonCheckedChart",
 ]
 
 [[lean_lib]]
@@ -297,6 +303,7 @@ globs = [
   "UltimateL_BoundedLevyRows",
   "UltimateL_LevySolovayTrace",
   "UltimateL_LevySolovayRows",
+  "UltimateL_LevySolovayWholeSystem",
   "UltimateL_LevySolovayCoherence",
   "UltimateL_LevySolovayDescent",
   "UltimateL_BoxConflict",
