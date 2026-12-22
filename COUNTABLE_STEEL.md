@@ -1,6 +1,6 @@
 # 可数塔 §3.4 的测度系统比较
 
-入口为 [UltimateL_SteelCriterion.lean](UltimateL_SteelCriterion.lean)，名字空间为 `UltimateL.Sealing.Measure`。本次完成了修订稿第 23–25 节中以下降函数为判据的测度系统比较，以及实数集恢复。**可数塔反向包含仍有两个未证前提**。Lean 中的最终接口为
+入口为 [UltimateL_SteelCriterion.lean](src/References/Steel/UltimateL_SteelCriterion.lean)，名字空间为 `UltimateL.Sealing.Measure`。本次完成了修订稿第 23–25 节中以下降函数为判据的测度系统比较，以及实数集恢复。**可数塔反向包含仍有两个未证前提**。Lean 中的最终接口为
 
 ```lean
 theorem steel_of_systems (sound : GroundSound.{u}) (rep : ExtensionRepresentation.{u}) :
@@ -25,21 +25,21 @@ theorem steel_of_systems (sound : GroundSound.{u}) (rep : ExtensionRepresentatio
 
 | 模块 | 已验证的步骤 |
 | --- | --- |
-| [SteelMeasure](UltimateL_SteelMeasure.lean) | `ground_core` 将 C ∈ j(μ) 的代表换成值域在 μ 内的旧函数，利用封闭性取 B ∈ μ 且 j(B) ⊆ C。`restriction` 在 D 内构造 e(x) ↦ i(j(x)) 在任意旧集合上的图。 |
-| [SteelTrace](UltimateL_SteelTrace.lean) | `truth_table` 以迫使检查名属于给定名字的条件集为行。`representatives` 在 M 中按行选代表。`simultaneous` 取同时判定各代表的点。`old_trace` 恢复 μ，随后证明极大性和完备性继承。 |
-| [SteelApprox](UltimateL_SteelApprox.lean) | `old_function` 对任意 f 从 e(X) 到 e(Y)，找到旧函数和一个旧的测度一集合，两函数在该集合上一致。先按条件收集已决定值的定义域，再取一个定义域为测度一的泛型条件。 |
-| [SteelDrops](UltimateL_SteelDrops.lean) | `replace_drop` 利用相干性替换两个相邻函数。`trace_drop` 在 M 分离出旧比较集。`lift_drop` 用初等性转入 N。 |
-| [SteelSystems](UltimateL_SteelSystems.lean) | `Coded` 要求一张内部函数图。`choose_agreement` 同时选择所有近似函数，`compose_rows` 同时构造所有拉回函数。 |
-| [SteelComparison](UltimateL_SteelComparison.lean) | `descent_up` 和 `descent_down` 完成整列双向比较。向上用扩张没有新序数和实际可数塔的名字读取定理，向下用限制图及旧测度一子集。 |
-| [SteelTransport](UltimateL_SteelTransport.lean) | `trace_list` 在 D 对每个 νₙ 与旧幂集取交，得到整列 e(μₙ)，经 `lift_list` 在 N 得到 j(μₙ) 的图。另证投影和完备性的传递。 |
-| [SteelBranch](UltimateL_SteelBranch.lean) | `Labels` 要求编号覆盖所有有限自然数序列且无重复。`Step` 测试同一实数相差一项的两个前缀。`branch_iff` 把内部一阶公式 `BadBranch` 与下降列判据等同。 |
-| [SteelRecovery](UltimateL_SteelRecovery.lean) | `recover_system` 在 N 内分离出没有下降见证的实数，并逐点证明坍缩后的集合等于 A。 |
-| [SteelHomogeneous](UltimateL_SteelHomogeneous.lean) | `recover_all` 用坍缩的单射性统一不同完备度下的集合。每个 N 内的指标集都包含于某个常值秩层像中。`sound_image` 用初等性传递基模型中的充分性。 |
-| [SteelCriterion](UltimateL_SteelCriterion.lean) | `enough` 只需请求一次以 T ∪ 𝒫(P) ∪ P ∪ ⋃P 为指标的完备性，即可满足全部局部比较需求。`steel_of_systems` 接入原有 `WFSteel`。 |
+| [SteelMeasure](src/References/Steel/UltimateL_SteelMeasure.lean) | `ground_core` 将 C ∈ j(μ) 的代表换成值域在 μ 内的旧函数，利用封闭性取 B ∈ μ 且 j(B) ⊆ C。`restriction` 在 D 内构造 e(x) ↦ i(j(x)) 在任意旧集合上的图。 |
+| [SteelTrace](src/References/Steel/UltimateL_SteelTrace.lean) | `truth_table` 以迫使检查名属于给定名字的条件集为行。`representatives` 在 M 中按行选代表。`simultaneous` 取同时判定各代表的点。`old_trace` 恢复 μ，随后证明极大性和完备性继承。 |
+| [SteelApprox](src/References/Steel/UltimateL_SteelApprox.lean) | `old_function` 对任意 f 从 e(X) 到 e(Y)，找到旧函数和一个旧的测度一集合，两函数在该集合上一致。先按条件收集已决定值的定义域，再取一个定义域为测度一的泛型条件。 |
+| [SteelDrops](src/References/Steel/UltimateL_SteelDrops.lean) | `replace_drop` 利用相干性替换两个相邻函数。`trace_drop` 在 M 分离出旧比较集。`lift_drop` 用初等性转入 N。 |
+| [SteelSystems](src/References/Steel/UltimateL_SteelSystems.lean) | `Coded` 要求一张内部函数图。`choose_agreement` 同时选择所有近似函数，`compose_rows` 同时构造所有拉回函数。 |
+| [SteelComparison](src/References/Steel/UltimateL_SteelComparison.lean) | `descent_up` 和 `descent_down` 完成整列双向比较。向上用扩张没有新序数和实际可数塔的名字读取定理，向下用限制图及旧测度一子集。 |
+| [SteelTransport](src/References/Steel/UltimateL_SteelTransport.lean) | `trace_list` 在 D 对每个 νₙ 与旧幂集取交，得到整列 e(μₙ)，经 `lift_list` 在 N 得到 j(μₙ) 的图。另证投影和完备性的传递。 |
+| [SteelBranch](src/References/Steel/UltimateL_SteelBranch.lean) | `Labels` 要求编号覆盖所有有限自然数序列且无重复。`Step` 测试同一实数相差一项的两个前缀。`branch_iff` 把内部一阶公式 `BadBranch` 与下降列判据等同。 |
+| [SteelRecovery](src/References/Steel/UltimateL_SteelRecovery.lean) | `recover_system` 在 N 内分离出没有下降见证的实数，并逐点证明坍缩后的集合等于 A。 |
+| [SteelHomogeneous](src/References/Steel/UltimateL_SteelHomogeneous.lean) | `recover_all` 用坍缩的单射性统一不同完备度下的集合。每个 N 内的指标集都包含于某个常值秩层像中。`sound_image` 用初等性传递基模型中的充分性。 |
+| [SteelCriterion](src/References/Steel/UltimateL_SteelCriterion.lean) | `enough` 只需请求一次以 T ∪ 𝒫(P) ∪ P ∪ ⋃P 为指标的完备性，即可满足全部局部比较需求。`steel_of_systems` 接入原有 `WFSteel`。 |
 
 ## GroundSound 的新归约
 
-[UltimateL_SteelGroundSound.lean](UltimateL_SteelGroundSound.lean) 新增了 `GroundSound` 等价于以下命题的形式化归约源码：对每个良基基模型、每个实数空间和每个 `A`，只要 `A` 对所有指标集 `T` 都有 `Represents` 表示，就能为每个强迫构造 `TreeBaire` 所需的互补树。这个等价只调用已经形式化的 `theorem32_exact`，没有增加公理或额外假设；但新模块尚未在本环境编译。真正未解决的仍是 `Represents -> TreeBaire`。细节见 [GROUND_SOUND_PROGRESS.md](GROUND_SOUND_PROGRESS.md)。
+[UltimateL_SteelGroundSound.lean](src/References/Steel/UltimateL_SteelGroundSound.lean) 新增了 `GroundSound` 等价于以下命题的形式化归约源码：对每个良基基模型、每个实数空间和每个 `A`，只要 `A` 对所有指标集 `T` 都有 `Represents` 表示，就能为每个强迫构造 `TreeBaire` 所需的互补树。这个等价只调用已经形式化的 `theorem32_exact`，没有增加公理或额外假设；但新模块尚未在本环境编译。真正未解决的仍是 `Represents -> TreeBaire`。细节见 [GROUND_SOUND_PROGRESS.md](GROUND_SOUND_PROGRESS.md)。
 
 ## 尚未证明的两个定理
 
@@ -50,4 +50,4 @@ theorem steel_of_systems (sound : GroundSound.{u}) (rep : ExtensionRepresentatio
 
 ### RQ 前缀投影接口（v5）
 
-新增 [SteelRQProjection](UltimateL_SteelRQProjection.lean)：`Projects.toEdPush` 将两个极大滤子之间的测度一投影关系提升为完整的超滤推前方程；`Projects.toRqProjectAt` 在支撑已是有限词空间且映射为前缀限制图时，直接得到 RQ 的 `Rq_project_at_d`；`RQNodeData.projects_iterate` 则把相邻节点的投影沿任意有限链复合为模型内部函数图。该步骤打通了“Steel 投影关系 → RQ 前缀投影”的逻辑接口，但尚未构造从原固定支撑到有限词空间的轨道映射，也未收集全部推前测度为一个内部 RQ 测度池。
+新增 [SteelRQProjection](src/Support/MeasureSystems/UltimateL_SteelRQProjection.lean)：`Projects.toEdPush` 将两个极大滤子之间的测度一投影关系提升为完整的超滤推前方程；`Projects.toRqProjectAt` 在支撑已是有限词空间且映射为前缀限制图时，直接得到 RQ 的 `Rq_project_at_d`；`RQNodeData.projects_iterate` 则把相邻节点的投影沿任意有限链复合为模型内部函数图。该步骤打通了“Steel 投影关系 → RQ 前缀投影”的逻辑接口，但尚未构造从原固定支撑到有限词空间的轨道映射，也未收集全部推前测度为一个内部 RQ 测度池。
