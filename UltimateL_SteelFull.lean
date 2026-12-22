@@ -49,7 +49,7 @@ theorem full_steel_iff_tree (wd : Woodin_d I δ) {R Γ : M.Domain}
     (real : Baire_d I w R) (good : TopGamma (M := M) w R Γ) :
     FullSteel CM order g hw rank carrier a R Γ ↔
       FullTreeReflection CM order g hw rank carrier a R := by
-  have el := full_elementary CM order g hw rank carrier a
+  have el : Elementary a.j := full_elementary CM order g hw rank carrier a
   have gamma := (topGamma_iff_gamma Z real (theorem32 CM)).mp good
   obtain ⟨_,gn⟩ := gamma_elementary Z ZN a.j el real gamma
   constructor
