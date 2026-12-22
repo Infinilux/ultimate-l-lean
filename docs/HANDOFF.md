@@ -14,9 +14,11 @@
 - [`RQNodeData.measured_tree`](../src/Support/MeasuredTrees/UltimateL_TdMeasuredRepresentation.lean) 把截面、相干性和下降拉回组装成测度表示，同时给出普通投影与测度投影的等价判别。
 - [`Measure.groundSound`](../src/Support/MeasuredTrees/UltimateL_TdGroundSound.lean) 给出 `GroundSound`。[CheckExternal](../CheckExternal.lean) 展开检查了所用的定理和公理，并在 `steel_of_systems` 中只保留扩张侧的 `ExtensionRepresentation`。
 
-## 另两条独立任务
+## 第 3.7 节的匹配和后续输入
 
-1. [扩张侧测度表示](../src/References/Steel/UltimateL_SteelCriterion.lean) 仍需从普遍贝尔性得到所需完备度的相干测度系统。
-2. [Woodin 点态捕获](../src/References/Woodin/UltimateL_WoodinBridge.lean) 的最终目标为 `Derives ultimateZFC pointwiseSentence`。当前路线需要 `CodedDescent`，不能附加外部良基性。
+[可数塔 Steel 反向包含](../src/Integration/UltimateL_WeakTowerSteel.lean)与[匹配坍缩](../src/Integration/UltimateL_MatchingUB.lean)已接入 `towerAndMatching`。`countable_matching` 包括外部非良基的可数基模型。详见[证明路线](COFINAL_GROUNDED.md)。
+
+1. 第 3.7 节仍需 Woodin 4.9(2) 的 `Derives ZFC WeakCollapse.weakSentence`。第 3.8、3.9 节还需 `WoodinChoice`，不可证性推论另保留一致性前提。
+2. 另一条路线中，[Woodin 点态捕获](../src/References/Woodin/UltimateL_WoodinBridge.lean) 的最终目标为 `Derives ultimateZFC pointwiseSentence`。当前路线需要 `CodedDescent`，不能附加外部良基性。
 
 [下游组装](../src/Integration/UltimateL_DownstreamMaster.lean) 另外列出了比较和主结论需要的输入。[旧日志](../verification) 记录的是导入版本。当下的验证以对应提交的 CI 为准。

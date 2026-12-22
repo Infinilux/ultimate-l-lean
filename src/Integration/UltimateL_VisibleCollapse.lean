@@ -166,7 +166,7 @@ theorem LocalCapture.mutual_reads (capture : LocalCapture c w a) :
   exact ⟨y,fy,read⟩
 
 /-- External well-foundedness is used only to obtain the common ambient
-model. The local capture premise remains to be proved. -/
+model. See `Levy.localCapture` for the proof of the local premise. -/
 theorem LocalCapture.sameUB (wf : WellFounded c.M.mem) (capture : LocalCapture c w a) :
     ∃ h : Collapse c, SameUB c w wf h := by
   obtain ⟨h,k,ck,forth,back⟩ := capture.mutual_reads c w a

@@ -16,6 +16,16 @@ import UltimateL_MatchedProjection
 import UltimateL_WeakGammaMatch
 import UltimateL_RealSideInference
 import UltimateL_VisibleCollapse
+import UltimateL_StageForcing
+import UltimateL_StageChain
+import UltimateL_TailCoordinate
+import UltimateL_TailSurjection
+import UltimateL_TailAbsorption
+import UltimateL_CutExtension
+import UltimateL_TailWindow
+import UltimateL_RealizeAbsorption
+import UltimateL_LevyLocalCapture
+import UltimateL_MatchingUB
 import UltimateL_OriginalFinalInference
 import UltimateL_OriginalTowerSealing
 import UltimateL_SteelAssembly
@@ -573,3 +583,109 @@ run_cmd do
 #print axioms Levy.Visible.contains_iff_named
 #print axioms Levy.LocalCapture.mutual_reads
 #print axioms Levy.LocalCapture.sameUB
+
+-- Original types, including the arbitrary-ground interface and the exact
+-- hypotheses left in the two cited Woodin results.
+#check (Levy.localCapture : ∀ (c : Context) (w : Window c)
+  (a : CountablePresentation c.C w.order w.generic), Levy.LocalCapture c w a)
+#check (filterComparison : FilterComparison)
+#check (matchingUB : MatchingUB)
+#check (wfMatching : WFMatching)
+#check (towerAndMatching : PovedaWeakSealingCitation.TowerAndMatching)
+#check @countable_matching
+#check @traceTests_of_woodin49
+#check @theorem37_of_woodin49
+#check @cor38_and_cor39_of_woodin
+
+open Lean in
+run_cmd do
+  for n in [``Levy.Visible.code,
+      ``Levy.Code.read,
+      ``Levy.Code.prolong,
+      ``Levy.stage_table,
+      ``Levy.decode,
+      ``Levy.encode,
+      ``Levy.Code.visible,
+      ``Levy.stage_forcing,
+      ``Levy.diagonal_stages,
+      ``Levy.Selected.union,
+      ``Levy.selected_generic,
+      ``Levy.aligned_visible_collapse,
+      ``Levy.LocalCapture.alignedCuts,
+      ``Levy.tail_size,
+      ``Levy.fresh_slot,
+      ``Levy.fill_slot,
+      ``Levy.cell_bound,
+      ``Levy.tail_dense,
+      ``Levy.cell_image,
+      ``Levy.cell_pull,
+      ``Levy.coordinate_hits,
+      ``Levy.coordinate_surjection,
+      ``Levy.collapse_at_condition,
+      ``Levy.push_cone,
+      ``Levy.tail_map,
+      ``Levy.absorb_quotient,
+      ``Levy.tower_trace,
+      ``Levy.cut_generic,
+      ``Levy.cut_extension,
+      ``Levy.stage_small,
+      ``Levy.high_coordinate,
+      ``Levy.visible_cut,
+      ``Levy.realize_stage,
+      ``Levy.coordinate_map,
+      ``Levy.localCapture,
+      ``filterComparison,
+      ``matchingUB,
+      ``wfMatching,
+      ``countable_matching,
+      ``towerAndMatching,
+      ``traceTests_of_woodin49,
+      ``theorem37_of_woodin49,
+      ``cor38_and_cor39_of_woodin] do
+    for ax in ← Lean.collectAxioms n do
+      unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{n} depends on unexpected axiom {ax}"
+
+#print axioms Levy.Visible.code
+#print axioms Levy.Code.read
+#print axioms Levy.Code.prolong
+#print axioms Levy.stage_table
+#print axioms Levy.decode
+#print axioms Levy.encode
+#print axioms Levy.Code.visible
+#print axioms Levy.stage_forcing
+#print axioms Levy.diagonal_stages
+#print axioms Levy.Selected.union
+#print axioms Levy.selected_generic
+#print axioms Levy.aligned_visible_collapse
+#print axioms Levy.LocalCapture.alignedCuts
+#print axioms Levy.tail_size
+#print axioms Levy.fresh_slot
+#print axioms Levy.fill_slot
+#print axioms Levy.cell_bound
+#print axioms Levy.tail_dense
+#print axioms Levy.cell_image
+#print axioms Levy.cell_pull
+#print axioms Levy.coordinate_hits
+#print axioms Levy.coordinate_surjection
+#print axioms Levy.collapse_at_condition
+#print axioms Levy.push_cone
+#print axioms Levy.tail_map
+#print axioms Levy.absorb_quotient
+#print axioms Levy.tower_trace
+#print axioms Levy.cut_generic
+#print axioms Levy.cut_extension
+#print axioms Levy.stage_small
+#print axioms Levy.high_coordinate
+#print axioms Levy.visible_cut
+#print axioms Levy.realize_stage
+#print axioms Levy.coordinate_map
+#print axioms Levy.localCapture
+#print axioms filterComparison
+#print axioms matchingUB
+#print axioms wfMatching
+#print axioms countable_matching
+#print axioms towerAndMatching
+#print axioms traceTests_of_woodin49
+#print axioms theorem37_of_woodin49
+#print axioms cor38_and_cor39_of_woodin

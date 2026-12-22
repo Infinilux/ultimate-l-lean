@@ -39,16 +39,24 @@
 ### 原匹配条件的精确归约
 
 - `match_iff_realSide` 对任意可数基模型成立。反向核对原条件时，`FullMap.ext_of_ordinals` 将旧序数上的一致性提升为所有旧集合上的一致性。在包含待比较对象的传递集上固定一张序数枚举图。两张像图在共同模型内定义分歧集，内部基础公理排除最小分歧。无需假定外部良基。
-- `match_iff_alignedCuts` 将 `Match` 等价地改写为存在一个 Lévy 泛型，双方能读取对方的所有有界泛型片段，且有在旧序数上对齐的共同外模型。`FilterComparison.theorem37` 仍需这一存在性和 Woodin 4.9(2) 的对象推导。`FilterComparison.cor38_and_cor39` 还使用 `WoodinChoice`，其中不可证性结论保留一致性前提。
+- `match_iff_alignedCuts` 将 `Match` 等价地改写为存在一个 Lévy 泛型，双方能读取对方的所有有界泛型片段，且有在旧序数上对齐的共同外模型。下文构造这样的泛型。
 - 外部良基时，`sameUB_iff_sharedCuts` 对每一个固定的坍缩泛型成立。此时已有 `common_outer` 构造共同外模型。`matchingUB_iff_sharedCuts` 是对所有窗口的存在量化版本。
 
-### 已构造的泛型与剩余问题
+### 用普通 Lévy 尾段吸收小商力迫
 
-`Levy.visible_collapse` 从高度零出发。每一步在塔中为旧的有界坍缩扩张取真正的尾段泛型，沿不交坐标拼成更高的可见阶段。共尾链的并是原 Lévy 力迫的泛型 $H$。塔能读取 $H$ 的所有有界片段，故对每个基模型集合 $X$，坍缩扩张中的每条内部 $ω → X$ 序列都能在塔中按同一张图读取。
+给定塔扩张 $E$ 中可见的有界泛型 $s$ 和一个塔实数 $x$，[Levy.localCapture](../src/Integration/UltimateL_LevyLocalCapture.lean) 构造更高的可见阶段，保留 $s$ 的字面限制，并让 $x$ 成为新阶段名字的值。
 
-反向需要控制延长步骤。`Levy.LocalCapture` 要求给定一个可见阶段和一个塔实数，可延长到仍可见的阶段，使该实数属于此阶段扩张在塔中的像。`Visible.contains_iff_named` 给出它与阶段名字的对应。`LocalCapture.mutual_reads` 先把高度升到指定界以上，再用局部捕获，得到同一个泛型的双向读取。`LocalCapture.sameUB` 在外部良基情形接回原结论。
+1. [visible_cut](../src/Integration/UltimateL_TailWindow.lean) 在同一个有界塔截段 $A$ 中读出 $s$ 和 $x$。令 $N=M[s]$，用 `visible_generic_quotient` 把 $A$ 表成 $N[V]$。选取高于旧高度及大小界的不可达基数 $κ<δ$，使其在 $N$ 中仍为基数，商力迫大小小于它。
+2. [普通尾段](../src/Integration/UltimateL_TailCoordinate.lean) 截至 $κ+1$，大小至多为 $κ$。在最后一列，稠密性保证每个内部自然数有值，且每个 $κ$ 中的元素被命中。[读取满射](../src/Integration/UltimateL_TailSurjection.lean)后，用力迫真值定理找到迫使坍缩的条件。整个论证允许非标准的内部 $ω$。
+3. [cut_extension](../src/Integration/UltimateL_CutExtension.lean) 在塔中为 $A$ 取有限序列坍缩泛型。沿上述同构搬运，用 [absorb_quotient](../src/Integration/UltimateL_TailAbsorption.lean) 吸收小商，再通过稠密映射送到普通尾段中该条件下方的锥。[realize_stage](../src/Integration/UltimateL_RealizeAbsorption.lean) 在塔内实现相应泛型，经基模型上的交换图恢复 $x$ 的名字。
 
-局部捕获仍未证明。现有 `tower_cut_real_quotient` 可以把旧滤子和给定实数纳入小塔截段，下一步要把相应的小商力迫吸收到普通 Lévy 尾段中，同时保留旧滤子的字面限制。对任意可数基模型，还需为最终选出的泛型构造对齐的共同外模型。单独知道每个阶段在塔中可见，不能推出外部选定的整条链在塔中成集。
+### 在外部可能非良基时构造共同外模型
+
+[stage_forcing](../src/Integration/UltimateL_StageForcing.lean) 在 $E$ 内把可见阶段编码成集合力迫，延长关系要求高阶段限制回低阶段。[diagonal_stages](../src/Integration/UltimateL_StageChain.lean) 同时安排高度共尾、塔实数的捕获，以及针对塔内每个稠密集的泛型要求。由此选出 $E$ 上的泛型 $K$。
+
+关键是到第二个扩张 $E[K]$ 中取并。`stage_union_common_ambient` 在那里构造真正的 Lévy 滤子 $H$，并给出 $E$ 与 $M[H]$ 在旧序数上对齐的嵌入。这样无需假设外部选取的链在 $E$ 中成集。`LocalCapture.alignedCuts` 将共同外模型与双向读取合并。
+
+[matchingUB 和 countable_matching](../src/Integration/UltimateL_MatchingUB.lean) 分别给出原定义的良基版本和任意外部可数模型的匹配。`towerAndMatching` 将后者与极大性、可数塔 Steel 反向包含组装。第 3.7 节仍需 Woodin 4.9(2) 的对象推导 `Derives ZFC WeakCollapse.weakSentence`。第 3.8、3.9 节还需要 `WoodinChoice`，不可证性推论保留一致性前提。
 
 ## 另一条较强的表示路线
 
