@@ -87,5 +87,98 @@ theorem measured_presentation_of_base_preimages
 
 end Presentation
 
+/-- The pending BaseHit statement specialized to the supported tree
+constructed from the representation. -/
+def SupportedBaseHit (CM : M.Models ZFC) : Prop :=
+  let Z := ZFC.models_zf_l CM
+  let I := pairs CM
+  ∀ {w R A κ : M.Domain}, Baire_d I w R → M.IsOrdinal κ → M.mem w κ →
+    ∀ (d : RQNodeData (M := M) w R A κ) {P H Q F D : M.Domain},
+      Fn0_d (M := M) w P H →
+      (∀ (n : NodeIndex (M := M) w) L, Rd_entry_d (M := M) n.val L H →
+        M.mem L (d.measures n) ∧ M.MemberSubset L d.X) →
+      M.IsCartesianProduct I Q w d.X → Fseq_space_d I w Q F →
+      (∀ q, M.mem q D ↔ M.mem q F ∧ SupportedWord (M := M) w d.Q H d.p q) →
+      ∀ x, M.mem x R → M.mem x A →
+        ∀ (m : InternalLabelMaps (M := M) d) (tw : InternalRealTower (M := M) d m x),
+        ∀ W, M.IsSequenceOfLength I W w →
+        (∀ k sk gk gsk, M.mem k w → M.mem sk w → M.SuccessorOf sk k →
+          IsOrbitSlice_d d.X W k gk → IsOrbitSlice_d d.X W sk gsk →
+          ∀ a v, Rd_entry_d (M := M) a v gsk ↔
+            M.mem a d.X ∧ ∃ y r, Rd_entry_d (M := M) a y d.p ∧
+              Rd_entry_d (M := M) y r gk ∧ OrbitSnoc_d (ZF.modelsKP Z) k r a v) →
+        ∀ n s g Xn μ,
+          M.mem n w → Rd_entry_d n s tw.prefixGraph → IsOrbitSlice_d d.X W n g →
+          Rq_words_d n d.X Xn → Rd_entry_d n μ tw.towerGraph →
+          ∃ R_hit,
+            (∀ a, M.mem a R_hit ↔ M.mem a d.X ∧ ∀ v, Rd_entry_d a v g →
+              ∃ q, M.mem q D ∧ Fn0_d n Q q ∧ Td_zip_d s v q) ∧ M.mem R_hit μ
+
+section GroundSound
+variable (CM : M.Models ZFC)
+local_alias "Z" => ZFC.models_zf_l CM
+local_alias "I" => pairs CM
+
+/-- The same completeness bound can cover the reals used in the
+rejection construction and the names used in the forcing test. -/
+theorem exists_supported_tree_budget {w R B : M.Domain} (hw : M.IsOmega w) :
+    ∃ W S_B W_B μ κ J j,
+      M.IsPowerSetOf W w ∧ M.IsCartesianProduct I S_B w B ∧ M.IsPowerSetOf W_B S_B ∧
+      M.mem w κ ∧ M.mem μ κ ∧ M.IsOrdinal κ ∧
+      M.CardinalLessOrEqual I W μ ∧ M.CardinalLessOrEqual I W_B μ ∧
+      M.IsCartesianProduct I J R w ∧ M.IsSetInjectionFromTo I j J κ := by
+  obtain ⟨W,S_B,W_B,μ,κ₀,pow,names,power,_,card,wκ,μκ,size,bound⟩ :=
+    exists_rq_kappa_budget CM (B := B) hw
+  obtain ⟨J,prod⟩ := ZF.exists_cartesianProduct Z I R w
+  obtain ⟨boundOrdinal,ord,eq⟩ := ZFC.cardinal_rep_l I CM J
+  obtain ⟨g,rev⟩ := eq.symm Z I
+  rcases KP.ordinal_trichotomy_l (ZF.modelsKP Z) ord.1 card.1 with same | lt | gt
+  · exact ⟨W,S_B,W_B,μ,κ₀,J,g,pow,names,power,wκ,μκ,card.1,size,bound,prod,same ▸ rev.1⟩
+  · obtain ⟨f,inj⟩ := ZF.exists_inclusionInjection Z I (card.1.transitive.memberSubset lt)
+    obtain ⟨j,he⟩ := ZF.exists_compositionInjection Z I rev.1 inj
+    exact ⟨W,S_B,W_B,μ,κ₀,J,j,pow,names,power,wκ,μκ,card.1,size,bound,prod,he⟩
+  · exact ⟨W,S_B,W_B,μ,boundOrdinal,J,g,pow,names,power,ord.1.transitive κ₀ gt w wκ,
+      ord.1.transitive κ₀ gt μ μκ,ord.1,size,bound,prod,rev.1⟩
+
+/-- All of the ground-model tree construction follows from the
+measure-one claim at the supported tree's finite sections. -/
+theorem treeBaire_of_supported_base_hit
+    (count : ∃ f : Nat → M.Domain, Function.Surjective f)
+    {w R A : M.Domain} (real : Baire_d I w R)
+    (repr : ∀ κ, Represents (M := M) w R A κ) (hit : SupportedBaseHit CM) :
+    TreeBaire Z w R A := by
+  intro B U order
+  obtain ⟨W,S_B,W_B,μ,κ,J,j,pow,names,power,wκ,μκ,oκ,size,bound,jProd,jInj⟩ :=
+    exists_supported_tree_budget CM (R := R) (B := B) real.1
+  let d := (repr κ).toRQNodeData
+  obtain ⟨P,H,Q,F,T,fnH,large,pair,words,tree,nodes,sound⟩ :=
+    exists_supported_positive_tree CM real d jProd jInj
+  obtain ⟨U_t,small,pool,measured,projected⟩ :=
+    measured_presentation_of_base_preimages CM real d oκ wκ pair words sound
+      (hit real oκ wκ d fnH large pair words nodes)
+  obtain ⟨gc⟩ := rq_ground_complement_of_pool CM real d oκ wκ small pow size μκ
+    pool measured projected
+  exact rq_ground_pair_forcing CM count order real oκ wκ μκ names power bound small
+    (pool.toCompletePool Z d oκ) gc pair words tree measured
+
+end GroundSound
+
+theorem groundSound_of_supported_base_hit
+    (hit : ∀ (c : Context.{u}), WellFounded c.M.mem → SupportedBaseHit c.C) :
+    GroundSound.{u} := by
+  intro c wf R real
+  apply sound_of_treeBaire c.C real
+  intro A _ repr
+  exact treeBaire_of_supported_base_hit c.C c.count real repr (hit c wf)
+
+theorem wfSteel_of_supported_base_hit
+    (hit : ∀ (c : Context.{u}), WellFounded c.M.mem → SupportedBaseHit c.C)
+    (rep : ExtensionRepresentation.{u}) : WFSteel.{u} :=
+  steel_of_systems (groundSound_of_supported_base_hit hit) rep
+
 #print axioms measured_presentation_of_base_preimages
+#print axioms exists_supported_tree_budget
+#print axioms treeBaire_of_supported_base_hit
+#print axioms groundSound_of_supported_base_hit
+#print axioms wfSteel_of_supported_base_hit
 end UltimateL.Sealing.Measure
