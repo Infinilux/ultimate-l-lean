@@ -91,7 +91,7 @@ theorem criterion_union {U' : N.Domain} (hu : RealizesUnion M N e K U') :
 
 end Inclusion
 
-variable (C : M.Models ZFC) {k : Kind} {ω δ A D T G : M.Domain}
+variable (C : M.Models ZFC) {k : Kind} {ω δ A θ W : M.Domain}
     {r : M.Domain → M.Domain → Prop} {names : List M.Domain}
 local notation "Z" => ZFC.models_zf_l C
 local notation "I" => kp_pair_l (ZF.modelsKP (ZFC.models_zf_l C))
@@ -99,12 +99,9 @@ local notation "I" => kp_pair_l (ZF.modelsKP (ZFC.models_zf_l C))
 /-- In particular take B to be the collapsed-model extension and N
 a common outer universe containing it and the ground extension. -/
 theorem recover_in_target (n : N.Models KP) (b : B.Models ZF)
-    (order : ∀ X Y, Entry_d M X Y R ↔ M.mem X P ∧ M.mem Y P ∧ EndExt M δ (V_d I) X Y)
     (gen : Generic_d M P R P K) (hw : M.IsOmega ω) (std : Omega_std_d ω)
     (above : M.mem ω δ) (card : M.IsCardinal I δ)
-    (carrier : ∀ L, M.mem L P ↔ XCond I k ω δ r A names L)
-    (sk : SkolemGraph I ω A D T G r)
-    (closed : ∀ L, M.mem L P → Fc_closed_d I ω T G L)
+    (p : NamedPoset I k ω δ θ A r names W P R)
     (e : M.Domain → N.Domain) (inj : Function.Injective e)
     (full : ∀ a y, N.mem y (e a) ↔ ∃ t, M.mem t a ∧ e t = y)
     (j : B.Domain → N.Domain) (ij : Function.Injective j)
@@ -115,7 +112,7 @@ theorem recover_in_target (n : N.Models KP) (b : B.Models ZF)
   obtain ⟨H, read⟩ := criterion_set b P' R' U'
   have same (Y : M.Domain) : Criterion N (e P) (e R) (j U') (e Y) ↔ K Y :=
     (criterion_union (ZF.modelsKP Z) n e inj full hu).trans
-      (bounded C order gen hw std above card carrier sk closed Y).symm
+      (bounded C p.graph gen hw std above card p Y).symm
   refine ⟨H, ?_⟩
   intro x
   constructor
@@ -152,12 +149,7 @@ theorem poset_in_window {a : Parameters M} (data : a.RankData I)
 hypothesis about V_Θ is the preceding ultrapower computation. -/
 theorem side_generic_in_target (n : N.Models KP) (b : B.Models ZF)
     {a : Parameters M} (data : a.RankData I) (std : Omega_std_d a.omega)
-    (carrier : ∀ L, M.mem L P ↔ a.LowCond I L)
-    (order : ∀ X Y, Entry_d M X Y R ↔ M.mem X P ∧ M.mem Y P ∧
-      EndExt M a.delta (V_d I) X Y)
-    (rel : M.IsSetRelationOn I R P) (gen : Generic_d M P R P K)
-    (sk : SkolemGraph I a.omega a.low D T G a.relation)
-    (closed : ∀ L, M.mem L P → Fc_closed_d I a.omega T G L)
+    (p : a.Lower I W P R) (gen : Generic_d M P R P K)
     (e : M.Domain → N.Domain) (inj : Function.Injective e)
     (full : ∀ x y, N.mem y (e x) ↔ ∃ t, M.mem t x ∧ e t = y)
     (j : B.Domain → N.Domain) (ij : Function.Injective j)
@@ -165,10 +157,11 @@ theorem side_generic_in_target (n : N.Models KP) (b : B.Models ZF)
     (rank : ∀ x, M.mem x a.thetaRank → ∃ t, j t = e x)
     {U' : B.Domain} (hu : RealizesUnion M N e K (j U')) :
     ∃ H : B.Domain, ∀ x, N.mem x (j H) ↔ ∃ Y, K Y ∧ e Y = x := by
-  obtain ⟨pv, rv⟩ := poset_in_window C data carrier rel
+  have carrier (L) : M.mem L P ↔ a.LowCond I L := p.exact_iff Z (std_of_numerals Z.1 std)
+  obtain ⟨pv, rv⟩ := poset_in_window C data carrier p.relation
   obtain ⟨_, hp⟩ := rank _ pv
   obtain ⟨_, hr⟩ := rank _ rv
-  exact recover_in_target C n b order gen data.towerData.omega std data.above
-    data.regular.isCardinal carrier sk closed e inj full j ij fj hp hr hu
+  exact recover_in_target C n b gen data.towerData.omega std data.above
+    data.regular.isCardinal p e inj full j ij fj hp hr hu
 
 end UltimateL.FilterRecovery

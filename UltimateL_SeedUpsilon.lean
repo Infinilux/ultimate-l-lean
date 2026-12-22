@@ -20,7 +20,7 @@ variable {M : Structure.{u}} {N : Structure.{v}} {W : Structure.{w}} {D : Struct
 local notation "Z" => ZFC.models_zf_l zC
 local notation "I" => kp_pair_l (ZF.modelsKP (ZFC.models_zf_l zC))
 local notation "E" => extension_l M (ZFC.models_zf_l zC) P R P (Induced M N j P)
-variable (zD : D.Models ZFC) {a : Prelim.Parameters D} {P₀ R₀ D₀ T₀ G₀ : D.Domain}
+variable (zD : D.Models ZFC) {a : Prelim.Parameters D} {P₀ R₀ W₀ : D.Domain}
     {H : D.Domain → Prop}
 local notation "ZD" => ZFC.models_zf_l zD
 local notation "I₀" => kp_pair_l (ZF.modelsKP (ZFC.models_zf_l zD))
@@ -70,13 +70,7 @@ theorem two_windows (w : W.Models ZF) (wf : WellFounded D.mem)
     (reg : M.IsRegularCardinal I δ) (strong : M.IsStrongLimitCardinal I δ)
     (branches : Alternatives (j := j) (ZF.modelsKP n) zC ω δ V P)
     (std : Omega_std_d a.omega)
-    (carrier : ∀ L, D.mem L P₀ ↔ a.LowCond I₀ L)
-    (ord : ∀ X Y, Entry_d D X Y R₀ ↔ D.mem X P₀ ∧ D.mem Y P₀ ∧
-      Prelim.EndExt D a.delta (V_d I₀) X Y)
-    (rel : D.IsSetRelationOn I₀ R₀ P₀) (oh : Cond_order_d D P₀ R₀ P₀)
-    (gen : Generic_d D P₀ R₀ P₀ H)
-    (sk : SkolemGraph I₀ a.omega a.low D₀ T₀ G₀ a.relation)
-    (closed : ∀ L, D.mem L P₀ → Fc_closed_d I₀ a.omega T₀ G₀ L)
+    (lower : a.Lower I₀ W₀ P₀ R₀) (gen : Generic_d D P₀ R₀ P₀ H)
     (τ : D.Domain → W.Domain) (it : Function.Injective τ)
     (ft : ∀ x y, W.mem y (τ x) ↔ ∃ t, D.mem t x ∧ τ t = y)
     (l : M.Domain → W.Domain) (il : Function.Injective l)
@@ -89,7 +83,7 @@ theorem two_windows (w : W.Models ZF) (wf : WellFounded D.mem)
     ∃ m : (E).Domain → W.Domain, Function.Injective m ∧
       (∀ x y, W.mem y (m x) ↔ ∃ b, (E).mem b x ∧ m b = y) ∧
       (∀ x y, Gval_d M P R P (Induced M N j P) x y → m y = l x) ∧
-      Aligned (preserves_zf_l tower.order Z g) (preserves_zf_l oh ZD gen) m f (l κ) := by
+      Aligned (preserves_zf_l tower.order Z g) (preserves_zf_l lower.order ZD gen) m f (l κ) := by
   have wfN : WellFounded N.mem :=
     Subrelation.wf (fun {_ _} h => (image_member_l ι iι fi).mpr h) (InvImage.wf ι wf)
   have wfM : WellFounded M.mem :=
@@ -101,7 +95,7 @@ theorem two_windows (w : W.Models ZF) (wf : WellFounded D.mem)
     rw [ωeq,cut]; exact data.above))
   obtain ⟨oldD,_,hh⟩ := recover_projected el (ZF.modelsKP n) zC tower.graph g
     tower.omega wδ reg strong tower.rank branches wfN (ZF.modelsKP w) m fm zD
-    im ι fi θ τ it ft low data std carrier ord rel gen sk closed
+    im ι fi θ τ it ft low data std lower gen
   obtain ⟨card,lt,above⟩ := Prelim.collapsed_cardinal (ZF.modelsKP Z) (ZF.modelsKP n)
     ZD el iι fi data cut top tower.omega
   obtain ⟨A,vA⟩ := ZF.v_exists_l I Z card.1
@@ -117,9 +111,10 @@ theorem two_windows (w : W.Models ZF) (wf : WellFounded D.mem)
   have θω := data.thetaRegular.isCardinal.1.transitive _ data.thetaAbove _
     ((v_ordinal_l _ data.lowRank).transitive _
       (Prelim.add_omega_limit I₀ ZD data.towerData.omega data.lamSuccSucc.1.1 data.lowSum).1 _ ωκ)
-  have small := (FilterRecovery.poset_in_window zD data carrier rel).1
+  have carrier (x) : D.mem x P₀ ↔ a.LowCond I₀ x := lower.exact_iff ZD (std_of_numerals ZD.1 std)
+  have small := (FilterRecovery.poset_in_window zD data carrier lower.relation).1
   obtain ⟨c,A₁,c',A₂,_,rest⟩ := RankTransfer.upsilon Z ZD w l il fl τ it ft
-    tower.order g oh gen m im fm f inj full wfM wf tower.omega above card vA
+    tower.order g lower.order gen m im fm f inj full wfM wf tower.omega above card vA
     (tower.in_window Z lt vA) data.towerData.omega θω data.thetaRegular.isCardinal
     data.middleRank small cmp oldM oldD acc hh
   exact ⟨m,im,fm,fixes,c,A₁,c',A₂,rest⟩

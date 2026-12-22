@@ -1,5 +1,7 @@
 import UltimateL_UnionElementary
 import UltimateL_NativeCover
+import UltimateL_CaptureDcl
+import UltimateL_PrelimNamed
 /-!
 # Recovering the side generic from its union (Claim 2.17.3)
 
@@ -19,7 +21,7 @@ open YesMetaZFC.Model.Forcing.Internal
 open UltimateL.Prelim UltimateL.CoveringInternal UltimateL.CaptureModel
 universe u v
 variable {M : Structure.{u}} {N : Structure.{v}}
-    (C : M.Models ZFC) {k : Kind} {ω δ A P R D T G X Y J : M.Domain}
+    (C : M.Models ZFC) {k : Kind} {ω δ A P R θ W X Y J U : M.Domain}
     {r : M.Domain → M.Domain → Prop} {names : List M.Domain}
     {K : M.Domain → Prop}
 local notation "Z" => ZFC.models_zf_l C
@@ -59,34 +61,21 @@ theorem finite_in_one {m : Nat} (b : Fin m → M.Domain)
     exact ⟨L, hl, Fin.cases (((order L X).mp lx).2.2.1 _ b0)
       (fun i => ((order L Y).mp ly).2.2.1 _ (rest i))⟩
 
-/-- The key finiteness argument: each point of Hull(X ∪ Y) comes from
-a finite range over Y, hence occurs in a single stronger member of K.
-The hypothesis on the graph is closure under the chosen Skolem operations;
-a mere witness-picking property without definability is not adequate. -/
-theorem seed_in_union (hw : M.IsOmega ω) (std : Omega_std_d ω)
-    (sk : SkolemGraph I ω A D T G r)
-    (closed : ∀ L, M.mem L P → Fc_closed_d I ω T G L)
+/-- The actual definable closure is contained in the union, because
+each formula refers to only finitely many parameters. There is no
+assumption of closure under an externally chosen Skolem function. -/
+theorem seed_in_union
+    (p : NamedPoset I k ω δ θ A r names W P R)
     (xk : K X) (yu : ∀ y, M.mem y Y → unionK M K y)
-    (hull : Fc_seed_d I ω A T G X Y J) :
+    (un : M.IsUnionOfTwo U X Y)
+    (hull : Dcl M (fun x y => Rd_entry_d x y W) A U J) :
     ∀ z, M.mem z J → unionK M K z := by
   intro z hz
-  obtain ⟨L, ⟨n, s, F, hn, fs, ran, l⟩, zl⟩ :=
-    (ZF.fc_seed_finite_l I Z hw sk.fn hull z).mp hz
-  obtain ⟨m, num⟩ := std n hn
-  obtain ⟨a, ha⟩ := Classical.axiomOfChoice (fun i : Fin m => num_exists_l (ZF.modelsKP Z) i.val)
-  have hc (i : Fin m) : M.mem (a i) n := (num_members_l (ZF.modelsKP Z).1 num).mpr ⟨i, ha i⟩
-  obtain ⟨b, hb⟩ := Classical.axiomOfChoice (fun i => fs.2.2 _ (hc i))
-  obtain ⟨W, wk, bw⟩ := finite_in_one C order gen b (fun i => yu _ (hb i).1)
-  obtain ⟨B, bk, bx, bw'⟩ := gen.directed X W xk wk
-  have fb : M.MemberSubset F B := by
-    intro t ht
-    obtain ⟨x, edge⟩ := (ran t).mp ht
-    obtain ⟨i, hi⟩ := (num_members_l (ZF.modelsKP Z).1 num).mp (fs.input_mem_of_pairMember edge)
-    obtain rfl := num_unique_l (ZF.modelsKP Z).1 hi (ha i)
-    rw [fs.1.2 _ t (b i) edge (hb i).2]
-    exact ((order B W).mp bw').2.2.1 _ (bw i)
-  exact ⟨B, bk, l.2.2.2.2 B ((order B X).mp bx).2.2.1 fb
-    (closed B (gen.proper B bk).1) z zl⟩
+  obtain ⟨m,φ,b,hb,mem,sat,uniq⟩ := (hull z).mp hz
+  obtain ⟨L,lk,bl⟩ := finite_in_one C order gen b (fun i =>
+    ((un _).mp (hb i)).elim (fun h => ⟨X,xk,h⟩) (yu _))
+  have elem := (p.sound Z (gen.proper L lk).1).1.agree p.agrees
+  exact ⟨L,lk,mem_of_definable elem ⟨m,φ,b,bl,mem,sat,uniq⟩⟩
 
 theorem generic_trace (xk : K X) :
     (∀ z, M.mem z X → unionK M K z) ∧
@@ -98,9 +87,7 @@ theorem generic_trace (xk : K X) :
 
 theorem recover (hw : M.IsOmega ω) (std : Omega_std_d ω)
     (above : M.mem ω δ) (card : M.IsCardinal I δ)
-    (carrier : ∀ L, M.mem L P ↔ XCond I k ω δ r A names L)
-    (sk : SkolemGraph I ω A D T G r)
-    (closed : ∀ L, M.mem L P → Fc_closed_d I ω T G L) (Y : M.Domain) :
+    (p : NamedPoset I k ω δ θ A r names W P R) (Y : M.Domain) :
     K Y ↔ M.mem Y P ∧ (∀ z, M.mem z Y → unionK M K z) ∧
       (∀ z, Low M δ (V_d I) Y z → unionK M K z → M.mem z Y) := by
   constructor
@@ -110,22 +97,24 @@ theorem recover (hw : M.IsOmega ω) (std : Omega_std_d ω)
     (fun p hp => (order p p).mpr ⟨hp, hp, EndExt.refl _ _ _ _⟩) yp
   intro X xk
   have xp := (gen.proper X xk).1
-  have hy := (carrier Y).mp yp
-  obtain ⟨L, hull, hl⟩ := sk.seed C hw above card ((carrier X).mp xp) hy.2.2 hy.1.1
-  have lu := seed_in_union C order gen hw std sk closed xk yu hull
-  have lp := (carrier L).mpr hl
-  have lx := (order L X).mpr ⟨lp, xp, hull.1,
+  have hx := p.sound Z xp
+  have hy := p.sound Z yp
+  obtain ⟨U,L,un,hull,xl,yl,hl⟩ := dcl_hull C hw std above card p.rank p.limit p.coded
+    p.well (show XCond I k ω δ (fun x y => Rd_entry_d x y W) A names X from
+      ⟨hx.1.agree p.agrees,hx.2⟩) hy.2.2 hy.1.1
+  have lu := seed_in_union C order gen p xk yu un hull
+  have lp := (p.exact_iff Z (std_of_numerals Z.1 std)).mpr
+    ⟨hl.1.agree (fun x h y g => (p.agrees x h y g).symm),hl.2⟩
+  have lx := (order L X).mpr ⟨lp, xp, xl,
     fun z h hz => (generic_trace C order gen xk).2 z h (lu z hz)⟩
-  have ly := (order L Y).mpr ⟨lp, yp, hull.2.1, fun z h hz => low z h (lu z hz)⟩
+  have ly := (order L Y).mpr ⟨lp, yp, yl, fun z h hz => low z h (lu z hz)⟩
   exact ⟨L, ⟨lp, fun eq => KP.mem_irrefl_d (ZF.modelsKP Z) P (eq ▸ lp), lx⟩, ly⟩
 
 /-- Equivalent bounded formula. This avoids computing a rank in a
 different extension: it only tests membership and the *old* order graph. -/
 theorem bounded (hw : M.IsOmega ω) (std : Omega_std_d ω)
     (above : M.mem ω δ) (card : M.IsCardinal I δ)
-    (carrier : ∀ L, M.mem L P ↔ XCond I k ω δ r A names L)
-    (sk : SkolemGraph I ω A D T G r)
-    (closed : ∀ L, M.mem L P → Fc_closed_d I ω T G L) (Y : M.Domain) :
+    (p : NamedPoset I k ω δ θ A r names W P R) (Y : M.Domain) :
     K Y ↔ M.mem Y P ∧ (∀ z, M.mem z Y → unionK M K z) ∧
       ∀ z, unionK M K z → ∃ L, M.mem L P ∧ Entry_d M L Y R ∧ M.mem z L := by
   constructor
@@ -135,7 +124,7 @@ theorem bounded (hw : M.IsOmega ω) (std : Omega_std_d ω)
     obtain ⟨L, lk, lx, ly⟩ := gen.directed X Y xk yk
     exact ⟨L, (gen.proper _ lk).1, ly, ((order L X).mp lx).2.2.1 _ zx⟩
   · rintro ⟨yp, yu, covers⟩
-    refine (recover C order gen hw std above card carrier sk closed Y).mpr ⟨yp, yu, ?_⟩
+    refine (recover C order gen hw std above card p Y).mpr ⟨yp, yu, ?_⟩
     intro z low zu
     obtain ⟨L, _, ly, zl⟩ := covers z zu
     exact ((order L Y).mp ly).2.2.2 _ low zl

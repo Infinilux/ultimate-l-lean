@@ -56,7 +56,7 @@ theorem in_actual_extension (ι : N.Domain → W.Domain)
   exact ⟨zE,ambient_in_extension el n zC order g zE ei ef w.1 ι fi d fd
     hw wδ reg strong rank branches wf filterSet,a,D',da,rangeD⟩
 
-variable (zD : D.Models ZFC) {a : Prelim.Parameters D} {P₀ R₀ D₀ T₀ G₀ : D.Domain}
+variable (zD : D.Models ZFC) {a : Prelim.Parameters D} {P₀ R₀ W₀ : D.Domain}
     {H : D.Domain → Prop}
 local notation "I₀" => kp_pair_l (ZF.modelsKP (ZFC.models_zf_l zD))
 
@@ -68,12 +68,7 @@ theorem recover_projected (di : Function.Injective d)
     (ft : ∀ x y, W.mem y (τ x) ↔ ∃ t, D.mem t x ∧ τ t = y)
     (low : ∀ x, unionK D H x ↔ ∃ t, M.mem t T ∧ ι (j t) = x)
     (data : a.RankData I₀) (std : Omega_std_d a.omega)
-    (carrier : ∀ L, D.mem L P₀ ↔ a.LowCond I₀ L)
-    (ord : ∀ X Y, Entry_d D X Y R₀ ↔ D.mem X P₀ ∧ D.mem Y P₀ ∧
-      Prelim.EndExt D a.delta (V_d I₀) X Y)
-    (rel : D.IsSetRelationOn I₀ R₀ P₀) (gen : Generic_d D P₀ R₀ P₀ H)
-    (sk : SkolemGraph I₀ a.omega a.low D₀ T₀ G₀ a.relation)
-    (closed : ∀ L, D.mem L P₀ → Fc_closed_d I₀ a.omega T₀ G₀ L) :
+    (lower : a.Lower I₀ W₀ P₀ R₀) (gen : Generic_d D P₀ R₀ P₀ H) :
     (∀ x, D.mem x a.thetaRank → ∃ y, d y = τ x) ∧
       ∃ h : (E).Domain, ∀ y, W.mem y (d h) ↔ ∃ X, H X ∧ τ X = y := by
   have comp (x y) : W.mem y ((τ ∘ ι) x) ↔ ∃ t, N.mem t x ∧ (τ ∘ ι) t = y := by
@@ -98,7 +93,6 @@ theorem recover_projected (di : Function.Injective d)
     · rintro ⟨x,hx,rfl⟩
       obtain ⟨t,ht,rfl⟩ := (low x).mp hx
       exact ⟨t,ht,rfl⟩
-  exact ⟨inside, FilterRecovery.side_generic_in_target zD w zE data std carrier ord rel gen
-    sk closed τ it ft d di fd inside hU⟩
+  exact ⟨inside, FilterRecovery.side_generic_in_target zD w zE data std lower gen τ it ft d di fd inside hU⟩
 
 end UltimateL.Seed
