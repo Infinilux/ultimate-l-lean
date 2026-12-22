@@ -130,15 +130,13 @@ theorem gh_raw_od_closed (φ : Formula 1 2) (cl : φ.FreeClosed) :
     (Definitional.Formula.freeClosed_bind_iff_of_closed _ (fun _ => rfl) _).mpr cl,
     Fin.cases rfl (Fin.cases rfl (fun i => i.elim0))⟩
 
-theorem gh_raw_od_truth {D P : M.Domain} (hne : ∃ a, M.mem a D)
-    (x : (smdl_structure_l I (R := P) hne).Domain) (φ : Formula 1 2) (cl : φ.FreeClosed) :
-    let L := smdl_structure_l I (R := P) hne
+theorem gh_raw_od_model_truth (L : Structure.{u}) (x : L.Domain)
+    (φ : Formula 1 2) (cl : φ.FreeClosed) :
     Formula.satisfies (⟨fun _ => x,fun _ => x⟩ : Env L 1) (gh_raw_od_m φ) ↔
       ∃ q : L.Domain,
         Formula.satisfies (⟨fun _ => q,fun _ => q⟩ : Env L 1) (KP.ord0_m .newest) ∧
         ∀ y : L.Domain, Formula.satisfies (⟨Fin.cases y (fun _ => q),fun _ => q⟩ : Env L 2) φ ↔
           L.SameMembers y x := by
-  let L := smdl_structure_l I (R := P) hne
   let ρ : Env L 1 := ⟨fun _ => x,fun _ => x⟩
   have oq (q : L.Domain) :
       Formula.satisfies (ρ.push q) ((KP.ord0_m (.newest : Term 1)).bind (fun _ => .newest)) ↔
@@ -156,6 +154,16 @@ theorem gh_raw_od_truth {D P : M.Domain} (hne : ∃ a, M.mem a D)
   have read := (Formula.satisfies_bind ((ρ.push q).push y) (fun i => .bound i.castSucc) φ).trans
     (Formula.closed_env_l φ cl eq)
   exact iff_congr read Iff.rfl
+
+theorem gh_raw_od_truth {D P : M.Domain} (hne : ∃ a, M.mem a D)
+    (x : (smdl_structure_l I (R := P) hne).Domain) (φ : Formula 1 2) (cl : φ.FreeClosed) :
+    let L := smdl_structure_l I (R := P) hne
+    Formula.satisfies (⟨fun _ => x,fun _ => x⟩ : Env L 1) (gh_raw_od_m φ) ↔
+      ∃ q : L.Domain,
+        Formula.satisfies (⟨fun _ => q,fun _ => q⟩ : Env L 1) (KP.ord0_m .newest) ∧
+        ∀ y : L.Domain, Formula.satisfies (⟨Fin.cases y (fun _ => q),fun _ => q⟩ : Env L 2) φ ↔
+          L.SameMembers y x :=
+  gh_raw_od_model_truth _ x φ cl
 
 theorem rawDefinedAt_iff_some_hc_sentence {D P : M.Domain} (hne : ∃ a, M.mem a D)
     (x : (smdl_structure_l I (R := P) hne).Domain) :

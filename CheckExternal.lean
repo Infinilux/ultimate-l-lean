@@ -77,6 +77,7 @@ import UltimateL_WoodinGHLimitOD
 import UltimateL_WoodinGHLimitCapture
 import UltimateL_WoodinGHSeedTest
 import UltimateL_WoodinGHRealCover
+import UltimateL_WoodinGHRawCarrier
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1134,6 +1135,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_lower_all_reals
 #check UltimateL.Intro.RankMarker.gh_real_tc_enumeration
 #print axioms UltimateL.Intro.RankMarker.gh_real_tc_enumeration
+#check UltimateL.Intro.RankMarker.gh_collapse_seed_iff
+#print axioms UltimateL.Intro.RankMarker.gh_collapse_seed_iff
+#check UltimateL.Intro.RankMarker.gh_collapse_defined_iff
+#print axioms UltimateL.Intro.RankMarker.gh_collapse_defined_iff
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
