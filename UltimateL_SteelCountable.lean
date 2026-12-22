@@ -92,7 +92,7 @@ theorem countable_steel_iff_trees {R Γ : M.Domain}
       ∀ A, D.MemberSubset A (a.i.map (a.j R)) →
         UniversalBaire (M := D) (a.i.map (a.j w)) (a.i.map (a.j R)) A →
         LocalTrees ZN a.i (a.j w) A := by
-  have el := countable_elementary CM order g hw rank carrier a
+  have el : Elementary a.j := countable_elementary CM order g hw rank carrier a
   have gamma := (topGamma_iff_gamma Z real (theorem32 CM)).mp good
   obtain ⟨rn,gn⟩ := gamma_elementary Z ZN a.j el real gamma
   have extD := (preserves_zf_l (ct_order_l Z carrier order) Z g).1
