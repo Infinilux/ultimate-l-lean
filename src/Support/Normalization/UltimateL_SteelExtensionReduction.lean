@@ -75,4 +75,42 @@ end Tower
 
 #print axioms normalized_all_iff_represents_all
 #print axioms recover_of_represents
+
+/-- In the extension it suffices to build systems for forcing-complemented
+trees at internal cardinal bounds. Conversely each such bound is covered
+by ExtensionRepresentation. No normalization is required of the systems. -/
+theorem extensionRepresentation_iff_tree_cardinals :
+    ExtensionRepresentation.{u} ↔
+      ∀ (c : Context.{u}), WellFounded c.M.mem → ∀ (s : Window c)
+        (a : CountablePresentation c.C s.order s.generic) (R : c.M.Domain),
+        Baire_d (pairs c.C) c.w R →
+        let E := extension_l c.M (ZFC.models_zf_l c.C) s.P s.U s.P s.J
+        let CE := preserves_zfc_l (ct_order_l (ZFC.models_zf_l c.C) s.carrier s.order)
+          c.C s.generic
+        ∀ A, E.MemberSubset A (a.i.map (a.j R)) →
+          TreeBaire (ZFC.models_zf_l CE) (a.i.map (a.j c.w)) (a.i.map (a.j R)) A →
+          ∀ κ, E.IsCardinal (pairs CE) κ →
+            Represents (M := E) (a.i.map (a.j c.w)) (a.i.map (a.j R)) A κ := by
+  constructor
+  · intro rep c wf s a R real _ _ A sub tree κ _
+    let CE := preserves_zfc_l (ct_order_l (ZFC.models_zf_l c.C) s.carrier s.order)
+      c.C s.generic
+    have re := countable_reals c.C s.order s.generic c.omega c.woodin s.rank s.carrier a real
+    have ub := (theorem32_exact CE re sub).mpr tree
+    exact (normalized_all_iff_represents_all c.C s.order s.generic c.omega s.rank s.carrier
+      a c.woodin).mp (rep c wf s a R real A sub ub) κ
+  · intro rep c wf s a R real _ A sub ub
+    let CE := preserves_zfc_l (ct_order_l (ZFC.models_zf_l c.C) s.carrier s.order)
+      c.C s.generic
+    let ZE := ZFC.models_zf_l CE
+    have re := countable_reals c.C s.order s.generic c.omega c.woodin s.rank s.carrier a real
+    have tree := (theorem32_exact CE re sub).mp ub
+    apply (normalized_all_iff_represents_all c.C s.order s.generic c.omega s.rank s.carrier
+      a c.woodin).mpr
+    intro B
+    obtain ⟨κ,card,eq⟩ := ZFC.cardinal_rep_l (pairs CE) CE B
+    obtain ⟨_,bij⟩ := eq.symm ZE (pairs CE)
+    exact (rep c wf s a R real A sub tree κ card).of_index_injection ZE bij.1
+
+#print axioms extensionRepresentation_iff_tree_cardinals
 end UltimateL.Sealing.Measure
