@@ -1,6 +1,7 @@
+import UltimateL_WoodinGHCofinalPartition
 import UltimateL_WoodinGHTraceHeight
 
-/-! Object-level separation with two descriptive inputs and the finite
+/-! Object-level separation with the positive representation and the finite
 basis, only at relative models from a putative trace counterexample. -/
 
 namespace UltimateL.Intro.RankMarker
@@ -26,7 +27,7 @@ def GhTracePositive : Prop := GhTraced fun Z R =>
 and the height bound) and in the rank segment (for descent).
 The finite-row argument is localized from GHFiniteStrict. -/
 set_option maxHeartbeats 3200000 in
-theorem gh_trace_separation_of_codes (basis : GhTraceBasis) (codes : GhTraceCodes)
+theorem gh_trace_separation_of_positive (basis : GhTraceBasis)
     (pos : GhTracePositive) : Derives ultimateZFC (negative traceSentence) := by
   apply FirstOrderSemantics.complete_l (complete_ext (.inl (.zf .extensionality)))
   intro A cm
@@ -93,7 +94,7 @@ theorem gh_trace_separation_of_codes (basis : GhTraceBasis) (codes : GhTraceCode
   obtain ⟨θ,th⟩ := theta_exists B U
   have height := gh_trace_height V C count u.woodins ambient hr sub ub t v.val θ upper th
   have ad := gh_trace_ad V C count u.woodins ambient hr sub ub t
-  have weak := gh_weak_of_codes B upper ad (codes V C count u.woodins ambient hr sub ub t _ θ upper th)
+  have weak := gh_cofinal_weak B upper ad th
   have positive := pos V C count u.woodins ambient hr sub ub t _ _ _ _ _ problem E P sol mark θ th
   have presentations := gh_negative_of_positive B d k lower.1 uk.woodins th.1 height
     (gh_relative_dc C hr sub t _ upper.1) upper.1 weak positive
@@ -110,5 +111,10 @@ theorem gh_trace_separation_of_codes (basis : GhTraceBasis) (codes : GhTraceCode
   have graph := (gh_trace_real_truth HZ (hod_zfc B) refl lower lower idx tr xr φ cl).mp hit
   exact gh_descent_of_trace_graph_in B d k minimum real idx cl graph cert
 
+theorem gh_trace_separation_of_codes (basis : GhTraceBasis) (_codes : GhTraceCodes)
+    (pos : GhTracePositive) : Derives ultimateZFC (negative traceSentence) :=
+  gh_trace_separation_of_positive basis pos
+
 #print axioms gh_trace_separation_of_codes
+#print axioms gh_trace_separation_of_positive
 end UltimateL.Intro.RankMarker
