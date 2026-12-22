@@ -40,6 +40,7 @@ import UltimateL_WoodinHCJensenDescent
 import UltimateL_WoodinHCAnchorChart
 import UltimateL_WoodinHCPackedAnchor
 import UltimateL_WoodinHCPackedPairTree
+import UltimateL_WoodinHCSharedQuery
 import UltimateL_WoodinHCAnchorSyntax
 import UltimateL_WoodinHCValueTransport
 import UltimateL_WoodinHCAnchorODSyntax
@@ -992,3 +993,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ambient_joint_completeness_of_coded_norm
 #print axioms UltimateL.Intro.RankMarker.GHCodedPositivePresentation.ambient
 #print axioms UltimateL.Intro.RankMarker.gh_local_tagged_ub_of_coded_positive
+
+#check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
+#print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample

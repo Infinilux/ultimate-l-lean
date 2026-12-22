@@ -100,6 +100,7 @@ import UltimateL_WoodinHCJensenDescent
 import UltimateL_WoodinHCAnchorChart
 import UltimateL_WoodinHCPackedAnchor
 import UltimateL_WoodinHCPackedPairTree
+import UltimateL_WoodinHCSharedQuery
 import UltimateL_WoodinHCAnchorSyntax
 import UltimateL_WoodinHCValueTransport
 import UltimateL_WoodinHCAnchorODSyntax
