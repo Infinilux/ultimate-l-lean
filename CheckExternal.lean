@@ -8,6 +8,7 @@ import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
 import UltimateL_WoodinGHMinimumOfClosure
+import UltimateL_WoodinGHTraceMinimum
 import UltimateL_WoodinGHNativeBitFlip
 import UltimateL_WoodinGHNegativeLiftSystems
 import UltimateL_WoodinGHOnePullbackBaire
@@ -1492,6 +1493,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_finite_coded_descent
 #check UltimateL.Intro.RankMarker.gh_ordered_turns
 #print axioms UltimateL.Intro.RankMarker.gh_ordered_turns
+#check UltimateL.Intro.RankMarker.gh_minimum_in_of_trace
+#print axioms UltimateL.Intro.RankMarker.gh_minimum_in_of_trace
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample

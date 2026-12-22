@@ -432,6 +432,7 @@ globs = [
   "UltimateL_WoodinGHLeftmostOD",
   "UltimateL_WoodinGHMarkedLiftSystems",
   "UltimateL_WoodinGHMinimumOfClosure",
+  "UltimateL_WoodinGHTraceMinimum",
   "UltimateL_WoodinGHNativeBitFlip",
   "UltimateL_WoodinGHNegativeLiftSystems",
   "UltimateL_WoodinGHOnePullbackBaire",
