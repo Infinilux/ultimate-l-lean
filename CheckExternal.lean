@@ -296,3 +296,4 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check UltimateL.Sealing.Measure.InternalRealTower.no_thread_through_rejection_support
 
 #check UltimateL.Sealing.Measure.exists_supported_tree
+#check UltimateL.Sealing.Measure.InternalRealTower.mem_of_supported_projection
