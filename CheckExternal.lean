@@ -26,7 +26,7 @@ import UltimateL_TailWindow
 import UltimateL_RealizeAbsorption
 import UltimateL_LevyLocalCapture
 import UltimateL_MatchingUB
-import UltimateL_ClubSentence
+import UltimateL_Woodin49
 import UltimateL_OriginalFinalInference
 import UltimateL_OriginalTowerSealing
 import UltimateL_SteelAssembly
@@ -691,8 +691,10 @@ run_cmd do
 #print axioms theorem37_of_woodin49
 #print axioms cor38_and_cor39_of_woodin
 
-/- Woodin 4.9(2). Audit the two object-level comparisons separately
-   from the open goals weakSentence and localSentence. -/
+/- Audit the original object-level conclusions and their proofs. -/
+#check (WeakCollapse.woodin49 : Derives ZFC WeakCollapse.weakSentence)
+#check (WeakCollapse.poveda37_derivation : Derives (withWoodins supercompactSentence) traceSentence)
+#check @WeakCollapse.poveda37
 #check (WeakCollapse.comparison_derivation : Derives ZFC WeakCollapse.comparisonSentence)
 #check (WeakCollapse.local_comparison_derivation : Derives ZFC WeakCollapse.localComparison)
 #check @WeakCollapse.selected_club_read
@@ -778,7 +780,40 @@ run_cmd do
       ``WeakCollapse.trace_of_local,
       ``WeakCollapse.local_equivalence,
       ``WeakCollapse.local_comparison_derivation,
-      ``WeakCollapse.derives_iff_local] do
+      ``WeakCollapse.derives_iff_local,
+      ``WeakCollapse.club_local,
+      ``WeakCollapse.trace_in_context,
+      ``WeakCollapse.woodin49,
+      ``WeakCollapse.local_derivation,
+      ``WeakCollapse.trace_tests,
+      ``WeakCollapse.poveda37,
+      ``WeakCollapse.poveda37_derivation,
+      ``WeakCollapse.restrict_open,
+      ``WeakCollapse.lift_residual,
+      ``WeakCollapse.read_fragment,
+      ``WeakCollapse.path_read,
+      ``WeakCollapse.later_index,
+      ``WeakCollapse.increasing_chain,
+      ``WeakCollapse.CollapsePath.monoSets,
+      ``WeakCollapse.CollapsePath.monoConditions,
+      ``WeakCollapse.closed_union,
+      ``WeakCollapse.serve_finite,
+      ``WeakCollapse.close_finite,
+      ``WeakCollapse.digits_exist,
+      ``WeakCollapse.digits_agree,
+      ``WeakCollapse.finite_join,
+      ``WeakCollapse.finite_add,
+      ``WeakCollapse.run_round,
+      ``WeakCollapse.Position.unique,
+      ``WeakCollapse.board_exists,
+      ``WeakCollapse.common_front,
+      ``WeakCollapse.extend_labels,
+      ``WeakCollapse.not_self,
+      ``WeakCollapse.open_map,
+      ``WeakCollapse.levy_map,
+      ``WeakCollapse.open_coordinate,
+      ``WeakCollapse.labels_exist,
+      ``WeakCollapse.path_exists] do
     for ax in ← Lean.collectAxioms n do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{n} depends on unexpected axiom {ax}"
@@ -862,3 +897,36 @@ run_cmd do
 #print axioms WeakCollapse.local_equivalence
 #print axioms WeakCollapse.local_comparison_derivation
 #print axioms WeakCollapse.derives_iff_local
+#print axioms WeakCollapse.club_local
+#print axioms WeakCollapse.trace_in_context
+#print axioms WeakCollapse.woodin49
+#print axioms WeakCollapse.local_derivation
+#print axioms WeakCollapse.trace_tests
+#print axioms WeakCollapse.poveda37
+#print axioms WeakCollapse.poveda37_derivation
+#print axioms WeakCollapse.restrict_open
+#print axioms WeakCollapse.lift_residual
+#print axioms WeakCollapse.read_fragment
+#print axioms WeakCollapse.path_read
+#print axioms WeakCollapse.later_index
+#print axioms WeakCollapse.increasing_chain
+#print axioms WeakCollapse.CollapsePath.monoSets
+#print axioms WeakCollapse.CollapsePath.monoConditions
+#print axioms WeakCollapse.closed_union
+#print axioms WeakCollapse.serve_finite
+#print axioms WeakCollapse.close_finite
+#print axioms WeakCollapse.digits_exist
+#print axioms WeakCollapse.digits_agree
+#print axioms WeakCollapse.finite_join
+#print axioms WeakCollapse.finite_add
+#print axioms WeakCollapse.run_round
+#print axioms WeakCollapse.Position.unique
+#print axioms WeakCollapse.board_exists
+#print axioms WeakCollapse.common_front
+#print axioms WeakCollapse.extend_labels
+#print axioms WeakCollapse.not_self
+#print axioms WeakCollapse.open_map
+#print axioms WeakCollapse.levy_map
+#print axioms WeakCollapse.open_coordinate
+#print axioms WeakCollapse.labels_exist
+#print axioms WeakCollapse.path_exists
