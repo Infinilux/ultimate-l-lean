@@ -17,6 +17,7 @@ import UltimateL_WoodinProbeBudget
 import UltimateL_WoodinRelativizedStageLift
 import UltimateL_WoodinCriticalStageJoin
 import UltimateL_WoodinWilsonRealizedProbe
+import UltimateL_WoodinWilsonOldSection
 import UltimateL_WoodinWilsonLiftedCover
 import UltimateL_WoodinWilsonProductCover
 import UltimateL_WoodinWilsonCombinedBudget
@@ -523,6 +524,16 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.WeakCollapse.actual_factor_descent
 #check UltimateL.Intro.WeakCollapse.prefix_name_square
 #print axioms UltimateL.Intro.WeakCollapse.prefix_name_square
+#check UltimateL.Intro.WeakCollapse.wilson_named_pair_on_raised_stage
+#print axioms UltimateL.Intro.WeakCollapse.wilson_named_pair_on_raised_stage
+#check UltimateL.Intro.WeakCollapse.checked_tail_size_below
+#print axioms UltimateL.Intro.WeakCollapse.checked_tail_size_below
+#check UltimateL.Intro.WeakCollapse.wilson_exact_signs_on_raised_reals
+#print axioms UltimateL.Intro.WeakCollapse.wilson_exact_signs_on_raised_reals
+#check UltimateL.Intro.WeakCollapse.realized_seed_branch_chart
+#print axioms UltimateL.Intro.WeakCollapse.realized_seed_branch_chart
+#check UltimateL.Intro.WeakCollapse.wilson_named_old_section_from_realized_seed
+#print axioms UltimateL.Intro.WeakCollapse.wilson_named_old_section_from_realized_seed
 
 #check UltimateL.Intro.WeakCollapse.join_relativized_lower_stage
 #print axioms UltimateL.Intro.WeakCollapse.join_relativized_lower_stage
