@@ -51,6 +51,94 @@ local_alias "ZE" => preserves_zf_l ON ZD g
 local_alias "IE" => kp_pair_l (ZF.modelsKP ZE)
 
 include CB in
+/-- Exact comparison needs only the pointwise transfer of a positive
+branch for each sign. In particular it does not require any maps from
+the full grounds of the two stages. -/
+private theorem wilson_exact_pair_of_sign_transfer
+    (n : FullMap D E) (ng : ∀ a, Gval_d D (i.map P) (i.map U) (i.map P) G a (n.map a))
+    (k : FullMap B E) (J : A.Domain → B.Domain) (el : Elementary A B J)
+    {μ ω R X H Y F T S : A.Domain}
+    (count : ∃ s : Nat → D.Domain, Function.Surjective s)
+    (stage : SetCoveredStage i μ) (inf : A.IsInfiniteCardinal IA ω μ)
+    (small : A.CardinalLessOrEqual IA P μ)
+    (pair : GroundPair ZA ω R X H Y F T S)
+    (cover : Cr_force_cover_d (M := A) P U ω Y F T S)
+    (push : ∀ {t x},
+      Tp_projection_d IE ((i.composed n).map ω) ((i.composed n).map ω)
+        ((i.composed n).map Y) ((i.composed n).map F) ((i.composed n).map t) x →
+      Tp_projection_d IE (k.map (J ω)) (k.map (J ω)) (k.map (J Y)) (k.map (J F)) (k.map (J t)) x) :
+    let e := i.composed n
+    let low := fun (t : A.Domain) x => Tp_projection_d IE (e.map ω)
+      (e.map ω) (e.map Y) (e.map F) (e.map t) x
+    let high := fun (t : A.Domain) x => Tp_projection_d IE (k.map (J ω))
+      (k.map (J ω)) (k.map (J Y)) (k.map (J F)) (k.map (J t)) x
+    (∀ x, Fn0_d (e.map ω) (e.map ω) x →
+      (high T x ↔ low T x) ∧ (high S x ↔ low S x)) ∧
+      ∀ a, Fn0_d ω ω a →
+        (high T (e.map a) ↔ A.mem a X) ∧ (high S (e.map a) ↔ ¬ A.mem a X) := by
+  intro e low high
+  have gp := elementary_ground_pair ZA ZB el pair
+  obtain ⟨V₀,range⟩ := stage.setRange
+  obtain ⟨_,fc⟩ := force_complement_up_small CA i CD count range stage.cover inf small O pair cover
+  let ξ : Env E 5 := ⟨fun t => n.map ([i.map ω,i.map Y,i.map F,i.map T,i.map S].get t),
+    fun _ => n.map (i.map P)⟩
+  have comp := (complement_sat_l ZE ξ).mp (checked_truth ZD ON g complement_m_freeClosed fc n.map ng (i.map P))
+  obtain ⟨rb,ab,fb,tb,sb,oldb⟩ := gp
+  have disj := disjoint_in_outer CB ZE k.map k.inj k.full rb.1 ab fb tb sb oldb
+  obtain ⟨ra,aa,fa,ta,sa,olda⟩ := pair
+  have both x (fx : Fn0_d (e.map ω) (e.map ω) x) :
+      (high T x ↔ low T x) ∧ (high S x ↔ low S x) := by
+    have cf : low T x ↔ ¬ low S x := comp x fx
+    exact ⟨⟨fun ht => cf.mpr (fun ls => disj x ht (push ls)),push⟩,
+      ⟨fun hs => Classical.byContradiction (fun ns => disj x (push (cf.mpr ns)) hs),push⟩⟩
+  refine ⟨both,fun a f => ?_⟩
+  have omegaE := image_omega_kp_l e.map e.inj e.full ZA (ZF.modelsKP ZE) ra.1
+  have bb := both (e.map a) (image_fn0_weak_l (ZF.modelsKP ZA) ZE.1 e.map e.inj e.full f)
+  have abs {t : A.Domain} (tree : Tree_d F t) :
+      low t (e.map a) ↔ Tp_projection_d IA ω ω Y F t a :=
+    ⟨tp_projection_reflect_l ZA ZE e.map e.inj e.full ra.1 omegaE (ZFC.dc_l IA CA ra.1)
+        aa fa tree (fn0_function_l (ZF.modelsKP ZA) f),
+      Tp_projection_d.image_l ZA ZE e.map e.inj e.full aa⟩
+  exact ⟨bb.1.trans ((abs ta).trans (olda a f).1),bb.2.trans ((abs sa).trans (olda a f).2)⟩
+
+include CB in
+/-- Rank-local exact signed comparison in the actual probe. The chart
+is a literal set in the probe extension; neither stage is required
+to be a forcing extension of the whole source or target universe. -/
+theorem wilson_exact_pair_with_literal_chart
+    (n : FullMap D E) (ng : ∀ a, Gval_d D (i.map P) (i.map U) (i.map P) G a (n.map a))
+    (k : FullMap B E) (J : A.Domain → B.Domain) (el : Elementary A B J)
+    {μ ω R X H Y F T S : A.Domain}
+    (count : ∃ s : Nat → D.Domain, Function.Surjective s)
+    (stage : SetCoveredStage i μ) (inf : A.IsInfiniteCardinal IA ω μ)
+    (small : A.CardinalLessOrEqual IA P μ)
+    (pair : GroundPair ZA ω R X H Y F T S)
+    (cover : Cr_force_cover_d (M := A) P U ω Y F T S)
+    (sameOmega : (i.composed n).map ω = k.map (J ω))
+    (fixed : ∀ m, A.mem m ω → (i.composed n).map m = k.map (J m))
+    {chart : E.Domain}
+    (chartFn : E.IsSetFunctionFromTo IE chart ((i.composed n).map Y) (k.map (J Y)))
+    (rows : ∀ y, A.mem y Y → Entry_d E ((i.composed n).map y) (k.map (J y)) chart) :
+    let e := i.composed n
+    let low := fun (t : A.Domain) x => Tp_projection_d IE (e.map ω)
+      (e.map ω) (e.map Y) (e.map F) (e.map t) x
+    let high := fun (t : A.Domain) x => Tp_projection_d IE (k.map (J ω))
+      (k.map (J ω)) (k.map (J Y)) (k.map (J F)) (k.map (J t)) x
+    (∀ x, Fn0_d (e.map ω) (e.map ω) x →
+      (high T x ↔ low T x) ∧ (high S x ↔ low S x)) ∧
+      ∀ a, Fn0_d ω ω a →
+        (high T (e.map a) ↔ A.mem a X) ∧ (high S (e.map a) ↔ ¬ A.mem a X) := by
+  apply wilson_exact_pair_of_sign_transfer CA CB CD i O g n ng k J el count stage inf small pair cover
+  intro t x src
+  have gp := elementary_ground_pair ZA ZB el pair
+  obtain ⟨rb,_,fb,_,_,_⟩ := gp
+  obtain ⟨ra,aa,fa,_,_,_⟩ := pair
+  have target := image_fseq_l ZB ZE k.map k.inj k.full rb.1
+    (image_omega_kp_l k.map k.inj k.full ZB (ZF.modelsKP ZE) rb.1) fb
+  exact later_projection_of_literal_chart ZA ZB ZE (i.composed n) J el k ra.1 aa fa target
+    sameOmega fixed chartFn rows src
+
+include CB in
 /-- Agreement of both signs at every real of the actual ordinary probe,
 and exact agreement with the original set on checked bounded-stage reals. -/
 theorem wilson_exact_pair_in_common_probe
@@ -78,35 +166,16 @@ theorem wilson_exact_pair_in_common_probe
       (high T x ↔ low T x) ∧ (high S x ↔ low S x)) ∧
       ∀ a, Fn0_d (p.map ω) (p.map ω) a →
         (high T (e.map a) ↔ A.mem a X) ∧ (high S (e.map a) ↔ ¬ A.mem a X) := by
-  intro e low high
+  apply wilson_exact_pair_of_sign_transfer CA CB CD i O g n ng k J el count stage inf small pair cover
+  intro t x src
   have gp := elementary_ground_pair ZA ZB el pair
-  obtain ⟨V₀,range⟩ := stage.setRange
-  obtain ⟨_,fc⟩ := force_complement_up_small CA i CD count range stage.cover inf small O pair cover
-  let ξ : Env E 5 := ⟨fun t => n.map ([i.map (p.map ω),i.map (p.map Y),i.map F,i.map T,i.map S].get t),
-    fun _ => n.map (i.map P)⟩
-  have comp := (complement_sat_l ZE ξ).mp (checked_truth ZD ON g complement_m_freeClosed fc n.map ng (i.map P))
-  obtain ⟨rb,ab,fb,tb,sb,oldb⟩ := gp
-  have disj := disjoint_in_outer CB ZE k.map k.inj k.full rb.1 ab fb tb sb oldb
+  obtain ⟨rb,_,fb,_,_,_⟩ := gp
+  obtain ⟨_,_,fa,_,_,_⟩ := pair
   have target := image_fseq_l ZB ZE k.map k.inj k.full rb.1
     (image_omega_kp_l k.map k.inj k.full ZB (ZF.modelsKP ZE) rb.1) fb
-  obtain ⟨ra,aa,fa,ta,sa,olda⟩ := pair
-  have push {t x} (lt : low t x) : high t x :=
-    later_projection_of_checked_seed ZA ZB ZE p q e k h cut sc rank vt J
-      (BranchTransfer.of_elementary ZA ZB J el) lifted checked hY hw omegaBelow alphabet fa target lt
-  have both x (fx : Fn0_d (e.map (p.map ω)) (e.map (p.map ω)) x) :
-      (high T x ↔ low T x) ∧ (high S x ↔ low S x) := by
-    have cf : low T x ↔ ¬ low S x := comp x fx
-    exact ⟨⟨fun ht => cf.mpr (fun ls => disj x ht (push ls)),push⟩,
-      ⟨fun hs => Classical.byContradiction (fun ns => disj x (push (cf.mpr ns)) hs),push⟩⟩
-  refine ⟨both,fun a f => ?_⟩
-  have omegaE := image_omega_kp_l e.map e.inj e.full ZA (ZF.modelsKP ZE) ra.1
-  have bb := both (e.map a) (image_fn0_weak_l (ZF.modelsKP ZA) ZE.1 e.map e.inj e.full f)
-  have abs {t : A.Domain} (tree : Tree_d F t) :
-      low t (e.map a) ↔ Tp_projection_d IA (p.map ω) (p.map ω) (p.map Y) F t a :=
-    ⟨tp_projection_reflect_l ZA ZE e.map e.inj e.full ra.1 omegaE (ZFC.dc_l IA CA ra.1)
-        aa fa tree (fn0_function_l (ZF.modelsKP ZA) f),
-      Tp_projection_d.image_l ZA ZE e.map e.inj e.full aa⟩
-  exact ⟨bb.1.trans ((abs ta).trans (olda a f).1),bb.2.trans ((abs sa).trans (olda a f).2)⟩
+  exact later_projection_of_checked_seed ZA ZB ZE p q (i.composed n) k h cut sc rank vt J
+    (BranchTransfer.of_elementary ZA ZB J el) lifted checked hY hw omegaBelow alphabet fa target src
 
+#print axioms wilson_exact_pair_with_literal_chart
 #print axioms wilson_exact_pair_in_common_probe
 end UltimateL.Intro.WeakCollapse
