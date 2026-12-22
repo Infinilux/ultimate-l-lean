@@ -272,4 +272,31 @@ theorem RepresentsOn.push {R A T : M.Domain}
       (comm x hx) fg fg' (fun n μ h => (good n μ h).1) push))
 
 #print axioms RepresentsOn.push
+
+include Z in
+theorem RepresentsOn.conjugate {R A T i : M.Domain}
+    (rep : RepresentsOn (M := M) w R A T X p Q) (hw : M.IsOmega w)
+    (fp : Fn0_d (M := M) X X p) (bij : M.IsSetBijectionFromTo I i X Y) :
+    ∃ q, Fn0_d (M := M) Y Y q ∧ RepresentsOn (M := M) w R A T Y q Q := by
+  let K := ZF.modelsKP Z
+  obtain ⟨j,inv,rev⟩ := ZF.exists_inverseBijectionWithPairs Z I bij
+  obtain ⟨r,fr,read⟩ := ZF.exists_compositionFunction Z I inv.1.1 (fn0_function_l K fp)
+  obtain ⟨q,fq,law⟩ := ZF.exists_compositionFunction Z I fr bij.1.1
+  have comm : Intertwines (M := M) p q i i := by
+    intro b a ba y z by' az
+    have hy := bij.1.1.output_mem_of_pairMember by'
+    exact (law y z).mpr ⟨hy,a,(read y a).mpr ⟨hy,b,(rev y b).mpr by',ba⟩,az⟩
+  obtain ⟨U,pool⟩ := ZF.exists_functionSpace Z I X Y
+  obtainₛ (point) maps,fn,graph := ⟪n ∈ w ↦ h ∈ U | h = i⟫ using I
+  case bound => exact fun _ _ _ eq => eq.symm ▸ (pool i).mpr bij.1.1
+  refine ⟨q,fn0_of_function_l K fq,rep.push Z hw fp (fn0_of_function_l K fq)
+    (fn0_of_function_l K fn) ?_ ?_⟩
+  · intro n h nh
+    obtain rfl := ((graph n h).mp nh).2
+    exact bij.1
+  · intro x _ n m h k nh mk _
+    rw [((graph n h).mp nh).2,((graph m k).mp mk).2]
+    exact comm
+
+#print axioms RepresentsOn.conjugate
 end UltimateL.Sealing.Measure
