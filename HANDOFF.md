@@ -29,6 +29,7 @@
 ```sh
 lake --wfail build
 lake --wfail build ExternalProofs
+lake env lean -DwarningAsError=true CheckExternal.lean
 lake env lean -DwarningAsError=true --stdin <<'LEAN'
 import UltimateL
 open YesMetaZFC.SetTheory

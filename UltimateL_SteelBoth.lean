@@ -5,7 +5,7 @@ import UltimateL_TowerCopy
 
 /-! A common sufficient condition for the two well-founded cases in
 HANDOFF.md. The unbounded map for the full tower comes from TowerCopy.
-The tree selection statement below is an outstanding hypothesis. -/
+Only the countable-tower range-selection statement remains an outstanding hypothesis. -/
 namespace UltimateL.Sealing
 open YesMetaZFC.SetTheory
 open Definitional.Project InnerModel Internal Descriptive LargeCardinal Stationary
