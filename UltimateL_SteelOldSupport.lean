@@ -219,4 +219,48 @@ theorem RepresentsOn.tagged {Q R A T p : M.Domain}
       (fun eq => KP.mem_irrefl_d (ZF.modelsKP Z) l (eq.1 ▸ hd))
 
 #print axioms RepresentsOn.tagged
+
+section Tower
+variable (CM : M.Models ZFC)
+local_alias "ZG" => ZFC.models_zf_l CM
+variable {δ V P U R T : M.Domain} {J : M.Domain → Prop}
+    (order : ∀ a b, Entry_d M a b U ↔ M.mem a P ∧ M.mem b P ∧ Ft_le_d (M := M) a b)
+    (g : Generic_d M P U P J)
+    (hw : M.IsOmega w) (rank : V_d (pairs CM) δ V)
+    (carrier : Ct_carrier_d (pairs CM) w V P)
+    (a : CountablePresentation CM order g)
+local_alias "D" => extension_l M ZG P U P J
+local_alias "e" => a.e.map
+local_alias "i" => a.i.map
+local_alias "j" => a.j
+
+include hw rank carrier in
+/-- No support or label normalization hypothesis is needed. The extension
+can start with an arbitrary representation at the checked bound. -/
+theorem normalized_iff_represents {A : D.Domain} :
+    Normalized CM order g a w R T A ↔
+      Represents (M := D) (e w) (i (j R)) A (e T) := by
+  let O := ct_order_l ZG carrier order
+  let CD := preserves_zfc_l O CM g
+  let ZD := ZFC.models_zf_l CD
+  let ID := kp_pair_l (ZF.modelsKP ZD)
+  have om := image_omega_kp_l e a.e.inj a.e.full ZG (ZF.modelsKP ZD) hw
+  have lift := fe_fn_image_l ZG.1 ZD.1 e a.e.inj a.e.full
+  rw [normalized_iff_old_support CM order g hw rank carrier a]
+  constructor
+  · rintro ⟨Y,q,Q,fq,labels,S,G,rest⟩
+    exact ⟨e Y,Q,e q,S,G,labels,(lift _ _ _).mp fq,rest⟩
+  · rintro ⟨B,Q,p,S,G,labels,fp,rest⟩
+    have rep : RepresentsOn (M := D) (e w) (i (j R)) A (e T) B p Q := ⟨S,G,rest⟩
+    obtain ⟨β,card,eq⟩ := ZFC.cardinal_rep_l ID CD B
+    obtain ⟨α,_,rfl⟩ := every_ordinal_old ZG O g a.e a.ground card.1
+    obtain ⟨b,bij⟩ := eq.symm ZD ID
+    obtain ⟨p',fp',old⟩ := rep.conjugate ZD om fp bij
+    obtain ⟨Y,q,fq,tag⟩ := exists_tagged_prefix ZG hw α
+    exact ⟨Y,q,Q,fq,labels,old.tagged ZD om labels fp' ((lift _ _ _).mp fq)
+      (tag.image ZG ZD a.e hw)⟩
+
+end Tower
+
+#print axioms normalized_iff_represents
 end UltimateL.Sealing.Measure
