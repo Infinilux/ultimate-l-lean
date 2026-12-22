@@ -1,3 +1,18 @@
+import UltimateL_WoodinGHClosedColumnSystems
+import UltimateL_WoodinGHDelayFixed
+import UltimateL_WoodinGHDelayObstruction
+import UltimateL_WoodinGHDelayTail
+import UltimateL_WoodinGHFullRealCollapse
+import UltimateL_WoodinGHHCSyntaxByNames
+import UltimateL_WoodinGHPrincipalRows
+import UltimateL_WoodinGHPrincipalSystems
+import UltimateL_WoodinGHRealBasisReduction
+import UltimateL_WoodinGHRealGraphMatrix
+import UltimateL_WoodinGHRealNoChain
+import UltimateL_WoodinGHResponseEquations
+import UltimateL_WoodinGHRowHC
+import UltimateL_WoodinGHRowReal
+import UltimateL_WoodinGHSingleBit
 import UltimateL_WoodinDerivedODDefinition
 import UltimateL_WoodinNativeScaleDescent
 import UltimateL_WoodinODPositiveTreeDescent
@@ -1972,3 +1987,56 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinSteelSeedAttemptRank.
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_seed_attempt_rank
+
+-- Audited declarations in UltimateL_WoodinGHClosedColumnSystems.
+#print axioms UltimateL.Intro.RankMarker.gh_closed_negative_systems
+#print axioms UltimateL.Intro.RankMarker.gh_column_systems_of_closed_complement
+
+-- Audited declarations in UltimateL_WoodinGHDelayFixed.
+#print axioms UltimateL.Intro.Category.gh_strict_delay_fixed_chart
+
+-- Audited declarations in UltimateL_WoodinGHDelayObstruction.
+#print axioms UltimateL.Intro.Category.gh_delay_head_not_ub
+
+-- Audited declarations in UltimateL_WoodinGHDelayTail.
+#print axioms UltimateL.Intro.Category.gh_delay_head_agreement_impossible
+#print axioms UltimateL.Intro.Category.gh_delay_tail_unique
+
+-- Audited declarations in UltimateL_WoodinGHFullRealCollapse.
+#print axioms UltimateL.Intro.RankMarker.gh_valid_name_full_reals
+
+-- Audited declarations in UltimateL_WoodinGHHCSyntaxByNames.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_compile_by_actual_names
+
+-- Audited declarations in UltimateL_WoodinGHPrincipalRows.
+#print axioms UltimateL.Intro.RankMarker.gh_principal_complete
+#print axioms UltimateL.Intro.RankMarker.gh_principal_actual_table
+#print axioms UltimateL.Intro.RankMarker.gh_principal_table_od
+
+-- Audited declarations in UltimateL_WoodinGHPrincipalSystems.
+#print axioms UltimateL.Intro.RankMarker.gh_principal_strong_homogeneity
+#print axioms UltimateL.Intro.RankMarker.gh_negative_systems_of_fixed_witness
+
+-- Audited declarations in UltimateL_WoodinGHRealBasisReduction.
+#print axioms UltimateL.Intro.RankMarker.gh_graph_basis_of_real_basis
+#print axioms UltimateL.Intro.RankMarker.gh_code_basis_of_real_basis
+
+-- Audited declarations in UltimateL_WoodinGHRealGraphMatrix.
+#print axioms UltimateL.Intro.RankMarker.gh_real_graph_test_truth
+
+-- Audited declarations in UltimateL_WoodinGHRealNoChain.
+#print axioms UltimateL.Intro.RankMarker.gh_real_no_chain_truth
+
+-- Audited declarations in UltimateL_WoodinGHResponseEquations.
+#print axioms UltimateL.Intro.Category.gh_solve_response_equations
+
+-- Audited declarations in UltimateL_WoodinGHRowHC.
+#print axioms UltimateL.Intro.RankMarker.gh_row_hc_truth
+
+-- Audited declarations in UltimateL_WoodinGHRowReal.
+#print axioms UltimateL.Intro.RankMarker.gh_row_real_truth
+
+-- Audited declarations in UltimateL_WoodinGHSingleBit.
+#print axioms UltimateL.Intro.Category.gh_single_bit_color_not_ub
+#print axioms UltimateL.Intro.Category.gh_single_flip_residual
+#print axioms UltimateL.Intro.Category.gh_same_open_single_flip
