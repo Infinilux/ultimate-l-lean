@@ -1,0 +1,16 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/lanxinge/YesMetaZFC.git",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "fdf328e5e071457225cbe981b98f7091b7e341b5",
+   "name": "YesMetaZFC",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "fdf328e5e071457225cbe981b98f7091b7e341b5",
+   "inherited": false,
+   "configFile": "lakefile.toml"}],
+ "name": "UltimateLFormalization",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

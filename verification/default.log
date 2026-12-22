@@ -1,0 +1,130 @@
+ℹ [4000/4020] Replayed UltimateL_SteelCountable
+info: UltimateL_SteelCountable.lean:103:0: 'UltimateL.Sealing.recover_projection' depends on axioms: [propext, Quot.sound]
+info: UltimateL_SteelCountable.lean:104:0: 'UltimateL.Sealing.countable_steel_iff_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4002/4020] Replayed UltimateL_SteelPull
+info: UltimateL_SteelPull.lean:98:0: 'UltimateL.Sealing.force_cover_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4004/4020] Replayed UltimateL_SteelRange
+info: UltimateL_SteelRange.lean:103:0: 'UltimateL.Sealing.countable_steel_of_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4006/4020] Replayed UltimateL_SteelFull
+info: UltimateL_SteelFull.lean:80:0: 'UltimateL.Sealing.full_subset_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UltimateL_SteelFull.lean:81:0: 'UltimateL.Sealing.full_steel_iff_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4008/4020] Replayed UltimateL_SteelBoth
+info: UltimateL_SteelBoth.lean:69:0: 'UltimateL.Sealing.tower_ordinals' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4010/4020] Replayed UltimateL_WoodinDescent
+info: UltimateL_WoodinDescent.lean:77:0: 'UltimateL.Intro.RankMarker.woodin_iff_no_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4012/4020] Replayed UltimateL_WoodinRankCode
+info: UltimateL_WoodinRankCode.lean:83:0: 'UltimateL.Intro.RankMarker.od_iff_boundedCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4014/4020] Replayed UltimateL_WoodinUniform
+info: UltimateL_WoodinUniform.lean:60:0: 'UltimateL.Intro.RankMarker.uniform_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4016/4020] Replayed UltimateL_WoodinCut
+info: UltimateL_WoodinCut.lean:77:0: 'UltimateL.Intro.RankMarker.capture_constructible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UltimateL_WoodinCut.lean:78:0: 'UltimateL.Intro.RankMarker.gap_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4018/4020] Replayed UltimateL
+info: UltimateL.lean:337:0: @YesMetaZFC.SetTheory.Stationary.fe_extension_p_l : ∀ {M : YesMetaZFC.SetTheory.Structure}
+  (hZFC : M.Models YesMetaZFC.SetTheory.ZFC) {ω m V P R : M.Domain} {G : M.Domain → Prop},
+  M.IsOmega ω →
+    YesMetaZFC.SetTheory.V_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) m V →
+      YesMetaZFC.SetTheory.Stationary.Ft_carrier_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) ω V P →
+        (∀ (a b : M.Domain),
+            YesMetaZFC.Model.Forcing.Internal.Entry_d M a b R ↔
+              M.mem a P ∧ M.mem b P ∧ YesMetaZFC.SetTheory.Stationary.Ft_le_d a b) →
+          YesMetaZFC.Model.Forcing.Internal.Generic_d M P R P G →
+            YesMetaZFC.SetTheory.LargeCardinal.Measurable_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) m →
+              let E := YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P R P G;
+              ∃ e,
+                Function.Injective e ∧
+                  (∀ (a : M.Domain) (y : E.Domain), E.mem y (e a) ↔ ∃ x, M.mem x a ∧ e x = y) ∧
+                    (∀ (a : M.Domain), YesMetaZFC.Model.Forcing.Internal.Gval_d M P R P G a (e a)) ∧
+                      ∃ U,
+                        E.TransitiveSet U ∧
+                          E.MemberSubset (e V) U ∧
+                            (∀ (x : E.Domain), E.mem x U ∧ E.IsOrdinal x ↔ E.mem x (e m)) ∧
+                              ∃ nU,
+                                (YesMetaZFC.SetTheory.InnerModel.rt_model_l U nU).Models YesMetaZFC.SetTheory.ZFC ∧
+                                  ∃ A q C L f,
+                                    YesMetaZFC.SetTheory.Stationary.Fe_quotient_d ⋯ e V A q C L ∧
+                                      YesMetaZFC.SetTheory.Wc_iso_d C L U f
+info: UltimateL.lean:338:0: @YesMetaZFC.SetTheory.Stationary.ct_quotient_wf_l : ∀ {M : YesMetaZFC.SetTheory.Structure}
+  (zC : M.Models YesMetaZFC.SetTheory.ZFC) {ω δ V P R W : M.Domain},
+  M.IsOmega ω →
+    YesMetaZFC.SetTheory.LargeCardinal.Woodin_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) δ →
+      YesMetaZFC.SetTheory.V_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) δ V →
+        YesMetaZFC.SetTheory.Stationary.Ct_carrier_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) ω V P →
+          (∀ (a b : M.Domain),
+              YesMetaZFC.Model.Forcing.Internal.Entry_d M a b R ↔
+                M.mem a P ∧ M.mem b P ∧ YesMetaZFC.SetTheory.Stationary.Ft_le_d a b) →
+            ∀ {G : M.Domain → Prop},
+              YesMetaZFC.Model.Forcing.Internal.Generic_d M P R P G →
+                ∀ (e : M.Domain → (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P R P G).Domain),
+                  Function.Injective e →
+                    (∀ (a : M.Domain) (y : (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P R P G).Domain),
+                        (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P R P G).mem y (e a) ↔
+                          ∃ x, M.mem x a ∧ e x = y) →
+                      (∀ (a : M.Domain), YesMetaZFC.Model.Forcing.Internal.Gval_d M P R P G a (e a)) →
+                        ∀ {A q C L : (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P R P G).Domain},
+                          YesMetaZFC.SetTheory.Stationary.Fe_quotient_d ⋯ e W A q C L →
+                            YesMetaZFC.SetTheory.Wf_rel_d C L
+info: UltimateL.lean:339:0: @YesMetaZFC.SetTheory.Stationary.sh14_condition_l : ∀ {M : YesMetaZFC.SetTheory.Structure}
+  (hZFC : M.Models YesMetaZFC.SetTheory.ZFC) {ω η L o δ V ρ K m W : M.Domain},
+  M.IsOmega ω →
+    YesMetaZFC.SetTheory.Structure.IsSetFunctionFromTo (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) η ω L →
+      (∀ (i δ : M.Domain),
+          YesMetaZFC.SetTheory.InnerModel.Rd_entry_d i δ η →
+            YesMetaZFC.SetTheory.LargeCardinal.Woodin_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) δ) →
+        (∀ (i j δ ε : M.Domain),
+            M.SuccessorOf j i →
+              YesMetaZFC.SetTheory.InnerModel.Rd_entry_d i δ η →
+                YesMetaZFC.SetTheory.InnerModel.Rd_entry_d j ε η → M.mem δ ε) →
+          (∀ (x : M.Domain), ¬M.mem x o) →
+            YesMetaZFC.SetTheory.InnerModel.Rd_entry_d o δ η →
+              YesMetaZFC.SetTheory.V_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) δ V →
+                M.IsLimitOrdinal ρ →
+                  YesMetaZFC.SetTheory.V_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) ρ K →
+                    (∀ (i ε : M.Domain), YesMetaZFC.SetTheory.InnerModel.Rd_entry_d i ε η → M.mem ε ρ) →
+                      M.IsLimitOrdinal m →
+                        YesMetaZFC.SetTheory.V_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) m W →
+                          M.mem ρ m →
+                            ∃ U a,
+                              M.IsPowerSetOf U K ∧
+                                YesMetaZFC.SetTheory.Stationary.Ct_cond_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯)
+                                    ω W a ∧
+                                  M.IsUnionOf U a ∧
+                                    (∀ (X : M.Domain),
+                                        M.mem X a ↔
+                                          YesMetaZFC.SetTheory.Stationary.Sh14_d
+                                            (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) ω η U X) ∧
+                                      ∀ (b : M.Domain),
+                                        YesMetaZFC.SetTheory.Stationary.Ct_cond_d
+                                            (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) ω V b →
+                                          ∃ c,
+                                            YesMetaZFC.SetTheory.Stationary.Ct_cond_d
+                                                (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) ω W c ∧
+                                              YesMetaZFC.SetTheory.Stationary.Ft_le_d c a ∧
+                                                YesMetaZFC.SetTheory.Stationary.Ft_le_d c b
+info: UltimateL.lean:340:0: @YesMetaZFC.SetTheory.Stationary.ct_seed_fetch_l : ∀ {M : YesMetaZFC.SetTheory.Structure}
+  (zC : M.Models YesMetaZFC.SetTheory.ZFC) {ω δ V P R κ K : M.Domain} (hw : M.IsOmega ω)
+  (rank : YesMetaZFC.SetTheory.V_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) δ V)
+  (carrier : YesMetaZFC.SetTheory.Stationary.Ct_carrier_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) ω V P)
+  (order :
+    ∀ (a b : M.Domain),
+      YesMetaZFC.Model.Forcing.Internal.Entry_d M a b R ↔
+        M.mem a P ∧ M.mem b P ∧ YesMetaZFC.SetTheory.Stationary.Ft_le_d a b)
+  {G : M.Domain → Prop} (generic : YesMetaZFC.Model.Forcing.Internal.Generic_d M P R P G)
+  (s : YesMetaZFC.SetTheory.Stationary.Ft_rep_m (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) G),
+  YesMetaZFC.SetTheory.Stationary.Ft_seed_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) K s →
+    YesMetaZFC.SetTheory.V_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) κ K →
+      ∀ (r : YesMetaZFC.SetTheory.Stationary.Ft_rep_m (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) G),
+        M.mem r.condition K →
+          let N := YesMetaZFC.SetTheory.Stationary.ft_structure_l ⋯ order generic;
+          have ZN := ⋯;
+          ∀ (f : N.Domain),
+            YesMetaZFC.SetTheory.Stationary.Ft_image_d ⋯ order generic r.graph f →
+              YesMetaZFC.SetTheory.Structure.IsSetFunction (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) f ∧
+                YesMetaZFC.SetTheory.Stationary.Ct_fetch_d
+                  (YesMetaZFC.SetTheory.Stationary.ft_class_l ⋯ order generic s) f
+                  (YesMetaZFC.SetTheory.Stationary.ft_class_l ⋯ order generic r)
+info: UltimateL.lean:341:0: @YesMetaZFC.SetTheory.Stationary.Ct_fetch_d.unique_l : ∀ {M : YesMetaZFC.SetTheory.Structure}
+  (z : M.Models YesMetaZFC.SetTheory.ZF) {s f x y : M.Domain},
+  YesMetaZFC.SetTheory.Structure.IsSetFunction (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) f →
+    YesMetaZFC.SetTheory.Stationary.Ct_fetch_d s f x → YesMetaZFC.SetTheory.Stationary.Ct_fetch_d s f y → x = y
+Build completed successfully (4020 jobs).

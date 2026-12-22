@@ -1,0 +1,495 @@
+UltimateL.Sealing.Measure.ground_core.{u} {M : Structure} (CM : M.Models ZFC) {P U : M.Domain} {J : M.Domain → Prop}
+  (order :
+    ∀ (a b : M.Domain),
+      YesMetaZFC.Model.Forcing.Internal.Entry_d M a b U ↔ M.mem a P ∧ M.mem b P ∧ Stationary.Ft_le_d a b)
+  (g : YesMetaZFC.Model.Forcing.Internal.Generic_d M P U P J) (a : CountablePresentation CM order g) {μ : M.Domain}
+  (complete : ∀ (p : M.Domain), J p → Measure.CompleteOn p μ) {Y : (Stationary.ft_structure_l ⋯ order g).Domain}
+  (hy : (Stationary.ft_structure_l ⋯ order g).mem Y (a.j μ)) :
+  ∃ B, M.mem B μ ∧ (Stationary.ft_structure_l ⋯ order g).MemberSubset (a.j B) Y
+UltimateL.Sealing.Measure.restriction.{u} {M : Structure} (CM : M.Models ZFC) {w δ V P U : M.Domain}
+  {J : M.Domain → Prop}
+  (order :
+    ∀ (a b : M.Domain),
+      YesMetaZFC.Model.Forcing.Internal.Entry_d M a b U ↔ M.mem a P ∧ M.mem b P ∧ Stationary.Ft_le_d a b)
+  (g : YesMetaZFC.Model.Forcing.Internal.Generic_d M P U P J) (a : CountablePresentation CM order g) (hw : M.IsOmega w)
+  (wd : LargeCardinal.Woodin_d (InnerModel.kp_pair_l ⋯) δ) (rank : V_d (InnerModel.kp_pair_l ⋯) δ V)
+  (carrier : Stationary.Ct_carrier_d (InnerModel.kp_pair_l ⋯) w V P) (T : M.Domain) :
+  ∃ H,
+    InnerModel.Fn0_d (a.e.map T) (a.i.map (a.j T)) H ∧
+      ∀ (x : M.Domain), M.mem x T → InnerModel.Rd_entry_d (a.e.map x) (a.i.map (a.j x)) H
+UltimateL.Sealing.Measure.old_trace.{u} {M : Structure} (Z : M.Models ZF) (C : M.Models ZFC) {P U : M.Domain}
+  {J : M.Domain → Prop} (ord : YesMetaZFC.Model.Forcing.Internal.Cond_order_d M P U P)
+  (g : YesMetaZFC.Model.Forcing.Internal.Generic_d M P U P J)
+  (e : FullMap M (YesMetaZFC.Model.Forcing.Internal.extension_l M Z P U P J))
+  (ground : ∀ (x : M.Domain), YesMetaZFC.Model.Forcing.Internal.Gval_d M P U P J x (e.map x)) {T X : M.Domain}
+  (pow : M.IsPowerSetOf T P) {ν : (YesMetaZFC.Model.Forcing.Internal.extension_l M Z P U P J).Domain}
+  (ultra : FilterZF.Maximal_d (e.map X) ν) (complete : Measure.CompleteOn (e.map T) ν) : ∃ μ, Measure.OldTrace e X μ ν
+UltimateL.Sealing.Measure.OldTrace.maximal.{u, v} {M : Structure} {D : Structure} (Z : M.Models ZF) (k : FullMap M D)
+  (Z' : D.Models ZF) {X μ : M.Domain} {ν : D.Domain} (tr : Measure.OldTrace k X μ ν)
+  (ultra : FilterZF.Maximal_d (k.map X) ν) : FilterZF.Maximal_d X μ
+UltimateL.Sealing.Measure.OldTrace.complete.{u, v} {M : Structure} {D : Structure} (Z : M.Models ZF) (k : FullMap M D)
+  (Z' : D.Models ZF) {X μ : M.Domain} {ν : D.Domain} (tr : Measure.OldTrace k X μ ν)
+  (ultra : FilterZF.Maximal_d (k.map X) ν) {T : M.Domain} (closed : Measure.CompleteOn (k.map T) ν) :
+  Measure.CompleteOn T μ
+UltimateL.Sealing.Measure.old_function.{u} {M : Structure} (Z : M.Models ZF) {P U : M.Domain} {J : M.Domain → Prop}
+  (ord : YesMetaZFC.Model.Forcing.Internal.Cond_order_d M P U P)
+  (g : YesMetaZFC.Model.Forcing.Internal.Generic_d M P U P J)
+  (e : FullMap M (YesMetaZFC.Model.Forcing.Internal.extension_l M Z P U P J))
+  (ground : ∀ (x : M.Domain), YesMetaZFC.Model.Forcing.Internal.Gval_d M P U P J x (e.map x)) {X Y : M.Domain}
+  {ν f : (YesMetaZFC.Model.Forcing.Internal.extension_l M Z P U P J).Domain} (ultra : FilterZF.Maximal_d (e.map X) ν)
+  (closed : Measure.CompleteOn (e.map P) ν) (fn : InnerModel.Fn0_d (e.map X) (e.map Y) f) :
+  ∃ h A,
+    InnerModel.Fn0_d X Y h ∧
+      M.MemberSubset A X ∧
+        (YesMetaZFC.Model.Forcing.Internal.extension_l M Z P U P J).mem (e.map A) ν ∧
+          ∀ (x : M.Domain),
+            M.mem x A → ∀ (y : M.Domain), InnerModel.Rd_entry_d x y h → InnerModel.Rd_entry_d (e.map x) (e.map y) f
+UltimateL.Sealing.Measure.descent_up.{u} {M : Structure} (CM : M.Models ZFC) {w δ V P U : M.Domain}
+  {J : M.Domain → Prop}
+  (order :
+    ∀ (a b : M.Domain),
+      YesMetaZFC.Model.Forcing.Internal.Entry_d M a b U ↔ M.mem a P ∧ M.mem b P ∧ Stationary.Ft_le_d a b)
+  (g : YesMetaZFC.Model.Forcing.Internal.Generic_d M P U P J) (hw : M.IsOmega w)
+  (wd : LargeCardinal.Woodin_d (InnerModel.kp_pair_l ⋯) δ) (rank : V_d (InnerModel.kp_pair_l ⋯) δ V)
+  (carrier : Stationary.Ct_carrier_d (InnerModel.kp_pair_l ⋯) w V P) (a : CountablePresentation CM order g)
+  {X : M.Domain} {ν : { n // M.mem n w } → (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).Domain}
+  {μ : { n // M.mem n w } → M.Domain} {next : { n // M.mem n w } → { n // M.mem n w } → Prop}
+  {p : { n // M.mem n w } → { n // M.mem n w } → M.Domain}
+  (ultra : ∀ (n : { n // M.mem n w }), FilterZF.Maximal_d (a.e.map X) (ν n))
+  (tr : ∀ (n : { n // M.mem n w }), Measure.OldTrace a.e X (μ n) (ν n))
+  (projfn : ∀ (n m : { n // M.mem n w }), next n m → InnerModel.Fn0_d X X (p n m))
+  (measures : Measure.Coded (a.e.map w) (fun n => a.e.map n.val) ν)
+  (closed : ∀ (n : { n // M.mem n w }), Measure.CompleteOn (a.e.map P) (ν n))
+  (coherent : ∀ (n m : { n // M.mem n w }), next n m → Measure.Projects (ν n) (ν m) (a.e.map (p n m)))
+  (d : Measure.Descent (a.e.map w) (a.e.map X) (fun n => a.e.map n.val) ν next fun n m => a.e.map (p n m)) :
+  Measure.Descent (a.j w) (a.j X) (fun n => a.j n.val) (fun n => a.j (μ n)) next fun n m => a.j (p n m)
+UltimateL.Sealing.Measure.descent_down.{u} {M : Structure} (CM : M.Models ZFC) {w δ V P U : M.Domain}
+  {J : M.Domain → Prop}
+  (order :
+    ∀ (a b : M.Domain),
+      YesMetaZFC.Model.Forcing.Internal.Entry_d M a b U ↔ M.mem a P ∧ M.mem b P ∧ Stationary.Ft_le_d a b)
+  (g : YesMetaZFC.Model.Forcing.Internal.Generic_d M P U P J) (hw : M.IsOmega w)
+  (wd : LargeCardinal.Woodin_d (InnerModel.kp_pair_l ⋯) δ) (rank : V_d (InnerModel.kp_pair_l ⋯) δ V)
+  (carrier : Stationary.Ct_carrier_d (InnerModel.kp_pair_l ⋯) w V P) (a : CountablePresentation CM order g)
+  {X : M.Domain} {ν : { n // M.mem n w } → (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).Domain}
+  {μ : { n // M.mem n w } → M.Domain} {next : { n // M.mem n w } → { n // M.mem n w } → Prop}
+  {p : { n // M.mem n w } → { n // M.mem n w } → M.Domain}
+  (ultra : ∀ (n : { n // M.mem n w }), FilterZF.Maximal_d (a.e.map X) (ν n))
+  (tr : ∀ (n : { n // M.mem n w }), Measure.OldTrace a.e X (μ n) (ν n))
+  (projfn : ∀ (n m : { n // M.mem n w }), next n m → InnerModel.Fn0_d X X (p n m))
+  (small : ∀ (n : { n // M.mem n w }) (q : M.Domain), J q → Measure.CompleteOn (a.e.map q) (ν n))
+  (d : Measure.Descent (a.j w) (a.j X) (fun n => a.j n.val) (fun n => a.j (μ n)) next fun n m => a.j (p n m)) :
+  Measure.Descent (a.e.map w) (a.e.map X) (fun n => a.e.map n.val) ν next fun n m => a.e.map (p n m)
+UltimateL.Sealing.Measure.trace_list.{u, v, t} {M : Structure} {D : Structure} {ι : Type t} (Z : M.Models ZF)
+  (ZD : D.Models ZF) (e : FullMap M D) {w X : M.Domain} {μ : ι → M.Domain} {ν r : ι → D.Domain}
+  (cover : Measure.Covers (e.map w) r) (code : Measure.Coded (e.map w) r ν)
+  (tr : ∀ (n : ι), Measure.OldTrace e X (μ n) (ν n)) :
+  (∃ S, ∀ (n : ι), M.mem (μ n) S) ∧ Measure.Coded (e.map w) r fun n => e.map (μ n)
+UltimateL.Sealing.Measure.trace_projects.{u, v} {M : Structure} {D : Structure} (Z : M.Models ZF) (e : FullMap M D)
+  {X μ μ' p : M.Domain} {ν ν' : D.Domain} (tr : Measure.OldTrace e X μ ν) (tr' : Measure.OldTrace e X μ' ν')
+  (ultra : FilterZF.Maximal_d (e.map X) ν') (fp : InnerModel.Fn0_d X X p) (proj : Measure.Projects ν ν' (e.map p)) :
+  Measure.Projects μ μ' p
+UltimateL.Sealing.Measure.lift_list.{u} {M : Structure} (CM : M.Models ZFC) {w δ V P U : M.Domain} {J : M.Domain → Prop}
+  (order :
+    ∀ (a b : M.Domain),
+      YesMetaZFC.Model.Forcing.Internal.Entry_d M a b U ↔ M.mem a P ∧ M.mem b P ∧ Stationary.Ft_le_d a b)
+  (g : YesMetaZFC.Model.Forcing.Internal.Generic_d M P U P J) (hw : M.IsOmega w)
+  (wd : LargeCardinal.Woodin_d (InnerModel.kp_pair_l ⋯) δ) (rank : V_d (InnerModel.kp_pair_l ⋯) δ V)
+  (carrier : Stationary.Ct_carrier_d (InnerModel.kp_pair_l ⋯) w V P) (a : CountablePresentation CM order g)
+  {S : M.Domain} {h : { n // M.mem n w } → M.Domain}
+  (code : Measure.Coded (a.e.map w) (fun n => a.e.map n.val) fun n => a.e.map (h n))
+  (bound : ∀ (n : { n // M.mem n w }), M.mem (h n) S) : Measure.Coded (a.j w) (fun n => a.j n.val) fun n => a.j (h n)
+UltimateL.Sealing.Measure.branch_iff.{u, t} {M : Structure} {ι : Type t} {w X Q p G S x : M.Domain} {r b : ι → M.Domain}
+  (cover : Measure.Covers w r) (fg : InnerModel.Fn0_d w S G) (read : ∀ (n : ι), InnerModel.Rd_entry_d (r n) (b n) G) :
+  Measure.BadBranch w X Q p G x ↔ Measure.Descent w X r b (fun n m => Measure.Step Q x (r n) (r m)) fun x x_1 => p
+UltimateL.Sealing.Measure.recover_system.{u} {M : Structure} (CM : M.Models ZFC) {w δ V P U : M.Domain}
+  {J : M.Domain → Prop}
+  (order :
+    ∀ (a b : M.Domain),
+      YesMetaZFC.Model.Forcing.Internal.Entry_d M a b U ↔ M.mem a P ∧ M.mem b P ∧ Stationary.Ft_le_d a b)
+  (g : YesMetaZFC.Model.Forcing.Internal.Generic_d M P U P J) (hw : M.IsOmega w)
+  (wd : LargeCardinal.Woodin_d (InnerModel.kp_pair_l ⋯) δ) (rank : V_d (InnerModel.kp_pair_l ⋯) δ V)
+  (carrier : Stationary.Ct_carrier_d (InnerModel.kp_pair_l ⋯) w V P) (a : CountablePresentation CM order g)
+  {R T : M.Domain} {A : (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).Domain}
+  (sub : (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).MemberSubset A (a.i.map (a.j R)))
+  (src : Measure.Source CM order g a w R T A) :
+  ∃ B,
+    a.i.map B = A ∧
+      (Stationary.ft_structure_l ⋯ order g).MemberSubset B (a.j R) ∧ Measure.Represents (a.j w) (a.j R) B (a.j T)
+UltimateL.Sealing.Measure.recover_all.{u} {M : Structure} (CM : M.Models ZFC) {w δ V P U : M.Domain}
+  {J : M.Domain → Prop}
+  (order :
+    ∀ (a b : M.Domain),
+      YesMetaZFC.Model.Forcing.Internal.Entry_d M a b U ↔ M.mem a P ∧ M.mem b P ∧ Stationary.Ft_le_d a b)
+  (g : YesMetaZFC.Model.Forcing.Internal.Generic_d M P U P J) (hw : M.IsOmega w)
+  (wd : LargeCardinal.Woodin_d (InnerModel.kp_pair_l ⋯) δ) (rank : V_d (InnerModel.kp_pair_l ⋯) δ V)
+  (carrier : Stationary.Ct_carrier_d (InnerModel.kp_pair_l ⋯) w V P) (a : CountablePresentation CM order g)
+  {R : M.Domain} {A : (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).Domain}
+  (sub : (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).MemberSubset A (a.i.map (a.j R)))
+  (src : ∀ (T : M.Domain), Measure.Source CM order g a w R T A) :
+  ∃ B,
+    a.i.map B = A ∧
+      (Stationary.ft_structure_l ⋯ order g).MemberSubset B (a.j R) ∧
+        ∀ (T : (Stationary.ft_structure_l ⋯ order g).Domain), Measure.Represents (a.j w) (a.j R) B T
+UltimateL.Sealing.Measure.steel_of_homogeneity.{u} {M : Structure} (CM : M.Models ZFC) {w δ V P U : M.Domain}
+  {J : M.Domain → Prop}
+  (order :
+    ∀ (a b : M.Domain),
+      YesMetaZFC.Model.Forcing.Internal.Entry_d M a b U ↔ M.mem a P ∧ M.mem b P ∧ Stationary.Ft_le_d a b)
+  (g : YesMetaZFC.Model.Forcing.Internal.Generic_d M P U P J) (hw : M.IsOmega w)
+  (wd : LargeCardinal.Woodin_d (InnerModel.kp_pair_l ⋯) δ) (rank : V_d (InnerModel.kp_pair_l ⋯) δ V)
+  (carrier : Stationary.Ct_carrier_d (InnerModel.kp_pair_l ⋯) w V P) (a : CountablePresentation CM order g)
+  {R Γ : M.Domain} (good : TopGamma w R Γ) (sound : Measure.Sound w R)
+  (represent :
+    ∀ (A : (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).Domain),
+      (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).MemberSubset A (a.i.map (a.j R)) →
+        UniversalBaire (a.i.map (a.j w)) (a.i.map (a.j R)) A → ∀ (T : M.Domain), Measure.Source CM order g a w R T A) :
+  SteelInclusion CM order g a R Γ
+UltimateL.Sealing.Measure.enough.{u} {M : Structure} (CM : M.Models ZFC) {w V P U : M.Domain} {J : M.Domain → Prop}
+  (order :
+    ∀ (a b : M.Domain),
+      YesMetaZFC.Model.Forcing.Internal.Entry_d M a b U ↔ M.mem a P ∧ M.mem b P ∧ Stationary.Ft_le_d a b)
+  (g : YesMetaZFC.Model.Forcing.Internal.Generic_d M P U P J)
+  (carrier : Stationary.Ct_carrier_d (InnerModel.kp_pair_l ⋯) w V P) (a : CountablePresentation CM order g)
+  {R : M.Domain} {A : (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).Domain}
+  (all : ∀ (T : M.Domain), Measure.Normalized CM order g a w R T A) (T : M.Domain) : Measure.Source CM order g a w R T A
+UltimateL.Sealing.Measure.steel_of_systems.{u} (sound : Measure.GroundSound) (rep : Measure.ExtensionRepresentation) :
+  WFSteel
+def UltimateL.Sealing.Measure.CompleteOn.{u} : {M : Structure} → M.Domain → M.Domain → Prop :=
+fun {M} T μ =>
+  ∀ (F : M.Domain),
+    InnerModel.Fn0_d T μ F → ∃ B, M.mem B μ ∧ ∀ (i Y : M.Domain), InnerModel.Rd_entry_d i Y F → M.MemberSubset B Y
+def UltimateL.Sealing.Measure.Coded.{u, t} : {M : Structure} →
+  {ι : Type t} → M.Domain → (ι → M.Domain) → (ι → M.Domain) → Prop :=
+fun {M} {ι} T r b => ∃ Y F, InnerModel.Fn0_d T Y F ∧ ∀ (n : ι), InnerModel.Rd_entry_d (r n) (b n) F
+def UltimateL.Sealing.Measure.Descent.{u, t} : {M : Structure} →
+  {ι : Type t} → M.Domain → M.Domain → (ι → M.Domain) → (ι → M.Domain) → (ι → ι → Prop) → (ι → ι → M.Domain) → Prop :=
+fun {M} {ι} T X r ν next p =>
+  ∃ Y f,
+    M.IsOrdinal Y ∧
+      Measure.Coded T r f ∧
+        (∀ (n : ι), InnerModel.Fn0_d X Y (f n)) ∧ ∀ (n m : ι), next n m → Measure.Drops (ν m) (p n m) (f n) (f m)
+def UltimateL.Sealing.Measure.Step.{u} : {M : Structure} → M.Domain → M.Domain → M.Domain → M.Domain → Prop :=
+fun {M} Q x n m =>
+  ∃ s t,
+    InnerModel.Rd_entry_d n s Q ∧
+      InnerModel.Rd_entry_d m t Q ∧
+        (∀ (value : M.Domain), M.mem value s → M.mem value t) ∧
+          (∀ (value : M.Domain), M.mem value t → M.mem value x) ∧
+            ∃ b, M.mem b t ∧ ¬M.mem b s ∧ ∀ (c : M.Domain), M.mem c t → ¬M.mem c s → c = b
+def UltimateL.Sealing.Measure.BadBranch.{u} : {M : Structure} →
+  M.Domain → M.Domain → M.Domain → M.Domain → M.Domain → M.Domain → Prop :=
+fun {M} w X Q p G x =>
+  ∃ Y B F,
+    M.IsOrdinal Y ∧
+      InnerModel.Fn0_d w B F ∧
+        (∀ (n : M.Domain), M.mem n w → ∀ (f : M.Domain), InnerModel.Rd_entry_d n f F → InnerModel.Fn0_d X Y f) ∧
+          ∀ (n : M.Domain),
+            M.mem n w →
+              ∀ (m : M.Domain),
+                M.mem m w →
+                  Measure.Step Q x n m →
+                    ∀ (f h μ : M.Domain),
+                      InnerModel.Rd_entry_d n f F →
+                        InnerModel.Rd_entry_d m h F → InnerModel.Rd_entry_d m μ G → Measure.Drops μ p f h
+def UltimateL.Sealing.Measure.Labels.{u} : {M : Structure} → M.Domain → M.Domain → Prop :=
+fun {M} w Q =>
+  (∃ S, InnerModel.Fn0_d w S Q) ∧
+    (∀ (s : M.Domain), (∃ k, M.mem k w ∧ InnerModel.Fn0_d k w s) ↔ ∃ n, M.mem n w ∧ InnerModel.Rd_entry_d n s Q) ∧
+      ∀ (n m s : M.Domain), InnerModel.Rd_entry_d n s Q → InnerModel.Rd_entry_d m s Q → n = m
+def UltimateL.Sealing.Measure.Represents.{u} : {M : Structure} → M.Domain → M.Domain → M.Domain → M.Domain → Prop :=
+fun {M} w R A T =>
+  ∃ X Q p S G,
+    Measure.Labels w Q ∧
+      InnerModel.Fn0_d X X p ∧
+        InnerModel.Fn0_d w S G ∧
+          (∀ (n μ : M.Domain), InnerModel.Rd_entry_d n μ G → FilterZF.Maximal_d X μ ∧ Measure.CompleteOn T μ) ∧
+            (∀ (x : M.Domain),
+                M.mem x R →
+                  ∀ (n m μ ρ : M.Domain),
+                    InnerModel.Rd_entry_d n μ G →
+                      InnerModel.Rd_entry_d m ρ G → Measure.Step Q x n m → Measure.Projects μ ρ p) ∧
+              ∀ (x : M.Domain), M.mem x R → (M.mem x A ↔ ¬Measure.BadBranch w X Q p G x)
+def UltimateL.Sealing.Measure.Sound.{u} : {M : Structure} → M.Domain → M.Domain → Prop :=
+fun {M} w R =>
+  ∀ (A : M.Domain), M.MemberSubset A R → (∀ (T : M.Domain), Measure.Represents w R A T) → UniversalBaire w R A
+def UltimateL.Sealing.Measure.Normalized.{u} : {M : Structure} →
+  (CM : M.Models ZFC) →
+    {P U : M.Domain} →
+      {J : M.Domain → Prop} →
+        (order :
+            ∀ (a b : M.Domain),
+              YesMetaZFC.Model.Forcing.Internal.Entry_d M a b U ↔ M.mem a P ∧ M.mem b P ∧ Stationary.Ft_le_d a b) →
+          (g : YesMetaZFC.Model.Forcing.Internal.Generic_d M P U P J) →
+            CountablePresentation CM order g →
+              M.Domain →
+                M.Domain → M.Domain → (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).Domain → Prop :=
+fun {M} CM {P U} {J} order g a w R T A =>
+  ∃ X p Q S G,
+    InnerModel.Fn0_d X X p ∧
+      Measure.Labels (a.j w) Q ∧
+        InnerModel.Fn0_d (a.e.map w) S G ∧
+          (∀ (n ν : (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).Domain),
+              InnerModel.Rd_entry_d n ν G → FilterZF.Maximal_d (a.e.map X) ν ∧ Measure.CompleteOn (a.e.map T) ν) ∧
+            (∀ (x : (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).Domain),
+                (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).mem x (a.i.map (a.j R)) →
+                  ∀ (n m ν ρ : (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).Domain),
+                    InnerModel.Rd_entry_d n ν G →
+                      InnerModel.Rd_entry_d m ρ G → Measure.Step (a.i.map Q) x n m → Measure.Projects ν ρ (a.e.map p)) ∧
+              ∀ (x : (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).Domain),
+                (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).mem x (a.i.map (a.j R)) →
+                  ((YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).mem x A ↔
+                    ¬Measure.BadBranch (a.e.map w) (a.e.map X) (a.i.map Q) (a.e.map p) G x)
+def UltimateL.Sealing.Measure.GroundSound.{u} : Prop :=
+∀ (c : Context), WellFounded c.M.mem → ∀ (R : c.M.Domain), Descriptive.Baire_d (pairs ⋯) c.w R → Measure.Sound c.w R
+def UltimateL.Sealing.Measure.ExtensionRepresentation.{u} : Prop :=
+∀ (c : Context),
+  WellFounded c.M.mem →
+    ∀ (s : Window c) (a : CountablePresentation ⋯ ⋯ ⋯) (R : c.M.Domain),
+      Descriptive.Baire_d (pairs ⋯) c.w R →
+        let E := YesMetaZFC.Model.Forcing.Internal.extension_l c.M ⋯ s.P s.U s.P s.J;
+        ∀ (A : E.Domain),
+          E.MemberSubset A (a.i.map (a.j R)) →
+            UniversalBaire (a.i.map (a.j c.w)) (a.i.map (a.j R)) A →
+              ∀ (T : c.M.Domain), Measure.Normalized ⋯ ⋯ ⋯ a c.w R T A
+'UltimateL.Sealing.Measure.ground_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.Measure.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.Measure.old_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.Measure.OldTrace.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.Measure.OldTrace.complete' depends on axioms: [propext, Quot.sound]
+'UltimateL.Sealing.Measure.old_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.Measure.descent_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.Measure.descent_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.Measure.trace_list' depends on axioms: [propext, Quot.sound]
+'UltimateL.Sealing.Measure.trace_projects' depends on axioms: [propext, Quot.sound]
+'UltimateL.Sealing.Measure.lift_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.Measure.branch_iff' depends on axioms: [Classical.choice]
+'UltimateL.Sealing.Measure.recover_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.Measure.recover_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.Measure.steel_of_homogeneity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.Measure.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.Measure.steel_of_systems' depends on axioms: [propext, Classical.choice, Quot.sound]
+UltimateL.Sealing.theorem34_full_wf.{u} {M : Structure} (C : M.Models ZFC) (wf : WellFounded M.mem)
+  {w δ V P U R Γ : M.Domain} (sc : SupercompactAt (pairs C) δ) (pc : LargeCardinal.Wd_proper_d (pairs C))
+  (rank : V_d (pairs C) δ V) (real : Descriptive.Baire_d (pairs C) w R) (good : TopGamma w R Γ)
+  (order :
+    ∀ (a b : M.Domain),
+      YesMetaZFC.Model.Forcing.Internal.Entry_d M a b U ↔ M.mem a P ∧ M.mem b P ∧ Stationary.Ft_le_d a b)
+  (car : Stationary.Ft_carrier_d (pairs C) w V P) : TowerData C w δ P U V ∧ ForcedSealing C P U V Γ
+UltimateL.Sealing.Reduction.ub_preimage.{u} {M : Structure} (Z : M.Models ZF) {w R A B : M.Domain}
+  (real : Descriptive.Baire_d (InnerModel.kp_pair_l ⋯) w R) (ub : UniversalBaire w R B)
+  (red : Reduction.Reduces w R A B) : UniversalBaire w R A
+UltimateL.Sealing.Reduction.map_down.{u, v} {M : Structure} {N : Structure} (Z : M.Models ZF) (W : N.Models ZF)
+  (inner : FullMap N M) {w r : N.Domain} {h : M.Domain} (small : Descriptive.Baire_d (InnerModel.kp_pair_l ⋯) w r)
+  (big : Descriptive.Baire_d (InnerModel.kp_pair_l ⋯) (inner.map w) (inner.map r))
+  (map : Reduction.Map (inner.map w) (inner.map r) h) :
+  ∃ g,
+    Reduction.Map w r g ∧
+      ∀ (x : N.Domain),
+        N.mem x r →
+          ∀ (y : N.Domain),
+            N.mem y r → (InnerModel.Rd_entry_d x y g ↔ InnerModel.Rd_entry_d (inner.map x) (inner.map y) h)
+UltimateL.Sealing.image_closed_preimage.{u, v} {N : Structure} {D : Structure} (Z : N.Models ZF) (W : D.Models ZF)
+  (i : FullMap N D) {w r γ : N.Domain} {A B : D.Domain} (small : Descriptive.Baire_d (InnerModel.kp_pair_l ⋯) w r)
+  (big : Descriptive.Baire_d (InnerModel.kp_pair_l ⋯) (i.map w) (i.map r)) (good : TopGamma w r γ)
+  (sub : D.MemberSubset A (i.map r)) (mem : D.mem B (i.map γ)) (red : Reduction.Reduces (i.map w) (i.map r) A B) :
+  D.mem A (i.map γ)
+UltimateL.Sealing.countable_wadge.{u} {M : Structure} (C : M.Models ZFC) {w δ V P U : M.Domain} {J : M.Domain → Prop}
+  (order :
+    ∀ (a b : M.Domain),
+      YesMetaZFC.Model.Forcing.Internal.Entry_d M a b U ↔ M.mem a P ∧ M.mem b P ∧ Stationary.Ft_le_d a b)
+  (g : YesMetaZFC.Model.Forcing.Internal.Generic_d M P U P J) (hw : M.IsOmega w)
+  (wd : LargeCardinal.Woodin_d (pairs C) δ) (rank : V_d (pairs C) δ V)
+  (carrier : Stationary.Ct_carrier_d (pairs C) w V P) (a : CountablePresentation C order g) {R Γ : M.Domain}
+  (real : Descriptive.Baire_d (pairs C) w R) (good : TopGamma w R Γ)
+  {A B : (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).Domain}
+  (sub : (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).MemberSubset A (a.i.map (a.j R)))
+  (mem : (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).mem B (a.i.map (a.j Γ)))
+  (red : Reduction.Reduces (a.i.map (a.j w)) (a.i.map (a.j R)) A B) :
+  (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).mem A (a.i.map (a.j Γ))
+UltimateL.Sealing.countable_steel_of_cofinal.{u} {M : Structure} (C : M.Models ZFC) {w δ V P U : M.Domain}
+  {J : M.Domain → Prop}
+  (order :
+    ∀ (a b : M.Domain),
+      YesMetaZFC.Model.Forcing.Internal.Entry_d M a b U ↔ M.mem a P ∧ M.mem b P ∧ Stationary.Ft_le_d a b)
+  (g : YesMetaZFC.Model.Forcing.Internal.Generic_d M P U P J) (hw : M.IsOmega w)
+  (wd : LargeCardinal.Woodin_d (pairs C) δ) (rank : V_d (pairs C) δ V)
+  (carrier : Stationary.Ct_carrier_d (pairs C) w V P) (a : CountablePresentation C order g) {R Γ : M.Domain}
+  (real : Descriptive.Baire_d (pairs C) w R) (good : TopGamma w R Γ)
+  (family : (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).Domain → Prop)
+  (inside :
+    ∀ (B : (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).Domain),
+      family B → (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).mem B (a.i.map (a.j Γ)))
+  (cofinal :
+    ∀ (A : (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).Domain),
+      (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).MemberSubset A (a.i.map (a.j R)) →
+        UniversalBaire (a.i.map (a.j w)) (a.i.map (a.j R)) A →
+          ∃ B, family B ∧ Reduction.Reduces (a.i.map (a.j w)) (a.i.map (a.j R)) A B) :
+  SteelInclusion C order g a R Γ
+UltimateL.Sealing.steel_of_ground_cofinal.{u} (cof : GroundCofinal) : WFSteel
+UltimateL.Intro.RankMarker.coded_set_down.{u} {M : Structure} (Z : M.Models ZF) (d : RankCut Z)
+  (k : (RankCut.model Z d).Models ZF) {r : (RankCut.model Z d).Domain} {X f : M.Domain} (tx : M.TransitiveSet X)
+  (fn : Structure.IsSetFunctionFromTo (InnerModel.kp_pair_l ⋯) f r.val X)
+  (onto : Structure.IsSetSurjectiveOnto (InnerModel.kp_pair_l ⋯) f r.val X) :
+  ∃ a g,
+    a.val = X ∧
+      g.val = f ∧
+        (RankCut.model Z d).TransitiveSet a ∧
+          Structure.IsSetFunctionFromTo (InnerModel.kp_pair_l ⋯) g r a ∧
+            Structure.IsSetSurjectiveOnto (InnerModel.kp_pair_l ⋯) g r a
+UltimateL.Intro.RankMarker.level_down.{u} {M : Structure} (Z : M.Models ZF) (d : RankCut Z)
+  (k : (RankCut.model Z d).Models ZF) {T x : (RankCut.model Z d).Domain} {β Y : M.Domain} (low : M.mem β d.α)
+  (level : InnerModel.Relative.Ja_d T.val β Y) (defn : DefinedOn Y x.val) :
+  ∃ b y, b.val = β ∧ y.val = Y ∧ InnerModel.Relative.Ja_d T b y ∧ DefinedOn y x
+UltimateL.Intro.RankMarker.od_of_level.{u} {M : Structure} (Z : M.Models ZF) {Y x : M.Domain} (od : InnerModel.Od_d Y)
+  (h : DefinedOn Y x) : InnerModel.Od_d x
+UltimateL.Intro.RankMarker.capture_from_coded_level.{u} {M : Structure} (Z : M.Models ZF) (d : RankCut Z)
+  (k : (RankCut.model Z d).Models ZF) {w r g x : (RankCut.model Z d).Domain} {B T β Y f : M.Domain}
+  (real : Descriptive.Baire_d (InnerModel.kp_pair_l ⋯) w r) (good : TopGamma w r g) (hx : (RankCut.model Z d).mem x r)
+  (levelOD : LevelODAt Z d k B r.val T Y) (sub : M.MemberSubset B r.val)
+  (ub :
+    ∀ (X τ l : M.Domain),
+      M.mem X d.X → Topology X τ → Continuous w.val r.val X τ l → ∃ F, BaireCertificate w.val r.val B X τ l F)
+  (s : Seed B r.val T) (fn : Structure.IsSetFunctionFromTo (InnerModel.kp_pair_l ⋯) f r.val β)
+  (onto : Structure.IsSetSurjectiveOnto (InnerModel.kp_pair_l ⋯) f r.val β) (lev : InnerModel.Relative.Ja_d T β Y)
+  (law : DefinedOn Y x.val) : RealCapture k r g x
+UltimateL.Intro.RankMarker.pointwise_of_coded_descent (descent : CodedDescent) : Derives ultimateZFC pointwiseSentence
+UltimateL.Sealing.CountableTowerTreeSelection.{u} : Prop
+UltimateL.Sealing.countable_steel_of_selection.{u} (sel : CountableTowerTreeSelection) (c : Context)
+  (wf : WellFounded c.M.mem) (s : Window c) (a : CountablePresentation ⋯ ⋯ ⋯) (R Γ : c.M.Domain)
+  (real : Descriptive.Baire_d (pairs ⋯) c.w R) (good : TopGamma c.w R Γ) : SteelInclusion ⋯ ⋯ ⋯ a R Γ
+UltimateL.Sealing.steel_of_selection.{u} (sel : CountableTowerTreeSelection) : WFSteel
+UltimateL.Sealing.countable_steel_of_range.{u} {M : Structure} (CM : M.Models ZFC) {w δ V P U : M.Domain}
+  {J : M.Domain → Prop}
+  (order :
+    ∀ (a b : M.Domain),
+      YesMetaZFC.Model.Forcing.Internal.Entry_d M a b U ↔ M.mem a P ∧ M.mem b P ∧ Stationary.Ft_le_d a b)
+  (g : YesMetaZFC.Model.Forcing.Internal.Generic_d M P U P J) (hw : M.IsOmega w)
+  (rank : V_d (InnerModel.kp_pair_l ⋯) δ V) (carrier : Stationary.Ct_carrier_d (InnerModel.kp_pair_l ⋯) w V P)
+  (a : CountablePresentation CM order g) (wf : WellFounded M.mem) (cnt : ∃ f, Function.Surjective f)
+  (ordinals :
+    ∀ (H : (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).Domain),
+      (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).IsOrdinal H → ∃ h, a.i.map h = H)
+  {R Γ : M.Domain} (real : Descriptive.Baire_d (InnerModel.kp_pair_l ⋯) w R) (good : TopGamma w R Γ)
+  (pairs :
+    ∀ (A : (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).Domain),
+      (YesMetaZFC.Model.Forcing.Internal.extension_l M ⋯ P U P J).MemberSubset A (a.i.map (a.j R)) →
+        UniversalBaire (a.i.map (a.j w)) (a.i.map (a.j R)) A → RangePairs ⋯ a.i (a.j w) A) :
+  SteelInclusion CM order g a R Γ
+UltimateL.Sealing.full_steel_iff_tree.{u} {M : Structure} (CM : M.Models ZFC) {w δ V P U : M.Domain}
+  {J : M.Domain → Prop}
+  (order :
+    ∀ (a b : M.Domain),
+      YesMetaZFC.Model.Forcing.Internal.Entry_d M a b U ↔ M.mem a P ∧ M.mem b P ∧ Stationary.Ft_le_d a b)
+  (g : YesMetaZFC.Model.Forcing.Internal.Generic_d M P U P J) (hw : M.IsOmega w)
+  (rank : V_d (InnerModel.kp_pair_l ⋯) δ V) (carrier : Stationary.Ft_carrier_d (InnerModel.kp_pair_l ⋯) w V P)
+  (a : FullPresentation CM order g hw rank carrier) (wd : LargeCardinal.Woodin_d (InnerModel.kp_pair_l ⋯) δ)
+  {R Γ : M.Domain} (real : Descriptive.Baire_d (InnerModel.kp_pair_l ⋯) w R) (good : TopGamma w R Γ) :
+  FullSteel CM order g hw rank carrier a R Γ ↔ FullTreeReflection CM order g hw rank carrier a R
+UltimateL.Sealing.full_steel.{u} {M : Structure} (CM : M.Models ZFC) {w δ V P U : M.Domain} {J : M.Domain → Prop}
+  (order :
+    ∀ (a b : M.Domain),
+      YesMetaZFC.Model.Forcing.Internal.Entry_d M a b U ↔ M.mem a P ∧ M.mem b P ∧ Stationary.Ft_le_d a b)
+  (g : YesMetaZFC.Model.Forcing.Internal.Generic_d M P U P J) (hw : M.IsOmega w)
+  (rank : V_d (InnerModel.kp_pair_l ⋯) δ V) (carrier : Stationary.Ft_carrier_d (InnerModel.kp_pair_l ⋯) w V P)
+  (a : FullPresentation CM order g hw rank carrier) (sc : SupercompactAt (InnerModel.kp_pair_l ⋯) δ) {R Γ : M.Domain}
+  (good : TopGamma w R Γ) : FullSteel CM order g hw rank carrier a R Γ
+UltimateL.Intro.RankMarker.woodin_iff_no_obstruction : WoodinPointwise ↔ ¬Obstruction
+UltimateL.Intro.RankMarker.gap_witness {V : Structure} (C : V.Models ZFC) {R A S : V.Domain} (s : Seed A R S)
+  (d : RankCut ⋯) (k : (RankCut.model ⋯ d).Models ZFC) (gap : Gap C s d k) :
+  ∃ α X,
+    V_d (InnerModel.kp_pair_l ⋯) α X ∧
+      (relativeModel ⋯ S).IsLimitOrdinal α ∧
+        (relativeModel ⋯ S).mem (Seed.real ⋯ s) X ∧
+          Lr_reflect_d decode X ∧
+            ∃ v r g,
+              Descriptive.Baire_d (pairs k) v r ∧
+                TopGamma v r g ∧
+                  ∃ x,
+                    (RankCut.model ⋯ d).mem x r ∧
+                      ¬InnerModel.L_d x ∧
+                        (∃ q, (relativeModel ⋯ S).mem q α ∧ InnerModel.Od_eval_d (InnerModel.kp_pair_l ⋯) q x.val.val) ∧
+                          ∀ (B T : (RankCut.model ⋯ d).Domain),
+                            (RankCut.model ⋯ d).mem B g →
+                              ∀ (t : Seed B r T) (y : (relativeModel ⋯ T).Domain), y.val = x → ¬BoundedCode ⋯ y
+UltimateL.Intro.pointwise_iff_derives : WoodinPointwise ↔ Derives ultimateZFC pointwiseSentence
+'UltimateL.Sealing.theorem34_full_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.Reduction.ub_preimage' depends on axioms: [propext, Quot.sound]
+'UltimateL.Sealing.Reduction.map_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.image_closed_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.countable_wadge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.countable_steel_of_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.steel_of_ground_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.coded_set_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.level_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.od_of_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.capture_from_coded_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.pointwise_of_coded_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.recover_projection' depends on axioms: [propext, Quot.sound]
+'UltimateL.Sealing.countable_steel_iff_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.full_subset_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.full_steel_iff_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.full_steel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.force_cover_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.localTrees_of_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.countable_steel_of_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.tower_ordinals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.countable_steel_of_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Sealing.steel_of_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.woodin_iff_no_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.od_iff_boundedCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.uniform_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.constructible_in_hod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.capture_constructible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gap_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+def UltimateL.Sealing.GroundCofinal.{u} : Prop :=
+∀ (c : Context),
+  WellFounded c.M.mem →
+    ∀ (s : Window c) (a : CountablePresentation ⋯ ⋯ ⋯) (R Γ : c.M.Domain),
+      Descriptive.Baire_d (pairs ⋯) c.w R →
+        TopGamma c.w R Γ →
+          let D := YesMetaZFC.Model.Forcing.Internal.extension_l c.M ⋯ s.P s.U s.P s.J;
+          ∀ (A : D.Domain),
+            D.MemberSubset A (a.i.map (a.j R)) →
+              UniversalBaire (a.i.map (a.j c.w)) (a.i.map (a.j R)) A →
+                ∃ b, c.M.mem b Γ ∧ Reduction.Reduces (a.i.map (a.j c.w)) (a.i.map (a.j R)) A (a.i.map (a.j b))
+def UltimateL.Intro.RankMarker.CodedDescent : Prop :=
+∀ (V : Structure) (C : V.Models ZFC),
+  (∃ f, Function.Surjective f) →
+    Ultimate ⋯ →
+      ∀ (w R A S : V.Domain),
+        Descriptive.Baire_d (pairs C) w R →
+          V.MemberSubset A R →
+            UniversalBaire w R A →
+              ∀ (t : Seed A R S),
+                have Z := ⋯;
+                have H := ⋯;
+                ∀ (d : RankCut H) (k : (RankCut.model H d).Models ZFC),
+                  Ultimate ⋯ →
+                    ∀ (v r : (RankCut.model H d).Domain),
+                      Descriptive.Baire_d (pairs k) v r →
+                        ∀ (x : (RankCut.model H d).Domain),
+                          (RankCut.model H d).mem x r →
+                            ¬InnerModel.L_d x →
+                              V.mem x.val.val.val R → InnerModel.Od_d x.val.val → CodedWitness H d ⋯ v r x
+def UltimateL.Intro.RankMarker.CodedWitness : {H : Structure} →
+  (Z : H.Models ZF) →
+    (d : RankCut Z) →
+      (RankCut.model Z d).Models ZF →
+        (RankCut.model Z d).Domain → (RankCut.model Z d).Domain → (RankCut.model Z d).Domain → Prop :=
+fun {H} Z d k w r x =>
+  ∃ B T β Y f,
+    H.MemberSubset B r.val ∧
+      (∀ (X τ l : H.Domain),
+          H.mem X d.X → Topology X τ → Continuous w.val r.val X τ l → ∃ F, BaireCertificate w.val r.val B X τ l F) ∧
+        Seed B r.val T ∧
+          Structure.IsSetFunctionFromTo (InnerModel.kp_pair_l ⋯) f r.val β ∧
+            Structure.IsSetSurjectiveOnto (InnerModel.kp_pair_l ⋯) f r.val β ∧
+              InnerModel.Relative.Ja_d T β Y ∧ DefinedOn Y x.val ∧ LevelODAt Z d k B r.val T Y
+def UltimateL.Intro.RankMarker.LevelODAt.{u} : {M : Structure} →
+  (Z : M.Models ZF) →
+    (d : RankCut Z) → (RankCut.model Z d).Models ZF → M.Domain → M.Domain → M.Domain → M.Domain → Prop :=
+fun {M} Z d k B R T Y =>
+  ∀ (b r t : (RankCut.model Z d).Domain),
+    b.val = B →
+      r.val = R → t.val = T → Seed b r t → ∀ (y : (relativeModel k t).Domain), y.val.val = Y → InnerModel.Od_d y
