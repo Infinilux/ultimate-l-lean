@@ -4,6 +4,7 @@ import UltimateL_WoodinHODProjection
 import UltimateL_WoodinRemark44JensenCover
 import UltimateL_WoodinRemark44RealSkolem
 import UltimateL_WoodinRemark44RealHull
+import UltimateL_WoodinRemark44DownwardJensen
 import UltimateL_WoodinChoiceGamma
 import UltimateL_WoodinWeakCollapseTrees
 import UltimateL_WoodinReflectingMeasures
@@ -638,3 +639,21 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.WeakCollapse.ReflectingMeasures.woodin_ground_projection_pool
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.woodin_ground_projection_pool
+
+#check UltimateL.Intro.Remark44.Bounded.definedOn_elementary_preimage
+#print axioms UltimateL.Intro.Remark44.Bounded.definedOn_elementary_preimage
+
+#check UltimateL.Intro.Remark44.Bounded.downward_definition_real_surj
+#print axioms UltimateL.Intro.Remark44.Bounded.downward_definition_real_surj
+
+#check UltimateL.Intro.Remark44.Bounded.jensen_ready_of_self
+#print axioms UltimateL.Intro.Remark44.Bounded.jensen_ready_of_self
+
+#check UltimateL.Intro.Remark44.Bounded.jensen_ready_transitive_level
+#print axioms UltimateL.Intro.Remark44.Bounded.jensen_ready_transitive_level
+
+#check UltimateL.Intro.Remark44.Bounded.downward_definition_jensen_below_theta
+#print axioms UltimateL.Intro.Remark44.Bounded.downward_definition_jensen_below_theta
+
+#check UltimateL.Intro.Remark44.Bounded.od_real_downward_jensen_below_theta
+#print axioms UltimateL.Intro.Remark44.Bounded.od_real_downward_jensen_below_theta
