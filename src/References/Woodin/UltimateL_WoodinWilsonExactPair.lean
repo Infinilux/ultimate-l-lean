@@ -19,7 +19,7 @@ open YesMetaZFC.Model.Forcing.Internal
 open UltimateL.Sealing UltimateL.CaptureModel
 universe u v l r d g
 
-private theorem elementary_ground_pair {A : Structure.{l}} {B : Structure.{r}}
+theorem elementary_ground_pair {A : Structure.{l}} {B : Structure.{r}}
     (ZA : A.Models ZF) (ZB : B.Models ZF) {f : A.Domain → B.Domain}
     (el : UltimateL.CaptureModel.Elementary A B f) {w R X H Y F T S : A.Domain}
     (g : GroundPair ZA w R X H Y F T S) :

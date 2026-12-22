@@ -188,6 +188,22 @@ private theorem realized_seed_branch_chart_from_native_rank
 
 end NativeChart
 
+/-- Legality of the two evaluated trees, without naming their real trace. -/
+def WilsonTreeFields {V : Structure.{v}} (ZV : V.Models ZF)
+    (w H Y F P N : V.Domain) : Prop :=
+  let J := kp_pair_l (ZF.modelsKP ZV)
+  V.IsCartesianProduct J Y w H ∧ Fseq_space_d J w Y F ∧ Tree_d F P ∧ Tree_d F N
+
+theorem WilsonTreeFields.image {V : Structure.{v}} {B : Structure.{b}}
+    {ZV : V.Models ZF} {ZB : B.Models ZF} (i : FullMap V B)
+    {w H Y F P N : V.Domain} (hw : V.IsOmega w)
+    (h : WilsonTreeFields ZV w H Y F P N) :
+    WilsonTreeFields ZB (i.map w) (i.map H) (i.map Y) (i.map F) (i.map P) (i.map N) := by
+  have hb := image_omega_kp_l i.map i.inj i.full ZV (ZF.modelsKP ZB) hw
+  exact ⟨image_product_l (hEN:=ZB.1) (hPN:=KP.exists_pair (ZF.modelsKP ZB)) i.map i.inj i.full h.1,
+    image_fseq_l ZV ZB i.map i.inj i.full hw hb h.2.1,
+    image_tree_l i.map i.inj i.full h.2.2.1,image_tree_l i.map i.inj i.full h.2.2.2⟩
+
 private theorem checked_via_native_values {M : Structure.{u}} {D : Structure.{v}}
     (Z : M.Models ZF) (ZD : D.Models ZF) (e : FullMap D M)
     {P R z : D.Domain} {G : M.Domain → Prop}
@@ -289,6 +305,12 @@ theorem exact_old_signs_in_actual_raised_quotient
       (∀ z, m.map (i.map (p.map z)) = jβ.map z.val) ∧
       (∀ z, k.map (lift (p.map z)) = jβ.map
         (real.map ⟨j z.val,(Elementary.mem seed.el z.val X).mpr (inX z.val z.property)⟩)) ∧
+      m.map (i.map (p.map w)) = jβ.map ω ∧
+      k.map (lift (p.map w)) = jβ.map ω ∧
+      WilsonTreeFields ZE (jβ.map ω) (m.map (i.map L)) (m.map (i.map (p.map Y)))
+        (m.map (i.map Fr)) (m.map (i.map Tpos)) (m.map (i.map Tneg)) ∧
+      WilsonTreeFields ZE (jβ.map ω) (k.map (lift L)) (k.map (lift (p.map Y)))
+        (k.map (lift Fr)) (k.map (lift Tpos)) (k.map (lift Tneg)) ∧
       (∀ τ x, Qval_d D P₀ R₀ P₀ H τ x → Qval_d D Pβ Rβ Pβ (G ∘ Subtype.val) τ (i.map x)) ∧
       (∀ τ x, Qval_d D P₀ R₀ P₀ H τ x → Qval_d M Pβ.val Rβ.val Pβ.val G τ.val (m.map (i.map x))) ∧
       (∀ τ x, Qval_d D P₀ R₀ P₀ H τ x → Qval_d M Pβ.val Rβ.val Pβ.val G
@@ -302,7 +324,11 @@ theorem exact_old_signs_in_actual_raised_quotient
           (i.map (p.map w)) (i.map (p.map w)) (i.map (p.map Y)) (i.map Fr) (i.map t) y
         let Lifted := fun (t : A.Domain) => Tp_projection_d (kp_pair_l (ZF.modelsKP ZE))
           (k.map (lift (p.map w))) (k.map (lift (p.map w))) (k.map (lift (p.map Y))) (k.map (lift Fr)) (k.map (lift t)) x
-        (Lifted Tpos ↔ Pos Tpos) ∧ (Lifted Tneg ↔ Pos Tneg) := by
+        let Old := fun (t : A.Domain) => Tp_projection_d (kp_pair_l (ZF.modelsKP ZE))
+          (m.map (i.map (p.map w))) (m.map (i.map (p.map w))) (m.map (i.map (p.map Y)))
+          (m.map (i.map Fr)) (m.map (i.map t)) x
+        ((Lifted Tpos ↔ Pos Tpos) ∧ (Lifted Tneg ↔ Pos Tneg)) ∧
+          ((Lifted Tpos ↔ Old Tpos) ∧ (Lifted Tneg ↔ Old Tneg)) := by
   intro jt Target w
   let eT : FullMap D M := inRank (v_transitive_l I groundT)
   let eU : FullMap F M := inRank (v_transitive_l I groundU)
@@ -370,14 +396,23 @@ theorem exact_old_signs_in_actual_raised_quotient
     -- The old source ground checks and the actual larger native chart are now in the same raised quotient.
     cut sc rank vt groundU TU inX tr wX nT nX nU ZF₀ ground real fixed chartU bU chartFn chartRows
     p lift left right (Y:=Y) (ω:=w) ωδ
-  have exactSigns := wilson_exact_signs_on_raised_reals ZA
-    (preserves_zfc_l (em_order_l ZD.1 ZJ.1 jt
-      (fun φ fc ρ => (elementary_actual_rank_restriction Z (ZFC.models_zf_l CN) seed.el nT nJ φ fc ρ
-        (image_env_l jt ρ) (fun _ => rfl)).symm) OD₀) CJ target)
-    (preserves_zf_l ODβ ZD βT) ZE i m k lift elm pair complete om num chartPresent rows
+  let CT := preserves_zfc_l (em_order_l ZD.1 ZJ.1 jt
+    (fun φ fc ρ => (elementary_actual_rank_restriction Z (ZFC.models_zf_l CN) seed.el nT nJ φ fc ρ
+      (image_env_l jt ρ) (fun _ => rfl)).symm) OD₀) CJ target
+  let ZT := ZFC.models_zf_l CT
+  let ZB := preserves_zf_l ODβ ZD βT
+  have exactSigns := wilson_exact_signs_on_raised_reals ZA CT ZB ZE i m k lift elm pair complete om num chartPresent rows
+  have ωleft : m.map (i.map (p.map w)) = jβ.map ω :=
+    (left w).trans (groundEq ⟨w.val,v_transitive_l I groundU _ TU _ w.property⟩)
+  have ωright : k.map (lift (p.map w)) = jβ.map ω := om.symm.trans ωleft
+  have gp := elementary_ground_pair ZA ZT elm pair
+  have fields := WilsonTreeFields.image (ZB:=ZE) k gp.1.1
+    (show WilsonTreeFields ZT _ _ _ _ _ _ from ⟨gp.2.1,gp.2.2.1,gp.2.2.2.1,gp.2.2.2.2.1⟩)
+  have oldFields := WilsonTreeFields.image (ZB:=ZE) raise pair.1.1
+    (show WilsonTreeFields ZA _ _ _ _ _ _ from ⟨pair.2.1,pair.2.2.1,pair.2.2.2.1,pair.2.2.2.2.1⟩)
   refine ⟨βT,target,jβ,i,m,k,lift,jβg,elm,
     fun z => (left z).trans (groundEq ⟨z.val,v_transitive_l I groundU _ TU _ z.property⟩),?_,
-    fun τ x vx => keep x τ vx,
+    ωleft,ωright,ωleft ▸ oldFields,ωright ▸ fields,fun τ x vx => keep x τ vx,
     fun τ x vx => mkeep _ _ (keep x τ vx),?_,fun x hx => ?_⟩
   · intro z
     let u := actual_image_rank_inclusion nJ nX tX tt tr
@@ -396,7 +431,24 @@ theorem exact_old_signs_in_actual_raised_quotient
     exact hb
   obtain ⟨τ,y,nreal,ty,tx,out⟩ := capture x hx
   have hwkeep : i.map (p.map w) = lβ.map w := m.inj ((left w).trans ((groundEq ⟨w.val,v_transitive_l I groundU _ TU _ w.property⟩).trans (sourceReal w).symm))
-  exact ⟨τ,y,ty,tx,out,by rw [← out]; exact exactSigns y (hwkeep.symm ▸ nreal)⟩
+  have hωB := image_omega_kp_l i.map i.inj i.full ZA (ZF.modelsKP ZB) pair.1.1
+  have hωE := image_omega_kp_l m.map m.inj m.full ZB (ZF.modelsKP ZE) hωB
+  have ab := image_product_l (hEN:=ZB.1) (hPN:=KP.exists_pair (ZF.modelsKP ZB)) i.map i.inj i.full pair.2.1
+  have fb := image_fseq_l ZA ZB i.map i.inj i.full pair.1.1 hωB pair.2.2.1
+  have yr : Fn0_d (i.map (p.map w)) (i.map (p.map w)) y := hwkeep.symm ▸ nreal
+  have pull {t} (ht : Tree_d Fr t) :
+      Tp_projection_d (kp_pair_l (ZF.modelsKP ZB)) (i.map (p.map w)) (i.map (p.map w))
+        (i.map (p.map Y)) (i.map Fr) (i.map t) y ↔
+      Tp_projection_d (kp_pair_l (ZF.modelsKP ZE)) (m.map (i.map (p.map w))) (m.map (i.map (p.map w)))
+        (m.map (i.map (p.map Y))) (m.map (i.map Fr)) (m.map (i.map t)) (m.map y) :=
+    ⟨Tp_projection_d.image_l ZB ZE m.map m.inj m.full ab,
+      tp_projection_reflect_l ZB ZE m.map m.inj m.full hωB hωE
+        (ZFC.dc_l (kp_pair_l (ZF.modelsKP ZB)) (preserves_zfc_l ODβ CD βT) hωB) ab fb
+        (image_tree_l i.map i.inj i.full ht) (fn0_function_l (ZF.modelsKP ZB) yr)⟩
+  refine ⟨τ,y,ty,tx,out,?_⟩
+  rw [← out]
+  obtain ⟨pos,neg⟩ := exactSigns y yr
+  exact ⟨⟨pos,neg⟩,pos.trans (pull pair.2.2.2.1),neg.trans (pull pair.2.2.2.2.1)⟩
 
 set_option maxHeartbeats 900000 in
 set_option backward.isDefEq.respectTransparency false in
@@ -444,6 +496,12 @@ theorem named_old_signs_at_bounded_prefix
       (∀ z, m.map (i.map (p.map z)) = jβ.map z.val) ∧
       (∀ z, k.map (lift (p.map z)) = jβ.map
         (real.map ⟨j z.val,(Elementary.mem seed.el z.val X).mpr (inX z.val z.property)⟩)) ∧
+      m.map (i.map (p.map w)) = jβ.map ω ∧
+      k.map (lift (p.map w)) = jβ.map ω ∧
+      WilsonTreeFields ZE (jβ.map ω) (m.map (i.map L)) (m.map (i.map (p.map Y)))
+        (m.map (i.map Fr)) (m.map (i.map Tpos)) (m.map (i.map Tneg)) ∧
+      WilsonTreeFields ZE (jβ.map ω) (k.map (lift L)) (k.map (lift (p.map Y)))
+        (k.map (lift Fr)) (k.map (lift Tpos)) (k.map (lift Tneg)) ∧
       (∀ τ x, Qval_d D P₀ R₀ P₀ H τ x → Qval_d D Pβ Rβ Pβ (G ∘ Subtype.val) τ (i.map x)) ∧
       (∀ τ x, Qval_d D P₀ R₀ P₀ H τ x → Qval_d M Pβ.val Rβ.val Pβ.val G τ.val (m.map (i.map x))) ∧
       (∀ τ x, Qval_d D P₀ R₀ P₀ H τ x → Qval_d M Pβ.val Rβ.val Pβ.val G
@@ -457,7 +515,11 @@ theorem named_old_signs_at_bounded_prefix
           (i.map (p.map w)) (i.map (p.map w)) (i.map (p.map Y)) (i.map Fr) (i.map t) y
         let Lifted := fun (t : A.Domain) => Tp_projection_d (kp_pair_l (ZF.modelsKP ZE))
           (k.map (lift (p.map w))) (k.map (lift (p.map w))) (k.map (lift (p.map Y))) (k.map (lift Fr)) (k.map (lift t)) x
-        (Lifted Tpos ↔ Pos Tpos) ∧ (Lifted Tneg ↔ Pos Tneg) := by
+        let Old := fun (t : A.Domain) => Tp_projection_d (kp_pair_l (ZF.modelsKP ZE))
+          (m.map (i.map (p.map w))) (m.map (i.map (p.map w))) (m.map (i.map (p.map Y)))
+          (m.map (i.map Fr)) (m.map (i.map t)) x
+        ((Lifted Tpos ↔ Pos Tpos) ∧ (Lifted Tneg ↔ Pos Tneg)) ∧
+          ((Lifted Tpos ↔ Old Tpos) ∧ (Lifted Tneg ↔ Old Tneg)) := by
   let r : FullMap D M := inRank (v_transitive_l I groundT)
   let w : D.Domain := ⟨ω,ZF.v_ordinal_mem_l I Z groundT ωθ⟩
   let d : D.Domain := ⟨δ,δT⟩
