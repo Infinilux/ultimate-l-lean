@@ -306,19 +306,28 @@ private theorem joint_height {δ β L : M.Domain} (limit : M.IsLimitOrdinal δ)
   · exact ⟨L',ld,(limit.1.mem ld).transitive β left,ll⟩
   · exact ⟨β,βδ,fun _ h => h,(limit.1.mem βδ).transitive L' right L ll⟩
 
-/-- Ground, bounded-rank portion of Steel 3.1. The only large-cardinal
-input here is Woodin; the tree itself need not be a member of Vδ. One
-critical point above η and one actual pool work for *every* bounded
-branch. The finite-coordinate tree is genuinely restricted to κ.
-Countability of the universal pool is NOT asserted. -/
-theorem woodin_bounded_branch_pool {δ η w Q T : M.Domain}
+/-- Exact finite-prefix measure selected by one fixed height table. -/
+set_predicate Selected / selected_m (L f F N) in M :=
+  ⟪∀ n U, rd_entry0_sat_l(n,U,N) →
+      ∃ a, Fn0_d(n,L,a) ∧ a ⊆ f ∧ rd_entry0_sat_l(a,U,F)⟫
+
+/-- A tower witness with its actual tree sections and common threads. -/
+def GoodTower (w κ Q T pool x N : M.Domain) : Prop :=
+  Fn0_d w pool N ∧ (∀ n, M.mem n w → ∃ E, Td_section_test_d w κ Q T x N n E) ∧
+    Td_coherent_tower_d κ N ∧ JointlyComplete (M := M) w κ N
+
+/-- Strengthening required by the stationary-tower step: the single
+measure-selection graph for L is chosen *before* either branch column. -/
+theorem woodin_uniform_branch_pool {δ η w Q T : M.Domain}
     (wd : Woodin_d I δ) (hw : M.IsOmega w) (ηδ : M.mem η δ)
     (upper : M.IsCartesianProduct I Q w δ) :
     ∃ κ pool, M.mem η κ ∧ M.mem κ δ ∧ CompletePool (M := M) w κ pool ∧
       ∀ Q₀ F₀, M.IsCartesianProduct I Q₀ w κ → Fseq_space_d I w Q₀ F₀ →
         ∃ T₀, (∀ b, M.mem b T₀ ↔ M.mem b F₀ ∧ M.mem b T) ∧
-          ∀ L, M.mem w L → M.mem L δ → ∀ x f, Through (M := M) w L Q T x f →
-            Td_measured_projection_d w κ Q₀ T₀ pool x := by
+          ∀ L, M.mem w L → M.mem L δ → ∃ F, (∀ a U, Rd_entry_d a U F → M.mem U pool) ∧
+            (∀ a U V, Rd_entry_d a U F → Rd_entry_d a V F → U = V) ∧
+            ∀ x f, Through (M := M) w L Q T x f →
+              ∃ N, GoodTower (M := M) w κ Q₀ T₀ pool x N ∧ Selected (M := M) L f F N := by
   let K := ZF.modelsKP Z
   obtain ⟨w',X,hw',wδ',reg,_,rank,woodin⟩ := wd
   have weq := hw'.eq_l Z.1 hw
@@ -331,8 +340,7 @@ theorem woodin_bounded_branch_pool {δ η w Q T : M.Domain}
   obtain ⟨pool,good⟩ := complete_pool_exists Z hw κ
   refine ⟨κ,pool,ηκ,κδ,good,fun Q₀ F₀ lower smallWords => ?_⟩
   obtainₛ T₀,low := ⟪b ∈ F₀ | b ∈ T⟫
-  refine ⟨T₀,low,fun L wL Lδ x f path => ?_⟩
-  obtain ⟨fx,ff,branch⟩ := path
+  refine ⟨T₀,low,fun L wL Lδ => ?_⟩
   have LX := ZF.v_ordinal_mem_l I Z rank Lδ
   obtain ⟨Sw,realWords⟩ := ZF.fseq_space_exists_l I Z hw w
   obtain ⟨S,space⟩ := ZF.fseq_space_exists_l I Z hw L
@@ -355,8 +363,6 @@ theorem woodin_bounded_branch_pool {δ η w Q T : M.Domain}
   have Lk := crit.ordinal_image.transitive L (crit.ordinal_image.transitive ν νk L Lν)
   obtain ⟨F,family⟩ := es_family_exists_l I Z hw space j κ
   obtain ⟨U₀,ran⟩ := ZF.exists_range_of_setFunction Z I family.1 family.2.1
-  obtain ⟨N,tower,rows,coh,joint⟩ :=
-    tower_along_branch Z hw rank lim emb ty crit Lk space sY allF (cover _ G_W) family ran ff
   have subset : M.MemberSubset U₀ pool := by
     intro U ur
     obtain ⟨a,aU⟩ := (ran U).mp ur
@@ -364,7 +370,12 @@ theorem woodin_bounded_branch_pool {δ η w Q T : M.Domain}
     obtain ⟨m,mw,fma⟩ := (space a).mp ((family.2.2 a U).mp aU).1
     have nm := fa.domain_eq_l Z.1 (fn0_of_function_l K fma)
     exact (good U).mpr ⟨n,D,nm.symm ▸ mw,ws,ul,cp⟩
-  refine ⟨N,tower.mono_target_l subset,fun n nw => ?_,coh,joint⟩
+  refine ⟨F,fun a U ha => subset U ((ran U).mpr ⟨a,ha⟩),family.1.2,fun x f path => ?_⟩
+  obtain ⟨fx,ff,branch⟩ := path
+  obtain ⟨N,tower,rows,coh,joint⟩ :=
+    tower_along_branch Z hw rank lim emb ty crit Lk space sY allF (cover _ G_W) family ran ff
+  refine ⟨N,⟨tower.mono_target_l subset,fun n nw => ?_,coh,joint⟩,
+    fun n U nU => ((rows n U).mp nU).2⟩
   obtain ⟨s,a,b,fs,sx,fa,af,bT,fb,zip⟩ := branch n nw
   obtain ⟨U,aU⟩ := (family.2.1 a).mp ((space a).mpr ⟨n,nw,fn0_function_l K fa⟩)
   have nU := (rows n U).mpr ⟨nw,a,fa,af,aU⟩
@@ -401,6 +412,27 @@ theorem woodin_bounded_branch_pool {δ η w Q T : M.Domain}
     have px := ZF.v_kpair_mem_l Z lim rank (tx Sw swX s ((realWords s).mpr ⟨n,nw,fn0_function_l K fs⟩)) vX pr
     exact ⟨p,(codes p s v pr px).mpr ⟨n,nw,s,v,fs,fδ,pr,q,((low q).mp qT₀).2,fq,z⟩,pr⟩
 
+
+/-- Ground, bounded-rank portion of Steel 3.1. The only large-cardinal
+input here is Woodin; the tree itself need not be a member of Vδ. One
+critical point above η and one actual pool work for *every* bounded
+branch. The finite-coordinate tree is genuinely restricted to κ.
+Countability of the universal pool is NOT asserted. -/
+theorem woodin_bounded_branch_pool {δ η w Q T : M.Domain}
+    (wd : Woodin_d I δ) (hw : M.IsOmega w) (ηδ : M.mem η δ)
+    (upper : M.IsCartesianProduct I Q w δ) :
+    ∃ κ pool, M.mem η κ ∧ M.mem κ δ ∧ CompletePool (M := M) w κ pool ∧
+      ∀ Q₀ F₀, M.IsCartesianProduct I Q₀ w κ → Fseq_space_d I w Q₀ F₀ →
+        ∃ T₀, (∀ b, M.mem b T₀ ↔ M.mem b F₀ ∧ M.mem b T) ∧
+          ∀ L, M.mem w L → M.mem L δ → ∀ x f, Through (M := M) w L Q T x f →
+            Td_measured_projection_d w κ Q₀ T₀ pool x := by
+  obtain ⟨κ,pool,large,small,measures,each⟩ := woodin_uniform_branch_pool Z wd hw ηδ upper (T := T)
+  refine ⟨κ,pool,large,small,measures,fun Q₀ F₀ prod ws => ?_⟩
+  obtain ⟨T₀,cut,branch⟩ := each Q₀ F₀ prod ws
+  refine ⟨T₀,cut,fun L wL Lδ x f path => ?_⟩
+  obtain ⟨_,_,_,rows⟩ := branch L wL Lδ
+  obtain ⟨N,good,_⟩ := rows x f path
+  exact ⟨N,good⟩
 
 /-- Recover a bounded second column from the ordinary, one-column
 projection predicate. Regularity bounds the *actual* range; the

@@ -172,6 +172,7 @@ globs = [
   "UltimateL_WoodinUniform",
   "UltimateL_WoodinWeakCollapseTrees",
   "UltimateL_WoodinReflectingMeasures",
+  "UltimateL_WoodinStationaryPool",
   "UltimateL_WoodinWeakCodeCalibration",
   "UltimateL_WoodinWeakQueryTrees",
   "UltimateL_WoodinSmallForcingClosure",
