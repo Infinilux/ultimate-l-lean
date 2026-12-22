@@ -136,6 +136,7 @@ globs = [
   "UltimateL_WoodinLevelCapture",
   "UltimateL_WoodinLocalUB",
   "UltimateL_WoodinLocalUBBuild",
+  "UltimateL_WoodinCutGames",
   "UltimateL_WoodinADLayer",
   "UltimateL_WoodinThetaLayerOD",
   "UltimateL_WoodinThetaSeed",
