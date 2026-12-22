@@ -43,9 +43,10 @@ theorem ProjectedLow.union (data : a.RankData I) (side : Side a I P R)
     exact ⟨L, (proj L).mpr ⟨X, L, kx, l, EndExt.refl _ _ _ _, cond.project data Z l⟩,
       (l x).mpr ⟨xx, xb⟩⟩
 
-theorem projected_generic (data : a.RankData I) (std : Omega_std_d a.omega)
-    (sk : SkolemGraph I a.omega a.high D T G a.relation)
-    (codes : ∀ X, a.HighCond I X → BoundedGraphs I a.omega a.high X a.low a.low T G a.relation)
+theorem projected_of_lift (data : a.RankData I)
+    (lift : ∀ X Y J, a.HighCond I X → a.LowCond I Y → Trace M X a.low J →
+      EndExt M a.delta (V_d I) Y J →
+      ∃ H, a.HighCond I H ∧ EndExt M a.delta (V_d I) H X ∧ Trace M H a.low Y)
     (side : Side a I P R) (gen : Generic_d M P R P K)
     (carrier : ∀ Y, M.mem Y Q ↔ a.LowCond I Y)
     (order : ∀ Y Z', Entry_d M Y Z' S ↔
@@ -86,15 +87,28 @@ theorem projected_generic (data : a.RankData I) (std : Omega_std_d a.omega)
       have hv := (carrier V).mpr (hu.project data Z v)
       have vy := (((side.order U X).mp ux.2.2).2.2.restrict l v).trans ly
       obtain ⟨W, hw, we⟩ := dense V ⟨hv, nz V hv, (order V Y).mpr ⟨hv, (carrier Y).mpr y, vy⟩⟩
-      obtain ⟨J, hj, ju, jw⟩ := projection_lift C data.towerData.omega std data.above
-        data.regular.isCardinal data.lowRank (data.delta_low Z) (data.low_sub Z)
-        sk hu ((carrier W).mp hw.1) v ((order W V).mp hw.2.2).2.2 (codes U hu)
+      obtain ⟨J, hj, ju, jw⟩ := lift U W V hu ((carrier W).mp hw.1) v
+        ((order W V).mp hw.2.2).2.2
       have jp := (side.carrier J).mpr hj
       exact ⟨J, ⟨jp, fun h => KP.mem_irrefl_d (ZF.modelsKP Z) P (h ▸ jp),
         (side.order J U).mpr ⟨jp, ux.1, ju⟩⟩, (inside J).mpr ⟨jp, W, we, jw⟩⟩
     obtain ⟨U, ku, he⟩ := gen.meets X kx E' pull
     obtain ⟨_, W, we, t⟩ := (inside U).mp he
     exact ⟨W, actual U W ku t, we⟩
+
+theorem projected_generic (data : a.RankData I) (std : Omega_std_d a.omega)
+    (sk : SkolemGraph I a.omega a.high D T G a.relation)
+    (codes : ∀ X, a.HighCond I X → BoundedGraphs I a.omega a.high X a.low a.low T G a.relation)
+    (side : Side a I P R) (gen : Generic_d M P R P K)
+    (carrier : ∀ Y, M.mem Y Q ↔ a.LowCond I Y)
+    (order : ∀ Y Z', Entry_d M Y Z' S ↔
+      M.mem Y Q ∧ M.mem Z' Q ∧ EndExt M a.delta (V_d I) Y Z') :
+    ∃ H, ProjectedLow a I K H ∧ Generic_d M Q S Q H := by
+  refine projected_of_lift C data ?_ side gen carrier order
+  intro X Y J hx hy tr ey
+  exact projection_lift C data.towerData.omega std data.above
+    data.regular.isCardinal data.lowRank (data.delta_low Z) (data.low_sub Z)
+    sk hx hy tr ey (codes X hx)
 
 variable {N : Structure.{u}} {e : M.Domain → N.Domain} {U Y B π σ d L W : N.Domain}
 
