@@ -43,18 +43,18 @@ set_predicate GhLocalOutput / ghLocalOutput_m (w P I Q H κ F p A) in M using Z,
       ∀ x, Fn0_d(w,w,x) → (tp_projection_sat_l(w,w,D,B,S,x) ↔ GhAccept(w,p,A,x))⟫
 
 set_option maxHeartbeats 2000000 in
-theorem gh_local_flip {ω P Q H I κ F p : M.Domain}
+theorem gh_partial_flip {ω P Q H I κ F p : M.Domain}
     (hw : M.IsOmega ω) (dc : Dc_d J ω)
     (wk : M.mem ω κ) (reg : M.IsRegularCardinal J κ) (weak : GhWeakPartition Z ω κ)
     (ord : M.IsOrdinal P) (pk : M.mem P κ) (index : Fseq_space_d J ω ω I)
     (pair : M.IsCartesianProduct J Q ω P) (space : Fseq_space_d J ω Q H)
-    (input : GhPresentation (M := M) ω P I F) (alpha : GhAlphabet Z ω P κ F p) :
-    ∃ A, GhLocalOutput Z ω P I Q H κ F p A := by
-  obtain ⟨⟨C,tab⟩,rows,coherence⟩ := input
+    {C : M.Domain} (tab : Fn0_d I C F) (rows : GhRowLaw (M := M) ω P F) (alpha : GhAlphabet Z ω P κ F p) :
+    ∃ A, GhPresentation (M := M) ω p I A ∧
+      (∀ x, Fn0_d ω ω x → (∀ N, GhAt (M := M) ω x F N → GhCoherentLaw (M := M) P N) →
+        (GhAccept (M := M) ω p A x ↔ ¬ GhAccept (M := M) ω P F x)) ∧
+      (GhPresentation (M := M) ω P I F → GhLocalOutput Z ω P I Q H κ F p A) := by
   let test x := GhAccept (M := M) ω P F x
-  have law x (xf : Fn0_d ω ω x) N (r : GhAt (M := M) ω x F N) :
-      Td_coherent_tower_d P N ∧ (GhJointThread (M := M) ω P N ↔ test x) :=
-    ⟨coherence x xf N r,(gh_accept_iff r).symm⟩
+  let valid x := ∀ N, GhAt (M := M) ω x F N → GhCoherentLaw (M := M) P N
   have ok := reg.isCardinal.1
   have ow := od_ordinal_l Z (hw.isOrdinal K)
   have oi := gh_words_od Z hw ow index
@@ -69,16 +69,18 @@ theorem gh_local_flip {ω P Q H I κ F p : M.Domain}
   obtain ⟨_,J₀,ef,maps⟩ := gh_plain_maps Z hw wk index tab alpha (T := H) (Q := Q)
   have assign := gh_stage_assignments Z hw wk reg weak ord pk index tab alpha src maps lf ef
   obtain ⟨V,A,af,_,read⟩ := gh_club_table Z hw wk reg assign
-  have sound x (xf : Fn0_d ω ω x) (pos : Tp_projection_d J ω ω D B S x) : ¬ test x := by
+  have sound x (xf : Fn0_d ω ω x) (v : valid x) (pos : Tp_projection_d J ω ω D B S x) : ¬ test x := by
     intro yes
     obtain ⟨N,nf,r⟩ := gh_normalized_prefix_tower Z hw index tab xf
-    obtain ⟨coh,comp⟩ := law x xf N r
+    have coh := v N r
+    have comp := (gh_accept_iff (P := P) r).symm
     exact gh_bare_sound Z hw dc pair space rows nf xf r coh (comp.mpr yes) prod bs label pos
-  have lift x (xf : Fn0_d ω ω x) (neg : ¬ test x) N
+  have lift x (xf : Fn0_d ω ω x) (v : valid x) (neg : ¬ test x) N
       (r : ∀ n U, Rd_entry_d n U N ↔ M.mem n ω ∧ PrefixMeasureRow_d ω x A n U) :
       Tp_projection_d J ω ω D B S x ∧ Nonempty (GhFullBranchLift ω p D B S x N κ) := by
     obtain ⟨M₀,mf,q⟩ := gh_normalized_prefix_tower Z hw index tab xf
-    obtain ⟨coh,comp⟩ := law x xf M₀ q
+    have coh := v M₀ q
+    have comp := (gh_accept_iff (P := P) q).symm
     have filters n U (nu : Rd_entry_d n U M₀) :
         ∃ X, Rq_words_d n P X ∧ IsFilter_d (ℳ := M) X U := by
       obtain ⟨nw,s,sf,_,su⟩ := (q n U).mp nu
@@ -91,32 +93,48 @@ theorem gh_local_flip {ω P Q H I κ F p : M.Domain}
       ∃ X, Rq_words_d n p X ∧ Maximal_d (ℳ := M) X U := by
     obtain ⟨X,xs,u,_⟩ := gh_club_row_measure Z hw wk reg assign sf ((read s U).mp su).2
     exact ⟨X,xs,u⟩
-  have equiv x (xf : Fn0_d ω ω x) :
+  have equiv x (xf : Fn0_d ω ω x) (v : valid x) :
       GhAccept (M := M) ω p A x ↔ ¬ test x := by
     obtain ⟨N,_,r⟩ := gh_normalized_prefix_tower Z hw index af xf
-    refine (gh_accept_iff r).trans ⟨fun h => sound x xf
+    refine (gh_accept_iff r).trans ⟨fun h => sound x xf v
       (gh_local_path Z hw reg tab maps assign xf read r dc af space prod bs label h),?_⟩
     intro neg
-    obtain ⟨a⟩ := (lift x xf neg N r).2
+    obtain ⟨a⟩ := (lift x xf v neg N r).2
     refine gh_full_measure_gives_joint_thread Z wk a.toGhFullTowerLift ?_
     intro n U nu
     obtain ⟨nw,s,sf,_,su⟩ := (r n U).mp nu
     exact ultra s n U nw sf su
-  refine ⟨A,⟨⟨V,af⟩,?_,fun x xf _ r =>
-    gh_local_coherent Z hw wk reg index tab alpha src maps assign xf read r⟩,?_,equiv,
-    D,B,S,prod,bs,st,label,?_,?_⟩
-  · intro s n U _ sf su
+  have pres : GhPresentation (M := M) ω p I A := by
+    refine ⟨⟨V,af⟩,?_,fun x xf _ r =>
+      gh_local_coherent Z hw wk reg index tab alpha src maps assign xf read r⟩
+    intro s n U _ sf su
     obtain ⟨X,xs,u,c⟩ := gh_club_row_measure Z hw wk reg assign sf ((read s U).mp su).2
     exact ⟨X,xs,u,gh_row_cc wk u c⟩
+  refine ⟨A,pres,equiv,?_⟩
+  intro input
+  have good x (xf : Fn0_d ω ω x) : valid x := input.2.2 x xf
+  refine ⟨pres,?_,fun x xf => equiv x xf (good x xf),D,B,S,prod,bs,st,label,?_,?_⟩
   · exact fun s U => (read s U).trans (and_congr_right (gh_local_read src maps))
   · exact gh_strong_homogeneity_of_full_lifts Z hw wk index af bs ultra
-      (fun x xf xp N _ r => (lift x xf (sound x xf xp) N r).2)
+      (fun x xf xp N _ r => (lift x xf (good x xf) (sound x xf (good x xf) xp) N r).2)
   · intro x xf
-    refine Iff.trans ⟨sound x xf,?_⟩ (equiv x xf).symm
+    refine Iff.trans ⟨sound x xf (good x xf),?_⟩ (equiv x xf (good x xf)).symm
     intro neg
     obtain ⟨N,_,r⟩ := gh_normalized_prefix_tower Z hw index af xf
-    exact (lift x xf neg N r).1
+    exact (lift x xf (good x xf) neg N r).1
+
+theorem gh_local_flip {ω P Q H I κ F p : M.Domain}
+    (hw : M.IsOmega ω) (dc : Dc_d J ω)
+    (wk : M.mem ω κ) (reg : M.IsRegularCardinal J κ) (weak : GhWeakPartition Z ω κ)
+    (ord : M.IsOrdinal P) (pk : M.mem P κ) (index : Fseq_space_d J ω ω I)
+    (pair : M.IsCartesianProduct J Q ω P) (space : Fseq_space_d J ω Q H)
+    (input : GhPresentation (M := M) ω P I F) (alpha : GhAlphabet Z ω P κ F p) :
+    ∃ A, GhLocalOutput Z ω P I Q H κ F p A := by
+  obtain ⟨_,tab⟩ := input.1
+  obtain ⟨A,_,_,out⟩ := gh_partial_flip Z hw dc wk reg weak ord pk index pair space tab input.2.1 alpha
+  exact ⟨A,out input⟩
 
 #print axioms gh_accept_iff
 #print axioms gh_local_flip
+#print axioms gh_partial_flip
 end UltimateL.Intro.RankMarker
