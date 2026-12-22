@@ -127,6 +127,7 @@ srcDir = "src/References/Woodin"
 globs = [
   "UltimateL_WoodinBaireCut",
   "UltimateL_WoodinBridge",
+  "UltimateL_WoodinChoiceGamma",
   "UltimateL_WoodinCodedBuild",
   "UltimateL_WoodinCodedCut",
   "UltimateL_WoodinCodedHelpers",

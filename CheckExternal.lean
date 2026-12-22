@@ -1,3 +1,4 @@
+import UltimateL_WoodinChoiceGamma
 import UltimateL
 import UltimateL_SteelAssembly
 import UltimateL_SteelCofinal
@@ -409,3 +410,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms no_obstruction_of_coded_descent
 #print axioms cor38_of_coded_descent
 #print axioms cor39_of_coded_descent
+
+-- Woodin Remark 4.4: exact remaining set-sized choice input.
+#check @UltimateL.Intro.choice_iff_gamma_injects
+#check @UltimateL.Intro.woodinChoice_iff_gammaOrdinal
+#print axioms UltimateL.Intro.woodinChoice_iff_gammaOrdinal
