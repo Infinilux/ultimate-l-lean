@@ -1,3 +1,14 @@
+import UltimateL_WoodinSteelAlignedChecks
+import UltimateL_WoodinSteelAlignedProjection
+import UltimateL_WoodinSteelAlignedThreads
+import UltimateL_WoodinSteelLoadedReps
+import UltimateL_WoodinSteelMixedCoverage
+import UltimateL_WoodinSteelMixedTreeSound
+import UltimateL_WoodinSteelRawThreadDescent
+import UltimateL_WoodinSteelRawTowerHeight
+import UltimateL_WoodinSteelRejectedSectionRanks
+import UltimateL_WoodinSteelScheduledPackets
+import UltimateL_WoodinSteelSmallProbeMixed
 import UltimateL_WoodinAnalyticHomStar
 import UltimateL_WoodinBoundedFilterColumn
 import UltimateL_WoodinBoundedFilterQueries
@@ -1616,3 +1627,47 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.WeakCollapse.steel_window_index_standard
 #print axioms UltimateL.Intro.WeakCollapse.steel_window_coordinates_eq
 #print axioms UltimateL.Intro.WeakCollapse.steel_hc_truth_from_same_real_set
+
+-- Audited declarations in UltimateL_WoodinSteelAlignedChecks.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_aligned_checks
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_aligned_loaded_step
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_aligned_label_bound
+
+-- Audited declarations in UltimateL_WoodinSteelAlignedProjection.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_aligned_measured_projection
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_slice_aligned_rows
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_aligned_finite_candidate
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_aligned_omega_candidate
+
+-- Audited declarations in UltimateL_WoodinSteelAlignedThreads.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_refine_thread
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_aligned_threads_iff
+
+-- Audited declarations in UltimateL_WoodinSteelLoadedReps.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_loaded_native_prefix
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_mixed_rank_representative
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_loaded_rep_typed
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_loaded_rep_drop
+
+-- Audited declarations in UltimateL_WoodinSteelMixedCoverage.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_mixed_checks_exact
+
+-- Audited declarations in UltimateL_WoodinSteelMixedTreeSound.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_mixed_tree_excludes_measured_after_copy
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_mixed_checks_exclude_measured
+
+-- Audited declarations in UltimateL_WoodinSteelRawThreadDescent.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_descent_excludes_raw_thread
+
+-- Audited declarations in UltimateL_WoodinSteelRawTowerHeight.
+#print axioms UltimateL.Intro.WeakCollapse.steel_code_from_pointed_relation
+#print axioms UltimateL.Intro.WeakCollapse.steel_raw_tower_reaches_measurable
+
+-- Audited declarations in UltimateL_WoodinSteelRejectedSectionRanks.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_rejected_section_representatives
+
+-- Audited declarations in UltimateL_WoodinSteelScheduledPackets.
+#print axioms UltimateL.Intro.WeakCollapse.steel_schedule_has_internal_packet_table
+
+-- Audited declarations in UltimateL_WoodinSteelSmallProbeMixed.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_small_probe_mixed_exact
