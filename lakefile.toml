@@ -25,6 +25,7 @@ globs = [
   "UltimateL_DownstreamMaster",
   "UltimateL_DownstreamTheorem37",
   "UltimateL_DownstreamWoodin",
+  "UltimateL_GroundBranchTransfer",
   "UltimateL_OriginalTowerSealing",
   "UltimateL_SteelEndToEndAudit",
   "UltimateL_SteelWFBridge",
