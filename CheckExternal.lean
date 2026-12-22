@@ -1,3 +1,4 @@
+import UltimateL_WoodinHomStarProbePacket
 import UltimateL_WoodinHomStarUnion
 import UltimateL_WoodinWilsonBoundedPair
 import UltimateL_WoodinPersistentOrdinaryPair
@@ -31,6 +32,11 @@ import UltimateL_WoodinRemark44DownwardJensen
 import UltimateL_WoodinRemark44MembershipCode
 import UltimateL_WoodinRemark44PointclassTrace
 import UltimateL_WoodinRemark44ContinuousPreimages
+import UltimateL_WoodinGHLimitBasisTag
+import UltimateL_WoodinGHLimitCross
+import UltimateL_WoodinGHLimitRud
+import UltimateL_WoodinGHRealSeed
+import UltimateL_WoodinGHLimitPreimage
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -81,6 +87,8 @@ import UltimateL_WoodinDerivedHCTwoFormula
 import UltimateL_WoodinDerivedHCSameReals
 import UltimateL_WoodinDerivedHCSavedWitness
 import UltimateL_WoodinDerivedHCWitnessExistence
+import UltimateL_WoodinDerivedHCFirstRead
+import UltimateL_WoodinDerivedHCTowerReals
 import UltimateL_WoodinSeedFirstSquare
 import UltimateL_WoodinWilsonCheckedChart
 import UltimateL
@@ -994,6 +1002,44 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ambient_joint_completeness_of_coded_norm
 #print axioms UltimateL.Intro.RankMarker.GHCodedPositivePresentation.ambient
 #print axioms UltimateL.Intro.RankMarker.gh_local_tagged_ub_of_coded_positive
+
+-- One actual probe seed and the absolute pair in its native rank quotient.
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.force_cover_down_set_range
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.force_cover_down_set_range
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.wilson_cover_down_set_range
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.wilson_cover_down_set_range
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.native_wilson_pair_of_image_fields
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.native_wilson_pair_of_image_fields
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.native_rank_named_wilson_pair
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.native_rank_named_wilson_pair
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.old_alphabet_of_hom_star
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.old_alphabet_of_hom_star
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.fine_probe_seed_with_native_pair
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.fine_probe_seed_with_native_pair
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.hom_star_native_probe_packet
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.hom_star_native_probe_packet
+
+-- The actual selected-limit layer comparator and its native certificates.
+#check UltimateL.Intro.Remark44.Bounded.gh_basis_of_native
+#print axioms UltimateL.Intro.Remark44.Bounded.gh_basis_of_native
+#check UltimateL.Intro.Remark44.Bounded.limit_cross_values_of_native
+#print axioms UltimateL.Intro.Remark44.Bounded.limit_cross_values_of_native
+#check UltimateL.Intro.Remark44.Bounded.ja_limit_eq_of_cross_values
+#print axioms UltimateL.Intro.Remark44.Bounded.ja_limit_eq_of_cross_values
+#check UltimateL.Intro.Remark44.Bounded.plain_jensen_limit_rud
+#print axioms UltimateL.Intro.Remark44.Bounded.plain_jensen_limit_rud
+#check UltimateL.Intro.Remark44.Bounded.plain_jensen_limit_separation
+#print axioms UltimateL.Intro.Remark44.Bounded.plain_jensen_limit_separation
+#check UltimateL.Intro.Remark44.Bounded.gh_rud_closed_real_core
+#print axioms UltimateL.Intro.Remark44.Bounded.gh_rud_closed_real_core
+#check UltimateL.Intro.Remark44.Bounded.gh_rud_closed_real_seed
+#print axioms UltimateL.Intro.Remark44.Bounded.gh_rud_closed_real_seed
+#check UltimateL.Intro.Remark44.Bounded.gh_limit_continuous_preimage
+#print axioms UltimateL.Intro.Remark44.Bounded.gh_limit_continuous_preimage
+#check UltimateL.Intro.Remark44.Bounded.gh_limit_seed_of_signed_preimage
+#print axioms UltimateL.Intro.Remark44.Bounded.gh_limit_seed_of_signed_preimage
+#check UltimateL.Intro.Remark44.Bounded.gh_limit_eq_of_native_mutual
+#print axioms UltimateL.Intro.Remark44.Bounded.gh_limit_eq_of_native_mutual
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
