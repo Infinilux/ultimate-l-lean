@@ -187,6 +187,7 @@ globs = [
   "UltimateL_WoodinRelativizedStageLift",
   "UltimateL_WoodinCriticalStageJoin",
   "UltimateL_WoodinWilsonRealizedProbe",
+  "UltimateL_WoodinWilsonOldSection",
   "UltimateL_WoodinWilsonLiftedCover",
   "UltimateL_WoodinWilsonProductCover",
   "UltimateL_WoodinWilsonCombinedBudget",

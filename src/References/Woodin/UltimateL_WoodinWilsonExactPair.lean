@@ -17,7 +17,7 @@ open YesMetaZFC.SetTheory
 open Definitional.Project InnerModel Internal Descriptive LargeCardinal Stationary
 open YesMetaZFC.Model.Forcing.Internal
 open UltimateL.Sealing UltimateL.CaptureModel
-universe u v l r d
+universe u v l r d g
 
 private theorem elementary_ground_pair {A : Structure.{l}} {B : Structure.{r}}
     (ZA : A.Models ZF) (ZB : B.Models ZF) {f : A.Domain → B.Domain}
@@ -178,4 +178,50 @@ theorem wilson_exact_pair_in_common_probe
 
 #print axioms wilson_exact_pair_with_literal_chart
 #print axioms wilson_exact_pair_in_common_probe
+variable {E₀ : Structure.{g}}
+
+/-- The source pair need only cover the actual raised-stage reals. Transfer
+each later branch through the same literal chart, then use disjointness
+of the lifted pair to identify both signs. No source-side covering
+assertion is made about reals added by the common probe itself. -/
+theorem wilson_exact_signs_on_raised_reals
+    (za : A.Models ZF) (cb : B.Models ZFC) (zd : D.Models ZF) (ze : E₀.Models ZF)
+    (raise : FullMap A D) (outer : FullMap D E₀) (k : FullMap B E₀)
+    (J : A.Domain → B.Domain) (el : Elementary A B J)
+    {ω Rr X H Y F T S : A.Domain}
+    (pair : GroundPair za ω Rr X H Y F T S)
+    (raised : ∀ x, Fn0_d (raise.map ω) (raise.map ω) x →
+      (Tp_projection_d (kp_pair_l (ZF.modelsKP zd)) (raise.map ω)
+        (raise.map ω) (raise.map Y) (raise.map F) (raise.map T) x ↔
+        ¬ Tp_projection_d (kp_pair_l (ZF.modelsKP zd)) (raise.map ω)
+          (raise.map ω) (raise.map Y) (raise.map F) (raise.map S) x))
+    (sameOmega : (raise.composed outer).map ω = k.map (J ω))
+    (fixed : ∀ m, A.mem m ω → (raise.composed outer).map m = k.map (J m))
+    {chart : E₀.Domain} (chartFn : E₀.IsSetFunctionFromTo (kp_pair_l (ZF.modelsKP ze)) chart
+      ((raise.composed outer).map Y) (k.map (J Y)))
+    (rows : ∀ y, A.mem y Y → Entry_d E₀ ((raise.composed outer).map y) (k.map (J y)) chart) :
+    let low := fun (t : A.Domain) x => Tp_projection_d (kp_pair_l (ZF.modelsKP zd)) (raise.map ω)
+      (raise.map ω) (raise.map Y) (raise.map F) (raise.map t) x
+    let high := fun (t : A.Domain) x => Tp_projection_d (kp_pair_l (ZF.modelsKP ze)) (k.map (J ω))
+      (k.map (J ω)) (k.map (J Y)) (k.map (J F)) (k.map (J t)) x
+    ∀ x, Fn0_d (raise.map ω) (raise.map ω) x →
+      (high T (outer.map x) ↔ low T x) ∧ (high S (outer.map x) ↔ low S x) := by
+  intro low high x real
+  let zb := ZFC.models_zf_l cb
+  obtain ⟨rb,ab,fb,tb,sb,oldb⟩ := elementary_ground_pair za zb el pair
+  have disj := disjoint_in_outer cb ze k.map k.inj k.full rb.1 ab fb tb sb oldb
+  obtain ⟨ra,aa,fa,_,_,_⟩ := pair
+  have alphabet := image_product_l (hEN:=zd.1) (hPN:=KP.exists_pair (ZF.modelsKP zd))
+    raise.map raise.inj raise.full aa
+  have target := image_fseq_l zb ze k.map k.inj k.full rb.1
+    (image_omega_kp_l k.map k.inj k.full zb (ZF.modelsKP ze) rb.1) fb
+  have push {t} (p : low t x) : high t (outer.map x) :=
+    later_projection_of_literal_chart za zb ze (raise.composed outer) J el k ra.1 aa fa target
+      sameOmega fixed chartFn rows (Tp_projection_d.image_l zd ze outer.map outer.inj outer.full alphabet p)
+  have total : low T x ↔ ¬ low S x := raised x real
+  exact ⟨⟨fun ht => total.mpr (fun hs => disj _ ht (push hs)),push⟩,
+    ⟨fun hs => Classical.byContradiction (fun no => disj _ (push (total.mpr no)) hs),push⟩⟩
+
+#print axioms wilson_exact_signs_on_raised_reals
+
 end UltimateL.Intro.WeakCollapse
