@@ -290,3 +290,4 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check UltimateL.Sealing.Measure.InternalRealTower.complete_tower_for_projection
 
 #check UltimateL.Sealing.Measure.exists_rejection_table
+#check UltimateL.Sealing.Measure.common_rejection_support

@@ -49,5 +49,72 @@ theorem exists_rejection_table {w R A T : M.Domain}
   exact ⟨B,Y,F,bad,fn0_of_function_l (ZF.modelsKP Z) fn,
     fun x f xf => (read x f).mp (rows x f xf)⟩
 
+/-- Every recorded drop for a real and one edge holds at this point. -/
+set_predicate RecordedDrop / recordedDrop_m (Q p V x n m a) in M :=
+  ⟪∀ F f h, rd_entry0_sat_l(x,F,V) → rd_entry0_sat_l(n,f,F) →
+    rd_entry0_sat_l(m,h,F) → Step(Q,x,n,m) → Lower(p,f,h,a)⟫
+
+include CM in
+/-- One common large set at a node enforces all the recorded rejections
+using that node as the upper level. The index really is a set in M. -/
+theorem common_rejection_support {w R A T B Y V J : M.Domain}
+    (d : RQNodeData (M := M) w R A T)
+    (fn : Fn0_d (M := M) B Y V)
+    (rows : ∀ x F, Rd_entry_d (M := M) x F V → RejectionRow w d.X d.Q d.p d.G x F)
+    (index : M.IsCartesianProduct I J B w)
+    (m : NodeIndex (M := M) w)
+    (complete : CompleteOn (M := M) J (d.measures m)) :
+    ∃ L, M.mem L (d.measures m) ∧
+      ∀ a, M.mem a L → ∀ x n, M.mem x B → M.mem n w →
+        RecordedDrop (M := M) d.Q d.p V x n m.1 a := by
+  let z := Z
+  let μ := d.measures m
+  let label := m.val
+  have filter := (d.good m).1.1
+  have regions (x n : M.Domain) (hx : M.mem x B) (hn : M.mem n w) :
+      ∃ L, M.mem L μ ∧ ∀ a, M.mem a L ↔
+        M.mem a d.X ∧ RecordedDrop (M := M) d.Q d.p V x n m.1 a := by
+    obtainₛ L, spec := ⟪a ∈ d.X | RecordedDrop(d.Q,d.p,V,x,n,label,a)⟫ using I
+    refine ⟨L, ?_, spec⟩
+    by_cases step : Step (M := M) d.Q x n m.1
+    · obtain ⟨F, _, edge⟩ := fn.2.1 x hx
+      obtain ⟨α, W, _, maps, _, drops⟩ := rows x F edge
+      obtain ⟨f, _, ef⟩ := maps.2.1 n hn
+      obtain ⟨h, _, eh⟩ := maps.2.1 m.1 m.2
+      obtain ⟨E, large, lower⟩ := drops n hn m.1 m.2 step f h μ ef eh (d.measureRows m)
+      apply filter.2.2.1 E L large
+      · intro a ha
+        refine (spec a).mpr ⟨filter.1 _ large a ha, ?_⟩
+        intro F' f' h' edge' ef' eh' _
+        have eq := unique_edge fn edge' edge
+        subst F'
+        rw [unique_edge maps ef' ef, unique_edge maps eh' eh]
+        exact lower a ha
+      · exact fun a ha => ((spec a).mp ha).1
+    · apply filter.2.2.1 d.X L filter.2.1
+      · exact fun a ha => (spec a).mpr ⟨ha, fun _ _ _ _ _ _ hs => (step hs).elim⟩
+      · exact fun a ha => ((spec a).mp ha).1
+  obtainₛ (point) F, graph, lookup := ⟪j ∈ J ↦ L ∈ μ |
+    ∃ x n, kpair_sat_l(j,x,n) ∧
+      ∀ a, a ∈ L ↔ a ∈ d.X ∧ RecordedDrop(d.Q,d.p,V,x,n,label,a)⟫ using I
+  case value =>
+    intro j hj
+    obtain ⟨x,hx,n,hn,pair⟩ := (index j).mp hj
+    obtain ⟨L,large,spec⟩ := regions x n hx hn
+    refine ⟨L,large,⟨x,n,pair,spec⟩,?_⟩
+    rintro L' ⟨x',n',pair',spec'⟩
+    obtain ⟨rfl,rfl⟩ := kpair_injective_l M pair pair'
+    exact Z.1.eq_of_same_members L L' fun a => (spec a).trans (spec' a).symm
+  obtain ⟨L,large,read⟩ := complete F (fn0_of_function_l (ZF.modelsKP Z) graph)
+  refine ⟨L,large,?_⟩
+  intro a ha x n hx hn
+  obtain ⟨j,pair⟩ := I.total x n
+  have jJ := (index j).mpr ⟨x,hx,n,hn,pair⟩
+  obtain ⟨K,_,edge⟩ := graph.2.2 j jJ
+  obtain ⟨_,x',n',pair',spec⟩ := (lookup j K).mp edge
+  obtain ⟨rfl,rfl⟩ := kpair_injective_l M pair pair'
+  exact ((spec a).mp (read j K edge a ha)).2
+
 #print axioms exists_rejection_table
+#print axioms common_rejection_support
 end UltimateL.Sealing.Measure
