@@ -8,6 +8,7 @@ import UltimateL_WoodinRemark44DownwardJensen
 import UltimateL_WoodinChoiceGamma
 import UltimateL_WoodinWeakCollapseTrees
 import UltimateL_WoodinReflectingMeasures
+import UltimateL_WoodinStationaryPool
 import UltimateL_WoodinWeakCodeCalibration
 import UltimateL_WoodinWeakQueryTrees
 import UltimateL_WoodinSmallForcingClosure
@@ -660,3 +661,21 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.Remark44.Bounded.od_real_downward_jensen_below_theta
 #print axioms UltimateL.Intro.Remark44.Bounded.od_real_downward_jensen_below_theta
+
+#check UltimateL.Intro.WeakCollapse.ReflectingMeasures.woodin_uniform_branch_pool
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.woodin_uniform_branch_pool
+
+#check UltimateL.Intro.WeakCollapse.ReflectingMeasures.complete_pool_rank
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.complete_pool_rank
+
+#check UltimateL.Intro.WeakCollapse.ReflectingMeasures.fixedHeight_image
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.fixedHeight_image
+
+#check UltimateL.Intro.WeakCollapse.ReflectingMeasures.countable_pointwise_seed
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.countable_pointwise_seed
+
+#check UltimateL.Intro.WeakCollapse.ReflectingMeasures.tower_measured_of_checked_branch
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.tower_measured_of_checked_branch
+
+#check UltimateL.Intro.WeakCollapse.ReflectingMeasures.woodin_stationary_pool_sandwich
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.woodin_stationary_pool_sandwich
