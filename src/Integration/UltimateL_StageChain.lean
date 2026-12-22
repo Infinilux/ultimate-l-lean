@@ -20,8 +20,9 @@ def Decided (t : Stage) (D : E.Domain) : Prop :=
   (∃ s p, InitialGeneric.Extends c.C (s := s) (t := t) ∧ Code c w a s p ∧ E.mem p D) ∨
   ∀ u p, InitialGeneric.Extends c.C (s := t) (t := u) → Code c w a u p → ¬ E.mem p D
 
-theorem diagonal_stages :
+theorem diagonal_stages_from (s₀ : Stage) (v₀ : Visible c w a s₀) :
     ∃ st : CofinalInitials c.C c.w c.δ,
+      (∀ n, InitialGeneric.Extends c.C (s := s₀) (t := st.atStage c.C n)) ∧
       (∀ n, Visible c w a (st.atStage c.C n)) ∧
       (∀ D, ∃ n, Decided c w a (st.atStage c.C n) D) ∧
       (LocalCapture c w a → ∀ x, Fn0_d (a.e.map c.w) (a.e.map c.w) x →
@@ -30,7 +31,6 @@ theorem diagonal_stages :
   classical
   obtain ⟨enum,onto⟩ := c.count
   obtain ⟨objs,all⟩ := extension_countable_l (B := w.P) (R := w.U) (z := w.P) (G := w.J) Z enum onto
-  obtain ⟨s₀,v₀⟩ := visible_start c w a
   let met (t : Stage) (x : E.Domain) := Decided c w a t x ∧
     (LocalCapture c w a → Fn0_d (a.e.map c.w) (a.e.map c.w) x →
       ∃ τ, Fn_value_d Z a.e.map t.carrier t.order t.carrier c.w τ t.filter x)
@@ -52,14 +52,30 @@ theorem diagonal_stages :
         fun _ fx => (vt.contains_iff_named c w a fx).mp hit⟩
     · exact ⟨d,vd,high,InitialGeneric.Extends.trans c.C sb bd,done d bd,
         fun cap fx => (want ⟨cap,fx⟩).elim⟩
-  obtain ⟨st,valid,metAll⟩ := CofinalInitials.of_requests c.C c.count objs (Visible c w a) met s₀ v₀ next
-  refine ⟨st,valid,?_,?_⟩
+  let ready (s : Stage) := Visible c w a s ∧ InitialGeneric.Extends c.C (s := s₀) (t := s)
+  obtain ⟨st,valid,metAll⟩ := CofinalInitials.of_requests c.C c.count objs ready met s₀
+    ⟨v₀,fun _ h => h,fun _ _ => Iff.rfl⟩ (by
+      intro s vs β hb x
+      obtain ⟨t,vt,high,st,ok⟩ := next s vs.1 β hb x
+      exact ⟨t,⟨vt,InitialGeneric.Extends.trans c.C vs.2 st⟩,high,st,ok⟩)
+  refine ⟨st,fun n => (valid n).2,fun n => (valid n).1,?_,?_⟩
   · intro D
     obtain ⟨n,rfl⟩ := all D
     exact ⟨n+1,(metAll n).1⟩
   · intro cap x fx
     obtain ⟨n,rfl⟩ := all x
     exact ⟨n+1,(metAll n).2 cap fx⟩
+
+theorem diagonal_stages :
+    ∃ st : CofinalInitials c.C c.w c.δ,
+      (∀ n, Visible c w a (st.atStage c.C n)) ∧
+      (∀ D, ∃ n, Decided c w a (st.atStage c.C n) D) ∧
+      (LocalCapture c w a → ∀ x, Fn0_d (a.e.map c.w) (a.e.map c.w) x →
+        ∃ n τ, Fn_value_d Z a.e.map (st.carrier n) (st.order n) (st.carrier n)
+          c.w τ (st.filter n) x) := by
+  obtain ⟨s,v⟩ := visible_start c w a
+  obtain ⟨st,_,ok⟩ := diagonal_stages_from c w a s v
+  exact ⟨st,ok⟩
 
 variable (st : CofinalInitials c.C c.w c.δ)
     (valid : ∀ n, Visible c w a (st.atStage c.C n))
@@ -125,27 +141,34 @@ theorem selected_generic :
 /-- A single genuine collapse and aligned common model, without external
 well-foundedness. The implication at the end records the real requests
 on this very same chain. The earlier conclusions are unconditional. -/
-theorem aligned_visible_collapse :
-    ∃ (h : Collapse c) (k : FullMap c.M (Collapse.extension c h)),
+theorem aligned_visible_collapse_from (s₀ : Stage) (v₀ : Visible c w a s₀)
+    {K₀ P₀ R₀ : c.M.Domain} (l : Levy Z c.w c.δ K₀ P₀ R₀) :
+    ∃ H, ∃ g : Generic_d c.M P₀ R₀ P₀ H, (∀ p, c.M.mem p s₀.carrier → (s₀.filter p ↔ H p)) ∧
+      (∀ p, H p → ∃ t, Visible c w a t ∧ InitialGeneric.Extends c.C (s := s₀) (t := t) ∧
+        t.filter p) ∧
+      let h : Collapse c := ⟨K₀,P₀,R₀,l,H,g⟩
+      ∃ k : FullMap c.M (Collapse.extension c h),
       (∀ x, Gval_d c.M h.P h.U h.P h.H x (k.map x)) ∧ Keeps c.C c.δ h.H a.e ∧
       ∃ D : Structure.{u}, D.Models ZF ∧
         ∃ (e : FullMap E D) (f : FullMap (Collapse.extension c h) D),
           (∀ x, e.map (a.e.map x) = f.map (k.map x)) ∧
           (LocalCapture c w a → ∀ x, Fn0_d (a.e.map c.w) (a.e.map c.w) x →
             ∃ y, Fn0_d (k.map c.w) (k.map c.w) y ∧ Fn_read_d a.e.map k.map y x) := by
-  obtain ⟨st,vis,meet,reads⟩ := diagonal_stages c w a
+  obtain ⟨st,above,vis,meet,reads⟩ := diagonal_stages_from c w a s₀ v₀
   obtain ⟨T,U,ord,gen⟩ := selected_generic c w a st vis meet
-  obtain ⟨K,P,R,l⟩ := levy_exists Z c.w c.δ
   let H (p : c.M.Domain) := ∃ n, st.filter n p
   have g := st.realize c.C l c.omega c.woodin w.rank
-  let h : Collapse c := ⟨K,P,R,l,H,g⟩
+  let h : Collapse c := ⟨K₀,P₀,R₀,l,H,g⟩
   let o := Levy.poset Z l
   have od := v_ordinal_l I w.rank
   have kept := st.keeps c.C l od a.e (fun n => (vis n).seen c w a)
   obtain ⟨e,eg⟩ := check_map ZE ord gen
   obtain ⟨k,ck,f,align⟩ := stage_union_common_ambient Z O o w.generic g a.e a.ground ord gen e eg
     (Selected.union c w a st vis)
-  refine ⟨h,k,ck,kept,_,preserves_zf_l ord ZE gen,e,f,fun x => (align x).symm,?_⟩
+  refine ⟨H,g,fun p hp => ⟨fun h => ⟨0,((above 0).2 p hp).mp h⟩,
+    fun ⟨i,hi⟩ => ((above i).2 p hp).mpr hi⟩,
+    fun p ⟨i,hi⟩ => ⟨_,vis i,above i,hi⟩,
+    k,ck,kept,_,preserves_zf_l ord ZE gen,e,f,fun x => (align x).symm,?_⟩
   intro cap x fx
   obtain ⟨n,τ,named⟩ := reads cap x fx
   let s := st.atStage c.C n
@@ -154,6 +177,19 @@ theorem aligned_visible_collapse :
   have eq : j = k.map := funext fun z => (cj z).unique_l o Z g (ck z)
   subst j
   exact ⟨y,fy,read⟩
+
+theorem aligned_visible_collapse :
+    ∃ (h : Collapse c) (k : FullMap c.M (Collapse.extension c h)),
+      (∀ x, Gval_d c.M h.P h.U h.P h.H x (k.map x)) ∧ Keeps c.C c.δ h.H a.e ∧
+      ∃ D : Structure.{u}, D.Models ZF ∧
+        ∃ (e : FullMap E D) (f : FullMap (Collapse.extension c h) D),
+          (∀ x, e.map (a.e.map x) = f.map (k.map x)) ∧
+          (LocalCapture c w a → ∀ x, Fn0_d (a.e.map c.w) (a.e.map c.w) x →
+            ∃ y, Fn0_d (k.map c.w) (k.map c.w) y ∧ Fn_read_d a.e.map k.map y x) := by
+  obtain ⟨s,v⟩ := visible_start c w a
+  obtain ⟨K,P,R,l⟩ := levy_exists Z c.w c.δ
+  obtain ⟨H,g,_,_,out⟩ := aligned_visible_collapse_from c w a s v l
+  exact ⟨⟨K,P,R,l,H,g⟩,out⟩
 
 theorem LocalCapture.alignedCuts (capture : LocalCapture c w a) : AlignedCuts c w := by
   obtain ⟨h,k,ck,right,D,ZD,e,f,align,read⟩ := aligned_visible_collapse c w a
