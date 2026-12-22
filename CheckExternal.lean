@@ -6,6 +6,10 @@ import UltimateL_WoodinRemark44JensenCover
 import UltimateL_WoodinRemark44RealSkolem
 import UltimateL_WoodinRemark44RealHull
 import UltimateL_WoodinRemark44DownwardJensen
+import UltimateL_WoodinRemark44MembershipCode
+import UltimateL_WoodinRemark44PointclassTrace
+import UltimateL_WoodinRemark44ContinuousPreimages
+import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
 import UltimateL_WoodinHCNameQuery
@@ -756,3 +760,24 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.RankMarker.kc_basic_validity_od_tree
 #print axioms UltimateL.Intro.RankMarker.kc_basic_validity_od_tree
+
+#check UltimateL.Intro.Remark44.Bounded.ja_below_theta_membership_code
+#print axioms UltimateL.Intro.Remark44.Bounded.ja_below_theta_membership_code
+
+#check UltimateL.Intro.Remark44.Bounded.real_hull_powerset_trace
+#print axioms UltimateL.Intro.Remark44.Bounded.real_hull_powerset_trace
+
+#check UltimateL.Intro.Remark44.Bounded.powerset_trace_complements
+#print axioms UltimateL.Intro.Remark44.Bounded.powerset_trace_complements
+
+#check UltimateL.Intro.Remark44.Bounded.continuous_baire_graph_real_code
+#print axioms UltimateL.Intro.Remark44.Bounded.continuous_baire_graph_real_code
+
+#check UltimateL.Intro.Remark44.Bounded.powerset_trace_continuous_preimages
+#print axioms UltimateL.Intro.Remark44.Bounded.powerset_trace_continuous_preimages
+
+#check UltimateL.Intro.Remark44.Bounded.countable_baire_basis_carrier
+#print axioms UltimateL.Intro.Remark44.Bounded.countable_baire_basis_carrier
+
+#check UltimateL.Intro.Remark44.Bounded.powerset_trace_wadge_preimage_of_target_basis
+#print axioms UltimateL.Intro.Remark44.Bounded.powerset_trace_wadge_preimage_of_target_basis
