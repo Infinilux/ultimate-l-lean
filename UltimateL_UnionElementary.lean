@@ -1,3 +1,4 @@
+import UltimateL_SideFacts
 import UltimateL_SideClosed
 import YesMetaZFC.Model.Forcing.Extension.GenericSet
 import YesMetaZFC.SetTheory.Stationary.CountableMeet
@@ -92,7 +93,7 @@ theorem theta_mem (data : a.Data I) (hx : a.HighCond I X) :
 
 /-- Directedness is used to place the finitely many ground parameters
 in one and the same internally elementary condition. -/
-theorem tuple_in_one (side : Side a I P R) (gen : Generic_d M P R P K)
+theorem tuple_in_one_on (side : SideFacts C a P R) (gen : Generic_d M P R P K)
     {n : Nat} (b : Fin n → M.Domain) (hb : ∀ i, unionK M K (b i)) :
     ∃ X, K X ∧ ∀ i, M.mem (b i) X := by
   induction n with
@@ -105,6 +106,11 @@ theorem tuple_in_one (side : Side a I P R) (gen : Generic_d M P R P K)
     obtain ⟨L, hl, lx, ly⟩ := gen.directed X Y hx hy
     exact ⟨L, hl, Fin.cases (((side.order L X).mp lx).2.2.1 _ b0)
       (fun i => ((side.order L Y).mp ly).2.2.1 _ (rest i))⟩
+
+theorem tuple_in_one (side : Side a I P R) (gen : Generic_d M P R P K)
+    {n : Nat} (b : Fin n → M.Domain) (hb : ∀ i, unionK M K (b i)) :
+    ∃ X, K X ∧ ∀ i, M.mem (b i) X :=
+  tuple_in_one_on C (side.facts C) gen b hb
 
 /-- Set-valued realization of ⋃K under the inclusion e. -/
 def RealizesUnion (M : Structure.{u}) (N : Structure.{v}) (e : M.Domain → N.Domain)
@@ -161,33 +167,43 @@ theorem elem_image (hx : Elem M r A X) : Elem N (imageRel M N e r) (e A) (e X) :
   rw [eq, sat_image inj full, sat_image inj full]
   exact hx.2 φ b (fun i => (hb i).1)
 
-theorem elementary_union (side : Side a I P R) (gen : Generic_d M P R P K)
+theorem elementary_union_on (side : SideFacts C a P R) (gen : Generic_d M P R P K)
     (hU : RealizesUnion M N e K U) :
     Elem N (imageRel M N e a.relation) (e a.high) U := by
   have sub : Sub N U (e a.high) := by
     intro x hx
     obtain ⟨y, ⟨p, hp, yp⟩, rfl⟩ := (hU x).mp hx
-    exact (image_member_l e inj full).mpr (((side.carrier p).mp (gen.proper p hp).1).1.1 y yp)
+    exact (image_member_l e inj full).mpr ((side.sound p (gen.proper p hp).1).1.1 y yp)
   apply (tarskiVaught _ _ _ _ sub).mpr
   intro n φ b hb witness
   obtain ⟨v, hv⟩ := Classical.axiomOfChoice (fun i => (hU (b i)).mp (hb i))
-  obtain ⟨X, kx, bx⟩ := tuple_in_one C side gen v (fun i => (hv i).1)
-  have ex := elem_image inj full ((side.carrier X).mp (gen.proper X kx).1).1
+  obtain ⟨X, kx, bx⟩ := tuple_in_one_on C side gen v (fun i => (hv i).1)
+  have ex := elem_image inj full (side.sound X (gen.proper X kx).1).1
   obtain ⟨y, hy, sy⟩ := (tarskiVaught _ _ _ _ ex.1).mp ex φ b
     (fun i => (full X (b i)).mpr ⟨v i, bx i, (hv i).2⟩) witness
   obtain ⟨t, tx, rfl⟩ := (full X y).mp hy
   exact ⟨e t, (hU _).mpr ⟨t, ⟨X, kx, tx⟩, rfl⟩, sy⟩
 
-theorem elementary_middle (data : a.Data I) (side : Side a I P R)
+theorem elementary_union (side : Side a I P R) (gen : Generic_d M P R P K)
+    (hU : RealizesUnion M N e K U) :
+    Elem N (imageRel M N e a.relation) (e a.high) U :=
+  elementary_union_on C inj full (side.facts C) gen hU
+
+theorem elementary_middle_on (data : a.Data I) (side : SideFacts C a P R)
     (gen : Generic_d M P R P K) (hU : RealizesUnion M N e K U) (hy : Trace N U (e a.thetaRank) Y) :
     Elem N (imageRel M N e a.relation) (e a.thetaRank) Y := by
   obtain ⟨p, hp⟩ := gen.inhabited
-  have hx := (side.carrier p).mp (gen.proper p hp).1
+  have hx := side.sound p (gen.proper p hp).1
   have thetaX := theta_mem C data hx
   have thetaA := hx.1.1 _ thetaX
-  exact (elementary_union C inj full side gen hU).trace
+  exact (elementary_union_on C inj full side gen hU).trace
     ((image_subset_iff_l e inj full).mpr ((v_transitive_l I data.highRank).memberSubset thetaA))
     ((hU _).mpr ⟨_, ⟨p, hp, thetaX⟩, rfl⟩) hy
+
+theorem elementary_middle (data : a.Data I) (side : Side a I P R)
+    (gen : Generic_d M P R P K) (hU : RealizesUnion M N e K U) (hy : Trace N U (e a.thetaRank) Y) :
+    Elem N (imageRel M N e a.relation) (e a.thetaRank) Y :=
+  elementary_middle_on C inj full data (side.facts C) gen hU hy
 
 omit inj in
 theorem transitive_image (tr : M.TransitiveSet A) : N.TransitiveSet (e A) := by
@@ -202,12 +218,12 @@ local notation "E" => extension_l M (ZFC.models_zf_l C) P R P K
 
 /-- Realization is *proved* in the upstream quotient extension via the
 canonical name of K and union in the extension. -/
-theorem quotient_union (side : Side a I P R) (gen : Generic_d M P R P K)
+theorem quotient_union_on (side : SideFacts C a P R) (gen : Generic_d M P R P K)
     (e : M.Domain → (E).Domain)
     (full : ∀ a y, (E).mem y (e a) ↔ ∃ c, M.mem c a ∧ e c = y)
     (ground : ∀ x, Gval_d M P R P K x (e x)) :
     ∃ U, RealizesUnion M E e K U := by
-  have O := side.cond_order C
+  have O := side.forcing
   obtain ⟨H, members, _⟩ := gen.value_set_l Z O e ground
   obtain ⟨U, un⟩ := KP.exists_union (ZF.modelsKP (preserves_zf_l O Z gen)) H
   refine ⟨U, ?_⟩
@@ -220,5 +236,12 @@ theorem quotient_union (side : Side a I P R) (gen : Generic_d M P R P K)
     exact ⟨y, ⟨p, hp, yp⟩, rfl⟩
   · rintro ⟨y, ⟨p, hp, yp⟩, rfl⟩
     exact ⟨e p, (members _).mpr ⟨p, hp, rfl⟩, (full p _).mpr ⟨y, yp, rfl⟩⟩
+
+theorem quotient_union (side : Side a I P R) (gen : Generic_d M P R P K)
+    (e : M.Domain → (E).Domain)
+    (full : ∀ a y, (E).mem y (e a) ↔ ∃ c, M.mem c a ∧ e c = y)
+    (ground : ∀ x, Gval_d M P R P K x (e x)) :
+    ∃ U, RealizesUnion M E e K U :=
+  quotient_union_on C (side.facts C) gen e full ground
 
 end UltimateL.CoveringInternal

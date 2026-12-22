@@ -33,7 +33,7 @@ theorem delta_below (data : a.Data I) : M.mem a.delta a.thetaRank :=
   ZF.v_ordinal_mem_l I Z data.middleRank (data.thetaRegular.isCardinal.1.transitive
     a.lowHeight data.thetaAbove a.delta (data.toRankData.delta_low Z))
 
-theorem local_segment (data : a.Data I) (side : Side a I P R)
+theorem local_segment_on (data : a.Data I) (side : SideFacts C a P R)
     (gen : Generic_d M P R P K) (cof : Above a K)
     (α : M.Domain) (ha : M.mem α a.delta) :
     ∃ X, K X ∧ ∀ β, M.mem β α → (unionK M K β ↔ M.mem β X) := by
@@ -50,6 +50,12 @@ theorem local_segment (data : a.Data I) (side : Side a I P R)
     exact ((side.order L X).mp lx).2.2.2 β low (((side.order L Y).mp ly).2.2.1 β by')
   · exact fun bx => ⟨X, hx, bx⟩
 
+theorem local_segment (data : a.Data I) (side : Side a I P R)
+    (gen : Generic_d M P R P K) (cof : Above a K)
+    (α : M.Domain) (ha : M.mem α a.delta) :
+    ∃ X, K X ∧ ∀ β, M.mem β α → (unionK M K β ↔ M.mem β X) :=
+  local_segment_on C data (side.facts C) gen cof α ha
+
 section Extension
 variable {e : M.Domain → N.Domain}
     (inj : Function.Injective e)
@@ -57,18 +63,24 @@ variable {e : M.Domain → N.Domain}
     {U Y L H : N.Domain}
 include inj full
 
-theorem middle_named (data : a.Data I) (side : Side a I P R)
+theorem middle_named_on (data : a.Data I) (side : SideFacts C a P R)
     (gen : Generic_d M P R P K) (hU : RealizesUnion M N e K U)
     (hy : Trace N U (e a.thetaRank) Y) :
     N.mem (e a.delta) Y ∧ N.mem (e a.low) Y := by
   obtain ⟨p, hp⟩ := gen.inhabited
-  have hx := (side.carrier p).mp (gen.proper p hp).1
+  have hx := side.sound p (gen.proper p hp).1
   have hd := hx.2.1 a.delta (by simp [Parameters.highNames])
   have hl := hx.named_low data.toRankData
   have lt := ZF.v_mem_l I Z data.lowRank data.middleRank data.thetaAbove
   exact ⟨(hy _).mpr ⟨(hU _).mpr ⟨_, ⟨p, hp, hd⟩, rfl⟩, (image_member_l e inj full).mpr
     (delta_below C data)⟩, (hy _).mpr ⟨(hU _).mpr ⟨_, ⟨p, hp, hl⟩, rfl⟩,
       (image_member_l e inj full).mpr lt⟩⟩
+
+theorem middle_named (data : a.Data I) (side : Side a I P R)
+    (gen : Generic_d M P R P K) (hU : RealizesUnion M N e K U)
+    (hy : Trace N U (e a.thetaRank) Y) :
+    N.mem (e a.delta) Y ∧ N.mem (e a.low) Y :=
+  middle_named_on C inj full data (side.facts C) gen hU hy
 
 theorem middle_cofinal (hU : RealizesUnion M N e K U)
     (hy : Trace N U (e a.thetaRank) Y) (hh : Trace N Y (e a.delta) H)
@@ -87,18 +99,18 @@ theorem lower_trace (data : a.Data I)
   exact hy.trans hl ((image_subset_iff_l e inj full).mpr
     ((v_transitive_l I data.middleRank).memberSubset lt))
 
-theorem countable_segments (n : N.Models ZF) (data : a.Data I)
-    (kind : a.kind = .countable) (side : Side a I P R)
+theorem countable_segments_on (n : N.Models ZF) (data : a.Data I)
+    (kind : a.kind = .countable) (side : SideFacts C a P R)
     (gen : Generic_d M P R P K) (cof : Above a K)
     (hU : RealizesUnion M N e K U) (hy : Trace N U (e a.thetaRank) Y) :
     ∀ α, N.mem α (e a.delta) → ∃ V, Trace N Y α V ∧
       N.CardinalLessOrEqual (kp_pair_l (ZF.modelsKP n)) V (e a.omega) := by
   intro z hz
   obtain ⟨α, ha, rfl⟩ := (full _ _).mp hz
-  obtain ⟨X, kx, localize⟩ := local_segment C data side gen cof α ha
+  obtain ⟨X, kx, localize⟩ := local_segment_on C data side gen cof α ha
   obtain ⟨W, cut⟩ := KP.intersection_exists_d (ZF.modelsKP Z) X α
   have tw : Trace M X α W := cut
-  have hx := (side.carrier X).mp (gen.proper X kx).1
+  have hx := side.sound X (gen.proper X kx).1
   have size := hx.2.2.mono Z tw.left
   rw [kind] at size
   obtain ⟨f, fn⟩ := (show M.CardinalLessOrEqual I W a.omega from size)
@@ -118,6 +130,14 @@ theorem countable_segments (n : N.Models ZF) (data : a.Data I)
     obtain ⟨b, bu, eq⟩ := (hU _).mp ((hy _).mp h).1
     have bx := (localize β ba).mp (inj eq ▸ bu)
     exact (image_member_l e inj full).mpr ((tw β).mpr ⟨bx, ba⟩)
+
+theorem countable_segments (n : N.Models ZF) (data : a.Data I)
+    (kind : a.kind = .countable) (side : Side a I P R)
+    (gen : Generic_d M P R P K) (cof : Above a K)
+    (hU : RealizesUnion M N e K U) (hy : Trace N U (e a.thetaRank) Y) :
+    ∀ α, N.mem α (e a.delta) → ∃ V, Trace N Y α V ∧
+      N.CardinalLessOrEqual (kp_pair_l (ZF.modelsKP n)) V (e a.omega) :=
+  countable_segments_on C inj full n data kind (side.facts C) gen cof hU hy
 
 end Extension
 end UltimateL.CoveringInternal

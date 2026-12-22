@@ -56,35 +56,31 @@ structure CollapsedSide (a : Parameters M) (K : M.Domain → Prop)
     (∀ x y, Rd_entry_d x y f ↔ N.mem x L ∧ Rd_entry_d x y π) ∧
     (∀ y x, Rd_entry_d y x g ↔ N.mem y W ∧ Rd_entry_d y x σ)
 
-theorem quotient_heights (data : a.Data I) (strong : M.IsStrongLimitCardinal I a.delta)
-    (sk : SkolemGraph I a.omega a.high D T G a.relation)
-    (codes : ∀ X, a.HighCond I X →
-      GraphCodes I a.omega a.high a.smallPower X a.delta T G a.relation)
-    (side : Side a I P R) (gen : Generic_d M P R P K) :
+theorem quotient_heights_on (data : a.Data I) (cof : Above a K)
+    (side : SideFacts C a P R) (gen : Generic_d M P R P K) :
     ∃ (e : M.Domain → (E).Domain) (U Y B π σ d : (E).Domain) (ω₁ : M.Domain),
       (∀ x, Gval_d M P R P K x (e x)) ∧
       CollapsedSide (N := E) a K e U Y B π σ d ∧
       M.IsCardinalSuccessor I ω₁ a.omega ∧
-      (E).IsCardinalSuccessor (kp_pair_l (ZF.modelsKP (preserves_zf_l (side.cond_order C) Z gen)))
+      (E).IsCardinalSuccessor (kp_pair_l (ZF.modelsKP (preserves_zf_l (side.forcing) Z gen)))
         (e ω₁) (e a.omega) ∧
       (a.kind = .countable → d = e ω₁) ∧
-      ((E).IsRegularCardinal (kp_pair_l (ZF.modelsKP (preserves_zf_l (side.cond_order C) Z gen)))
+      ((E).IsRegularCardinal (kp_pair_l (ZF.modelsKP (preserves_zf_l (side.forcing) Z gen)))
         (e a.delta) → d = e a.delta) := by
-  have O := side.cond_order C
+  have O := side.forcing
   have n := preserves_zf_l O Z gen
   have hw := data.towerData.omega
-  have cof : Above a K := corollary_2_13 C data strong sk codes side gen
   obtain ⟨p, hp⟩ := gen.inhabited
   obtain ⟨_, e, checks, full, inj, we, _, _, _, _, preserve, _, bound⟩ :=
-    closed_extension_l O C gen hw (side.closed C data) hp
+    closed_extension_l O C gen hw (side.closed data) hp
   have old (x : M.Domain) : Gval_d M P R P K x (e x) :=
     (gval_check_map_l O Z gen hp e checks x _).mpr rfl
-  obtain ⟨U, hU⟩ := quotient_union C side gen e full old
+  obtain ⟨U, hU⟩ := quotient_union_on C side gen e full old
   obtain ⟨Y, hy⟩ := KP.intersection_exists_d (ZF.modelsKP n) U (e a.thetaRank)
-  have eh := elementary_middle C (N := E) inj full data side gen hU hy
+  have eh := elementary_middle_on C (N := E) inj full data side gen hU hy
   have tr := transitive_image (N := E) full (v_transitive_l I data.middleRank)
   obtain ⟨B, π, σ, c⟩ := eh.collapse n tr
-  obtain ⟨dy, ly⟩ := middle_named C (N := E) inj full data side gen hU hy
+  obtain ⟨dy, ly⟩ := middle_named_on C (N := E) inj full data side gen hU hy
   obtain ⟨d, _, pd⟩ := c.iso.function.2.1 _ dy
   have od := image_ordinal_l (N := E) e inj full Z.1 (internal_foundation_l O Z gen)
     data.regular.isCardinal.1
@@ -103,11 +99,27 @@ theorem quotient_heights (data : a.Data I) (strong : M.IsStrongLimitCardinal I a
     exact ⟨L, W, f, g, lower_trace C (N := E) inj full data hy hl, hl, lw, wb, cg, fg.2, gg.2⟩
   · intro kind
     refine CollapseHeight.countable_height n c we od oneG pd hh hc ?_
-      (countable_segments C (N := E) inj full n data kind side gen cof hU hy)
+      (countable_segments_on C (N := E) inj full n data kind side gen cof hU hy)
     intro A sub unbounded small
     obtain ⟨β, hb, cap⟩ := bound a.delta a.delta data.regular data.above A sub small
     have bd := (image_member_l (N := E) e inj full).mpr hb
     obtain ⟨x, hx, bx⟩ := unbounded _ bd
     exact KP.mem_irrefl_d (ZF.modelsKP n) (e β) ((od.mem bd).transitive x (cap x hx) _ bx)
+
+theorem quotient_heights (data : a.Data I) (strong : M.IsStrongLimitCardinal I a.delta)
+    (sk : SkolemGraph I a.omega a.high D T G a.relation)
+    (codes : ∀ X, a.HighCond I X →
+      GraphCodes I a.omega a.high a.smallPower X a.delta T G a.relation)
+    (side : Side a I P R) (gen : Generic_d M P R P K) :
+    ∃ (e : M.Domain → (E).Domain) (U Y B π σ d : (E).Domain) (ω₁ : M.Domain),
+      (∀ x, Gval_d M P R P K x (e x)) ∧
+      CollapsedSide (N := E) a K e U Y B π σ d ∧
+      M.IsCardinalSuccessor I ω₁ a.omega ∧
+      (E).IsCardinalSuccessor (kp_pair_l (ZF.modelsKP (preserves_zf_l (side.cond_order C) Z gen)))
+        (e ω₁) (e a.omega) ∧
+      (a.kind = .countable → d = e ω₁) ∧
+      ((E).IsRegularCardinal (kp_pair_l (ZF.modelsKP (preserves_zf_l (side.cond_order C) Z gen)))
+        (e a.delta) → d = e a.delta) :=
+  quotient_heights_on C data (corollary_2_13 C data strong sk codes side gen) (side.facts C) gen
 
 end UltimateL.CoveringInternal

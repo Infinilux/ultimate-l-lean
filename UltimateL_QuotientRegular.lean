@@ -27,15 +27,15 @@ local notation "Z" => ZFC.models_zf_l C
 local notation "I" => kp_pair_l (ZF.modelsKP (ZFC.models_zf_l C))
 local notation "E" => extension_l M (ZFC.models_zf_l C) P R P K
 
-theorem Side.preserves_delta (data : a.Data I) (side : Side a I P R)
+theorem SideFacts.preserves_delta (data : a.Data I) (side : SideFacts C a P R)
     (gen : Generic_d M P R P K) (kind : a.kind = .full)
     (e : M.Domain → (E).Domain)
     (old : ∀ x, Gval_d M P R P K x (e x))
     (inj : Function.Injective e)
     (full : ∀ x y, (E).mem y (e x) ↔ ∃ t, M.mem t x ∧ e t = y) :
-    (E).IsRegularCardinal (kp_pair_l (ZF.modelsKP (preserves_zf_l (side.cond_order C) Z gen)))
+    (E).IsRegularCardinal (kp_pair_l (ZF.modelsKP (preserves_zf_l (side.forcing) Z gen)))
       (e a.delta) := by
-  have O := side.cond_order C
+  have O := side.forcing
   have n := preserves_zf_l O Z gen
   let J := kp_pair_l (ZF.modelsKP n)
   have lim := (image_limit_kp_iff_l (N := E) e inj full (ZF.modelsKP Z)
@@ -62,6 +62,16 @@ theorem Side.preserves_delta (data : a.Data I) (side : Side a I P R)
   obtain ⟨_, x, ix, _, rfl⟩ := (image_entries_l (N := E) e full hg.1.1 i y).mp iy
   have xb := (image_member_l (N := E) e inj full).mpr (bound.output_mem_of_pairMember ix)
   exact (KP.mem_irrefl_d (ZF.modelsKP n) (e β) ((lim.1.mem eb).transitive _ xb _ by')).elim
+
+theorem Side.preserves_delta (data : a.Data I) (side : Side a I P R)
+    (gen : Generic_d M P R P K) (kind : a.kind = .full)
+    (e : M.Domain → (E).Domain)
+    (old : ∀ x, Gval_d M P R P K x (e x))
+    (inj : Function.Injective e)
+    (full : ∀ x y, (E).mem y (e x) ↔ ∃ t, M.mem t x ∧ e t = y) :
+    (E).IsRegularCardinal (kp_pair_l (ZF.modelsKP (preserves_zf_l (side.cond_order C) Z gen)))
+      (e a.delta) :=
+  (side.facts C).preserves_delta C data gen kind e old inj full
 
 /-- The named low rank is an element of the middle collapse, and
 π(e δ) is e(δ) for the full side forcing and e(ω₁) for the countable one.

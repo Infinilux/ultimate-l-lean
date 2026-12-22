@@ -1,3 +1,4 @@
+import UltimateL_SideFacts
 import UltimateL_DenseHistory
 
 /-!
@@ -23,7 +24,7 @@ variable {M : Structure.{u}} (C : M.Models ZFC) {a : Parameters M} {P R : M.Doma
 local notation "Z" => ZFC.models_zf_l C
 local notation "I" => kp_pair_l (ZF.modelsKP (ZFC.models_zf_l C))
 
-theorem Side.history_bound (data : a.Data I) (side : Side a I P R)
+theorem SideFacts.history_bound (data : a.Data I) (side : SideFacts C a P R)
     (kind : a.kind = .full) {μ p f : M.Domain} (hm : M.mem μ a.delta)
     (hp : M.mem p P) (hn : p ≠ P) (seq : M.IsSequenceOfLength I f μ)
     (bounded : ∀ i x, Entry_d M i x f → M.mem x P ∧ Entry_d M x p R)
@@ -31,7 +32,7 @@ theorem Side.history_bound (data : a.Data I) (side : Side a I P R)
       y = p ∨ Entry_d M y x R) :
     ∃ L, Below_d M P R P L p ∧ ∀ i x, Entry_d M i x f → Entry_d M L x R := by
   classical
-  have O := side.cond_order C
+  have O := side.forcing
   by_cases nonempty : ∃ x i, Entry_d M i x f
   case neg => exact ⟨p, below_refl_l O hp hn, fun i x h => (nonempty ⟨x, i, h⟩).elim⟩
   obtain ⟨x, i, ix⟩ := nonempty
@@ -66,18 +67,26 @@ theorem Side.history_bound (data : a.Data I) (side : Side a I P R)
     rcases comparable with yw | wy
     · exact ⟨Y, hy, EndExt.refl _ _ _ _, ((side.order Y W).mp yw).2.2⟩
     · exact ⟨W, hw, ((side.order W Y).mp wy).2.2, EndExt.refl _ _ _ _⟩
-  obtain ⟨L, hl, lb⟩ := directed_closed_carrier C data.towerData.omega data.above data.regular
-    side.carrier small ⟨x, range i x ix⟩ (fun y h => ((read y).mp h).1) dir
-  have down j y (h : Entry_d M j y f) : Entry_d M L y R :=
-    (side.order L y).mpr ⟨hl, (bounded j y h).1, lb y (range j y h)⟩
+  obtain ⟨L, hl, lb⟩ := side.bound data D small ⟨x,range i x ix⟩
+    (fun y h => ((read y).mp h).1) dir
+  have down j y (h : Entry_d M j y f) : Entry_d M L y R := lb y (range j y h)
   exact ⟨L, ⟨hl, fun h => KP.mem_irrefl_d (ZF.modelsKP Z) P (h ▸ hl),
     O.trans L x p hl (bounded i x ix).1 hp (down i x ix) (bounded i x ix).2⟩, down⟩
 
-theorem Side.distributive (data : a.Data I) (side : Side a I P R)
+theorem Side.history_bound (data : a.Data I) (side : Side a I P R)
+    (kind : a.kind = .full) {μ p f : M.Domain} (hm : M.mem μ a.delta)
+    (hp : M.mem p P) (hn : p ≠ P) (seq : M.IsSequenceOfLength I f μ)
+    (bounded : ∀ i x, Entry_d M i x f → M.mem x P ∧ Entry_d M x p R)
+    (desc : ∀ i j x y, M.mem i j → Entry_d M i x f → Entry_d M j y f →
+      y = p ∨ Entry_d M y x R) :
+    ∃ L, Below_d M P R P L p ∧ ∀ i x, Entry_d M i x f → Entry_d M L x R :=
+  (side.facts C).history_bound C data kind hm hp hn seq bounded desc
+
+theorem SideFacts.distributive (data : a.Data I) (side : SideFacts C a P R)
     (kind : a.kind = .full) {μ : M.Domain} (hm : M.mem μ a.delta) :
     Distributive_d (M := M) P R P μ := by
   intro H p dense lower hp hn
-  have O := side.cond_order C
+  have O := side.forcing
   have ord := data.regular.isCardinal.1.mem hm
   obtain ⟨F, seq, steps⟩ := dense_history C ord P R p H
   have bounded i x (h : Entry_d M i x F) : M.mem x P ∧ Entry_d M x p R := by
@@ -108,5 +117,10 @@ theorem Side.distributive (data : a.Data I) (side : Side a I P R)
     exact (miss.1 q qr.1 ⟨O.trans q r p qr.1 hr.1 hp qr.2.2 hr.2.2,
       fun j y jy => O.trans q r y qr.1 hr.1 (bounded j y (embed j y jy)).1 qr.2.2 (below j y jy),
       i, fst.2.2, iq⟩).elim
+
+theorem Side.distributive (data : a.Data I) (side : Side a I P R)
+    (kind : a.kind = .full) {μ : M.Domain} (hm : M.mem μ a.delta) :
+    Distributive_d (M := M) P R P μ :=
+  (side.facts C).distributive C data kind hm
 
 end UltimateL.CoveringInternal
