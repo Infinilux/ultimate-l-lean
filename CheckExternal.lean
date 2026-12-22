@@ -1,3 +1,4 @@
+import UltimateL_WoodinOrdinaryMeasureCodes
 import UltimateL_WoodinElementaryOD
 import UltimateL_WoodinHCGuardTrack
 import UltimateL_WoodinHODQueryWitness
@@ -781,3 +782,13 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.Remark44.Bounded.powerset_trace_wadge_preimage_of_target_basis
 #print axioms UltimateL.Intro.Remark44.Bounded.powerset_trace_wadge_preimage_of_target_basis
+
+-- Ordinary set-forcing absorption and finite-word trace recovery.
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.proper_woodins_after_forcing
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.proper_woodins_after_forcing
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.forcing_weak_measured_pair
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.forcing_weak_measured_pair
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.old_word_generators
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.old_word_generators
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_signed_old_chart
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_signed_old_chart
