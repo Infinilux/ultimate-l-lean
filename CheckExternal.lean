@@ -1,4 +1,5 @@
 import UltimateL
+import UltimateL_SteelSupportTransport
 import UltimateL_SteelRelabel
 import UltimateL_TdMeasuredPresentation
 import UltimateL_TdSupportedTree
@@ -309,3 +310,5 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Sealing.Measure.exists_label_permutation
 #check UltimateL.Sealing.Measure.Represents.relabel
+
+#check UltimateL.Sealing.Measure.drops_iff_push
