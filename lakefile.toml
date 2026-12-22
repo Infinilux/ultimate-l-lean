@@ -244,6 +244,7 @@ globs = [
   "UltimateL_WoodinPersistentForcingCover",
   "UltimateL_WoodinWilsonBoundedPair",
   "UltimateL_WoodinHomStarUnion",
+  "UltimateL_WoodinDerivedCofinalStrength",
   "UltimateL_WoodinNativeCoverDescent",
   "UltimateL_WoodinNamedNativePair",
   "UltimateL_WoodinHomStarOldAlphabet",

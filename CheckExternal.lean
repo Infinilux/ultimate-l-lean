@@ -1,3 +1,4 @@
+import UltimateL_WoodinDerivedCofinalStrength
 import UltimateL_WoodinHomStarProbePacket
 import UltimateL_WoodinHomStarUnion
 import UltimateL_WoodinWilsonBoundedPair
@@ -1091,3 +1092,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.clean_real_after_stage
 #check UltimateL.Intro.WeakCollapse.named_old_signs_at_bounded_prefix
 #print axioms UltimateL.Intro.WeakCollapse.named_old_signs_at_bounded_prefix
+
+-- Audited declarations in UltimateL_WoodinDerivedCofinalStrength.
+#print axioms UltimateL.Intro.WeakCollapse.cofinal_rank_strength_for_steel

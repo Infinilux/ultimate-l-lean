@@ -247,3 +247,5 @@ import UltimateL_WoodinDerivedHCTowerReals
 import UltimateL_WoodinSeedPosetAlignment
 import UltimateL_WoodinSeedFirstSquare
 import UltimateL_WoodinWilsonCheckedChart
+
+import UltimateL_WoodinDerivedCofinalStrength
