@@ -1,4 +1,5 @@
 import UltimateL_GroundedGammaMatch
+import UltimateL_LevySolovayTrace
 import UltimateL_RQWordOrbit
 import UltimateL_SteelOldSupport
 import UltimateL_TdGroundSound
@@ -8,8 +9,8 @@ import YesMetaZFC.SetTheory.Stationary.CountableSharpMeasured
 # Recovering cofinally complete ground systems in arbitrary generic extensions
 
 The extension may use its own support, predecessor, labelling and measure
-graph. A single completeness test covering both κ and the old power set
-of the forcing suffices. Only individual rows descend to the ground.
+graph. For κ above the forcing size, testing at the checked κ suffices.
+Only individual rows descend to the ground.
 The sequence of rows remains a set of the extension.
 -/
 namespace UltimateL.Sealing.Measure
@@ -43,30 +44,25 @@ local_alias "ID" => kp_pair_l (ZF.modelsKP ZD)
 variable (e : FullMap M D) (ground : ∀ x, Gval_d M P U P G x (e.map x))
 
 include o g ground in
-/-- Take the old trace and prove that the original ultrafilter equals its
-canonical lift. Maximality upgrades the inclusion of the generated basis. -/
-theorem ground_generated_of_complete {X κ B T : M.Domain} {ν : D.Domain}
+/-- Apply Lévy–Solovay at the given ordinal, with no extra bound on
+the cardinality of the power set of the forcing. -/
+theorem ground_generated_of_complete {X κ B : M.Domain} {ν : D.Domain}
     (ok : M.IsOrdinal κ) (small : M.mem B κ) (size : M.CardinalLessOrEqual I P B)
-    (pow : M.IsPowerSetOf T P) (u : FilterZF.Maximal_d (ℳ := D) (e.map X) ν)
-    (ck : CompleteOn (M := D) (e.map κ) ν) (ct : CompleteOn (M := D) (e.map T) ν) :
+    (u : FilterZF.Maximal_d (ℳ := D) (e.map X) ν)
+    (ck : CompleteOn (M := D) (e.map κ) ν) :
     ∃ μ, (FilterZF.Maximal_d (ℳ := M) X μ ∧ Ed_complete_d κ X μ) ∧
       GroundGenerated e X μ ν := by
-  obtain ⟨μ,tr⟩ := old_trace Z C o g e ground pow u ct
-  have um := OldTrace.maximal Z e ZD tr u
-  have cm := CompleteOn.toEdComplete Z ok (OldTrace.complete Z e ZD tr u ck) um.1
+  have ord := image_ordinal_l e.map e.inj e.full Z.1 (internal_foundation_l o Z g) ok
+  have complete := CompleteOn.toEdComplete ZD ord ck u.1
   obtain ⟨i,hi⟩ := size
   obtain ⟨p,hp⟩ := g.inhabited
   obtain ⟨j,checks,_,_⟩ := check_map_l o Z g hp
   have eq : j = e.map :=
     funext fun x => (gval_check_map_l o Z g hp j checks _ _).mp (ground x)
   subst j
-  obtain ⟨V,uv,_,basis,_⟩ := sm_complete_l C o g hp e.inj e.full checks small hi um cm
-  have le : D.MemberSubset V ν := by
-    intro A hA
-    obtain ⟨sub,H,hH,ha⟩ := (basis A).mp hA
-    exact u.1.2.2.1 _ _ ((tr H).mp hH).2 ha sub
-  have ge := uv.2.2 ν u.1 u.2.1 le
-  exact ⟨μ,⟨um,cm⟩,u,fun A => (Iff.intro (ge A) (le A)).trans (basis A)⟩
+  obtain ⟨μ,um,cm,_,basis⟩ :=
+    LevySolovay.restriction_renewal C o g e hp checks u complete small hi
+  exact ⟨μ,⟨um,cm⟩,u,basis⟩
 
 include o g ground in
 /-- Use a checked ordinal to code the new support. Prefix truncation on
@@ -91,11 +87,10 @@ theorem checked_support_of_represents (hw : M.IsOmega w) {R A L : D.Domain}
 
 include o g ground in
 /-- Construct a ground-generated presentation at a prescribed degree κ,
-using a single representation in the extension at a larger test set. -/
-theorem grounded_of_represents (hw : M.IsOmega w) {R A : D.Domain} {κ B T L : M.Domain}
+using a single representation in the extension at the same test ordinal. -/
+theorem grounded_of_represents (hw : M.IsOmega w) {R A : D.Domain} {κ B : M.Domain}
     (ok : M.IsOrdinal κ) (small : M.mem B κ) (size : M.CardinalLessOrEqual I P B)
-    (pow : M.IsPowerSetOf T P) (kl : M.MemberSubset κ L) (tl : M.MemberSubset T L)
-    (rep : Represents (M := D) (e.map w) R A (e.map L)) :
+    (rep : Represents (M := D) (e.map w) R A (e.map κ)) :
     GroundedRepresentation e w κ R A := by
   obtain ⟨X,p,Q,fp,lq,S,F,ff,good,proj,test⟩ :=
     checked_support_of_represents C o g e ground hw rep
@@ -108,8 +103,7 @@ theorem grounded_of_represents (hw : M.IsOmega w) {R A : D.Domain} {κ B T L : M
       (FilterZF.Maximal_d (ℳ := M) X μ ∧ Ed_complete_d κ X μ) ∧
         GroundGenerated e X μ (ν n) := by
     obtain ⟨u,c⟩ := good _ _ (row n)
-    exact ground_generated_of_complete C o g e ground ok small size pow u
-      (c.restrict ZD (mapped_sub e kl) u.1.2.1) (c.restrict ZD (mapped_sub e tl) u.1.2.1)
+    exact ground_generated_of_complete C o g e ground ok small size u c
   exact ⟨X,Q,p,S,F,fun n => Classical.choose (recover n),ν,lq,fp,ff,row,
     fun n => (Classical.choose_spec (recover n)).1,
     fun n => (Classical.choose_spec (recover n)).2,
@@ -119,7 +113,7 @@ include o g ground in
 /-- No ground coding is required of the input representations. -/
 theorem cofinalGrounded_of_represents (hw : M.IsOmega w) {R : D.Domain}
     (supply : ∀ A, D.MemberSubset A R → UniversalBaire (M := D) (e.map w) R A →
-      ∀ L, Represents (M := D) (e.map w) R A (e.map L))
+      ∀ κ, M.IsOrdinal κ → Represents (M := D) (e.map w) R A (e.map κ))
     (floor : M.Domain) (ofloor : M.IsOrdinal floor) :
     CofinalGrounded e w floor R := by
   intro A sub ub α oa
@@ -127,12 +121,8 @@ theorem cofinalGrounded_of_represents (hw : M.IsOmega w) {R : D.Domain}
   obtain ⟨i,rev⟩ := ZF.exists_inverseBijection Z I bij
   obtain ⟨β,ob',fb,ab⟩ := above_two C ofloor oa
   obtain ⟨κ,ok,bk,sk⟩ := above_two C ob' card.1
-  obtain ⟨T,pow⟩ := ZF.exists_powerSet Z P
-  obtainₛ L,union := ⟪κ ∪ T⟫
   exact ⟨κ,ok.transitive β bk floor fb,ok.transitive β bk α ab,
-    grounded_of_represents C o g e ground hw ok sk ⟨i,rev.1⟩ pow
-      (fun t ht => (union t).mpr (.inl ht)) (fun t ht => (union t).mpr (.inr ht))
-      (supply A sub ub L)⟩
+    grounded_of_represents C o g e ground hw ok sk ⟨i,rev.1⟩ (supply A sub ub κ ok)⟩
 
 include o g ground in
 /-- Specialize transport to the identity comparison. It gives arbitrary
@@ -164,7 +154,7 @@ theorem cofinalGrounded_iff_represents (hw : M.IsOmega w) (R : D.Domain) :
         ∀ L, Represents (M := D) (e.map w) R A L := by
   exact ⟨fun h _ sub ub => represents_of_cofinalGrounded C o g e ground hw h sub ub,
     fun h => cofinalGrounded_of_represents C o g e ground hw
-      (fun A sub ub L => h A sub ub (e.map L))⟩
+      (fun A sub ub κ _ => h A sub ub (e.map κ))⟩
 
 /-- The two presentations agree for unbounded degrees. To cover a test L
 take a degree strictly above the internal cardinal of L and ω. -/
