@@ -1,3 +1,6 @@
+import UltimateL_WoodinSteelBoundedTwoStep
+import UltimateL_WoodinSteelIteratedRankComplement
+import UltimateL_WoodinSteelUniformWitnessSections
 import UltimateL_WoodinSteelActualCommonBudgets
 import UltimateL_WoodinSteelCoveredForcingClass
 import UltimateL_WoodinSteelMatchedWitnessSection
@@ -2192,3 +2195,14 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinSteelMatchedWitnessSection.
 #print axioms UltimateL.Intro.WeakCollapse.steel_ground_full_witness_section
 #print axioms UltimateL.Intro.WeakCollapse.steel_native_fixed_height_witnesses
+
+-- Audited declarations in UltimateL_WoodinSteelBoundedTwoStep.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_two_step_square
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_bounded_two_step
+
+-- Audited declarations in UltimateL_WoodinSteelIteratedRankComplement.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_iterated_rank_complement
+
+-- Audited declarations in UltimateL_WoodinSteelUniformWitnessSections.
+#print axioms UltimateL.Intro.WeakCollapse.steel_section_closed_elementary
+#print axioms UltimateL.Intro.WeakCollapse.steel_ground_section_closed_iff_ordinary_births
