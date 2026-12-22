@@ -1,3 +1,4 @@
+import UltimateL_WoodinElementaryOD
 import UltimateL_WoodinChoiceGamma
 import UltimateL_WoodinWeakCollapseTrees
 import UltimateL_WoodinWeakCodeCalibration
@@ -18,6 +19,7 @@ import UltimateL_WoodinWilsonLiftedCover
 import UltimateL_WoodinWilsonProductCover
 import UltimateL_WoodinWilsonCombinedBudget
 import UltimateL_WoodinProductDescent
+import UltimateL_WoodinPrefixNames
 import UltimateL_WoodinBoundedHC
 import UltimateL_WoodinSeedFirstSquare
 import UltimateL_WoodinWilsonCheckedChart
@@ -517,6 +519,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.WeakCollapse.actual_factor_descent
 #print axioms UltimateL.Intro.WeakCollapse.actual_factor_descent
+#check UltimateL.Intro.WeakCollapse.prefix_name_square
+#print axioms UltimateL.Intro.WeakCollapse.prefix_name_square
 
 #check UltimateL.Intro.WeakCollapse.join_relativized_lower_stage
 #print axioms UltimateL.Intro.WeakCollapse.join_relativized_lower_stage
@@ -538,3 +542,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.WeakCollapse.lifted_wilson_combined_product_cover
 #print axioms UltimateL.Intro.WeakCollapse.lifted_wilson_combined_product_cover
+
+#check UltimateL.Intro.RankMarker.definedOn_iff_elementary_layers
+#print axioms UltimateL.Intro.RankMarker.definedOn_iff_elementary_layers
+
+#check UltimateL.Intro.RankMarker.capture_from_elementary_ad_layer
+#print axioms UltimateL.Intro.RankMarker.capture_from_elementary_ad_layer
