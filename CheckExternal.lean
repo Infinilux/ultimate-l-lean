@@ -7,6 +7,23 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHRankRecursion
+import UltimateL_WoodinGHFirstGap
+import UltimateL_WoodinGHGapBounds
+import UltimateL_WoodinGHTestReflection
+import UltimateL_WoodinGHReflectingRanks
+import UltimateL_WoodinGHUniformChart
+import UltimateL_WoodinGHCoordinateChoices
+import UltimateL_WoodinGHRankTests
+import UltimateL_WoodinGHRequestBounds
+import UltimateL_WoodinGHRegularRanks
+import UltimateL_WoodinGHPrefixInputs
+import UltimateL_WoodinGHPrefixReflection
+import UltimateL_WoodinGHRankDecoder
+import UltimateL_WoodinGHRankArrays
+import UltimateL_WoodinGHRankPrefixes
+import UltimateL_WoodinGHCofinalPartition
+import UltimateL_WoodinGHPartitionDerivation
 import UltimateL_WoodinGHCoverGame
 import UltimateL_WoodinGHReachRows
 import UltimateL_WoodinGHProgramCodes
@@ -2763,3 +2780,82 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHCodingDerivation.
 #print axioms UltimateL.Intro.RankMarker.gh_coding_derivation
 #print axioms UltimateL.Intro.RankMarker.gh_subset_surjection
+
+-- Audited declarations in UltimateL_WoodinGHRankRecursion.
+#print axioms UltimateL.Intro.RankMarker.gh_rank_recursion
+#print axioms UltimateL.Intro.RankMarker.gh_prior_exists
+#print axioms UltimateL.Intro.RankMarker.gh_prior_read
+
+-- Audited declarations in UltimateL_WoodinGHFirstGap.
+#print axioms UltimateL.Intro.RankMarker.gh_stage_restrict
+#print axioms UltimateL.Intro.RankMarker.gh_stage_step
+#print axioms UltimateL.Intro.RankMarker.gh_label_stage_unique
+#print axioms UltimateL.Intro.RankMarker.gh_first_gap
+
+-- Audited declarations in UltimateL_WoodinGHGapBounds.
+#print axioms UltimateL.Intro.RankMarker.gh_gap_earlier
+#print axioms UltimateL.Intro.RankMarker.gh_gap_misses_base
+#print axioms UltimateL.Intro.RankMarker.gh_gap_larger
+#print axioms UltimateL.Intro.RankMarker.gh_prior_cut
+
+-- Audited declarations in UltimateL_WoodinGHTestReflection.
+#print axioms UltimateL.Intro.RankMarker.gh_gap_reflect
+
+-- Audited declarations in UltimateL_WoodinGHReflectingRanks.
+#print axioms UltimateL.Intro.RankMarker.gh_seed_norm
+#print axioms UltimateL.Intro.RankMarker.gh_seed_extended
+#print axioms UltimateL.Intro.RankMarker.gh_reflecting_ranks
+
+-- Audited declarations in UltimateL_WoodinGHUniformChart.
+#print axioms UltimateL.Intro.RankMarker.gh_uniform_exists
+#print axioms UltimateL.Intro.RankMarker.gh_uniform_unique
+#print axioms UltimateL.Intro.RankMarker.gh_pair_norm_read
+#print axioms UltimateL.Intro.RankMarker.gh_uniform_programs
+
+-- Audited declarations in UltimateL_WoodinGHCoordinateChoices.
+#print axioms UltimateL.Intro.RankMarker.gh_coordinate_choices
+
+-- Audited declarations in UltimateL_WoodinGHRankTests.
+#print axioms UltimateL.Intro.RankMarker.gh_tests_exist
+
+-- Audited declarations in UltimateL_WoodinGHRequestBounds.
+#print axioms UltimateL.Intro.RankMarker.gh_request_bound
+#print axioms UltimateL.Intro.RankMarker.gh_offer_bound
+
+-- Audited declarations in UltimateL_WoodinGHRegularRanks.
+#print axioms UltimateL.Intro.RankMarker.gh_sequence_bound
+#print axioms UltimateL.Intro.RankMarker.gh_rank_regular
+
+-- Audited declarations in UltimateL_WoodinGHPrefixInputs.
+#print axioms UltimateL.Intro.RankMarker.gh_segment_unique
+#print axioms UltimateL.Intro.RankMarker.gh_input_unique
+#print axioms UltimateL.Intro.RankMarker.gh_inputs_exist
+#print axioms UltimateL.Intro.RankMarker.gh_segment_agree
+#print axioms UltimateL.Intro.RankMarker.gh_segment_chart
+#print axioms UltimateL.Intro.RankMarker.gh_segment_offer
+
+-- Audited declarations in UltimateL_WoodinGHPrefixReflection.
+#print axioms UltimateL.Intro.RankMarker.gh_before_read
+#print axioms UltimateL.Intro.RankMarker.gh_prefix_reflection
+
+-- Audited declarations in UltimateL_WoodinGHRankDecoder.
+#print axioms UltimateL.Intro.RankMarker.gh_rank_decoder_exists
+#print axioms UltimateL.Intro.RankMarker.gh_decode_below
+
+-- Audited declarations in UltimateL_WoodinGHRankArrays.
+#print axioms UltimateL.Intro.RankMarker.gh_array_decoder
+
+-- Audited declarations in UltimateL_WoodinGHRankPrefixes.
+#print axioms UltimateL.Intro.RankMarker.gh_coordinate_mask
+#print axioms UltimateL.Intro.RankMarker.gh_prefix_mask
+#print axioms UltimateL.Intro.RankMarker.gh_rank_digit_bound
+
+-- Audited declarations in UltimateL_WoodinGHCofinalPartition.
+#print axioms UltimateL.Intro.RankMarker.gh_reflected_partition
+#print axioms UltimateL.Intro.RankMarker.gh_cofinal_weak
+
+-- Audited declarations in UltimateL_WoodinGHPartitionDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_partition_derivation
+
+-- Audited declarations in UltimateL_WoodinGHTraceScope.
+#print axioms UltimateL.Intro.RankMarker.gh_trace_separation_of_positive
