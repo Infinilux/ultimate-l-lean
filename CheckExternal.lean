@@ -1,3 +1,4 @@
+import UltimateL_WoodinBoundedPairJoin
 import UltimateL_WoodinOrdinaryMeasureCodes
 import UltimateL_WoodinElementaryOD
 import UltimateL_WoodinHCGuardTrack
@@ -805,3 +806,25 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.RankMarker.gh_hc_atomic_od_fibre
 #print axioms UltimateL.Intro.RankMarker.gh_hc_atomic_od_fibre
+
+-- Both projected trees descend into a single ordinary bounded stage.
+#check UltimateL.Sealing.LevySolovay.generated_subtree_exists
+#print axioms UltimateL.Sealing.LevySolovay.generated_subtree_exists
+#check UltimateL.Sealing.LevySolovay.generated_subtree_image
+#print axioms UltimateL.Sealing.LevySolovay.generated_subtree_image
+#check UltimateL.Sealing.LevySolovay.capture_countable_family
+#print axioms UltimateL.Sealing.LevySolovay.capture_countable_family
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.select_coded_gates
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.select_coded_gates
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.zip_coded
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.zip_coded
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.gate_from_old_basis
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.gate_from_old_basis
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.project_through_generators
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.project_through_generators
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_bounded_signed_projections
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_bounded_signed_projections
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.raise_checked_tree
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.raise_checked_tree
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_common_bounded_pair
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_common_bounded_pair
