@@ -6,6 +6,7 @@ import UltimateL_WoodinRemark44RealSkolem
 import UltimateL_WoodinRemark44RealHull
 import UltimateL_WoodinChoiceGamma
 import UltimateL_WoodinWeakCollapseTrees
+import UltimateL_WoodinReflectingMeasures
 import UltimateL_WoodinWeakCodeCalibration
 import UltimateL_WoodinWeakQueryTrees
 import UltimateL_WoodinSmallForcingClosure
@@ -616,3 +617,24 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.Remark44.Bounded.real_elementary_hull_surj
 #print axioms UltimateL.Intro.Remark44.Bounded.real_elementary_hull_surj
+
+#check UltimateL.Intro.WeakCollapse.ReflectingMeasures.tower_along_branch
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.tower_along_branch
+
+#check UltimateL.Intro.WeakCollapse.ReflectingMeasures.reflecting_section
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.reflecting_section
+
+#check UltimateL.Intro.WeakCollapse.ReflectingMeasures.complete_pool_exists
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.complete_pool_exists
+
+#check UltimateL.Intro.WeakCollapse.ReflectingMeasures.tree_reflecting_above
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.tree_reflecting_above
+
+#check UltimateL.Intro.WeakCollapse.ReflectingMeasures.woodin_bounded_branch_pool
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.woodin_bounded_branch_pool
+
+#check UltimateL.Intro.WeakCollapse.ReflectingMeasures.bounded_columns_of_projection
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.bounded_columns_of_projection
+
+#check UltimateL.Intro.WeakCollapse.ReflectingMeasures.woodin_ground_projection_pool
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.woodin_ground_projection_pool

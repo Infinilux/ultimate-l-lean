@@ -170,6 +170,7 @@ globs = [
   "UltimateL_WoodinThetaCut",
   "UltimateL_WoodinUniform",
   "UltimateL_WoodinWeakCollapseTrees",
+  "UltimateL_WoodinReflectingMeasures",
   "UltimateL_WoodinWeakCodeCalibration",
   "UltimateL_WoodinWeakQueryTrees",
   "UltimateL_WoodinSmallForcingClosure",
