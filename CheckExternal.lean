@@ -1,5 +1,7 @@
 import UltimateL_WoodinChoiceGamma
 import UltimateL_WoodinWeakCollapseTrees
+import UltimateL_WoodinWeakCodeCalibration
+import UltimateL_WoodinWeakQueryTrees
 import UltimateL
 import UltimateL_SteelAssembly
 import UltimateL_SteelCofinal
@@ -420,3 +422,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check UltimateL.Intro.WeakCollapse.force_cover_of_collapse
 #check UltimateL.Intro.WeakCollapse.test_of_generate_collapse_probes
 #print axioms UltimateL.Intro.WeakCollapse.test_of_generate_collapse_probes
+
+#check UltimateL.Intro.WeakCollapse.query_iff_at_rank
+#check UltimateL.Intro.WeakCollapse.rank_agreement_no_new_reals
+#print axioms UltimateL.Intro.WeakCollapse.query_iff_at_rank
