@@ -133,19 +133,22 @@ theorem BadBranch.relabel {w X Q Q' p G G' x U U' e : M.Domain}
     exact drops j hj k hk ((SameLabel.step_iff labels' labels (sameString n j nj) (sameString m k mk)).mp step)
       f h μ ((read n j nj f).mp nf) ((read m k mk h).mp mh) ((agree m k mk μ).mp mμ)
 
+/-- The measure and branch clauses of Represents, with the support,
+projection, and numbering kept fixed. -/
+def RepresentsOn (w R A T X p Q : M.Domain) : Prop :=
+  ∃ S G, Fn0_d (M := M) w S G ∧
+    (∀ n μ, Rd_entry_d (M := M) n μ G →
+      FilterZF.Maximal_d (ℳ := M) X μ ∧ CompleteOn (M := M) T μ) ∧
+    (∀ x, M.mem x R → ∀ n m μ ρ, Rd_entry_d (M := M) n μ G →
+      Rd_entry_d (M := M) m ρ G → Step (M := M) Q x n m → Projects (M := M) μ ρ p) ∧
+    ∀ x, M.mem x R → (M.mem x A ↔ ¬ BadBranch (M := M) w X Q p G x)
+
 include Z in
-/-- Changing the finite-string numbering preserves the full measure
-representation, including the test by ordinal descent. -/
-theorem Represents.relabel {w R A T : M.Domain}
-    (rep : Represents (M := M) w R A T) {Q' : M.Domain}
-    (labels' : Labels (M := M) w Q') :
-    ∃ X p S G, Fn0_d (M := M) X X p ∧ Fn0_d (M := M) w S G ∧
-      (∀ n μ, Rd_entry_d (M := M) n μ G →
-        FilterZF.Maximal_d (ℳ := M) X μ ∧ CompleteOn (M := M) T μ) ∧
-      (∀ x, M.mem x R → ∀ n m μ ρ, Rd_entry_d (M := M) n μ G →
-        Rd_entry_d (M := M) m ρ G → Step (M := M) Q' x n m → Projects (M := M) μ ρ p) ∧
-      ∀ x, M.mem x R → (M.mem x A ↔ ¬ BadBranch (M := M) w X Q' p G x) := by
-  obtain ⟨X,Q,p,S,G,labels,fp,fn,good,projects,test⟩ := rep
+theorem RepresentsOn.relabel {w R A T X p Q Q' : M.Domain}
+    (rep : RepresentsOn (M := M) w R A T X p Q)
+    (labels : Labels (M := M) w Q) (labels' : Labels (M := M) w Q') :
+    RepresentsOn (M := M) w R A T X p Q' := by
+  obtain ⟨S,G,fn,good,projects,test⟩ := rep
   obtain ⟨U,labelFn⟩ := labels.1
   obtain ⟨U',labelFn'⟩ := labels'.1
   obtain ⟨e,map,matching⟩ := exists_label_permutation Z labels' labels
@@ -153,7 +156,7 @@ theorem Represents.relabel {w R A T : M.Domain}
   obtain ⟨G',fn',read⟩ := exists_relabelled_table Z map fn
   have same n j (edge : Rd_entry_d (M := M) n j e) : SameLabel (M := M) Q' Q n j :=
     (matching n j (map.1.1.input_mem_of_pairMember edge)).mp edge
-  refine ⟨X,p,S,G',fp,fn',?_,?_,?_⟩
+  refine ⟨S,G',fn',?_,?_,?_⟩
   · intro n μ edge
     obtain ⟨j,_,nj⟩ := map.1.1.2.2 n (fn'.bound_l edge).1
     exact good j μ ((read n j nj μ).mp edge)
@@ -174,6 +177,68 @@ theorem Represents.relabel {w R A T : M.Domain}
         exact (read n j ((invert j n).mp jn) μ).symm
     exact (test x hx).trans (not_congr trans)
 
+include Z in
+/-- Changing the finite-string numbering preserves the full measure
+representation, including the test by ordinal descent. -/
+theorem Represents.relabel {w R A T : M.Domain}
+    (rep : Represents (M := M) w R A T) {Q' : M.Domain}
+    (labels' : Labels (M := M) w Q') :
+    ∃ X p S G, Fn0_d (M := M) X X p ∧ Fn0_d (M := M) w S G ∧
+      (∀ n μ, Rd_entry_d (M := M) n μ G →
+        FilterZF.Maximal_d (ℳ := M) X μ ∧ CompleteOn (M := M) T μ) ∧
+      (∀ x, M.mem x R → ∀ n m μ ρ, Rd_entry_d (M := M) n μ G →
+        Rd_entry_d (M := M) m ρ G → Step (M := M) Q' x n m → Projects (M := M) μ ρ p) ∧
+      ∀ x, M.mem x R → (M.mem x A ↔ ¬ BadBranch (M := M) w X Q' p G x) := by
+  obtain ⟨X,Q,p,S,G,labels,fp,fn,good,projects,test⟩ := rep
+  obtain ⟨S',G',h⟩ := RepresentsOn.relabel Z (X := X) (p := p) (A := A) (R := R)
+    (T := T) ⟨S,G,fn,good,projects,test⟩ labels labels'
+  exact ⟨X,p,S',G',fp,h⟩
+
+section Tower
+variable (CM : M.Models ZFC)
+local_alias "ZG" => ZFC.models_zf_l CM
+variable {w δ V P U R T : M.Domain} {J : M.Domain → Prop}
+    (order : ∀ a b, Entry_d M a b U ↔ M.mem a P ∧ M.mem b P ∧ Ft_le_d (M := M) a b)
+    (g : Generic_d M P U P J)
+    (hw : M.IsOmega w) (rank : V_d (pairs CM) δ V)
+    (carrier : Ct_carrier_d (pairs CM) w V P)
+    (a : CountablePresentation CM order g)
+local_alias "N" => ft_structure_l ZG order g
+local_alias "D" => extension_l M ZG P U P J
+local_alias "e" => a.e.map
+local_alias "i" => a.i.map
+local_alias "j" => a.j
+
+include hw rank carrier in
+/-- For normalization only the support and its predecessor map need
+ground codes. The numbering can be chosen freely in the extension. -/
+theorem normalized_iff_old_support {A : D.Domain} :
+    Normalized CM order g a w R T A ↔
+      ∃ (X p : M.Domain) (Q : D.Domain), Fn0_d (M := M) X X p ∧
+        Labels (M := D) (e w) Q ∧
+        RepresentsOn (M := D) (e w) (i (j R)) A (e T) (e X) (e p) Q := by
+  let ZN := ZFC.models_zf_l (ft_models_zfc_l CM hw rank (Ct_carrier_d.refines_l _ carrier) order g)
+  let ZD := preserves_zf_l (ct_order_l ZG carrier order) ZG g
+  have el : Elementary a.j := countable_elementary CM order g hw rank carrier a
+  let ρ : Env M 1 := ⟨fun _ => w,fun _ => w⟩
+  have om : N.IsOmega (j w) :=
+    (Formula.satisfies_isOmega_iff (image_env_l a.j ρ) .newest).mp
+      ((el _ (by simp -implicitDefEqProofs) ρ).mp ((Formula.satisfies_isOmega_iff ρ .newest).mpr hw))
+  have eq := (image_omega_kp_l i a.i.inj a.i.full ZN (ZF.modelsKP ZD) om).eq_l ZD.1
+    (image_omega_kp_l e a.e.inj a.e.full ZG (ZF.modelsKP ZD) hw)
+  have lift {Q} (h : Labels (M := N) (j w) Q) : Labels (M := D) (e w) (i Q) :=
+    eq ▸ h.image ZN ZD a.i om
+  constructor
+  · rintro ⟨X,p,Q,S,G,fp,h,rest⟩
+    exact ⟨X,p,i Q,fp,lift h,S,G,rest⟩
+  · rintro ⟨X,p,Q,fp,h,rep⟩
+    obtain ⟨Q',labels⟩ := labels_exists_in_tower CM order g hw rank carrier a
+    obtain ⟨S,G,rest⟩ := rep.relabel ZD h (lift labels)
+    exact ⟨X,p,Q',S,G,fp,labels,rest⟩
+
+end Tower
+
+#print axioms normalized_iff_old_support
 #print axioms exists_label_permutation
 #print axioms Represents.relabel
 #print axioms SameLabel.step_iff
