@@ -89,6 +89,7 @@ import UltimateL_WoodinGHRealCover
 import UltimateL_WoodinGHRawCarrier
 import UltimateL_WoodinGHSelectedDescent
 import UltimateL_WoodinGHColumnTrace
+import UltimateL_WoodinGHColumnUB
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1158,6 +1159,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_simultaneous_real_name
 #check UltimateL.Intro.RankMarker.gh_lift_chart_row
 #print axioms UltimateL.Intro.RankMarker.gh_lift_chart_row
+#check UltimateL.Intro.RankMarker.gh_column_ub
+#print axioms UltimateL.Intro.RankMarker.gh_column_ub
+#check UltimateL.Intro.RankMarker.gh_column_query_iff
+#print axioms UltimateL.Intro.RankMarker.gh_column_query_iff
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample

@@ -155,6 +155,7 @@ globs = [
   "UltimateL_WoodinGHRawCarrier",
   "UltimateL_WoodinGHSelectedDescent",
   "UltimateL_WoodinGHColumnTrace",
+  "UltimateL_WoodinGHColumnUB",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",
