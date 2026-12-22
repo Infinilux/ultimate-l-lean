@@ -18,7 +18,7 @@ set_predicate SupportedRight / supportedRight_m (q k a) in M :=
   ⟪∃ p x, rd_entry0_sat_l(k,p,q) ∧ kpair0_sat_l(p,x,a)⟫
 
 set_predicate SupportedWord / supportedWord_m (w labels supports p q) in M :=
-  ⟪(∀ k j a b, KP.succ0_sat_l(k,j) → SupportedRight(q,k,a) →
+  ⟪(∀ k j a b, KP.succ0_sat_l(j,k) → SupportedRight(q,k,a) →
       SupportedRight(q,j,b) → rd_entry0_sat_l(b,a,p)) ∧
     (∀ k n s a L, SupportedRight(q,k,a) → rd_entry0_sat_l(n,s,labels) →
       fn0_sat_l(k,w,s) → (∀ i x, rd_entry0_sat_l(i,x,s) → SupportedLeft(q,i,x)) →
@@ -48,5 +48,65 @@ theorem exists_supported_tree (Z : M.Models ZF) (w labels supports p F : M.Domai
   intro q hq t ht sub
   exact (nodes t).mpr ⟨ht, ((nodes q).mp hq).2.subset sub⟩
 
+/-- Every branch of the supported tree projects to a real in A.
+A branch over a rejected real would give a point thread through the
+simultaneous rejection supports. -/
+theorem InternalRealTower.mem_of_supported_projection
+    (CM : M.Models ZFC)
+    {w R A κ x B Y V P H Q F T : M.Domain}
+    {d : RQNodeData (M := M) w R A κ} {maps : InternalLabelMaps (M := M) d}
+    (tw : InternalRealTower (M := M) d maps x)
+    (real : Baire_d (kp_pair_l (ZF.modelsKP (ZFC.models_zf_l CM))) w R)
+    (hx : M.mem x R)
+    (bad : ∀ y, M.mem y B ↔ M.mem y R ∧ ¬ M.mem y A)
+    (fnV : Fn0_d (M := M) B Y V)
+    (rows : ∀ y f, Rd_entry_d (M := M) y f V → RejectionRow w d.X d.Q d.p d.G y f)
+    (fnH : Fn0_d (M := M) w P H)
+    (support : ∀ (n : NodeIndex (M := M) w) L, Rd_entry_d (M := M) n.val L H →
+      ∀ a, M.mem a L → ∀ y, M.mem y B → ∀ m, M.mem m w →
+        RecordedDrop (M := M) d.Q d.p V y m n.val a)
+    (pair : M.IsCartesianProduct (kp_pair_l (ZF.modelsKP (ZFC.models_zf_l CM))) Q w d.X)
+    (words : Fseq_space_d (kp_pair_l (ZF.modelsKP (ZFC.models_zf_l CM))) w Q F)
+    (nodes : ∀ q, M.mem q T → SupportedWord (M := M) w d.Q H d.p q)
+    (proj : Tp_projection_d (kp_pair_l (ZF.modelsKP (ZFC.models_zf_l CM))) w w Q F T x) :
+    M.mem x A := by
+  let Z := ZFC.models_zf_l CM
+  let I := kp_pair_l (ZF.modelsKP Z)
+  let K := ZF.modelsKP Z
+  apply Classical.byContradiction
+  intro notIn
+  obtain ⟨q,qFn,branch,left⟩ := proj
+  obtain ⟨b,right⟩ := tp_right_l I Z pair qFn
+  refine tw.no_thread_through_rejection_support CM real hx ((bad x).mpr ⟨hx,notIn⟩)
+    fnV rows fnH support ⟨b,fn0_of_function_l K right.1,?_,?_⟩
+  · intro k j a a' _ hj succ ka ja
+    obtain ⟨l,succ',hl⟩ := real.1.1.2 j hj
+    obtain ⟨t,ht,cut⟩ := (tree_branch_l I Z real.1 words qFn).mp branch l hl
+    have jl := succ'.predecessor_mem
+    have kl' : M.mem k l := ((real.1.isOrdinal K).mem hl).transitive j jl k succ.predecessor_mem
+    have rightAt (i z : M.Domain) (hi : M.mem i l) (edge : Rd_entry_d (M := M) i z b) :
+        SupportedRight (M := M) t i z := by
+      obtain ⟨v,y,iv,yz⟩ := (right.2 i z).mp edge
+      exact ⟨v,y,(cut.2 i v).mpr ⟨hi,iv⟩,yz⟩
+    exact (nodes t ht).1 k j a a' succ (rightAt k a kl' ka) (rightAt j a' jl ja)
+  · intro k n a L kn ka nl
+    have hk := (tw.labelTowerFn.bound_l kn).1
+    obtain ⟨j,succ,hj⟩ := real.1.1.2 k hk
+    obtain ⟨t,ht,cut⟩ := (tree_branch_l I Z real.1 words qFn).mp branch j hj
+    obtain ⟨s,ks,ns⟩ := (tw.labelTower_spec k n).mp kn
+    obtain ⟨_,sFn,sx⟩ := (tw.prefix_spec k s).mp ks
+    obtain ⟨v,y,kv,ya⟩ := (right.2 k a).mp ka
+    refine (nodes t ht).2 k n s a L ⟨v,y,(cut.2 k v).mpr ⟨succ.predecessor_mem,kv⟩,ya⟩
+      ((maps.label_spec s n).mp ns).2 sFn ?_ nl
+    intro i u iu
+    have hi : M.mem i k := (sFn.bound_l iu).1
+    have hij : M.mem i j := ((real.1.isOrdinal K).mem hj).transitive k succ.predecessor_mem i hi
+    have ix : Rd_entry_d (M := M) i u x := by
+      obtain ⟨e,kpair,he⟩ := iu
+      exact ⟨e,kpair,sx e he⟩
+    obtain ⟨v,a',iv,va⟩ := (left.2 i u).mp ix
+    exact ⟨v,a',(cut.2 i v).mpr ⟨hij,iv⟩,va⟩
+
 #print axioms exists_supported_tree
+#print axioms InternalRealTower.mem_of_supported_projection
 end UltimateL.Sealing.Measure
