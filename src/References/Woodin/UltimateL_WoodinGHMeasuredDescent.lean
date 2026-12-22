@@ -40,7 +40,7 @@ variable (k : K.Models ZFC)
 local_alias "D" => ZFC.models_zf_l k
 
 set_option maxHeartbeats 900000 in
-theorem gh_measured_descent (minimum : GhUBMinimum)
+theorem gh_descent_with_local_columns (minimum : GhUBMinimum)
     (count : ∃ f : Nat → H.Domain, Function.Surjective f) (ult : Ultimate D)
     {w r x : K.Domain} (real : Baire_d (pairs k) w r) (xr : K.mem x r)
     {p : GhNameQueryData W} {q : GhNameQueryData Z} (c : GhHcComparison p q (ghHodIncl Z))
@@ -51,7 +51,9 @@ theorem gh_measured_descent (minimum : GhUBMinimum)
     (sub : M.MemberSubset A q.R) (seed : Seed (M := M) A q.R S)
     (sy : M.mem S Y) (ready : GhReadyAt (M := M) S Y sy)
     (law : DefinedOn (M := M) Y x.val.val)
-    (systems : ∀ b, H.mem b p.R → GhNegativeSystems Z d p.ω (GhColumnQuery Z q.ω q.R q.P b.val)) :
+    (columns : H.mem p.ω d.X → M.MemberSubset q.R Y →
+      ∀ U G B, Wc_map_d p.R p.P U G → H.mem B U → H.MemberSubset B p.R →
+        LocalUBAt W d p.ω p.R B) :
     CodedWitness W d D w r x := by
   have up := cut_baire_up W d D real
   have eqw := p.real.1.eq_l W.1 up.1
@@ -66,8 +68,7 @@ theorem gh_measured_descent (minimum : GhUBMinimum)
   have bu : H.mem B U := by
     obtain ⟨a,pa,tc⟩ := st
     exact low.transitive T tu B (tc.1 a tc.2.1 B ((pa B).mpr (.inl rfl)))
-  have ub := gh_column_ub Z d k count c (eqw.symm ▸ w.property) counted idx choice
-    all wf edge low bu sb systems
+  have ub := columns (eqw.symm ▸ w.property) all U G B low bu sb
   have cert : LocalUBAt W d w.val r.val B := eqw ▸ eqr ▸ ub
   have small := gh_count_submodel (V := H) (N := K) count Subtype.val (fun _ _ h => Subtype.ext h)
   refine gh_coded_witness W d D (B := B) (T := T) (f := G) real (eqr ▸ sb) cert (eqr ▸ st)
@@ -79,5 +80,25 @@ theorem gh_measured_descent (minimum : GhUBMinimum)
   exact minimum K k small ult.woodins real (fun z hz => (show H.MemberSubset b.val r'.val from
     eqr ▸ sb) z.val hz) (cut_ub_local W d D cert) u
 
+set_option maxHeartbeats 900000 in
+theorem gh_measured_descent (minimum : GhUBMinimum)
+    (count : ∃ f : Nat → H.Domain, Function.Surjective f) (ult : Ultimate D)
+    {w r x : K.Domain} (real : Baire_d (pairs k) w r) (xr : K.mem x r)
+    {p : GhNameQueryData W} {q : GhNameQueryData Z} (c : GhHcComparison p q (ghHodIncl Z))
+    (counted : ∀ a, Kh_counted_d p.ω a → p.HC a)
+    (idx : Kc_index_d I p.ω p.f p.g) (choice : Rcc_d J q.ω q.R)
+    {A S Y F : M.Domain} (wf : Wc_map_d q.R q.P Y F)
+    (edge : ∀ a b x y, Rd_entry_d a x F → Rd_entry_d b y F → (Rd_entry_d a b q.P ↔ M.mem x y))
+    (sub : M.MemberSubset A q.R) (seed : Seed (M := M) A q.R S)
+    (sy : M.mem S Y) (ready : GhReadyAt (M := M) S Y sy)
+    (law : DefinedOn (M := M) Y x.val.val)
+    (systems : ∀ b, H.mem b p.R → GhNegativeSystems Z d p.ω (GhColumnQuery Z q.ω q.R q.P b.val)) :
+    CodedWitness W d D w r x := by
+  apply gh_descent_with_local_columns Z d k minimum count ult real xr c counted idx choice
+    wf edge sub seed sy ready law
+  intro wd all U G B low bu sb
+  exact gh_column_ub Z d k count c wd counted idx choice all wf edge low bu sb systems
+
+#print axioms gh_descent_with_local_columns
 #print axioms gh_measured_descent
 end UltimateL.Intro.RankMarker
