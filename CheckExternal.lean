@@ -10,6 +10,7 @@ import UltimateL_WoodinChoiceGamma
 import UltimateL_WoodinWeakCollapseTrees
 import UltimateL_WoodinReflectingMeasures
 import UltimateL_WoodinStationaryPool
+import UltimateL_WoodinWeakPair
 import UltimateL_WoodinWeakCodeCalibration
 import UltimateL_WoodinWeakQueryTrees
 import UltimateL_WoodinSmallForcingClosure
@@ -690,3 +691,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.WeakCollapse.ReflectingMeasures.woodin_stationary_pool_sandwich
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.woodin_stationary_pool_sandwich
+
+#check UltimateL.Intro.WeakCollapse.ReflectingMeasures.woodin_weak_pair_of_tower_cover
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.woodin_weak_pair_of_tower_cover
