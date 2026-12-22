@@ -75,6 +75,7 @@ import UltimateL_WoodinSteelClassification
 import UltimateL_WoodinSteelOrdinalCut
 import UltimateL_WoodinSteelRankedCut
 import UltimateL_WoodinWadgeAD
+import UltimateL_WoodinGHOrderedTurns
 import UltimateL_WoodinWadgeOrdinalQuotient
 import UltimateL_WoodinWadgeRealDC
 import UltimateL_WoodinScaleSameRealsLimit
@@ -1489,6 +1490,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_finite_pointwise
 #check UltimateL.Intro.RankMarker.gh_finite_coded_descent
 #print axioms UltimateL.Intro.RankMarker.gh_finite_coded_descent
+#check UltimateL.Intro.RankMarker.gh_ordered_turns
+#print axioms UltimateL.Intro.RankMarker.gh_ordered_turns
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
