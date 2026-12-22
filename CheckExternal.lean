@@ -1,3 +1,18 @@
+import UltimateL_WoodinGHActualNameSection
+import UltimateL_WoodinGHContinuous
+import UltimateL_WoodinGHEmptyRootSection
+import UltimateL_WoodinGHMinimum
+import UltimateL_WoodinGHRankedNameTree
+import UltimateL_WoodinGHRealDC
+import UltimateL_WoodinGHRealFormulaEdges
+import UltimateL_WoodinGHRealHCRoot
+import UltimateL_WoodinGHRealRawTruth
+import UltimateL_WoodinSteelClassification
+import UltimateL_WoodinSteelOrdinalCut
+import UltimateL_WoodinSteelRankedCut
+import UltimateL_WoodinWadgeAD
+import UltimateL_WoodinWadgeOrdinalQuotient
+import UltimateL_WoodinWadgeRealDC
 import UltimateL_WoodinScaleSameRealsLimit
 import UltimateL_WoodinSteelBuildNativeHeightChart
 import UltimateL_WoodinSteelCanonicalAmbientRead
@@ -1805,3 +1820,78 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.WeakCollapse.steel_bounded_hc_transfer_of_rigid
 #print axioms UltimateL.Intro.WeakCollapse.steel_two_window_hc_truth_of_rigid
 #print axioms UltimateL.Intro.WeakCollapse.steel_witness_via_native_windows
+
+-- Audited declarations in UltimateL_WoodinGHActualNameSection.
+#print axioms UltimateL.Intro.RankMarker.gh_actual_name_tree
+#print axioms UltimateL.Intro.RankMarker.gh_actual_name_section
+#print axioms UltimateL.Intro.RankMarker.gh_actual_name_self_equality_tree
+
+-- Audited declarations in UltimateL_WoodinGHContinuous.
+#print axioms UltimateL.Intro.Remark44.Bounded.gh_continuous_iff_prefix_map
+#print axioms UltimateL.Intro.Remark44.Bounded.gh_signed_iff_either_reduces
+
+-- Audited declarations in UltimateL_WoodinGHEmptyRootSection.
+#print axioms UltimateL.Intro.RankMarker.gh_actual_empty_root_section
+
+-- Audited declarations in UltimateL_WoodinGHMinimum.
+#print axioms UltimateL.Intro.Remark44.Bounded.gh_not_reverse_of_wadge_strict
+#print axioms UltimateL.Intro.Remark44.Bounded.gh_wadge_strict_of_not_reverse
+#print axioms UltimateL.Intro.Remark44.Bounded.gh_degree_minimum_of_wadge_minimal
+#print axioms UltimateL.Intro.Remark44.Bounded.gh_wadge_minimal_of_degree_minimum
+#print axioms UltimateL.Intro.Remark44.Bounded.gh_degree_minimum_iff_no_wadge_descent
+#print axioms UltimateL.Intro.RankMarker.gh_relative_no_wadge_descent_of_ub_minimum
+#print axioms UltimateL.Intro.RankMarker.gh_ub_minimum_iff_relative_no_wadge_descent
+
+-- Audited declarations in UltimateL_WoodinGHRankedNameTree.
+#print axioms UltimateL.Intro.RankMarker.gh_ranked_name_projected_tree
+#print axioms UltimateL.Intro.RankMarker.gh_ranked_od_name_tree
+
+-- Audited declarations in UltimateL_WoodinGHRealDC.
+#print axioms UltimateL.Intro.RankMarker.gh_pull_real_sequence
+#print axioms UltimateL.Intro.RankMarker.gh_dc_of_full_reals
+
+-- Audited declarations in UltimateL_WoodinGHRealFormulaEdges.
+#print axioms UltimateL.Intro.RankMarker.gh_real_edge_exact
+
+-- Audited declarations in UltimateL_WoodinGHRealHCRoot.
+#print axioms UltimateL.Intro.RankMarker.gh_real_hc_root_truth
+
+-- Audited declarations in UltimateL_WoodinGHRealRawTruth.
+#print axioms UltimateL.Intro.RankMarker.gh_real_raw_truth
+#print axioms UltimateL.Intro.RankMarker.gh_real_seed_od_truth
+
+-- Audited declarations in UltimateL_WoodinSteelClassification.
+#print axioms UltimateL.Sealing.Reduction.reduces_iff_same_reals
+#print axioms UltimateL.Sealing.Reduction.range_of_reduces_to_represented
+#print axioms UltimateL.Intro.WeakCollapse.gamma_in_outsider_model_of_strict_boundary
+#print axioms UltimateL.Intro.WeakCollapse.same_relative_model_of_strict_boundary
+#print axioms UltimateL.Intro.WeakCollapse.outsider_od_from_one_gamma_parameter
+
+-- Audited declarations in UltimateL_WoodinSteelOrdinalCut.
+#print axioms UltimateL.Intro.WeakCollapse.ranked_wadge_agrees
+#print axioms UltimateL.Intro.WeakCollapse.wadge_ordinal_cut_unique
+#print axioms UltimateL.Intro.WeakCollapse.od_of_wadge_ordinal_cut
+#print axioms UltimateL.Intro.WeakCollapse.strict_boundary_set_of_wadge_ordinal_cut
+#print axioms UltimateL.Intro.WeakCollapse.classify_ranked_wadge_counterexample
+
+-- Audited declarations in UltimateL_WoodinSteelRankedCut.
+#print axioms UltimateL.Intro.WeakCollapse.ranked_wadge_complement
+#print axioms UltimateL.Intro.WeakCollapse.ordinal_cut_of_ranked_wadge_class
+#print axioms UltimateL.Intro.WeakCollapse.relative_wadge_cut_of_outsider
+
+-- Audited declarations in UltimateL_WoodinWadgeAD.
+#print axioms UltimateL.Intro.WeakCollapse.winning_response_map
+#print axioms UltimateL.Intro.WeakCollapse.unary_wadge_semilinearity_of_ad
+#print axioms UltimateL.Intro.WeakCollapse.unary_wadge_semilinearity_of_ad_sentence
+
+-- Audited declarations in UltimateL_WoodinWadgeOrdinalQuotient.
+#print axioms UltimateL.Intro.WeakCollapse.ranked_wadge_of_internal_minima
+#print axioms UltimateL.Intro.WeakCollapse.internal_minima_of_ranked_wadge
+#print axioms UltimateL.Intro.WeakCollapse.ranked_wadge_iff_internal_minima_of_ad
+
+-- Audited declarations in UltimateL_WoodinWadgeRealDC.
+#print axioms UltimateL.Intro.WeakCollapse.dc_on_real_subsets_of_dc
+#print axioms UltimateL.Intro.WeakCollapse.real_code_of_wadge_preimage
+#print axioms UltimateL.Intro.WeakCollapse.internal_wadge_minimal_of_no_descent_dc_reals
+#print axioms UltimateL.Intro.WeakCollapse.no_internal_wadge_descent_of_minimal
+#print axioms UltimateL.Intro.WeakCollapse.internal_wadge_minimal_iff_no_descent_dc_reals
