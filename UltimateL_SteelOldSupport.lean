@@ -117,4 +117,51 @@ theorem Step.length_succ {Q x n m s t k l : M.Domain}
     · exact (Z.1.eq_of_same_members j k eq).symm ▸ kl
 
 #print axioms Step.length_succ
+
+set_predicate OrbitEmbedding / orbitEmbedding_m (w X Y Q W n i) in M
+    using (ZF.modelsKP Z).1, (kp_pair_l (ZF.modelsKP Z)) :=
+  ⟪∃ s k l g, rd_entry0_sat_l(n,s,Q) ∧ k ∈ w ∧ fn0_sat_l(k,w,s) ∧
+    l ∈ w ∧ Formula.satisfies_isSuccessor_iff(l,k) ∧ rd_entry0_sat_l(l,g,W) ∧
+    fn0_sat_l(X,Y,i) ∧ ∀ a z, rd_entry0_sat_l(a,z,i) ↔ a ∈ X ∧
+      ∃ t, rd_entry0_sat_l(a,t,g) ∧ kpair0_sat_l(z,l,t)⟫
+
+include Z in
+theorem orbit_embedding_table {Q W : M.Domain}
+    (hw : M.IsOmega w) (labels : Labels (M := M) w Q)
+    (tag : TaggedPrefix (M := M) w X Y q)
+    (seq : M.IsSequenceOfLength I W w)
+    (slices : ∀ l, M.mem l w → ∃ g, IsOrbitSlice_d X W l g) :
+    ∃ C H, Fn0_d (M := M) w C H ∧
+      ∀ n i, Rd_entry_d (M := M) n i H → OrbitEmbedding (M := M) w X Y Q W n i := by
+  let K := ZF.modelsKP Z
+  obtain ⟨C,pool⟩ := ZF.exists_functionSpace Z I X Y
+  obtain ⟨_,fq⟩ := labels.1
+  obtainₛ (point) H,fn,law := ⟪n ∈ w ↦ i ∈ C | OrbitEmbedding(w,X,Y,Q,W,n,i)⟫ using I
+  case value =>
+    intro n hn
+    obtain ⟨s,_,ns⟩ := fq.2.1 n hn
+    obtain ⟨k,hk,fs⟩ := (labels.2.1 s).mpr ⟨n,hn,ns⟩
+    obtain ⟨l,succ,hl⟩ := hw.1.2 k hk
+    obtain ⟨g,lg,U,words,fg⟩ := slices l hl
+    obtainₛ (point) i,fi,read := ⟪a ∈ X ↦ z ∈ Y |
+      ∃ t, rd_entry0_sat_l(a,t,g) ∧ kpair0_sat_l(z,l,t)⟫ using I
+    case value =>
+      intro a ha
+      obtain ⟨t,ht,at'⟩ := fg.2.1 a ha
+      obtain ⟨z,hz⟩ := I.total l t
+      refine ⟨z,tag.1 l t z hl ((words t).mp ht) hz,⟨t,at',hz⟩,?_⟩
+      rintro z' ⟨u,au,hz'⟩
+      obtain rfl := unique_edge fg au at'
+      exact I.unique hz hz'
+    refine ⟨i,(pool i).mpr fi,⟨s,k,l,g,ns,hk,fs,hl,succ,lg,fn0_of_function_l K fi,read⟩,?_⟩
+    rintro i' ⟨s',k',l',g',ns',_,fs',_,succ',lg',fi',read'⟩
+    obtain rfl := unique_edge fq ns' ns
+    obtain rfl := fs'.domain_eq_l Z.1 fs
+    obtain rfl := succ'.eq Z.1 succ
+    obtain rfl := seq.2.1.2 _ _ _ lg' lg
+    exact fi.1.1.eq_of_pairMember_iff Z.1 (fn0_function_l K fi').1.1
+      (fun a z => (read a z).trans (read' a z).symm)
+  exact ⟨C,H,fn0_of_function_l K fn,fun n i ni => ((law n i).mp ni).2⟩
+
+#print axioms orbit_embedding_table
 end UltimateL.Sealing.Measure
