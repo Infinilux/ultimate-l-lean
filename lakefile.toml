@@ -148,6 +148,7 @@ globs = [
   "UltimateL_WoodinADObstruction",
   "UltimateL_WoodinADCapture",
   "UltimateL_WoodinElementaryOD",
+  "UltimateL_WoodinHODProjection",
   "UltimateL_WoodinADTransfer",
   "UltimateL_WoodinCutGames",
   "UltimateL_WoodinADLayer",
