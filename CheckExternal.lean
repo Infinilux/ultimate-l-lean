@@ -7,6 +7,12 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHSectionThread
+import UltimateL_WoodinGHPoolRequest
+import UltimateL_WoodinGHPoolGuard
+import UltimateL_WoodinGHPoolRead
+import UltimateL_WoodinGHGuardedFlip
+import UltimateL_WoodinGHWeakToStrong
 import UltimateL_WoodinGHPlainProjection
 import UltimateL_WoodinGHNormalize
 import UltimateL_WoodinGHWadgeTable
@@ -3552,3 +3558,31 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHBoundaryDerivation.
 #print axioms UltimateL.Intro.RankMarker.gh_boundary_derivation
+
+-- Audited declarations in UltimateL_WoodinGHLocalFlip.
+#print axioms UltimateL.Intro.RankMarker.gh_partial_flip
+
+-- Audited declarations in UltimateL_WoodinGHSectionThread.
+#print axioms UltimateL.Intro.RankMarker.gh_section_branch
+
+-- Audited declarations in UltimateL_WoodinGHPoolRequest.
+#print axioms UltimateL.Intro.RankMarker.gh_requested_unique
+#print axioms UltimateL.Intro.RankMarker.gh_decode_table
+
+-- Audited declarations in UltimateL_WoodinGHPoolGuard.
+#print axioms UltimateL.Intro.RankMarker.gh_pool_guard
+#print axioms UltimateL.Intro.RankMarker.gh_guard_pair
+#print axioms UltimateL.Intro.RankMarker.gh_guard_coherent
+#print axioms UltimateL.Intro.RankMarker.gh_guard_sections
+
+-- Audited declarations in UltimateL_WoodinGHPoolRead.
+#print axioms UltimateL.Intro.RankMarker.gh_encode_digits
+#print axioms UltimateL.Intro.RankMarker.gh_encode_tower
+
+-- Audited declarations in UltimateL_WoodinGHGuardedFlip.
+#print axioms UltimateL.Intro.RankMarker.gh_guarded_flip
+#print axioms UltimateL.Intro.RankMarker.gh_presented_empty
+
+-- Audited declarations in UltimateL_WoodinGHWeakToStrong.
+#print axioms UltimateL.Intro.RankMarker.gh_weak_to_strong
+#print axioms UltimateL.Intro.RankMarker.gh_weak_to_strong_derivation
