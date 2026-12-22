@@ -63,14 +63,16 @@ theorem chart_maximality_with_inaccessibles
       (fun i => (s.z.j (t' i)).val) := by
     rw [spec.tower,spec.order,spec.condition,spec.representative,eb,ex,et,et']
     exact low
-  obtain ⟨e,inj,full,H',B',C',q',U',r',u',hH',hc,val⟩ :=
-    s.chart_values wf data.toRankData localForce
+  obtain ⟨e,inj,full,ground',H',B',C',q',U',r',u',hH',hc,val⟩ :=
+    s.chart_values data.toRankData localForce
   have sc' : SupercompactAt I a.delta := spec.delta.symm ▸ sc
   rw [←ex] at tr closed table
   rw [←et,←spec.tower] at table
   rw [←spec.tower] at closed
-  obtain ⟨l,y,edge,same⟩ := s.read_chart data sc' wf (h 1) (h 2) tr closed table
-    inj full hH' hc
+  obtain ⟨jX, img⟩ := ft_image_total_l (ZFC.models_zf_l s.z.c) s.z.tower.graph s.z.g (h 1)
+  have iso := s.factor_iso data sc' wf img
+  obtain ⟨l,y,edge,same⟩ := s.read_chart_of_factor_iso data (h 1) (h 2) tr closed table
+    inj full ground' hH' hc img iso
   exact ⟨l,y,u',edge,val,same⟩
 
 end UltimateL.CoveringInternal

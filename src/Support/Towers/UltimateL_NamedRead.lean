@@ -52,12 +52,6 @@ theorem read_chart (X T : (Mc).Domain)
     (hH : ∀ y, (E).mem y H ↔ ∃ b, G b ∧ e b = y)
     (chart : Chart (e X) H (e T) (e s.f) B C₀ q U k u) :
     ∃ t b, Rd_entry_d (M := D) t b a.f ∧ s.z.m u = s.z.e b := by
-  have strong := (inaccessible C sc).2.1
-  have branches := s.z.h.graph_alternatives C s.z.nb s.z.na s.z.pe s.z.graph s.z.range s.z.c
-    A strong s.side s.gen s.z.cut s.z.tower s.z.full (fun cnt =>
-      Seed.named_coded_of_label C s.z.na s.z.pe n s.z.range s.side s.gen s.z.cut A
-        (fun _ _ xt xp => lemma_2_12_internal C A strong s.side xt xp)
-        (MeasureStep.internal_can_label C A sc s.side cnt))
-  exact s.read_chart_of_branches A sc branches X T tr closed table inj full ground hH chart
+  exact s.read_chart_of_branches A sc X T tr closed table inj full ground hH chart
 
 end UltimateL.CoveringInternal.NamedStart
