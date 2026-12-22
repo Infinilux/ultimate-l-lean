@@ -113,6 +113,98 @@ theorem gh_separation_of_no_escape (basis : GhFiniteBasis) (exclude : ¬ GhEscap
   intro A cm
   exact satisfies_negative.mpr fun tr => exclude (gh_escape_of_trace basis A cm tr)
 
+/- A single positive real-quantified formula, with the set witness
+restricted to Γ. It need only match on the double section in question. -/
+def GhGammaTest (R Γ : M.Domain) (φ : Rt_form_m 4) (v : Fin 3 → M.Domain) (y : M.Domain) : Prop :=
+  ∃ D, M.mem D Γ ∧ Rt_truth_d D R φ (Fin.cases y v)
+
+private def ghGammaSlots : Fin 4 → Term 7 :=
+  Fin.cases (.bound 1) (fun i => .bound i.succ.succ.succ.succ)
+
+private noncomputable def ghGammaSchema (φ : Rt_form_m 4) : UnarySchema 5 :=
+  ⟨closedₛ[show (Formula.existsE (.conj (.mem .newest (.bound 2))
+      (rt_lower_m φ .newest (.bound 3) ghGammaSlots))).FreeClosed from
+    ⟨⟨rfl,rfl⟩,rt_lower_closed_l φ (.newest : Term 7) (.bound 3) ghGammaSlots rfl rfl
+      (Fin.cases rfl (fun _ => rfl))⟩]
+    Formula.existsE (.conj (.mem .newest (.bound 2)) (rt_lower_m φ .newest (.bound 3) ghGammaSlots))⟩
+
+include Z in
+private theorem gh_gamma_set (R Γ : M.Domain) (φ : Rt_form_m 4) (v : Fin 3 → M.Domain) :
+    ∃ A, ∀ y, M.mem y A ↔ M.mem y R ∧ GhGammaTest (M := M) R Γ φ v y := by
+  let ρ : Env M 5 := ⟨Fin.cases Γ (Fin.cases R v),fun _ => R⟩
+  obtain ⟨A,read⟩ := ZF.separation_exists_d Z (ghGammaSchema φ) ρ R
+  refine ⟨A,fun y => (read y).trans (and_congr Iff.rfl ?_)⟩
+  simp only [ghGammaSchema,schema_eval,Formula.satisfies_exists_iff,Formula.satisfies_conj_iff,
+    Formula.satisfies_mem_iff,rt_lower_sat_l Z.1]
+  refine exists_congr fun D => and_congr Iff.rfl ?_
+  have eq : (fun i => (ghGammaSlots i).eval ((ρ.push y).push D)) = Fin.cases y v :=
+    funext (Fin.cases rfl (fun _ => rfl))
+  exact Iff.of_eq (congrArg (Rt_truth_d D R φ) eq)
+
+set_option maxHeartbeats 900000 in
+include Z in
+/-- No closure hypothesis beyond the trace law in this particular model.
+The real quantifiers here range over the very same set in both structures. -/
+theorem gh_gamma_test_ub {w R Γ : M.Domain} (good : TopGamma (M := M) w R Γ)
+    (trace : Trace (M := M) R Γ) (φ : Rt_form_m 4) (v : Fin 3 → M.Domain)
+    (vr : ∀ i, M.mem (v i) R) :
+    ∃ A, UniversalBaire (M := M) w R A ∧
+      ∀ y, M.mem y R → (M.mem y A ↔ GhGammaTest (M := M) R Γ φ v y) := by
+  obtain ⟨p,S,pair,tc,law⟩ := trace
+  have s : Seed (M := M) Γ R S := ⟨p,fun y => (pair y).trans or_comm,tc⟩
+  let L := relativeModel Z S
+  let D := la_model_zf_l S Z s.transitive
+  let e : FullMap L M := ⟨Subtype.val,(la_inner_l Z s.transitive).inj,(la_inner_l Z s.transitive).full⟩
+  let u : Fin 3 → L.Domain := fun i => ⟨v i,la_transitive_l S (ZF.models_kpi_l Z)
+    s.transitive (s.contains_right Z) (vr i)⟩
+  obtain ⟨A,read⟩ := gh_gamma_set D (s.real Z) (gamma Z s) φ u
+  have sub : L.MemberSubset A (s.real Z) := fun y h => ((read y).mp h).1
+  refine ⟨A.val,((good _).mp ((law _).mpr ⟨(image_subset_iff_l _ e.inj e.full).mpr sub,A.property⟩)).2,?_⟩
+  intro y yr
+  obtain ⟨z,zr,rfl⟩ := (e.full (s.real Z) y).mp yr
+  have eq : e.map ∘ Fin.cases z u = Fin.cases (e.map z) v := funext (Fin.cases rfl (fun _ => rfl))
+  have same (a : L.Domain) := rt_truth_of_full_real_set e (A := a) (R := s.real Z) φ (Fin.cases z u)
+  simp only [eq] at same
+  refine ((read z).trans (and_iff_right zr)).trans ?_
+  constructor
+  · rintro ⟨a,ag,hit⟩
+    exact ⟨a.val,ag,(same a).mp hit⟩
+  · rintro ⟨a,ag,hit⟩
+    obtain ⟨b,bg,rfl⟩ := (e.full (gamma Z s) a).mp ag
+    exact ⟨b,bg,(same b).mpr hit⟩
+
+open UltimateL.Sealing.Reduction
+
+set_option maxHeartbeats 900000 in
+/-- Matching only on the range y ↦ ((y,f),b) suffices. -/
+theorem gh_section_ub_of_match (d : RankCut W) (k : (d.model W).Models ZFC)
+    {w r B C : (d.model W).Domain} {f g b : H.Domain} {E : M.Domain}
+    (real : Baire_d (pairs k) w r) (idx : Kc_index_d I w.val f g)
+    (sec : GhSeedSection Z w.val r.val f g b B.val E)
+    (ub : UniversalBaire (M := d.model W) w r C)
+    (agree : ∀ y, H.mem y r.val → ∀ a c, GhCodePair w.val f g y f a →
+      GhCodePair w.val f g a b c → (M.mem c.val E ↔ H.mem c C.val)) :
+    UniversalBaire (M := d.model W) w r B := by
+  let D := ZFC.models_zf_l k
+  have up := cut_baire_up W d D real
+  obtain ⟨P,_,read⟩ := hc_name_edges W (R := r.val) (ω := w.val) (f := f) (g := g) (E := C.val)
+  obtain ⟨S,law,red⟩ := gh_pair_section_reduces W up idx sec.1 read
+  apply (localUBAt_iff_cut_ub W d D).mp
+  apply localUBAt_of_reduces W d up _ ((localUBAt_iff_cut_ub W d D).mpr ub)
+  apply reduces_trans W up _ red
+  obtain ⟨h,map,hit⟩ := gh_pair_map W up idx ((up.2 f).mpr (fn0_function_l (ZF.modelsKP W) idx.fst))
+  refine ⟨h,map,?_⟩
+  intro y yr a ar ya
+  have yu := hit y a ya
+  rw [law,read]
+  constructor
+  · intro yB
+    obtain ⟨c,ac⟩ := gh_codePair_exists W up.1 idx yu.1
+      (fn0_of_function_l (ZF.modelsKP W) ((up.2 b).mp sec.1))
+    exact ⟨ar,sec.1,c,ac,(agree y yr a c yu ac).mp ((sec.2.2 y yr a c yu ac).mp yB)⟩
+  · rintro ⟨_,_,c,ac,hc⟩
+    exact (sec.2.2 y yr a c yu ac).mpr ((agree y yr a c yu ac).mpr hc)
+
 theorem gh_trace_separation (basis : GhFiniteBasis) (systems : GhCodeSystems) :
     Derives ultimateZFC (negative traceSentence) :=
   gh_separation_of_local_descent (gh_finite_local_descent basis systems)
