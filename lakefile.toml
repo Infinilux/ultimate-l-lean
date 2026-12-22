@@ -145,6 +145,7 @@ globs = [
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",
   "UltimateL_WoodinHCNameQuery",
+  "UltimateL_WoodinHCAtomicFibre",
   "UltimateL_WoodinHCNameForward",
   "UltimateL_WoodinRemarkFinite",
   "UltimateL_WoodinCodedBuild",
