@@ -195,6 +195,7 @@ globs = [
   "UltimateL_WoodinWilsonOldSection",
   "UltimateL_WoodinRaisedRank",
   "UltimateL_WoodinNativeRaisedSquare",
+  "UltimateL_WoodinNativeOldSigns",
   "UltimateL_WoodinWilsonLiftedCover",
   "UltimateL_WoodinWilsonProductCover",
   "UltimateL_WoodinWilsonCombinedBudget",

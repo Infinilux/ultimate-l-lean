@@ -25,6 +25,7 @@ import UltimateL_WoodinWilsonRealizedProbe
 import UltimateL_WoodinWilsonOldSection
 import UltimateL_WoodinRaisedRank
 import UltimateL_WoodinNativeRaisedSquare
+import UltimateL_WoodinNativeOldSigns
 import UltimateL_WoodinWilsonLiftedCover
 import UltimateL_WoodinWilsonProductCover
 import UltimateL_WoodinWilsonCombinedBudget
@@ -549,6 +550,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.WeakCollapse.realized_cut_raised_extension
 #check UltimateL.Intro.WeakCollapse.join_seed_checked_right_into_raised_native
 #print axioms UltimateL.Intro.WeakCollapse.join_seed_checked_right_into_raised_native
+#check UltimateL.Intro.WeakCollapse.exact_old_signs_in_actual_raised_quotient
+#print axioms UltimateL.Intro.WeakCollapse.exact_old_signs_in_actual_raised_quotient
 
 #check UltimateL.Intro.WeakCollapse.join_relativized_lower_stage
 #print axioms UltimateL.Intro.WeakCollapse.join_relativized_lower_stage
