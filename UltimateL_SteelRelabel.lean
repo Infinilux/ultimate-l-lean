@@ -1,4 +1,5 @@
 import UltimateL_SteelExtRep
+import YesMetaZFC.Model.Forcing.Ground.CheckPool
 
 /-! The finite-string numbering is interchangeable. The permutation and
 all reindexed measure and ordinal-function tables are internal sets. -/
@@ -7,10 +8,41 @@ namespace UltimateL.Sealing.Measure
 open YesMetaZFC.SetTheory
 open Definitional.Project InnerModel Internal Descriptive LargeCardinal Stationary
 
-universe u
+open YesMetaZFC.Model.Forcing.Internal
+open UltimateL.Intro UltimateL.Maximality
+
+universe u v
 variable {M : Structure.{u}}
 variable (Z : M.Models ZF)
 local_alias "I" => kp_pair_l (ZF.modelsKP Z)
+
+include Z in
+/-- Every finite string in the target pulls back to the source, including
+when the models have nonstandard natural numbers. -/
+theorem Labels.image {N : Structure.{v}} (ZN : N.Models ZF) (j : FullMap M N)
+    {w Q : M.Domain} (hw : M.IsOmega w) (labels : Labels (M := M) w Q) :
+    Labels (M := N) (j.map w) (j.map Q) := by
+  obtain ⟨S,f⟩ := labels.1
+  have fn := fe_fn_image_l Z.1 ZN.1 j.map j.inj j.full
+  have om := image_omega_kp_l j.map j.inj j.full Z (ZF.modelsKP ZN) hw
+  refine ⟨⟨_,(fn _ _ _).mp f⟩,fun s => ⟨?_,?_⟩,?_⟩
+  · rintro ⟨k,hk,fs⟩
+    obtain ⟨l,t,hl,ft,_,rfl⟩ := image_finite_function_pull_l Z ZN j.map j.inj j.full
+      hw om hk (fn0_function_l (ZF.modelsKP ZN) fs)
+    obtain ⟨n,hn,nt⟩ := (labels.2.1 t).mp ⟨l,hl,fn0_of_function_l (ZF.modelsKP Z) ft⟩
+    exact ⟨_,j.mem.mpr hn,mapped_edge j nt⟩
+  · rintro ⟨n,hn,ns⟩
+    obtain ⟨m,hm,rfl⟩ := (j.full _ _).mp hn
+    obtain ⟨t,mt,rfl⟩ := read_edge j f ns
+    obtain ⟨k,hk,ft⟩ := (labels.2.1 t).mpr ⟨m,hm,mt⟩
+    exact ⟨_,j.mem.mpr hk,(fn _ _ _).mp ft⟩
+  · intro n m s ns ms
+    obtain ⟨a,t,at',rfl,rfl⟩ := image_entry_pull_l (ZF.modelsKP Z) ZN.1 j.map j.inj j.full ns
+    obtain ⟨b,u,bu,rfl,eq⟩ := image_entry_pull_l (ZF.modelsKP Z) ZN.1 j.map j.inj j.full ms
+    obtain rfl := j.inj eq
+    exact congrArg j.map (labels.2.2 _ _ _ at' bu)
+
+#print axioms Labels.image
 
 set_predicate SameLabel / sameLabel_m (Q Q' n n') in M :=
   ⟪∃ s, rd_entry0_sat_l(n,s,Q) ∧ rd_entry0_sat_l(n',s,Q')⟫
