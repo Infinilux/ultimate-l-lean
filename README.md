@@ -1,6 +1,6 @@
 # Ultimate-L 的 Lean 4 形式化
 
-本项目形式化 Alejandro Poveda 的 *The Failure of the Ultimate-L Conjecture*。**主结论仍有未证前提。** [证明路线](docs/PROOF_MAP.md) 逐项区分论文中的推导、引用的结果与本项目为 Lean 补写的证明。
+本项目形式化 Alejandro Poveda 的 *The Failure of the Ultimate-L Conjecture*。**主结论仍有未证前提**：§3.8、§3.9 需 Woodin 注 4.4（`WoodinChoice`，或更弱的 `WoodinFree`），Woodin 点态捕获路线需 `CodedDescent`。§3.7 与 Woodin 4.9(2) 已取得对象推导（`woodin49`、`poveda37_derivation`）。 [证明路线](docs/PROOF_MAP.md) 逐项区分论文中的推导、引用的结果与本项目为 Lean 补写的证明。
 
 ## 两条工作分支
 

@@ -10,7 +10,7 @@
 | [Paper/Section3](../src/Paper/Section3) | 普遍贝尔性、封闭、比较与主推论 |
 | [References/Steel](../src/References/Steel) | 完整塔、可数塔反向包含及候选路线 |
 | [References/Woodin](../src/References/Woodin) | 点态捕获、相对 HOD 与编码下降 |
-| [Integration](../src/Integration) | 外部结果怎样接入下游定理 |
+| [Integration](../src/Integration) | 外部结果怎样接入下游定理；含 Woodin 4.9(2) 的俱乐部判定与 §3.7 对象推导（`UltimateL_Woodin49` 等模块） |
 | [Support/MeasuredTrees](../src/Support/MeasuredTrees) | BaseHit、截面、相干性、完备性 |
 | [Support/MeasureSystems](../src/Support/MeasureSystems) | RQ 测度池、投影、轨道递归与互补树 |
 | [Support/Capture](../src/Support/Capture) | 反链捕获所需的模型、编码与反射 |
