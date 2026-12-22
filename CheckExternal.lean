@@ -7,6 +7,20 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHOptimalLetters
+import UltimateL_WoodinGHOptimalStages
+import UltimateL_WoodinGHOptimalAgreement
+import UltimateL_WoodinGHOptimalLimit
+import UltimateL_WoodinGHSlotBounds
+import UltimateL_WoodinGHAdherent
+import UltimateL_WoodinGHClosedFamily
+import UltimateL_WoodinGHCandidateRelation
+import UltimateL_WoodinGHSelectInput
+import UltimateL_WoodinGHSelectTemplate
+import UltimateL_WoodinGHSelectionDerivation
+import UltimateL_WoodinGHComputedHits
+import UltimateL_WoodinGHPresentedHits
+import UltimateL_WoodinGHTraceSelection
 import UltimateL_WoodinGHGuardRelation
 import UltimateL_WoodinGHClosedTest
 import UltimateL_WoodinGHInputTest
@@ -3437,3 +3451,67 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.ghRTFour_m_freeClosed
 #print axioms UltimateL.Intro.RankMarker.ghRTFour_sat_l
 #print axioms UltimateL.Intro.RankMarker.gh_template_derivation
+
+-- Audited declarations in UltimateL_WoodinGHOptimalLetters.
+#print axioms UltimateL.Intro.RankMarker.gh_letter
+#print axioms UltimateL.Intro.RankMarker.gh_letter_unique
+#print axioms UltimateL.Intro.RankMarker.gh_optimal_move
+#print axioms UltimateL.Intro.RankMarker.gh_optimal_down
+
+-- Audited declarations in UltimateL_WoodinGHOptimalStages.
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_min_sub
+#print axioms UltimateL.Intro.RankMarker.gh_optimal_stages
+
+-- Audited declarations in UltimateL_WoodinGHOptimalAgreement.
+#print axioms UltimateL.Intro.RankMarker.gh_optimal_same
+#print axioms UltimateL.Intro.RankMarker.gh_optimal_entries
+
+-- Audited declarations in UltimateL_WoodinGHOptimalLimit.
+#print axioms UltimateL.Intro.RankMarker.gh_optimal_table
+#print axioms UltimateL.Intro.RankMarker.gh_optimal_ranks
+
+-- Audited declarations in UltimateL_WoodinGHSlotBounds.
+#print axioms UltimateL.Intro.RankMarker.gh_prior_slots
+#print axioms UltimateL.Intro.RankMarker.gh_prefix_bound
+
+-- Audited declarations in UltimateL_WoodinGHAdherent.
+#print axioms UltimateL.Intro.RankMarker.gh_adherent_od
+#print axioms UltimateL.Intro.RankMarker.gh_slot_of_word
+#print axioms UltimateL.Intro.RankMarker.gh_slots_down
+
+-- Audited declarations in UltimateL_WoodinGHClosedFamily.
+#print axioms UltimateL.Intro.RankMarker.gh_family_closed
+#print axioms UltimateL.Intro.RankMarker.gh_candidate_closed
+
+-- Audited declarations in UltimateL_WoodinGHCandidateRelation.
+#print axioms UltimateL.Intro.RankMarker.gh_search_domain
+#print axioms UltimateL.Intro.RankMarker.gh_candidate_relation
+#print axioms UltimateL.Intro.RankMarker.gh_candidate_run
+
+-- Audited declarations in UltimateL_WoodinGHSelectInput.
+#print axioms UltimateL.Intro.RankMarker.gh_select_rejected
+#print axioms UltimateL.Intro.RankMarker.gh_select_input
+
+-- Audited declarations in UltimateL_WoodinGHSelectTemplate.
+#print axioms UltimateL.Intro.RankMarker.gh_positive_of_od_table
+#print axioms UltimateL.Intro.RankMarker.gh_select_template
+
+-- Audited declarations in UltimateL_WoodinGHSelectionDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_select_of_table
+#print axioms UltimateL.Intro.RankMarker.gh_selection_derivation
+
+-- Audited declarations in UltimateL_WoodinGHComputedHits.
+#print axioms UltimateL.Intro.RankMarker.gh_transform_od
+#print axioms UltimateL.Intro.RankMarker.gh_computed_hit
+#print axioms UltimateL.Intro.RankMarker.gh_query_hits
+
+-- Audited declarations in UltimateL_WoodinGHPresentedHits.
+#print axioms UltimateL.Intro.RankMarker.gh_table_hits
+#print axioms UltimateL.Intro.RankMarker.gh_select_with_hits
+
+-- Audited declarations in UltimateL_WoodinGHTraceSelection.
+#print axioms UltimateL.Intro.RankMarker.gh_traced_selection
+
+-- Audited declarations in UltimateL_WoodinGHTraceScope.
+#print axioms UltimateL.Intro.RankMarker.gh_trace_separation_by_selection
+#print axioms UltimateL.Intro.RankMarker.gh_trace_separation_of_presentation

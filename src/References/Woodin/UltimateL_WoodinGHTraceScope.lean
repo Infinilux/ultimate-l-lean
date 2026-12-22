@@ -1,8 +1,10 @@
 import UltimateL_WoodinGHCofinalPartition
 import UltimateL_WoodinGHTraceHeight
+import UltimateL_WoodinGHTraceSelection
 
-/-! Object-level separation with the positive representation and the finite
-basis, only at relative models from a putative trace counterexample. -/
+/-! Separation can now use a single presentation of the trace
+test. The earlier route through low definability and a finite basis
+is retained with its original hypotheses. -/
 
 namespace UltimateL.Intro.RankMarker
 open YesMetaZFC.SetTheory YesMetaZFC.Model.Forcing.Internal
@@ -27,8 +29,8 @@ def GhTracePositive : Prop := GhTraced fun Z R =>
 and the height bound) and in the rank segment (for descent).
 The finite-row argument is localized from GHFiniteStrict. -/
 set_option maxHeartbeats 3200000 in
-theorem gh_trace_separation_of_positive (basis : GhTraceBasis)
-    (pos : GhTracePositive) : Derives ultimateZFC (negative traceSentence) := by
+theorem gh_trace_separation_by_selection
+    (source : (GhTraceBasis ∧ GhTracePositive) ∨ GhTracePresentation) : Derives ultimateZFC (negative traceSentence) := by
   apply FirstOrderSemantics.complete_l (complete_ext (.inl (.zf .extensionality)))
   intro A cm
   apply satisfies_negative.mpr
@@ -71,10 +73,6 @@ theorem gh_trace_separation_of_positive (basis : GhTraceBasis)
   have full : Baire_d (pairs C) (e.map v.val.val) (e.map U) := eq ▸ hr
   have up := idx.image_l HZ B i.map i.inj i.full lower.1
   have xx := real_image B i.inj i.full HZ lower upper xr
-  obtain ⟨E₀,P₀,code⟩ := existsCode
-  obtain ⟨φ,cl,E₁,P₁,test₁,mark₁⟩ := gh_marked_graph_exists B upper up choice xx code
-  let ψ := ghTraceReal φ cl
-  have actual := (gh_trace_real_truth B C e upper full up test₁.1 xx φ cl).mpr ⟨P₁,test₁,mark₁⟩
   let args : Fin 3 → K.Domain := fun i => [x.val,f,g].get i
   have vr : ∀ j, K.mem (args j) r.val :=
     Fin.cases xr (Fin.cases ((lower.2 f).mpr (fn0_function_l (ZF.modelsKP HZ) idx.fst))
@@ -85,17 +83,30 @@ theorem gh_trace_separation_of_positive (basis : GhTraceBasis)
   have vo : ∀ j, Od_d (M := L) ([x.val.val,f.val,g.val].get j) :=
     Fin.cases (hod_od_l x.val.property) (Fin.cases (hod_od_l f.property)
       (Fin.cases (hod_od_l g.property) (fun j => j.elim0)))
-  have base : GhFiniteBasisAt (M := L) U := basis V C count u.woodins ambient hr sub ub t
-  obtain ⟨E,er,pass,low,rows⟩ := gh_choose_finite_rows base vs ψ (ghRealQueries ψ) ⟨E₁,test₁.1,actual⟩
-  have hits : GhFiniteHits B r.val U E (ghRealQueries ψ) := gh_hits_of_sigma_rows B lower upper base vs vo rows
-  obtain ⟨P,test,mark⟩ := (gh_trace_real_truth B C e upper full up er xx φ cl).mp pass
-  have sol : GhLowSolution B U v.val f g x.val E P :=
-    ⟨gh_code_of_graph_test B C e upper full up cl test,low⟩
   obtain ⟨θ,th⟩ := theta_exists B U
   have height := gh_trace_height V C count u.woodins ambient hr sub ub t v.val θ upper th
   have ad := gh_trace_ad V C count u.woodins ambient hr sub ub t
   have weak := gh_cofinal_weak B upper ad th
-  have positive := pos V C count u.woodins ambient hr sub ub t _ _ _ _ _ problem E P sol mark θ th
+  have selected : ∃ (φ : Formula 1 2) (cl : φ.FreeClosed),
+      GhHitsConclusion B r.val v.val.val U θ (ghTraceReal φ cl) (fun j => [x.val.val,f.val,g.val].get j) := by
+    rcases source with ⟨basis,pos⟩|find
+    · obtain ⟨E₀,P₀,code⟩ := existsCode
+      obtain ⟨φ,cl,E₁,P₁,test₁,mark₁⟩ := gh_marked_graph_exists B upper up choice xx code
+      let ψ := ghTraceReal φ cl
+      have actual := (gh_trace_real_truth B C e upper full up test₁.1 xx φ cl).mpr ⟨P₁,test₁,mark₁⟩
+      have base : GhFiniteBasisAt (M := L) U := basis V C count u.woodins ambient hr sub ub t
+      obtain ⟨E,er,pass,low,rows⟩ := gh_choose_finite_rows base vs ψ (ghRealQueries ψ) ⟨E₁,test₁.1,actual⟩
+      have hits : GhFiniteHits B r.val U E (ghRealQueries ψ) := gh_hits_of_sigma_rows B lower upper base vs vo rows
+      obtain ⟨P,test,mark⟩ := (gh_trace_real_truth B C e upper full up er xx φ cl).mp pass
+      have sol : GhLowSolution B U v.val f g x.val E P :=
+        ⟨gh_code_of_graph_test B C e upper full up cl test,low⟩
+      have positive := pos V C count u.woodins ambient hr sub ub t _ _ _ _ _ problem E P sol mark θ th
+      exact ⟨φ,cl,E,er,pass,positive,hits⟩
+    · obtain ⟨φ,cl,Y,pres,yes⟩ := find V C count u.woodins ambient hr sub ub t _ _ _ _ _ problem θ th
+      exact ⟨φ,cl,gh_traced_selection V C count u.woodins ambient hr sub ub t v.val r.val lower upper
+        x.val.val f.val g.val vs vo θ th (ghTraceReal φ cl) Y pres yes⟩
+  obtain ⟨φ,cl,E,_,pass,positive,hits⟩ := selected
+  let ψ := ghTraceReal φ cl
   have presentations := gh_negative_of_positive B d k lower.1 uk.woodins th.1 height
     (gh_relative_dc C hr sub t _ upper.1) upper.1 weak positive
   obtain ⟨T,trace,cert⟩ := gh_local_code_of_systems B d k real countH presentations
@@ -111,10 +122,20 @@ theorem gh_trace_separation_of_positive (basis : GhTraceBasis)
   have graph := (gh_trace_real_truth HZ (hod_zfc B) refl lower lower idx tr xr φ cl).mp hit
   exact gh_descent_of_trace_graph_in B d k minimum real idx cl graph cert
 
+theorem gh_trace_separation_of_presentation (find : GhTracePresentation) :
+    Derives ultimateZFC (negative traceSentence) :=
+  gh_trace_separation_by_selection (.inr find)
+
+theorem gh_trace_separation_of_positive (basis : GhTraceBasis)
+    (pos : GhTracePositive) : Derives ultimateZFC (negative traceSentence) :=
+  gh_trace_separation_by_selection (.inl ⟨basis,pos⟩)
+
 theorem gh_trace_separation_of_codes (basis : GhTraceBasis) (_codes : GhTraceCodes)
     (pos : GhTracePositive) : Derives ultimateZFC (negative traceSentence) :=
   gh_trace_separation_of_positive basis pos
 
 #print axioms gh_trace_separation_of_codes
 #print axioms gh_trace_separation_of_positive
+#print axioms gh_trace_separation_by_selection
+#print axioms gh_trace_separation_of_presentation
 end UltimateL.Intro.RankMarker
