@@ -1,5 +1,6 @@
 import UltimateL
 import UltimateL_SteelAssembly
+import UltimateL_SteelOneTest
 
 /-! Print the open assumptions as well as the kernel dependencies.
 A clean axiom report does not supply an argument of a theorem. -/
@@ -7,6 +8,10 @@ open YesMetaZFC.SetTheory
 open Definitional.Project
 open UltimateL.Sealing UltimateL.Intro UltimateL.Intro.RankMarker
 
+#check countable_presentation_unique
+#check wfSteel_iff_one_local_test
+#print axioms countable_presentation_unique
+#print axioms wfSteel_iff_one_local_test
 #check CountableTowerTreeSelection
 #check countable_steel_of_selection
 #check steel_of_selection
@@ -36,6 +41,7 @@ open UltimateL.Sealing UltimateL.Intro UltimateL.Intro.RankMarker
 #print axioms gap_witness
 
 universe u
+example : WFSteel.{u} ↔ OneLocalTest.{u} := wfSteel_iff_one_local_test
 example (sel : CountableTowerTreeSelection.{u}) : WFSteel.{u} := steel_of_selection sel
 example (h : ¬ Obstruction) : Derives ultimateZFC pointwiseSentence :=
   pointwise_iff_derives.mp (woodin_iff_no_obstruction.mpr h)

@@ -9,7 +9,7 @@ rev = "fdf328e5e071457225cbe981b98f7091b7e341b5"
 
 [[lean_lib]]
 name = "ExternalProofs"
-globs = ["UltimateL_SteelBoth", "UltimateL_SteelCountable", "UltimateL_SteelFull", "UltimateL_SteelFullProof", "UltimateL_SteelAssembly", "UltimateL_SteelPull", "UltimateL_SteelRange", "UltimateL_WoodinCut", "UltimateL_WoodinDescent", "UltimateL_WoodinRankCode", "UltimateL_WoodinUniform"]
+globs = ["UltimateL_SteelBoth", "UltimateL_SteelCountable", "UltimateL_SteelFull", "UltimateL_SteelFullProof", "UltimateL_SteelAssembly", "UltimateL_SteelOneTest", "UltimateL_SteelPull", "UltimateL_SteelRange", "UltimateL_WoodinCut", "UltimateL_WoodinDescent", "UltimateL_WoodinRankCode", "UltimateL_WoodinUniform"]
 
 [[lean_lib]]
 name = "UltimateL"
