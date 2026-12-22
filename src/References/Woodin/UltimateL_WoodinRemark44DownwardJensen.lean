@@ -198,11 +198,12 @@ theorem jensen_ready_of_self {S : M.Domain} (all : ∀ x, La_d S x) :
 set_option maxHeartbeats 1400000 in
 /-- Transitivity and the first-order Jensen-ready condition identify the
 carrier exactly as the relative level indexed by its actual ordinals. -/
-theorem jensen_ready_transitive_level {S B : M.Domain}
+theorem jensen_ready_limit_height {S B : M.Domain}
     (trB : M.TransitiveSet B) (hSB : M.mem S B)
     (ready : JensenReady_d (M := rt_model_l B (show Nonempty {x // M.mem x B} from ⟨⟨S,hSB⟩⟩))
       ⟨S,hSB⟩) :
-    ∃ β, Ja_d (M := M) S β B := by
+    ∃ β, M.IsLimitOrdinal β ∧ (∀ a, M.mem a β ↔ M.mem a B ∧ M.IsOrdinal a) ∧
+      Ja_d (M := M) S β B := by
   let ne : Nonempty {x // M.mem x B} := ⟨⟨S,hSB⟩⟩
   let N := rt_model_l B ne
   have ext := rt_model_ext_l Z.1 trB ne
@@ -251,7 +252,15 @@ theorem jensen_ready_transitive_level {S B : M.Domain}
       have up : Relative.Ja_value_d S a.val L.val  := @ja_value_image_l N M inc inj full ⟨S,hSB⟩ a L hl
       exact (ja_limit_l S K lim lev x).mpr
         ⟨a.val,(hit a.val).mpr ⟨a.property,(ordinal a).mp oa⟩,L.val,up,xx⟩
-  exact ⟨β,oβ,eq ▸ lev⟩
+  exact ⟨β,lim,hit,oβ,eq ▸ lev⟩
+
+theorem jensen_ready_transitive_level {S B : M.Domain}
+    (trB : M.TransitiveSet B) (hSB : M.mem S B)
+    (ready : JensenReady_d (M := rt_model_l B (show Nonempty {x // M.mem x B} from ⟨⟨S,hSB⟩⟩))
+      ⟨S,hSB⟩) :
+    ∃ β, Ja_d (M := M) S β B := by
+  obtain ⟨β,_,_,lev⟩ := jensen_ready_limit_height Z trB hSB ready
+  exact ⟨β,lev⟩
 
 
 /-- A reflecting transitive carrier gives an OD definition on an actual
