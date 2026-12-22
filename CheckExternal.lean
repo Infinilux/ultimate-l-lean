@@ -160,6 +160,7 @@ import UltimateL_WoodinGHNameSupport
 import UltimateL_WoodinGHNamedFormula
 import UltimateL_WoodinGHSemiscale
 import UltimateL_WoodinGHSectionScale
+import UltimateL_WoodinGHPairMap
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1305,6 +1306,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_sections_of_scales
 #check UltimateL.Intro.RankMarker.gh_tree_of_semiscale
 #print axioms UltimateL.Intro.RankMarker.gh_tree_of_semiscale
+#check UltimateL.Intro.RankMarker.gh_pair_section_reduces
+#print axioms UltimateL.Intro.RankMarker.gh_pair_section_reduces
+#check UltimateL.Intro.RankMarker.gh_pair_map
+#print axioms UltimateL.Intro.RankMarker.gh_pair_map
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
