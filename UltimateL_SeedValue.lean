@@ -1,5 +1,5 @@
 import UltimateL_BoxConflict
-import UltimateL_SeedChart
+import UltimateL_SeedTable
 import UltimateL_CountableLabels
 
 /-!
@@ -67,10 +67,11 @@ theorem collapse_fiber {X : (Mc).Domain} (tr : (Mc).TransitiveSet X)
 
 /-- A local value read from the chart gives a genuine edge of the
 original representative, with the required equality in V[K]. -/
-theorem match_value {X T Y D' : (Mc).Domain}
-    (tr : (Mc).TransitiveSet X)
-    (closed : ∀ p f, (Mc).mem p s.z.p → Fn0_d p X f → (Mc).mem f X)
-    (table : Fe_table_d false X s.z.p X Y D' T)
+theorem read_chart (X T : (Mc).Domain)
+    (tr : D.TransitiveSet (s.z.j X).val)
+    (closed : ∀ p f, D.mem p a.tower → Fn0_d p (s.z.j X).val f → D.mem f (s.z.j X).val)
+    {Y D' : D.Domain}
+    (table : Fe_table_d false (s.z.j X).val a.tower (s.z.j X).val Y D' (s.z.j T).val)
     {e : (Mc).Domain → (E).Domain} (inj : Function.Injective e)
     (full : ∀ x y, (E).mem y (e x) ↔ ∃ z, (Mc).mem z x ∧ e z = y)
     {H B C₀ q U k u : (E).Domain}
@@ -78,15 +79,21 @@ theorem match_value {X T Y D' : (Mc).Domain}
     (chart : Chart (e X) H (e T) (e s.f) B C₀ q U k u) :
     ∃ t b, Rd_entry_d (M := D) t b a.f ∧ s.z.m u = s.z.e b := by
   obtain ⟨p,img⟩ := ft_image_total_l Zc s.z.tower.graph s.z.g X
-  have col := s.collapse_fiber A sc wf tr img
+  have col := s.collapse_fiber A sc wf (Seed.pull_transitive s.z.na s.z.pe tr) img
   have tr' := v_transitive_l Ig A.middleRank
+  have zθ := models_of_elementary s.z.pe (rt_model_ext_l Zg.1 tr' s.z.na) Zc
+  rw [← s.z.jp] at closed table
+  have closed' := Seed.pull_closed Zg tr' s.z.na zθ s.z.pe Zc
+    (P := s.z.p) (X := X) closed
+  have selects := Seed.pull_selected Zg tr' s.z.na zθ s.z.pe Zc
+    (X := X) (T := T) s.z.g table (preserves_zf_l s.z.tower.order Zc s.z.g).1 inj full hH
   have fi (x : (Vθ).Domain) y :
       D.mem y x.val ↔ ∃ t : (Vθ).Domain, (Vθ).mem t x ∧ t.val = y :=
     ⟨fun h => ⟨⟨y,tr' _ x.property _ h⟩,h,rfl⟩,fun ⟨_,h,eq⟩ => eq ▸ h⟩
   have fi' := image_full_comp_l (M := Vθ) (N := D) («F» := W) Subtype.val s.z.e fi s.z.h.full
-  obtain ⟨r,eq,same⟩ := Seed.chart_agrees Zc s.z.tower.graph s.z.g
-    (preserves_zf_l s.z.tower.order Zc s.z.g).1 inj full hH table chart img
-    (fun r fn => closed _ _ (s.z.g.proper _ r.generic).1
+  obtain ⟨r,eq,same⟩ := Seed.chart_agrees_with Zc s.z.tower.graph s.z.g
+    (preserves_zf_l s.z.tower.order Zc s.z.g).1 inj full hH selects chart img
+    (fun r fn => closed' _ _ (s.z.g.proper _ r.generic).1
       (fn0_of_function_l (ZF.modelsKP Zc) fn)) col
     (preserves_zf_l (s.side.cond_order C) Zg s.gen).1
     (fun x : (Vθ).Domain => s.z.e x.val) fi' s.z.m s.z.fullM

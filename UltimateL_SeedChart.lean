@@ -78,10 +78,14 @@ theorem chart_of_quotient (zE : E.Models ZF) (quot : Fe_quotient_d Z (G := G) e 
 
 open UltimateL.Factor
 
+omit table in
 /-- The bounded, possibly noncanonical chart computes the *same value*
 as the seed. The chart only asserts the two directions of recursion;
 it does not need to assert that its equivalence relation is correct. -/
-theorem chart_agrees {f : M.Domain} (chart : Chart (e X) H (e T) (e f) A C q U k a)
+theorem chart_agrees_with
+    (selects : ∀ s r : Ft_rep_m I G, Fe_bounded_d Z X s → Fe_bounded_d Z X r →
+      (Fe_selected_d H (e T) (e s.graph) (e r.graph) ↔ Ft_mem_d I s r))
+    {f : M.Domain} (chart : Chart (e X) H (e T) (e f) A C q U k a)
     {p : (F).Domain} (img : Ft_image_d Z order gen X p)
     (graph : ∀ r : Ft_rep_m I G, M.IsSetFunctionFromTo I r.graph r.condition X →
       M.mem r.graph X)
@@ -97,8 +101,7 @@ theorem chart_agrees {f : M.Domain} (chart : Chart (e X) H (e T) (e f) A C q U k
   have atom (s r : Ft_rep_m I G) (bs : Fe_bounded_d Z X s) (br : Fe_bounded_d Z X r) :
       Fe_selected_d H (e T) (e s.graph) (e r.graph) ↔
         (F).mem (ft_class_l Z order gen s) (ft_class_l Z order gen r) :=
-    (fe_selected_atom_l Z en e inj full hH table (fun c hc => (gen.proper c hc).1)
-      bs.1 br.1 bs.2 br.2).trans (ft_class_member_l Z order gen s r).symm
+    (selects s r bs br).trans (ft_class_member_l Z order gen s r).symm
   let claim (t : Elem F p) := ∀ r : Ft_rep_m I G, Fe_bounded_d Z X r →
     ft_class_l Z order gen r = t.val → ∀ B x, Rd_entry_d (e r.graph) B q →
       Rd_entry_d B x k → d x = ι (π t.val)
@@ -134,5 +137,22 @@ theorem chart_agrees {f : M.Domain} (chart : Chart (e X) H (e T) (e f) A C q U k
     (chart.quotient.bound_l fb).1
   have br : Fe_bounded_d Z X r := ⟨hr,fr⟩
   exact ⟨r,inj eq,step ⟨_,source r br⟩ r br rfl B a (eq.symm ▸ fb) ba⟩
+
+
+/-- Specialize the preceding lemma to an actual unrelativized table. -/
+theorem chart_agrees {f : M.Domain} (chart : Chart (e X) H (e T) (e f) A C q U k a)
+    {p : (F).Domain} (img : Ft_image_d Z order gen X p)
+    (graph : ∀ r : Ft_rep_m I G, M.IsSetFunctionFromTo I r.graph r.condition X →
+      M.mem r.graph X)
+    {Y' : N.Domain} {π : (F).Domain → N.Domain} (col : Collapsed F N p Y' π)
+    (ew : Extensional W) (ι : N.Domain → W.Domain)
+    (fi : ∀ x y, W.mem y (ι x) ↔ ∃ t, N.mem t x ∧ ι t = y)
+    (d : E.Domain → W.Domain)
+    (fd : ∀ x y, W.mem y (d x) ↔ ∃ t, E.mem t x ∧ d t = y) :
+    ∃ r : Ft_rep_m I G, r.graph = f ∧ d a = ι (π (ft_class_l Z order gen r)) := by
+  exact chart_agrees_with Z order gen en inj full hH
+    (fun _ _ bs br => fe_selected_atom_l Z en e inj full hH table
+      (fun c hc => (gen.proper c hc).1) bs.1 br.1 bs.2 br.2)
+    chart img graph col ew ι fi d fd
 
 end UltimateL.Seed
