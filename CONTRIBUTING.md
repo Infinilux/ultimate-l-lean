@@ -13,8 +13,12 @@ git switch -c proof/ground-sound
 ## 开始前
 
 1. 从 [README 的任务表](README.md) 找到对应定理，在 [CheckExternal.lean](CheckExternal.lean) 核对其类型、模型范围和未证假设。
-2. 新增模块时，在 [lakefile.toml](lakefile.toml) 中选一个对应的库注册，并在相应的 Lean 入口导入。保持已有模块名，以免影响下游导入。
+2. 新增模块时，先选[源码目录](docs/MODULES.md)，将原样的模块名加入 [lakefile.toml](lakefile.toml) 中对应 `srcDir` 的 `globs`，并在 [UltimateL.lean](UltimateL.lean) 或 [ExternalProofs.lean](ExternalProofs.lean) 中导入。导入名不带目录前缀。
 3. 按 [README](README.md) 运行检查。局部验证可先运行 `lake env lean -DwarningAsError=true src/References/Steel/UltimateL_SteelCriterion.lean`，前提是已构建它的依赖。
+
+## 已在旧路径开发
+
+请先提交自己的改动，再在工作分支合并 `origin/main`。Git 通常会把对旧文件的修改带到新位置。请用 `git status` 确认路径，新增模块要自行按上面的规则放入目录。BaseHit 的新位置为 [src/Support/MeasuredTrees](src/Support/MeasuredTrees)。
 
 ## 提交 PR
 
