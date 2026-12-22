@@ -1,3 +1,15 @@
+import UltimateL_WoodinClosureInterface
+import UltimateL_WoodinClosureReduction
+import UltimateL_WoodinCofinalQueryRejection
+import UltimateL_WoodinDerivedSeedDepth
+import UltimateL_WoodinHomStarEquality
+import UltimateL_WoodinSteelCheckedCandidate
+import UltimateL_WoodinSteelCheckedCoherence
+import UltimateL_WoodinSteelClosedRowNumbers
+import UltimateL_WoodinSteelHCCutAlignment
+import UltimateL_WoodinSteelHCCutPacket
+import UltimateL_WoodinSteelMixedNativeChecks
+import UltimateL_WoodinSteelMixedStableTree
 import UltimateL_WoodinFixedChartNamedLift
 import UltimateL_WoodinFixedChartProbeCover
 import UltimateL_WoodinHomStarToGamma
@@ -1389,3 +1401,54 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinSteelWindowWordIndex.
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_fixed_word_dictionary
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_word_number_congr
+
+-- Audited declarations in UltimateL_WoodinClosureInterface.
+#print axioms UltimateL.Intro.WeakCollapse.trace_iff_outputs_of_represented_class
+#print axioms UltimateL.Intro.WeakCollapse.test_iff_hom_star_outputs
+#print axioms UltimateL.Intro.WeakCollapse.weak_iff_hom_star_outputs
+#print axioms UltimateL.Intro.WeakCollapse.poveda37_of_hom_star_outputs
+
+-- Audited declarations in UltimateL_WoodinClosureReduction.
+#print axioms UltimateL.Intro.WeakCollapse.actual_hom_star_comparison
+#print axioms UltimateL.Intro.WeakCollapse.woodin49_iff_query_closure
+#print axioms UltimateL.Intro.WeakCollapse.poveda37_of_query_closure
+
+-- Audited declarations in UltimateL_WoodinCofinalQueryRejection.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.hom_star_full_query_rank_bound
+#print axioms UltimateL.Intro.WeakCollapse.query_rank_ceiling
+#print axioms UltimateL.Intro.WeakCollapse.ranked_query_section_iff
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.real_row_after_stage
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.hom_star_cofinal_query_rejection
+
+-- Audited declarations in UltimateL_WoodinDerivedSeedDepth.
+#print axioms UltimateL.Intro.WeakCollapse.derived_seed_eq_of_bounded_copies
+
+-- Audited declarations in UltimateL_WoodinHomStarEquality.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.hom_star_iff_mem_gamma
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.exists_unique_hom_star_set
+
+-- Audited declarations in UltimateL_WoodinSteelCheckedCandidate.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_checked_finite_concentration
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_checked_finite_candidate
+
+-- Audited declarations in UltimateL_WoodinSteelCheckedCoherence.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_checked_prefix_coherence
+
+-- Audited declarations in UltimateL_WoodinSteelClosedRowNumbers.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_closed_windows_share_row_numbers
+
+-- Audited declarations in UltimateL_WoodinSteelHCCutAlignment.
+#print axioms UltimateL.Intro.WeakCollapse.steel_bounded_hc_transfer
+#print axioms UltimateL.Intro.WeakCollapse.steel_bounded_hc_carriers_eq
+
+-- Audited declarations in UltimateL_WoodinSteelHCCutPacket.
+#print axioms UltimateL.Intro.WeakCollapse.hc_bounded_collapse_packet
+#print axioms UltimateL.Intro.WeakCollapse.hc_rooted_code_in_full_cut
+
+-- Audited declarations in UltimateL_WoodinSteelMixedNativeChecks.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_mixed_ready_iff
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_mixed_finite_checks
+
+-- Audited declarations in UltimateL_WoodinSteelMixedStableTree.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_mixed_node_after_full_copy
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_mixed_tree_after_full_copy
