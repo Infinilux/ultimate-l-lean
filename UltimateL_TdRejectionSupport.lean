@@ -1,4 +1,4 @@
-import UltimateL_SteelRQAdapter
+import UltimateL_SteelLabelTower
 import YesMetaZFC.SetTheory.CollectionChoice
 
 /-! Use a single internal table to retain rejection witnesses for all
@@ -147,7 +147,76 @@ theorem rejection_support_table {w R A T B Y V J : M.Domain}
     (fun a ha => (spec a).mpr ⟨filter.1 L₀ hL₀ a ha, fun x hx n hn => drop a ha x n hx hn⟩)
     (fun a ha => ((spec a).mp ha).1)
 
+include CM in
+/-- A coherent point thread through the rejection supports would
+induce an internal descending sequence of ordinals. -/
+theorem InternalRealTower.no_thread_through_rejection_support
+    {w R A T B Y V x P H : M.Domain}
+    {d : RQNodeData (M := M) w R A T} {maps : InternalLabelMaps (M := M) d}
+    (tw : InternalRealTower (M := M) d maps x)
+    (real : Baire_d I w R) (hx : M.mem x R) (bad : M.mem x B)
+    (fnV : Fn0_d (M := M) B Y V)
+    (rows : ∀ y F, Rd_entry_d (M := M) y F V → RejectionRow w d.X d.Q d.p d.G y F)
+    (fnH : Fn0_d (M := M) w P H)
+    (support : ∀ (n : NodeIndex (M := M) w) L, Rd_entry_d (M := M) n.val L H →
+      ∀ a, M.mem a L → ∀ y, M.mem y B → ∀ m, M.mem m w →
+        RecordedDrop (M := M) d.Q d.p V y m n.val a) :
+    ¬ ∃ b, Fn0_d (M := M) w d.X b ∧
+      (∀ k sk a a', M.mem k w → M.mem sk w → M.SuccessorOf sk k →
+        Rd_entry_d (M := M) k a b → Rd_entry_d (M := M) sk a' b →
+          Rd_entry_d (M := M) a' a d.p) ∧
+      (∀ k n a L, Rd_entry_d (M := M) k n tw.labelTower →
+        Rd_entry_d (M := M) k a b → Rd_entry_d (M := M) n L H → M.mem a L) := by
+  rintro ⟨b,fn,back,land⟩
+  let z := Z
+  let labelGraph := tw.labelTower
+  obtain ⟨F, _, xf⟩ := fnV.2.1 x bad
+  obtain ⟨α, W, _, ordMaps, values, _⟩ := rows x F xf
+  obtainₛ (point) D, descend, entry := ⟪k ∈ w ↦ v ∈ α |
+    ∃ n a f, rd_entry0_sat_l(k,n,labelGraph) ∧ rd_entry0_sat_l(k,a,b) ∧
+      rd_entry0_sat_l(n,f,F) ∧ rd_entry0_sat_l(a,v,f)⟫ using I
+  case value =>
+    intro k hk
+    obtain ⟨n,hn,kn⟩ := tw.labelTowerFn.2.1 k hk
+    obtain ⟨a,ha,ka⟩ := fn.2.1 k hk
+    obtain ⟨f,_,nf⟩ := ordMaps.2.1 n hn
+    have vf := values n hn f nf
+    obtain ⟨v,hv,av⟩ := vf.2.1 a ha
+    refine ⟨v,hv,⟨n,a,f,kn,ka,nf,av⟩,?_⟩
+    rintro v' ⟨n',a',f',kn',ka',nf',av'⟩
+    obtain rfl := unique_edge tw.labelTowerFn kn' kn
+    obtain rfl := unique_edge fn ka' ka
+    obtain rfl := unique_edge ordMaps nf' nf
+    exact unique_edge vf av av'
+  have drops k sk v v' (hk : M.mem k w) (hsk : M.mem sk w) (succ : M.SuccessorOf sk k)
+      (kv : M.PairMember I k v D) (skv : M.PairMember I sk v' D) : M.mem v' v := by
+    obtain ⟨_,n,a,f,kn,ka,nf,av⟩ := (entry k v).mp kv
+    obtain ⟨_,n',a',f',kn',ka',nf',av'⟩ := (entry sk v').mp skv
+    have hn := (tw.labelTowerFn.bound_l kn).2
+    have hn' := (tw.labelTowerFn.bound_l kn').2
+    obtain ⟨L,_,edge⟩ := fnH.2.1 n' hn'
+    have on := support ⟨n',hn'⟩ L edge a' (land sk n' a' L kn' ka' edge) x bad n hn
+    have succEq (y : M.Domain) : M.mem y sk ↔ M.mem y k ∨ y = k :=
+      (succ y).trans (or_congr Iff.rfl ⟨fun h => Z.1.eq_of_same_members y k h, fun e => e ▸ fun _ => Iff.rfl⟩)
+    obtain ⟨a₀,v₀,v₁,ga,fa,fa',lt⟩ :=
+      on F f f' xf nf nf' (tw.labelTower_step Z real hx hsk succEq kn kn')
+    have eq := unique_edge d.projection ga (back k sk a a' hk hsk succ ka ka')
+    subst a₀
+    rw [unique_edge (values n hn f nf) fa av, unique_edge (values n' hn' f' nf') fa' av'] at lt
+    exact lt
+  obtainₛ image,imageLaw := ⟪ranₛ(D)⟫ using I
+  obtain ⟨o,_,ow⟩ := real.1.1.1
+  obtain ⟨v,_,ov⟩ := descend.2.2 o ow
+  obtain ⟨u,hu,minimal⟩ := KP.mem_minimal_exists_d (ZF.modelsKP Z)
+    ⟨v,(imageLaw v).mpr ⟨o,ov⟩⟩
+  obtain ⟨k,ku⟩ := (imageLaw u).mp hu
+  have hk := descend.input_mem_of_pairMember ku
+  obtain ⟨sk,succ,hsk⟩ := real.1.1.2 k hk
+  obtain ⟨u',_,sku'⟩ := descend.2.2 sk hsk
+  exact minimal u' ((imageLaw u').mpr ⟨sk,sku'⟩) (drops k sk u u' hk hsk succ ku sku')
+
 #print axioms exists_rejection_table
 #print axioms common_rejection_support
 #print axioms rejection_support_table
+#print axioms InternalRealTower.no_thread_through_rejection_support
 end UltimateL.Sealing.Measure
