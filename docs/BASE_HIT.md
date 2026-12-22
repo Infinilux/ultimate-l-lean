@@ -37,3 +37,5 @@ $$
 [`treeBaire_of_measured_presentations`](../src/Support/MeasureSystems/UltimateL_SteelRecodedComplement.lean) 按强迫选择完备度，使用 RQ 补树并在扩张中保持重编码后的互补关系。`sound_of_countable_base_hit` 对外部可数的 ZFC 模型证明 `Sound`，`groundSound` 特化到仓库的 `GroundSound`。`steel_of_systems` 还需要 `ExtensionRepresentation`。
 
 以上为本项目的模型语义证明。检查时运行 README 中的两次构建和 `CheckExternal.lean`，查看定理类型与 `#print axioms`。
+
+[扩张侧的测度表示与基模型恢复](COFINAL_GROUNDED.md)说明如何复用此处的树和测度池，以及从 `TreeBaire` 构造齐次表示时还需证明的条件。
