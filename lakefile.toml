@@ -149,6 +149,7 @@ globs = [
   "UltimateL_WoodinGHSelectedLimit",
   "UltimateL_WoodinGHDegree",
   "UltimateL_WoodinGHLimitOD",
+  "UltimateL_WoodinGHLimitCapture",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",
