@@ -24,6 +24,32 @@
 
 [`restrict_measured_tree`](../src/Support/MeasuredTrees/UltimateL_RQClosedRestriction.lean) 先限制到原树的分支。[`treeBaire_of_closed_projections`](../src/Support/MeasuredTrees/UltimateL_RQRealProjection.lean) 对限制后的测度树做实投影和秩补树构造，在塔中得到 `TreeBaire`。这里没有假设任意 UB 集合在投影下封闭。
 
+## 第 3.7 节的匹配
+
+[实投影的传递](../src/Integration/UltimateL_MatchedProjection.lean) · [UB 集合族的比较](../src/Integration/UltimateL_WeakGammaMatch.lean) · [与原条件的等价性](../src/Integration/UltimateL_RealSideInference.lean) · [可见的坍缩](../src/Integration/UltimateL_VisibleCollapse.lean)
+
+### 给定实数比较图就能比较 UB 集合族
+
+固定可数塔扩张 $A$、Lévy 坍缩扩张 $B$ 和到共同 ZF 模型的满像嵌入 $e,f$。`RealCollapseSide.collections` 在同一张图上由实数空间相等推出 $e(Γ_A)=f(Γ_B)$。不需要 `GroundedMatchInputs.tower` 和 `GroundedMatchInputs.collapse` 的强齐次表示输入。
+
+1. 先在接收侧选测试集合 $V$。用其基数对应的旧序数和两种力迫的大小确定下界。`generic_woodins` 在任意集合力迫扩张中保留真类 Woodin 基数。对非空 UB 集合，在来源侧选择足够完备的弱齐次表示。空集直接给出开集证书。
+2. 把齐次关系延拓到全词空间，单独保留闭树限制。用基模型测度恢复和已核对的序列搬运延拓后的表示。有限词空间可数，用特征实数传递闭树。投影的实数见证限定在已匹配的实数空间内，共同外模型可以有更多实数。
+3. `transfer_weak_at` 逐个处理测试集合。接收侧的投影由满像嵌入的单射性唯一确定，表示本身可随测试集合变化。`treeBaire_of_closed_projections` 恢复 UB 性，再交换两侧。
+
+### 原匹配条件的精确归约
+
+- `match_iff_realSide` 对任意可数基模型成立。反向核对原条件时，`FullMap.ext_of_ordinals` 将旧序数上的一致性提升为所有旧集合上的一致性。在包含待比较对象的传递集上固定一张序数枚举图。两张像图在共同模型内定义分歧集，内部基础公理排除最小分歧。无需假定外部良基。
+- `match_iff_alignedCuts` 将 `Match` 等价地改写为存在一个 Lévy 泛型，双方能读取对方的所有有界泛型片段，且有在旧序数上对齐的共同外模型。`FilterComparison.theorem37` 仍需这一存在性和 Woodin 4.9(2) 的对象推导。`FilterComparison.cor38_and_cor39` 还使用 `WoodinChoice`，其中不可证性结论保留一致性前提。
+- 外部良基时，`sameUB_iff_sharedCuts` 对每一个固定的坍缩泛型成立。此时已有 `common_outer` 构造共同外模型。`matchingUB_iff_sharedCuts` 是对所有窗口的存在量化版本。
+
+### 已构造的泛型与剩余问题
+
+`Levy.visible_collapse` 从高度零出发。每一步在塔中为旧的有界坍缩扩张取真正的尾段泛型，沿不交坐标拼成更高的可见阶段。共尾链的并是原 Lévy 力迫的泛型 $H$。塔能读取 $H$ 的所有有界片段，故对每个基模型集合 $X$，坍缩扩张中的每条内部 $ω → X$ 序列都能在塔中按同一张图读取。
+
+反向需要控制延长步骤。`Levy.LocalCapture` 要求给定一个可见阶段和一个塔实数，可延长到仍可见的阶段，使该实数属于此阶段扩张在塔中的像。`Visible.contains_iff_named` 给出它与阶段名字的对应。`LocalCapture.mutual_reads` 先把高度升到指定界以上，再用局部捕获，得到同一个泛型的双向读取。`LocalCapture.sameUB` 在外部良基情形接回原结论。
+
+局部捕获仍未证明。现有 `tower_cut_real_quotient` 可以把旧滤子和给定实数纳入小塔截段，下一步要把相应的小商力迫吸收到普通 Lévy 尾段中，同时保留旧滤子的字面限制。对任意可数基模型，还需为最终选出的泛型构造对齐的共同外模型。单独知道每个阶段在塔中可见，不能推出外部选定的整条链在塔中成集。
+
 ## 另一条较强的表示路线
 
 原来的 `steel_inclusion_of_cofinal` 和 `GroundedMatchInputs.countableTowerSteel` 保留。它们处理从共尾表示出发的情形。独立的 `countableTowerSteel` 不依赖 `GroundedMatchInputs`，也不解决两个扩张之间的实数匹配问题。

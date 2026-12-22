@@ -12,6 +12,10 @@ import UltimateL_InternalPredicates
 import UltimateL_InternalTruthLift
 import UltimateL_WoodinPreservation
 import UltimateL_WeakTowerSteel
+import UltimateL_MatchedProjection
+import UltimateL_WeakGammaMatch
+import UltimateL_RealSideInference
+import UltimateL_VisibleCollapse
 import UltimateL_DownstreamExtRep
 import UltimateL_DownstreamGroundSound
 import UltimateL_DownstreamMaster
