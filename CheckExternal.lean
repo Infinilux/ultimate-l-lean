@@ -16,6 +16,9 @@ import UltimateL_SteelRQProjection
 import UltimateL_SteelOrbitAlgebra
 import UltimateL_SteelGroundSound
 import UltimateL_WoodinBridge
+import UltimateL_WoodinADObstruction
+import UltimateL_WoodinLocalAbsolute
+import UltimateL_WoodinTaggedCode
 import UltimateL_SteelOrbitRecursion
 import UltimateL_SteelInternalOrbit
 import UltimateL_SteelOrbitPool
@@ -341,3 +344,61 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Sealing.Measure.groundSound_of_supported_base_hit
 #check UltimateL.Sealing.Measure.extensionRepresentation_iff_tree_cardinals
 #print axioms UltimateL.Sealing.Measure.extensionRepresentation_iff_tree_cardinals
+
+/- The AD premise and the reflecting height remain visible in the types. -/
+#check capture_at_ad_height
+#check no_reflecting_definition_of_failure
+#print axioms localUBAt_iff_cut_ub
+#print axioms partial_level_below_theta
+#print axioms ad_to_cut
+#print axioms od_ja_at_ad_cut
+#print axioms capture_at_ad_height
+#print axioms no_reflecting_definition_of_failure
+
+open Lean in
+run_cmd do
+  let checked := #[
+    ``od_ja_of_ad,
+    ``relative_layer_od_of_ad,
+    ``capture_at_ad_height,
+    ``allThetaSeed_iff,
+    ``od_ja_at_ad_cut,
+    ``no_reflecting_definition_of_failure,
+    ``cut_follows_up,
+    ``cut_win_down,
+    ``ad_to_cut,
+    ``cut_baire_up,
+    ``cut_finite_up,
+    ``cut_even_iff,
+    ``od_relative_ja,
+    ``od_layer_in_relative,
+    ``capture_partial_of_od_seed,
+    ``topology_to_cut,
+    ``continuous_to_cut,
+    ``certificate_from_cut,
+    ``localUBAt_iff_cut_ub,
+    ``localUBAt_of_reduces,
+    ``localUBAt_of_either_reduces,
+    ``cut_ub_of_either_reduces,
+    ``partial_code_excludes_theta,
+    ``partial_level_below_theta,
+    ``capture_from_partial_level,
+    ``prefix_digit_map,
+    ``tagged_reductions,
+    ``localUBAt_components,
+    ``ja_at_cut,
+    ``ja_at_cut_eq_iff,
+    ``ja_at_cut_eq_of_theta,
+    ``od_ja_from_seed_test,
+    ``od_ja_at_cut_of_theta,
+    ``od_ja_at_cut,
+    ``seedThetaTest_iff,
+    ``thetaSeed_iff,
+    ``topology_low,
+    ``partialRealCode_of_surjection,
+    ``cut_function_iff,
+    ``restriction_play_up]
+  for decl in checked do
+    for ax in (← Lean.collectAxioms decl) do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{decl} depends on unexpected axiom {ax}"

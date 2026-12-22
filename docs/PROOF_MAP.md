@@ -33,4 +33,12 @@
 
 [测度比较](../src/References/Steel/UltimateL_SteelComparison.lean)、[轨道递归](../src/Support/MeasureSystems/UltimateL_SteelInternalOrbit.lean)、[测度池](../src/Support/MeasureSystems/UltimateL_SteelOrbitPoolBuild.lean) 和 [BaseHit 归约](../src/Support/MeasuredTrees/UltimateL_TdBaseHit.lean) 服务于可数塔反向。这里记录本仓库采用的证明方法，不将具体编码或中间引理归为 Poveda 或 Steel 原文中的步骤。
 
+### Woodin 点态捕获的证明进度
+
+- [局部 UB](../src/References/Woodin/UltimateL_WoodinLocalAbsolute.lean) 与满足 ZF 的秩段内部的 UB 等价。[带标记的编码](../src/References/Woodin/UltimateL_WoodinTaggedCode.lean) 的两个分量都继承局部 UB。
+- [部分实数编码](../src/References/Woodin/UltimateL_WoodinPartialLevel.lean) 覆盖整个 Jensen 层时，层的索引严格小于 Θ。这里的编码关系必须是模型内部的集合。
+- [AD 向下传递](../src/References/Woodin/UltimateL_WoodinADTransfer.lean) 保留获胜策略。[层的序数定义](../src/References/Woodin/UltimateL_WoodinADLayer.lean) 使用层高和内模型的 Θ，允许参数本身不具有序数定义。
+- [capture_at_ad_height](../src/References/Woodin/UltimateL_WoodinADCapture.lean) 要求 L(A,ℝ) 满足 AD，其中的 V_β 满足 ZF，且 x 在对应的相对 Jensen 层上有序数定义。结论是 x 被 A 捕获。这个证明只处理满足上述条件的高度。
+- [反例约束](../src/References/Woodin/UltimateL_WoodinADObstruction.lean) 以 WoodinAD 为前提。仍需从大基数前提建立相应的决定性结果，并为反射得到的实数构造合适的参数和层，或证明更一般的层也能完成捕获。
+
 [下游组装](../src/Integration/UltimateL_DownstreamMaster.lean) 展示这些输入足以推出什么。构造出一条条件推导后，仍须逐一给出其前提的证明。
