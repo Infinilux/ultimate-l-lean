@@ -1,3 +1,12 @@
+import UltimateL_WoodinDerivedODDefinition
+import UltimateL_WoodinNativeScaleDescent
+import UltimateL_WoodinODPositiveTreeDescent
+import UltimateL_WoodinOneOrdinaryQuery
+import UltimateL_WoodinOrdinaryLevyHomogeneous
+import UltimateL_WoodinSteelAbsoluteSeedDescent
+import UltimateL_WoodinSteelMovedPositiveTower
+import UltimateL_WoodinSteelPositiveSeedRows
+import UltimateL_WoodinSteelSeedAttemptRank
 import UltimateL_WoodinGHActualNameSection
 import UltimateL_WoodinGHContinuous
 import UltimateL_WoodinGHEmptyRootSection
@@ -1918,3 +1927,42 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.WeakCollapse.internal_wadge_minimal_of_no_descent_dc_reals
 #print axioms UltimateL.Intro.WeakCollapse.no_internal_wadge_descent_of_minimal
 #print axioms UltimateL.Intro.WeakCollapse.internal_wadge_minimal_iff_no_descent_dc_reals
+
+-- Audited declarations in UltimateL_WoodinDerivedODDefinition.
+#print axioms UltimateL.Intro.WeakCollapse.derivedGuard_truth
+#print axioms UltimateL.Intro.WeakCollapse.ambient_ob_of_native_od
+#print axioms UltimateL.Intro.WeakCollapse.ambient_od_of_native_od_of_od_seed
+#print axioms UltimateL.Intro.WeakCollapse.top_gamma_seed_is_ambient_od
+#print axioms UltimateL.Intro.WeakCollapse.ambient_od_of_native_od_of_top_gamma
+
+-- Audited declarations in UltimateL_WoodinNativeScaleDescent.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ambient_od_of_native_hom_star_od
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ground_positive_tree_of_native_hom_star_scale
+
+-- Audited declarations in UltimateL_WoodinODPositiveTreeDescent.
+#print axioms UltimateL.Intro.WeakCollapse.ground_subset_of_checked_definition
+#print axioms UltimateL.Intro.WeakCollapse.ground_subset_of_ambient_od
+#print axioms UltimateL.Intro.WeakCollapse.ground_positive_tree_of_ambient_od
+#print axioms UltimateL.Intro.WeakCollapse.ground_positive_tree_for_canonical_witness
+
+-- Audited declarations in UltimateL_WoodinOneOrdinaryQuery.
+#print axioms UltimateL.Intro.WeakCollapse.ordinary_collapse_sentence_invariant
+#print axioms UltimateL.Intro.WeakCollapse.test_iff_one_ordinary_trace
+#print axioms UltimateL.Intro.WeakCollapse.woodin49_iff_one_ordinary_query
+
+-- Audited declarations in UltimateL_WoodinOrdinaryLevyHomogeneous.
+#print axioms UltimateL.Sealing.Levy.weaklyHomogeneous
+
+-- Audited declarations in UltimateL_WoodinSteelAbsoluteSeedDescent.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_window_universal_seed_obstruction
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_no_new_seed_descent
+
+-- Audited declarations in UltimateL_WoodinSteelMovedPositiveTower.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_window_moves_complete_tower
+
+-- Audited declarations in UltimateL_WoodinSteelPositiveSeedRows.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_window_positive_branches
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_window_tower_rows
+
+-- Audited declarations in UltimateL_WoodinSteelSeedAttemptRank.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_seed_attempt_rank
