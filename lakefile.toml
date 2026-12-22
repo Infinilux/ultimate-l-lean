@@ -161,6 +161,7 @@ globs = [
   "UltimateL_WoodinGHCountedQuery",
   "UltimateL_WoodinGHSelectedCode",
   "UltimateL_WoodinGHFullReals",
+  "UltimateL_WoodinGHNamedSections",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",
