@@ -214,4 +214,62 @@ theorem badBranch_iff_push {S S' : M.Domain}
       (drops n hn m hm step f' h' ν nf' mh' mν)
 
 #print axioms badBranch_iff_push
+
+include Z in
+/-- Push the whole measure system along the indexed injections, including
+the internal graph of ultrafilters and the rejection test. -/
+theorem RepresentsOn.push {R A T : M.Domain}
+    (rep : RepresentsOn (M := M) w R A T X p Q)
+    (hw : M.IsOmega w)
+    (fp : Fn0_d (M := M) X X p) (fq : Fn0_d (M := M) Y Y q)
+    (table : Fn0_d (M := M) w C H)
+    (inj : ∀ n i, Rd_entry_d (M := M) n i H → M.IsSetInjectionFromTo I i X Y)
+    (comm : ∀ x, M.mem x R → ∀ n m i j,
+      Rd_entry_d (M := M) n i H → Rd_entry_d (M := M) m j H →
+      Step (M := M) Q x n m → Intertwines (M := M) p q i j) :
+    RepresentsOn (M := M) w R A T Y q Q := by
+  obtain ⟨S,G,fg,good,proj,test⟩ := rep
+  have maps n i ni := fn0_of_function_l (ZF.modelsKP Z) (inj n i ni).1
+  obtain ⟨P,pow⟩ := ZF.exists_powerSet Z Y
+  obtain ⟨S',bound⟩ := ZF.exists_powerSet Z P
+  obtainₛ (point) G',fn,law := ⟪n ∈ w ↦ ν ∈ S' | ∃ i μ,
+    rd_entry0_sat_l(n,i,H) ∧ rd_entry0_sat_l(n,μ,G) ∧
+    ∀ A, A ∈ ν ↔ A ⊆ Y ∧ ∃ B ∈ μ, ∀ a, a ∈ B ↔ a ∈ X ∧
+      ∃ b ∈ A, rd_entry0_sat_l(a,b,i)⟫ using I
+  case value =>
+    intro n hn
+    obtain ⟨i,_,ni⟩ := table.2.1 n hn
+    obtain ⟨μ,_,nμ⟩ := fg.2.1 n hn
+    obtain ⟨ν,push,u⟩ := ed_push_measure_l Z (good n μ nμ).1 (maps n i ni)
+    refine ⟨ν,(bound ν).mpr (fun A ha => (pow A).mpr (u.1.1 A ha)),⟨i,μ,ni,nμ,push⟩,?_⟩
+    rintro ν' ⟨j,ρ,nj,nρ,push'⟩
+    obtain rfl := unique_edge table ni nj
+    obtain rfl := unique_edge fg nμ nρ
+    exact Z.1.eq_of_same_members _ _ (fun A => (push A).trans (push' A).symm)
+  have fg' := fn0_of_function_l (ZF.modelsKP Z) fn
+  have push n i μ ν (ni : Rd_entry_d (M := M) n i H)
+      (nμ : Rd_entry_d (M := M) n μ G) (nν : Rd_entry_d (M := M) n ν G') :
+      Ed_push_d X Y μ i ν := by
+    obtain ⟨_,j,ρ,nj,nρ,h⟩ := (law n ν).mp nν
+    obtain rfl := unique_edge table ni nj
+    obtain rfl := unique_edge fg nμ nρ
+    exact h
+  refine ⟨S',G',fg',?_,?_,?_⟩
+  · intro n ν nν
+    obtain ⟨_,i,μ,ni,nμ,h⟩ := (law n ν).mp nν
+    obtain ⟨u,c⟩ := good n μ nμ
+    obtain ⟨ν',p',u'⟩ := ed_push_measure_l Z u (maps n i ni)
+    have eq := Z.1.eq_of_same_members ν' ν (fun A => (p' A).trans (h A).symm)
+    exact ⟨eq ▸ u',completeOn_pushforward Z u.1 c (maps n i ni) h⟩
+  · intro x hx n m ν σ nν mσ step
+    obtain ⟨_,i,μ,ni,nμ,h⟩ := (law n ν).mp nν
+    obtain ⟨_,j,ρ,mj,mρ,k⟩ := (law m σ).mp mσ
+    exact projects_of_intertwine (proj x hx n m μ ρ nμ mρ step)
+      (comm x hx n m i j ni mj step) (Ed_push_d.toProjects h)
+      (push_large_image Z (good m ρ mρ).1 (maps m j mj) k)
+  · intro x hx
+    exact (test x hx).trans (not_congr (badBranch_iff_push Z hw fp fq table inj
+      (comm x hx) fg fg' (fun n μ h => (good n μ h).1) push))
+
+#print axioms RepresentsOn.push
 end UltimateL.Sealing.Measure
