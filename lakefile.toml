@@ -159,6 +159,7 @@ globs = [
   "UltimateL_WoodinHCChartLeastStep",
   "UltimateL_WoodinHCChartMatrixAddress",
   "UltimateL_WoodinHCChartMatrixTree",
+  "UltimateL_WoodinHCChartAtomTreeFamily",
   "UltimateL_WoodinHCSharedQuery",
   "UltimateL_WoodinHCAnchorSyntax",
   "UltimateL_WoodinHCValueTransport",
