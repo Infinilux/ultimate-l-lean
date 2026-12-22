@@ -16,6 +16,12 @@ import UltimateL_WoodinHODMeasurePrefix
 import UltimateL_WoodinHODMeasuredProjection
 import UltimateL_WoodinRankForcingBudget
 import UltimateL_WoodinHODLocalTreeCertificate
+import UltimateL_WoodinGHCodedMeasureValidity
+import UltimateL_WoodinGHCodedMeasureMatrix
+import UltimateL_WoodinGHCodedMeasureTower
+import UltimateL_WoodinGHCodedPowerset
+import UltimateL_WoodinGHCodingChart
+import UltimateL_WoodinGHCodedPresentation
 import UltimateL_WoodinHODProjection
 import UltimateL_WoodinRemark44JensenCover
 import UltimateL_WoodinRemark44RealSkolem
@@ -980,3 +986,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.projection_union_iff
 #check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.hom_star_of_full_ub
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.hom_star_of_full_ub
+
+/-! GH 9.2 coded positive system and the final local tagged test. -/
+#print axioms UltimateL.Intro.RankMarker.gh_actual_coded_carrier_powerset_of_norm
+#print axioms UltimateL.Intro.RankMarker.gh_ambient_joint_completeness_of_coded_norm
+#print axioms UltimateL.Intro.RankMarker.GHCodedPositivePresentation.ambient
+#print axioms UltimateL.Intro.RankMarker.gh_local_tagged_ub_of_coded_positive
