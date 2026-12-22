@@ -1,4 +1,7 @@
 import UltimateL
+import UltimateL_SteelAssembly
+import UltimateL_SteelCofinal
+import UltimateL_SteelCriterion
 import UltimateL_SteelExtensionReduction
 import UltimateL_SteelOldSupport
 import UltimateL_SteelSupportTransport
@@ -8,9 +11,6 @@ import UltimateL_TdSupportedTree
 import UltimateL_TdRejectionSupport
 import UltimateL_TdProjectionOfBaseHit
 import UltimateL_SteelRecodedComplement
-import UltimateL_SteelAssembly
-import UltimateL_SteelCofinal
-import UltimateL_SteelCriterion
 import UltimateL_SteelRQAdapter
 import UltimateL_SteelRQProjection
 import UltimateL_SteelOrbitAlgebra
@@ -142,6 +142,100 @@ open UltimateL.Sealing UltimateL.Intro UltimateL.Intro.RankMarker
 #check od_of_level
 #check capture_from_coded_level
 #check pointwise_of_coded_descent
+
+#check UltimateL.Sealing.Measure.rq_ground_pair_forcing
+#check UltimateL.Sealing.Measure.treeBaire_of_measured_presentations
+
+#check UltimateL.Sealing.Measure.InternalRealTower.measureTower_of_pushforward_rows
+#check UltimateL.Sealing.Measure.InternalRealTower.complete_tower_for_projection
+
+#check UltimateL.Sealing.Measure.exists_rejection_table
+#check UltimateL.Sealing.Measure.common_rejection_support
+#check UltimateL.Sealing.Measure.rejection_support_table
+#check UltimateL.Sealing.Measure.InternalRealTower.no_thread_through_rejection_support
+
+#check UltimateL.Sealing.Measure.exists_supported_tree
+#check UltimateL.Sealing.Measure.InternalRealTower.mem_of_supported_projection
+#check UltimateL.Sealing.Measure.CompleteOn.of_index_injection
+#check UltimateL.Sealing.Measure.exists_supported_positive_tree
+#check UltimateL.Sealing.Measure.orbit_pool_eq
+
+#check UltimateL.Sealing.Measure.measured_presentation_of_base_preimages
+#check UltimateL.Sealing.Measure.groundSound_of_supported_base_hit
+#check UltimateL.Sealing.Measure.wfSteel_of_supported_base_hit
+
+#check UltimateL.Sealing.Measure.exists_label_permutation
+#check UltimateL.Sealing.Measure.Represents.relabel
+
+#check UltimateL.Sealing.Measure.drops_iff_push
+
+#check UltimateL.Sealing.Measure.TaggedPrefix.image
+
+#check UltimateL.Sealing.Measure.recover_of_represents
+
+#print axioms UltimateL.Sealing.Measure.normalized_iff_represents
+#print axioms UltimateL.Sealing.Measure.recover_of_represents
+#print axioms UltimateL.Sealing.Measure.groundSound_of_supported_base_hit
+#check UltimateL.Sealing.Measure.extensionRepresentation_iff_tree_cardinals
+#print axioms UltimateL.Sealing.Measure.extensionRepresentation_iff_tree_cardinals
+
+/- The AD premise and the reflecting height remain visible in the types. -/
+#check capture_at_ad_height
+#check no_reflecting_definition_of_failure
+#print axioms localUBAt_iff_cut_ub
+#print axioms partial_level_below_theta
+#print axioms ad_to_cut
+#print axioms od_ja_at_ad_cut
+#print axioms capture_at_ad_height
+#print axioms no_reflecting_definition_of_failure
+
+open Lean in
+run_cmd do
+  let checked := #[
+    ``od_ja_of_ad,
+    ``relative_layer_od_of_ad,
+    ``capture_at_ad_height,
+    ``allThetaSeed_iff,
+    ``od_ja_at_ad_cut,
+    ``no_reflecting_definition_of_failure,
+    ``cut_follows_up,
+    ``cut_win_down,
+    ``ad_to_cut,
+    ``cut_baire_up,
+    ``cut_finite_up,
+    ``cut_even_iff,
+    ``od_relative_ja,
+    ``od_layer_in_relative,
+    ``capture_partial_of_od_seed,
+    ``topology_to_cut,
+    ``continuous_to_cut,
+    ``certificate_from_cut,
+    ``localUBAt_iff_cut_ub,
+    ``localUBAt_of_reduces,
+    ``localUBAt_of_either_reduces,
+    ``cut_ub_of_either_reduces,
+    ``partial_code_excludes_theta,
+    ``partial_level_below_theta,
+    ``capture_from_partial_level,
+    ``prefix_digit_map,
+    ``tagged_reductions,
+    ``localUBAt_components,
+    ``ja_at_cut,
+    ``ja_at_cut_eq_iff,
+    ``ja_at_cut_eq_of_theta,
+    ``od_ja_from_seed_test,
+    ``od_ja_at_cut_of_theta,
+    ``od_ja_at_cut,
+    ``seedThetaTest_iff,
+    ``thetaSeed_iff,
+    ``topology_low,
+    ``partialRealCode_of_surjection,
+    ``cut_function_iff,
+    ``restriction_play_up]
+  for decl in checked do
+    for ax in (← Lean.collectAxioms decl) do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{decl} depends on unexpected axiom {ax}"
 
 #check countable_real_cover
 #check countable_pullback_subset
@@ -308,97 +402,3 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms no_obstruction_of_coded_descent
 #print axioms cor38_of_coded_descent
 #print axioms cor39_of_coded_descent
-
-#check UltimateL.Sealing.Measure.rq_ground_pair_forcing
-#check UltimateL.Sealing.Measure.treeBaire_of_measured_presentations
-
-#check UltimateL.Sealing.Measure.InternalRealTower.measureTower_of_pushforward_rows
-#check UltimateL.Sealing.Measure.InternalRealTower.complete_tower_for_projection
-
-#check UltimateL.Sealing.Measure.exists_rejection_table
-#check UltimateL.Sealing.Measure.common_rejection_support
-#check UltimateL.Sealing.Measure.rejection_support_table
-#check UltimateL.Sealing.Measure.InternalRealTower.no_thread_through_rejection_support
-
-#check UltimateL.Sealing.Measure.exists_supported_tree
-#check UltimateL.Sealing.Measure.InternalRealTower.mem_of_supported_projection
-#check UltimateL.Sealing.Measure.CompleteOn.of_index_injection
-#check UltimateL.Sealing.Measure.exists_supported_positive_tree
-#check UltimateL.Sealing.Measure.orbit_pool_eq
-
-#check UltimateL.Sealing.Measure.measured_presentation_of_base_preimages
-#check UltimateL.Sealing.Measure.groundSound_of_supported_base_hit
-#check UltimateL.Sealing.Measure.wfSteel_of_supported_base_hit
-
-#check UltimateL.Sealing.Measure.exists_label_permutation
-#check UltimateL.Sealing.Measure.Represents.relabel
-
-#check UltimateL.Sealing.Measure.drops_iff_push
-
-#check UltimateL.Sealing.Measure.TaggedPrefix.image
-
-#check UltimateL.Sealing.Measure.recover_of_represents
-
-#print axioms UltimateL.Sealing.Measure.normalized_iff_represents
-#print axioms UltimateL.Sealing.Measure.recover_of_represents
-#print axioms UltimateL.Sealing.Measure.groundSound_of_supported_base_hit
-#check UltimateL.Sealing.Measure.extensionRepresentation_iff_tree_cardinals
-#print axioms UltimateL.Sealing.Measure.extensionRepresentation_iff_tree_cardinals
-
-/- The AD premise and the reflecting height remain visible in the types. -/
-#check capture_at_ad_height
-#check no_reflecting_definition_of_failure
-#print axioms localUBAt_iff_cut_ub
-#print axioms partial_level_below_theta
-#print axioms ad_to_cut
-#print axioms od_ja_at_ad_cut
-#print axioms capture_at_ad_height
-#print axioms no_reflecting_definition_of_failure
-
-open Lean in
-run_cmd do
-  let checked := #[
-    ``od_ja_of_ad,
-    ``relative_layer_od_of_ad,
-    ``capture_at_ad_height,
-    ``allThetaSeed_iff,
-    ``od_ja_at_ad_cut,
-    ``no_reflecting_definition_of_failure,
-    ``cut_follows_up,
-    ``cut_win_down,
-    ``ad_to_cut,
-    ``cut_baire_up,
-    ``cut_finite_up,
-    ``cut_even_iff,
-    ``od_relative_ja,
-    ``od_layer_in_relative,
-    ``capture_partial_of_od_seed,
-    ``topology_to_cut,
-    ``continuous_to_cut,
-    ``certificate_from_cut,
-    ``localUBAt_iff_cut_ub,
-    ``localUBAt_of_reduces,
-    ``localUBAt_of_either_reduces,
-    ``cut_ub_of_either_reduces,
-    ``partial_code_excludes_theta,
-    ``partial_level_below_theta,
-    ``capture_from_partial_level,
-    ``prefix_digit_map,
-    ``tagged_reductions,
-    ``localUBAt_components,
-    ``ja_at_cut,
-    ``ja_at_cut_eq_iff,
-    ``ja_at_cut_eq_of_theta,
-    ``od_ja_from_seed_test,
-    ``od_ja_at_cut_of_theta,
-    ``od_ja_at_cut,
-    ``seedThetaTest_iff,
-    ``thetaSeed_iff,
-    ``topology_low,
-    ``partialRealCode_of_surjection,
-    ``cut_function_iff,
-    ``restriction_play_up]
-  for decl in checked do
-    for ax in (← Lean.collectAxioms decl) do
-      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
-        throwError "{decl} depends on unexpected axiom {ax}"
