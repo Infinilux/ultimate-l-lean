@@ -1,12 +1,23 @@
-# Poveda 的 Ultimate-L 论文：Lean 4 形式化
+# Ultimate-L 的 Lean 4 形式化
 
-目标是形式化 Alejandro Poveda 的 *The Failure of the Ultimate-L Conjecture*。仓库包含已验证的证明和仍有显式前提的定理；**论文主结论尚未完全形式化**。
+这里是 Alejandro Poveda《The Failure of the Ultimate-L Conjecture》的形式化协作分支。**论文主结论仍有未证前提。** 本轮 PR 请选 `countable-steel-v10` 为目标分支。
 
-- Lean：`4.36.0`
-- [YesMetaZFC 固定版本](https://github.com/lanxinge/YesMetaZFC/tree/fdf328e5e071457225cbe981b98f7091b7e341b5)
-- `UltimateL.lean` 为总入口；仓库模块名采用 `UltimateL_*.lean`。
+[参与协作](CONTRIBUTING.md) · [交接说明](HANDOFF.md) · [Lean 总入口](UltimateL.lean) · [接口和公理检查](CheckExternal.lean) · [全部模块](docs/MODULES.md)
 
-## 构建
+## 从哪里开始
+
+| 方向 | 代码入口 | 当前证明范围 |
+| --- | --- | --- |
+| 可数塔反向包含 | [SteelCriterion](UltimateL_SteelCriterion.lean) | `steel_of_systems` 需要 `GroundSound` 和 `ExtensionRepresentation`，两项均待证明。 |
+| 基模型中的测度与互补树 | [SteelGroundSound](UltimateL_SteelGroundSound.lean) · [SteelMeasuredBridge](UltimateL_SteelMeasuredBridge.lean) | 追踪从测度表示到 `TreeBaire` 的构造，见[测度与树的进度](GROUND_SOUND_PROGRESS.md)。 |
+| 强迫扩张中的表示 | [SteelExtRep](UltimateL_SteelExtRep.lean) · [SteelCriterion](UltimateL_SteelCriterion.lean) | 核对每个旧指标集所需的表示。参见[可数塔比较](COUNTABLE_STEEL.md)。 |
+| 完整塔反向包含 | [SteelFullProof](UltimateL_SteelFullProof.lean) | `full_steel` 在超紧性、完整塔表示和 `TopGamma` 等原假设下成立，无需外部良基。可数塔有单独的证明目标。 |
+| Woodin 2.7(1) 点态捕获 | [WoodinBridge](UltimateL_WoodinBridge.lean) · [WoodinDescentEndToEnd](UltimateL_WoodinDescentEndToEnd.lean) | `pointwise_of_coded_descent` 依赖 `CodedDescent`。最终目标为 `Derives ultimateZFC pointwiseSentence`。 |
+| 下游定理 | [DownstreamMaster](UltimateL_DownstreamMaster.lean) | `MinimalObligations` 列出这条路线的前提。阅读时区分外部良基模型与任意一阶模型。 |
+
+## 构建与复验
+
+项目使用 [Lean 4.36.0](lean-toolchain) 和 [YesMetaZFC 固定版本](https://github.com/lanxinge/YesMetaZFC/tree/fdf328e5e071457225cbe981b98f7091b7e341b5)。在仓库根目录执行
 
 ```sh
 lake update
@@ -15,22 +26,10 @@ lake --wfail build ExternalProofs
 lake env lean -DwarningAsError=true CheckExternal.lean
 ```
 
-## 本次进展
+[Lake 配置](lakefile.toml) 将项目分成两个库。检查一条定理时，请同时阅读它的类型和 `#print axioms` 输出。类型中要求的证明参数不会出现在公理清单里。
 
-本版导入 `UltimateL_SteelCriterion` 即可检查 [可数塔测度系统比较](COUNTABLE_STEEL.md)。已证明下降函数列的双向转移及实数集恢复，最终包含仍依赖两个同质性定理。本版新增 `UltimateL_SteelGroundSound.lean`，将 `GroundSound` 归约为从测度表示构造 `TreeBaire` 互补树；并新增 `UltimateL_SteelRQProjection.lean`，证明 `Projects` 与 RQ 的有限词前缀投影之间的精确接口，以及沿有限链复合投影。两项新增模块均尚待 Lean 编译复验；有限轨道映射和完整 RQ 测度池仍未构造。详见 [GroundSound 进度](GROUND_SOUND_PROGRESS.md)。其他路线与旧验证日志见 [证明范围和本地验证](EXTERNAL_PROGRESS.md)。
+## 版本与核验记录
 
-## 已验证的范围
-
-| 内容 | Lean 入口与适用范围 |
-| --- | --- |
-| §2.6、§2.8 投影和反链捕获 | `CaptureModel.lemma_2_6_all`、`CaptureModel.lemma_2_8_all`；不要求自然数标准，结论使用现有局部条件接口。 |
-| 可数塔逐点稠密命中 | `MeasureStep.can_label`；按对应模型、超紧与塔数据的显式前提构造标签。 |
-| §2.1 两塔的 ω₁ 模态与完整塔的 δ 模态 | `TowerCopy.theorem_2_1_wf`；任意参数，从实际塔泛型构造所需的全域嵌入，无需外部可数。仍要求外部良基以及任意高不可达，故比原论文单独表述的前提强。 |
-| §3.2 普遍贝尔性的两种定义 | `Sealing.theorem32`；任意 ZFC 模型，双向。 |
-| §3.4–3.5 两塔正向包含 | `Sealing.remark35_wf`；不要求外部可数，不接收 Steel 反向包含。基模型仍须外部良基。 |
-| §3.4 完整塔反向包含 | `Sealing.full_steel`（`UltimateL_SteelFullProof.lean`）；不要求外部良基或外部可数，但依赖 `SupercompactAt` 与 `TopGamma`。这只覆盖完整塔，不自动解决可数塔。 |
-| §3.4 完整塔强迫等式 | `Sealing.theorem34_full_wf` 在外部良基基模型上直接给出 `ForcedSealing`，不需要可数塔反向包含。 |
-| §3.4 可数塔反向包含 | `Measure.steel_of_systems` 仍需 `GroundSound` 与 `ExtensionRepresentation`。`countable_wadge` 已证明像族对扩张中的连续原像封闭。若能证明 `GroundCofinal`，可用 `steel_of_ground_cofinal` 接入。`CountableTowerTreeSelection` 是 `UltimateL_SteelBoth.lean` 中剩余的可数塔充分条件；不能把它当作已证明的结果。`steel_of_selection` 在 `UltimateL_SteelAssembly.lean` 中组合该可数塔输入与 `full_steel` 的完整塔证明。 |
-| §3.7–3.9 及不可证性 | 已验证若干条件推导；匹配坍缩等前提尚待解除。良基模型版不能直接当作任意一阶模型版。 |
-
-Woodin 点态捕获仍待完成。`pointwise_of_coded_descent` 需要未证的 `CodedDescent`。严格构建通过并不意味着所有显式前提都已解除。
+- [原始导入提交](https://github.com/Infinilux/ultimate-l-lean/commit/38f98151262541df5eb6a050cfecc90652de3d4d) 保留 v10 的全部源文件和附带日志。
+- [导入说明](docs/IMPORT_NOTES.md)、[早期改动](V7_CHANGES.md) 和 [外部证明进度](EXTERNAL_PROGRESS.md) 记录不同阶段的结果。
+- [历史日志](verification/) 只反映当时运行的版本。当前分支的检查请看对应 PR 的 [Lean CI](.github/workflows/lean-ci.yml) 或本地复验结果。

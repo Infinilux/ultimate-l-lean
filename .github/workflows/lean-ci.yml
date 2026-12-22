@@ -7,6 +7,7 @@ on:
   pull_request:
     branches:
       - main
+      - countable-steel-v10
   workflow_dispatch:
 
 permissions:
