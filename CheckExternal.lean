@@ -1,3 +1,4 @@
+import UltimateL_WoodinPersistentOrdinaryPair
 import UltimateL_WoodinBoundedPairJoin
 import UltimateL_WoodinOrdinaryMeasureCodes
 import UltimateL_WoodinElementaryOD
@@ -17,6 +18,9 @@ import UltimateL_WoodinHCJensenInterpret
 import UltimateL_WoodinHCAtomicFibre
 import UltimateL_WoodinHCNameQuery
 import UltimateL_WoodinHCNameForward
+import UltimateL_WoodinHCJensenDescent
+import UltimateL_WoodinHCAnchorChart
+import UltimateL_WoodinHCPackedAnchor
 import UltimateL_WoodinChoiceGamma
 import UltimateL_WoodinWeakCollapseTrees
 import UltimateL_WoodinReflectingMeasures
@@ -677,6 +681,43 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check UltimateL.Intro.RankMarker.gh_forward_jensen_sentences
 #print axioms UltimateL.Intro.RankMarker.gh_forward_jensen_sentences
 
+#check UltimateL.Intro.RankMarker.gh_hc_old_edge
+#print axioms UltimateL.Intro.RankMarker.gh_hc_old_edge
+
+#check UltimateL.Intro.RankMarker.gh_hc_wf_down
+#print axioms UltimateL.Intro.RankMarker.gh_hc_wf_down
+
+#check UltimateL.Intro.RankMarker.gh_hc_congr_down
+#print axioms UltimateL.Intro.RankMarker.gh_hc_congr_down
+
+#check UltimateL.Intro.RankMarker.gh_jensen_decode_down
+#print axioms UltimateL.Intro.RankMarker.gh_jensen_decode_down
+
+#check UltimateL.Intro.RankMarker.gh_jensen_cut_capture
+#print axioms UltimateL.Intro.RankMarker.gh_jensen_cut_capture
+
+#check UltimateL.Intro.RankMarker.gh_counted_chart_in_source
+#print axioms UltimateL.Intro.RankMarker.gh_counted_chart_in_source
+
+#check UltimateL.Intro.RankMarker.gh_saturate_counted_chart
+#print axioms UltimateL.Intro.RankMarker.gh_saturate_counted_chart
+
+#check UltimateL.Intro.RankMarker.gh_counted_chart_fixed
+#print axioms UltimateL.Intro.RankMarker.gh_counted_chart_fixed
+
+#check UltimateL.Intro.RankMarker.gh_decode_packed_chart
+#print axioms UltimateL.Intro.RankMarker.gh_decode_packed_chart
+
+#check UltimateL.Intro.RankMarker.gh_encode_packed_chart
+#print axioms UltimateL.Intro.RankMarker.gh_encode_packed_chart
+
+#check UltimateL.Intro.RankMarker.hc_name_same_truth
+#print axioms UltimateL.Intro.RankMarker.hc_name_same_truth
+
+#check UltimateL.Intro.RankMarker.hc_packed_row_truth
+#print axioms UltimateL.Intro.RankMarker.hc_packed_row_truth
+
+
 
 
 #check UltimateL.Intro.Remark44.Bounded.real_elementary_hull_surj
@@ -830,3 +871,15 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.raise_checked_tree
 #check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_common_bounded_pair
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_common_bounded_pair
+
+-- Both lower names remain covering in every full continuation through a bounded cut.
+#check UltimateL.Sealing.Levy.CheckedRows.condition_after_cut
+#print axioms UltimateL.Sealing.Levy.CheckedRows.condition_after_cut
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.bounded_named_cover_condition
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.bounded_named_cover_condition
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.named_cover_persists
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.named_cover_persists
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ground_trace_of_signed_images
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ground_trace_of_signed_images
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_bounded_persistent_pair
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_bounded_persistent_pair

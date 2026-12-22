@@ -314,6 +314,28 @@ theorem inaccessible_carrier_chain (hw : M.IsOmega w) (wδ : M.mem w δ)
   exact ⟨fun p hp => sub p (incl p hp),fun A anti =>
     lcoll_eta_cc_l C hw wδ hκ kδ reg sl rank big (lifts_antichain C hw high hκ wk big anti)⟩
 
+include high in
+/-- Every actual condition hits a proper initial collapse that also
+extends any previously specified smaller height. Only its finite
+coordinates are bounded; the names being forced may have arbitrary rank. -/
+theorem condition_after_cut (hw : M.IsOmega w) (wδ : M.mem w δ)
+    (reg : M.IsRegularCardinal I δ) (sl : M.IsStrongLimitCardinal I δ)
+    (aδ : M.mem α δ) {p : M.Domain} (hp : M.mem p P) :
+    ∃ β, M.mem β δ ∧ M.MemberSubset α β ∧
+      ∀ K' P' U', Levy Z w β K' P' U' → M.mem p P' := by
+  obtain ⟨V,r⟩ := ZF.v_exists_l I Z sl.1.1
+  obtain ⟨carrier,_⟩ := inaccessible_carrier_chain C high hw wδ reg sl r
+  obtain ⟨η,W,eδ,v,pw⟩ := (ZF.v_limit_mem_l I Z r reg.isLimitOrdinal.2.2 p).mp (carrier p hp)
+  have oa := sl.1.1.mem aδ
+  have oe := sl.1.1.mem eδ
+  by_cases le : M.MemberSubset α η
+  · exact ⟨η,eδ,le,fun _ _ _ l => initial_at_rank C l high sl.1.1 oe (fun _ h => h) v hp pw⟩
+  · rcases KP.ordinal_trichotomy_l (ZF.modelsKP Z) oa oe with eq | lt | gt
+    · exact (le (eq ▸ fun _ h => h)).elim
+    · exact (le (oe.transitive.memberSubset lt)).elim
+    · exact ⟨α,aδ,(fun _ h => h),fun _ _ _ l => initial_at_rank C l high sl.1.1 oa
+        (oa.transitive.memberSubset gt) v hp pw⟩
+
 include g high ground in
 /-- At an inaccessible height, a countable sequence of *any* checked
 ground objects occurs in one proper initial stage of the actual
