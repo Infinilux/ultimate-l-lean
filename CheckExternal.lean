@@ -7,6 +7,14 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHRealCollection
+import UltimateL_WoodinGHThetaBound
+import UltimateL_WoodinGHThetaRegular
+import UltimateL_WoodinGHRowPool
+import UltimateL_WoodinGHPoolChart
+import UltimateL_WoodinGHPoolOrder
+import UltimateL_WoodinGHPoolAlphabet
+import UltimateL_WoodinGHPoolDerivation
 import UltimateL_WoodinGHImageRelation
 import UltimateL_WoodinGHDenseChart
 import UltimateL_WoodinGHDenseEval
@@ -3128,3 +3136,34 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHCodedDerivation.
 #print axioms UltimateL.Intro.RankMarker.gh_relative_power_ad
 #print axioms UltimateL.Intro.RankMarker.gh_relative_power_derivation
+
+-- Audited declarations in UltimateL_WoodinGHRealCollection.
+#print axioms UltimateL.Intro.RankMarker.gh_real_collection
+#print axioms UltimateL.Intro.RankMarker.gh_theta_limit
+
+-- Audited declarations in UltimateL_WoodinGHThetaBound.
+#print axioms UltimateL.Intro.RankMarker.gh_theta_bound
+
+-- Audited declarations in UltimateL_WoodinGHThetaRegular.
+#print axioms UltimateL.Intro.RankMarker.gh_theta_short_bound
+#print axioms UltimateL.Intro.RankMarker.gh_theta_regular
+#print axioms UltimateL.Intro.RankMarker.gh_theta_regular_derivation
+
+-- Audited declarations in UltimateL_WoodinGHRowPool.
+#print axioms UltimateL.Intro.RankMarker.gh_row_pool
+#print axioms UltimateL.Intro.RankMarker.gh_pool_read_unique
+
+-- Audited declarations in UltimateL_WoodinGHPoolChart.
+#print axioms UltimateL.Intro.RankMarker.gh_pool_chart
+#print axioms UltimateL.Intro.RankMarker.gh_od_measure_pool
+
+-- Audited declarations in UltimateL_WoodinGHPoolOrder.
+#print axioms UltimateL.Intro.RankMarker.gh_pool_order
+#print axioms UltimateL.Intro.RankMarker.gh_pool_numbering
+
+-- Audited declarations in UltimateL_WoodinGHPoolAlphabet.
+#print axioms UltimateL.Intro.RankMarker.gh_pool_alphabet
+
+-- Audited declarations in UltimateL_WoodinGHPoolDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_under_seeds_derivation
+#print axioms UltimateL.Intro.RankMarker.gh_uniform_pool_derivation
