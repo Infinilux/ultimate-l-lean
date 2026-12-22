@@ -164,4 +164,59 @@ theorem orbit_embedding_table {Q W : M.Domain}
   exact ⟨C,H,fn0_of_function_l K fn,fun n i ni => ((law n i).mp ni).2⟩
 
 #print axioms orbit_embedding_table
+
+include Z in
+/-- Replace any predecessor map by prefix truncation. Injectivity uses
+the last entry of the successor-length orbit, also at length zero. -/
+theorem RepresentsOn.tagged {Q R A T p : M.Domain}
+    (rep : RepresentsOn (M := M) w R A T X p Q)
+    (hw : M.IsOmega w) (labels : Labels (M := M) w Q)
+    (fp : Fn0_d (M := M) X X p) (fq : Fn0_d (M := M) Y Y q)
+    (tag : TaggedPrefix (M := M) w X Y q) :
+    RepresentsOn (M := M) w R A T Y q Q := by
+  obtain ⟨_,W,_,seq,slices,_,law⟩ := internal_orbit_family_exists Z hw fp
+  obtain ⟨_,H,fn,rows⟩ := orbit_embedding_table Z hw labels tag seq slices
+  have slice {l g} (hl : M.mem l w) (lg : Rd_entry_d (M := M) l g W) :
+      ∃ U, (∀ t, M.mem t U ↔ Fn0_d (M := M) l X t) ∧ Fn0_d (M := M) X U g := by
+    obtain ⟨g',lg',rest⟩ := slices l hl
+    obtain rfl := seq.2.1.2 _ _ _ lg' lg
+    exact rest
+  apply rep.push Z hw fp fq fn
+  · intro n i ni
+    obtain ⟨_,k,l,g,_,hk,_,hl,succ,lg,fi,read⟩ := rows n i ni
+    refine ⟨fn0_function_l (ZF.modelsKP Z) fi,?_⟩
+    intro a b z az bz
+    obtain ⟨_,t,at',zt⟩ := (read a z).mp az
+    obtain ⟨_,u,bu,zu⟩ := (read b z).mp bz
+    have tu := (I.injective zu zt).2
+    subst u
+    obtain ⟨prev,kp,_⟩ := slices k hk
+    obtain ⟨_,words,fg⟩ := slice hl lg
+    have last c (ct : Rd_entry_d (M := M) c t g) : Rd_entry_d (M := M) k c t := by
+      obtain ⟨_,_,_,_,_,snoc⟩ := (law k l prev g hk hl succ kp lg c t).mp ct
+      exact (snoc.1 k c).mpr (.inr ⟨rfl,rfl⟩)
+    exact unique_edge ((words t).mp (fg.bound_l at').2) (last a at') (last b bu)
+  · intro x _ n m i j ni mj step
+    obtain ⟨s,k,l,g,ns,hk,fs,hl,sk,lg,_,read⟩ := rows n i ni
+    obtain ⟨t,l',r,h,mt,hl',ft,hr,sl,rh,_,read'⟩ := rows m j mj
+    have eql := (step.length_succ Z hw labels ns mt hk hl' fs ft).eq Z.1 sk
+    subst l'
+    intro b a ba y z by' az
+    obtain ⟨_,u,au,zu⟩ := (read a z).mp az
+    obtain ⟨_,v,bv,yv⟩ := (read' b y).mp by'
+    obtain ⟨_,words,fg⟩ := slice hl lg
+    obtain ⟨_,long,fh⟩ := slice hr rh
+    obtain ⟨_,a',u',ba',au',snoc⟩ := (law l r g h hl hr sl lg rh b v).mp bv
+    have eqa := unique_edge fp ba' ba
+    subst a'
+    have equ := unique_edge fg au' au
+    subst u'
+    refine tag.2 r v l u y z hr hl sl ((long v).mp (fh.bound_l bv).2)
+      ((words u).mp (fg.bound_l au).2) ?_ yv zu
+    intro d hd e
+    refine ⟨fun de => (snoc.1 d e).mpr (.inl de),fun de => ?_⟩
+    exact ((snoc.1 d e).mp de).resolve_right
+      (fun eq => KP.mem_irrefl_d (ZF.modelsKP Z) l (eq.1 ▸ hd))
+
+#print axioms RepresentsOn.tagged
 end UltimateL.Sealing.Measure
