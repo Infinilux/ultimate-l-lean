@@ -1,3 +1,6 @@
+import UltimateL_WoodinSteelActualCommonBudgets
+import UltimateL_WoodinSteelCoveredForcingClass
+import UltimateL_WoodinSteelMatchedWitnessSection
 import UltimateL_WoodinCoordinateScaleClosure
 import UltimateL_WoodinLeftmostScaleNorms
 import UltimateL_WoodinOrdinalFamilyScale
@@ -2177,3 +2180,15 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinSteelMatchedOrdinalHeight.
 #print axioms UltimateL.Intro.WeakCollapse.steel_single_tower_ordinal_table
 #print axioms UltimateL.Intro.WeakCollapse.steel_single_tower_hits_old_ordinal
+
+-- Audited declarations in UltimateL_WoodinSteelActualCommonBudgets.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_native_rank_budget
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_native_actual_pool
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_native_chart_budget
+
+-- Audited declarations in UltimateL_WoodinSteelCoveredForcingClass.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_covered_forcings_common
+
+-- Audited declarations in UltimateL_WoodinSteelMatchedWitnessSection.
+#print axioms UltimateL.Intro.WeakCollapse.steel_ground_full_witness_section
+#print axioms UltimateL.Intro.WeakCollapse.steel_native_fixed_height_witnesses
