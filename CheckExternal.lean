@@ -111,6 +111,7 @@ import UltimateL_WoodinGHNamedSections
 import UltimateL_WoodinGHLowDefinition
 import UltimateL_WoodinGHRelativeCode
 import UltimateL_WoodinGHStrict
+import UltimateL_WoodinGHGraphWF
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1222,6 +1223,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_pointwise
 #check UltimateL.Intro.RankMarker.gh_coded_descent
 #print axioms UltimateL.Intro.RankMarker.gh_coded_descent
+#check UltimateL.Intro.RankMarker.gh_wf_of_no_real_chain
+#print axioms UltimateL.Intro.RankMarker.gh_wf_of_no_real_chain
+#check UltimateL.Intro.RankMarker.gh_no_real_chain
+#print axioms UltimateL.Intro.RankMarker.gh_no_real_chain
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
