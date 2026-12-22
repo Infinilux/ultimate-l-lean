@@ -30,7 +30,7 @@ variable (hl : Generic_d M P₀ U₀ P₀ GL)
   (jl : FullMap M (extension_l M Z P₀ U₀ P₀ GL))
   (jlg : ∀ a, Gval_d M P₀ U₀ P₀ GL a (jl.map a))
 include low high g hl jlg eg in
-private theorem literal_prefix (hw : M.IsOmega w) (oa : M.IsOrdinal α) (ad : M.MemberSubset α δ)
+theorem literal_prefix (hw : M.IsOmega w) (oa : M.IsOrdinal α) (ad : M.MemberSubset α δ)
     (agree : ∀ p, GL p ↔ M.mem p P₀ ∧ G p) :
     ∃ k : FullMap (extension_l M Z P₀ U₀ P₀ GL) E, (∀ a, k.map (jl.map a) = e.map a) ∧
       ∀ x τ, Qval_d M P₀ U₀ P₀ GL τ x → Qval_d M P U P G τ (k.map x) := by
