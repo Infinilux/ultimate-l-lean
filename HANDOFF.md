@@ -24,6 +24,8 @@
 
 ## 验证与接入
 
+`.github/workflows/lean-ci.yml` 在该分支 push、面向 `main` 的 pull request 及手动触发时，依次执行 `lake update`、默认库构建、`ExternalProofs` 构建和 `CheckExternal.lean`。这提供自动验证入口；只有 GitHub Actions 实际运行成功后才能报告构建通过。
+
 在仓库根目录执行（首次构建先执行 `lake update`）：
 
 ```sh
