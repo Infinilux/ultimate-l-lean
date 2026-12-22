@@ -89,6 +89,7 @@ import UltimateL_WoodinLevel
 import UltimateL_WoodinLevelCapture
 import UltimateL_WoodinLocalUB
 import UltimateL_WoodinLocalUBBuild
+import UltimateL_WoodinLocalWadge
 import UltimateL_WoodinObstructionBuild
 import UltimateL_WoodinRankCode
 import UltimateL_WoodinThetaBridge
