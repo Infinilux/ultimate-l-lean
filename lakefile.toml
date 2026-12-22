@@ -108,6 +108,7 @@ globs = [
   "UltimateL_SteelOneTest",
   "UltimateL_SteelPull",
   "UltimateL_SteelPullback",
+  "UltimateL_SteelOrdinalPull",
   "UltimateL_SteelRange",
   "UltimateL_SteelRecovery",
   "UltimateL_SteelSpaces",
