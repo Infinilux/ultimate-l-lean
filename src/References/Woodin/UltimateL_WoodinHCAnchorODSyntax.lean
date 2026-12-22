@@ -21,7 +21,7 @@ noncomputable def hc_anchor_ord_at_m (φ : Formula 1 2) (cl : φ.FreeClosed) : K
         (hc_raw_formula hc_name_guard hc_name_edge (gh_raw_od_m φ) (gh_raw_od_closed φ cl)
           (fun i => [2,3,4].get i) (fun _ => 0))))))
 
-private theorem hc_anchor_chart_truth_from_array (p : GhNameQueryData Z)
+theorem hc_anchor_chart_truth_from_array (p : GhNameQueryData Z)
     {T H c C : M.Domain} (hH : p.HC H) (cH : p.HC c)
     (hF : M.IsSetFunctionFromTo I H p.ω T) (hO : M.IsSetSurjectiveOnto I H p.ω T)
     (cf : M.IsSetFunctionFromTo I C p.ω p.R)
