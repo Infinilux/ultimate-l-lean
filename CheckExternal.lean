@@ -10,6 +10,10 @@ import UltimateL_WoodinActualSeedTriangle
 import UltimateL_WoodinWilsonExactPair
 import UltimateL_WoodinGroundUltrapowerLink
 import UltimateL_WoodinSharedCutSelection
+import UltimateL_WoodinProbeBudget
+import UltimateL_WoodinRelativizedStageLift
+import UltimateL_WoodinCriticalStageJoin
+import UltimateL_WoodinProductDescent
 import UltimateL_WoodinBoundedHC
 import UltimateL_WoodinSeedFirstSquare
 import UltimateL_WoodinWilsonCheckedChart
@@ -494,3 +498,24 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.WeakCollapse.fine_seed_ground_forcing_triangle
 #print axioms UltimateL.Intro.WeakCollapse.fine_seed_ground_forcing_triangle
+
+#check UltimateL.Intro.WeakCollapse.copied_packet_below_moved_rank
+#print axioms UltimateL.Intro.WeakCollapse.copied_packet_below_moved_rank
+
+#check UltimateL.Intro.WeakCollapse.canonical_probe_budget_in_extension
+#print axioms UltimateL.Intro.WeakCollapse.canonical_probe_budget_in_extension
+
+#check UltimateL.Intro.WeakCollapse.single_fine_seed_for_probe_names
+#print axioms UltimateL.Intro.WeakCollapse.single_fine_seed_for_probe_names
+
+#check UltimateL.Intro.WeakCollapse.relativized_seed_small_stage_lift
+#print axioms UltimateL.Intro.WeakCollapse.relativized_seed_small_stage_lift
+
+#check UltimateL.Intro.WeakCollapse.actual_factor_descent
+#print axioms UltimateL.Intro.WeakCollapse.actual_factor_descent
+
+#check UltimateL.Intro.WeakCollapse.join_relativized_lower_stage
+#print axioms UltimateL.Intro.WeakCollapse.join_relativized_lower_stage
+
+#check UltimateL.Intro.WeakCollapse.wilson_exact_pair_with_literal_chart
+#print axioms UltimateL.Intro.WeakCollapse.wilson_exact_pair_with_literal_chart
