@@ -256,6 +256,8 @@ import UltimateL_WoodinGHMarkedReduction
 import UltimateL_WoodinGHMarkedDescent
 import UltimateL_WoodinGHMarkedStrict
 import UltimateL_WoodinGHTraceGraph
+import UltimateL_WoodinGHDenseBranch
+import UltimateL_WoodinGHMapCover
 import UltimateL_WoodinGHRealRowSyntax
 import UltimateL_WoodinGHChainSyntax
 import UltimateL_WoodinGHMarkSyntax
@@ -1506,6 +1508,22 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_finite_local_descent
 #check UltimateL.Intro.RankMarker.gh_descent_of_trace_graph_in
 #print axioms UltimateL.Intro.RankMarker.gh_descent_of_trace_graph_in
+#check UltimateL.Intro.RankMarker.gh_residual_of_dense
+#print axioms UltimateL.Intro.RankMarker.gh_residual_of_dense
+#check UltimateL.Intro.RankMarker.gh_uniform_of_dense
+#print axioms UltimateL.Intro.RankMarker.gh_uniform_of_dense
+#check UltimateL.Intro.RankMarker.gh_map_strict
+#print axioms UltimateL.Intro.RankMarker.gh_map_strict
+#check UltimateL.Intro.RankMarker.gh_map_separation
+#print axioms UltimateL.Intro.RankMarker.gh_map_separation
+#check UltimateL.Intro.RankMarker.gh_finite_descent_of_map_covers
+#print axioms UltimateL.Intro.RankMarker.gh_finite_descent_of_map_covers
+#check UltimateL.Intro.RankMarker.gh_code_map_covers_of_systems
+#print axioms UltimateL.Intro.RankMarker.gh_code_map_covers_of_systems
+#check UltimateL.Intro.RankMarker.gh_local_code_of_map_cover
+#print axioms UltimateL.Intro.RankMarker.gh_local_code_of_map_cover
+#check UltimateL.Intro.RankMarker.gh_low_trace
+#print axioms UltimateL.Intro.RankMarker.gh_low_trace
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample

@@ -128,6 +128,8 @@ import UltimateL_WoodinGHMarkedReduction
 import UltimateL_WoodinGHMarkedDescent
 import UltimateL_WoodinGHMarkedStrict
 import UltimateL_WoodinGHTraceGraph
+import UltimateL_WoodinGHDenseBranch
+import UltimateL_WoodinGHMapCover
 import UltimateL_WoodinGHRealRowSyntax
 import UltimateL_WoodinGHChainSyntax
 import UltimateL_WoodinGHMarkSyntax

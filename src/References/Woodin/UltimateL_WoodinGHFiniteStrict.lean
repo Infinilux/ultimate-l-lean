@@ -1,4 +1,5 @@
 import UltimateL_WoodinGHFiniteBasis
+import UltimateL_WoodinGHMapCover
 
 /-! Strict inclusion with no separate section-tree or scale assumption.
 The finite relational basis is used first on the marked sentence,
@@ -31,10 +32,10 @@ def GhLocalDescent : Prop :=
           CodedWitness H d (ZFC.models_zf_l k) v r x
 
 variable (minimum : GhUBMinimum) (basis : GhFiniteBasis) (systems : GhCodeSystems)
-include basis systems
+include basis
 
 set_option maxHeartbeats 2400000 in
-theorem gh_finite_local_descent : GhLocalDescent := by
+theorem gh_finite_descent_of_map_covers (covers : GhCodeMapCovers) : GhLocalDescent := by
   intro V C count u ω R A S hr sub ub t D HZ d k uk minimum v r real x xr _ out od
   let B := la_model_zf_l S D t.transitive
   let K := hod_model_l B
@@ -74,9 +75,10 @@ theorem gh_finite_local_descent : GhLocalDescent := by
   obtain ⟨P,test,mark⟩ := (gh_trace_real_truth B C e upper full up er xx φ cl).mp pass
   have sol : GhLowSolution B U v.val f g x.val E P :=
     ⟨gh_code_of_graph_test B C e upper full up cl test,low⟩
-  have presentations := systems V C count u.woodins hr sub ub t _ _ _ _ _ problem E P sol mark
+  have cover := covers V C count u.woodins hr sub ub t _ _ _ _ _ problem E P sol mark
     d k uk v.property r.property
-  obtain ⟨T,trace,cert⟩ := gh_local_code_of_systems B d k real small presentations
+  obtain ⟨T,trace⟩ := gh_low_trace B upper lower sol
+  have cert := gh_local_code_of_map_cover B d k lower small trace cover
   have hit : Rt_truth_d T r.val ψ args := by
     apply (gh_finite_real_truth B lower upper trace ψ hits args vr).mpr
     have same : Subtype.val ∘ args = fun j => [x.val.val,f.val,g.val].get j :=
@@ -88,6 +90,11 @@ theorem gh_finite_local_descent : GhLocalDescent := by
   have tr : K.MemberSubset T r.val := fun b bh => ((trace b).mp bh).1
   have graph := (gh_trace_real_truth HZ (hod_zfc B) refl lower lower idx tr xr φ cl).mp hit
   exact gh_descent_of_trace_graph_in B d k minimum real idx cl graph cert
+
+include systems
+
+theorem gh_finite_local_descent : GhLocalDescent :=
+  gh_finite_descent_of_map_covers basis (gh_code_map_covers_of_systems systems)
 
 include minimum
 
@@ -113,6 +120,7 @@ theorem gh_finite_strict {V : Structure.{v}} (C : V.Models ZFC) (u : Ultimate (Z
   Remark44.strict C u real good s (FirstOrderSemantics.sound_l
     (models_ultimateZFC.mpr ⟨C,u⟩) (gh_finite_pointwise minimum basis systems))
 
+#print axioms gh_finite_descent_of_map_covers
 #print axioms gh_finite_local_descent
 #print axioms gh_finite_coded_descent
 #print axioms gh_finite_pointwise
