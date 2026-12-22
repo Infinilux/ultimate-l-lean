@@ -66,16 +66,6 @@ theorem countable_steel_of_selection (sel : CountableTowerTreeSelection.{u})
     c.count (tower_ordinals c.C wf t s.generic a.i) real good
     (fun A sub ub => sel c wf s a R real A sub ub)
 
-/-- The countable-tower range-selection input is sufficient for the
-well-founded Steel inclusion: the countable case uses it, while the
-full-tower case is discharged by the independent supercompact proof. -/
-theorem steel_of_selection (sel : CountableTowerTreeSelection.{u}) : WFSteel.{u} := by
-  constructor
-  · intro c wf s a R Γ real good
-    exact countable_steel_of_selection sel c wf s a R Γ real good
-  · intro c V P U J order g rank car a R Γ real good
-    exact full_steel c.C order g c.omega rank car a c.sc good
-
 #print axioms tower_ordinals
 #print axioms steel_of_selection
 end UltimateL.Sealing
