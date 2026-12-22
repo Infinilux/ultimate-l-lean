@@ -12,7 +12,7 @@
 | 任意一阶模型 | 以下两字段的类型，各去掉 `WellFounded c.M.mem →` | [WoodinSealing](UltimateL_WoodinSealing.lean) 的 `TowerTests` 两个合取的右项；§3.7 只用 `TraceTests.steel` |
 
 * 可数塔 Q<δ：`WFSteel.countable` 的结论是 `SteelInclusion c.C s.order s.generic a (w := c.w) R Γ`。见 [CountableSealing](UltimateL_CountableSealing.lean)。
-* 完整塔 P<δ：`WFSteel.full` 的结论是 `FullSteel c.C order g c.omega rank carrier a R Γ`。需对截段内分别代表 j(ω)、j(R)、j(Γ) 的 **所有** `u r x` 证明，不能直接套可数塔的映射。见 [FullSealing](UltimateL_FullSealing.lean)。
+* 完整塔 P<δ：这一项已有更强的证明。`UltimateL_SteelFullProof.lean` 中的 `full_steel` 直接构造 `FullSteel c.C order g c.omega rank carrier a R Γ`，只需 `SupercompactAt` 与 `TopGamma`，不要求外部良基性，也不依赖 `TowerTreeSelection`。因此 `WFSteel.full` 可由它直接提供；不要把完整塔再列为待证义务。
 
 `Context` 已含外部可数、ZFC、超紧 δ 和真类 Woodin；外部可数不代表外部良基。若只能给良基版本，请明确标注。良基版正向已有 `remark35_wf`，§3.7 另需匹配坍缩与弱封闭。一般版另需相应的极大性等输入，这些都不是反向包含的交付范围。
 
@@ -28,6 +28,7 @@
 
 ```sh
 lake --wfail build
+lake --wfail build ExternalProofs
 lake env lean -DwarningAsError=true --stdin <<'LEAN'
 import UltimateL
 open YesMetaZFC.SetTheory

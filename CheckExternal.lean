@@ -1,4 +1,5 @@
 import UltimateL
+import UltimateL_SteelFullProof
 
 /-! Print the open assumptions as well as the kernel dependencies.
 A clean axiom report does not supply an argument of a theorem. -/
@@ -9,6 +10,7 @@ open UltimateL.Sealing UltimateL.Intro UltimateL.Intro.RankMarker
 #check steel_of_selection
 #check countable_steel_of_range
 #check full_steel_iff_tree
+#check full_steel
 #check woodin_iff_no_obstruction
 #check gap_witness
 #check pointwise_iff_derives
@@ -17,6 +19,7 @@ open UltimateL.Sealing UltimateL.Intro UltimateL.Intro.RankMarker
 #print axioms countable_steel_iff_trees
 #print axioms full_subset_lift
 #print axioms full_steel_iff_tree
+#print axioms full_steel
 #print axioms force_cover_down
 #print axioms localTrees_of_range
 #print axioms countable_steel_of_range
