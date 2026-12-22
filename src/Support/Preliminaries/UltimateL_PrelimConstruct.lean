@@ -133,13 +133,13 @@ variable {ω μ₀ μ₁ μ₂ η V P R p f : M.Domain} {k : Kind}
 /-- From the specified tower and rank levels, build both actual forcing
 graphs. The height θ can be chosen independently for further reflection
 requirements; no prior choice of an order or a fine measure is necessary. -/
-theorem realize_at (sc : Intro.SupercompactAt J δ)
+theorem realize_at_cofinal (sc : Intro.SupercompactAt J δ)
     (tower : Tower J k ω δ V P R) (cond : M.mem p P)
     (above : M.mem δ μ₀) (s₁ : M.IsCardinalSuccessor J μ₁ μ₀)
     (s₂ : M.IsCardinalSuccessor J μ₂ μ₁)
     (sum : M.IsOrdinalAddition J η μ₂ ω) (low : V_d J η A)
     (ki : M.mem κ A) (fi : M.mem f A)
-    (lt : M.mem η θ) (reg : M.IsRegularCardinal J θ) :
+    (lt : M.mem η θ) (reg : WindowCard J δ θ) :
     ∃ a : Parameters M, a.ForInput k ω κ δ μ₀ θ V P R p f ∧
       a.lamPlus = μ₁ ∧ a.lamPlusPlus = μ₂ ∧ a.lowHeight = η ∧ a.low = A ∧
       ∃ L C O H D T, a.Realized J L C O H D T := by
@@ -198,5 +198,22 @@ theorem realize_at (sc : Intro.SupercompactAt J δ)
   exact ⟨a,⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩,rfl,rfl,rfl,rfl,
     L,C,O,H,D,T,data,⟨lo,hw,lim,low,rl,wl,agree⟩,
     ⟨hi,hw,limit,high,rh,wh,fun _ _ _ _ => Iff.rfl⟩,tuple,rfl,res⟩
+
+theorem realize_at (sc : Intro.SupercompactAt J δ)
+    (tower : Tower J k ω δ V P R) (cond : M.mem p P)
+    (above : M.mem δ μ₀) (s₁ : M.IsCardinalSuccessor J μ₁ μ₀)
+    (s₂ : M.IsCardinalSuccessor J μ₂ μ₁)
+    (sum : M.IsOrdinalAddition J η μ₂ ω) (low : V_d J η A)
+    (ki : M.mem κ A) (fi : M.mem f A)
+    (lt : M.mem η θ) (reg : M.IsRegularCardinal J θ) :
+    ∃ a : Parameters M, a.ForInput k ω κ δ μ₀ θ V P R p f ∧
+      a.lamPlus = μ₁ ∧ a.lamPlusPlus = μ₂ ∧ a.lowHeight = η ∧ a.low = A ∧
+      ∃ L C O H D T, a.Realized J L C O H D T := by
+  have two := (add_omega_limit J Z tower.omega s₂.1.1 sum).1
+  have ltμ := s₂.1.1.transitive _ s₂.2.1 _ s₁.2.1
+  have δη := (v_ordinal_l J low).transitive _ two _
+    (s₂.1.1.transitive _ ltμ _ above)
+  exact realize_at_cofinal z sc tower cond above s₁ s₂ sum low ki fi lt
+    (.of_regular reg (reg.isCardinal.1.transitive _ lt _ δη))
 
 end UltimateL.Prelim

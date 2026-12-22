@@ -75,6 +75,23 @@ structure Parameters (M : Structure.{u}) where
   smallPower : M.Domain
   measure : M.Domain
 
+/-- The upper window needs to bound the ranks of fewer than δ
+objects, not of all sets of size below Θ. In particular cf(Θ) = δ
+is allowed; no assertion about the theory of V_Θ is included. -/
+structure WindowCard (I : 𝒞.Interpretation M) (δ θ : M.Domain) : Prop where
+  isCardinal : M.IsCardinal I θ
+  isLimitOrdinal : M.IsLimitOrdinal θ
+  bound : ∃ ν, M.IsCofinality I ν θ ∧ M.MemberSubset δ ν
+
+theorem WindowCard.of_regular {δ θ : M.Domain}
+    (reg : M.IsRegularCardinal I θ) (lt : M.mem δ θ) : WindowCard I δ θ :=
+  ⟨reg.isCardinal,reg.isLimitOrdinal,θ,reg,reg.isCardinal.1.transitive _ lt⟩
+
+theorem WindowCard.of_cofinality {δ θ : M.Domain}
+    (card : M.IsCardinal I θ) (cf : M.IsCofinality I δ θ) : WindowCard I δ θ := by
+  obtain ⟨_,enum⟩ := cf.hasCofinalSequence
+  exact ⟨card,enum.isLimitOrdinal,δ,cf,fun _ h => h⟩
+
 namespace Parameters
 
 variable (a : Parameters M)
@@ -103,7 +120,7 @@ structure RankData (I : 𝒞.Interpretation M) : Prop where
   lamSuccSucc : M.IsCardinalSuccessor I a.lamPlusPlus a.lamPlus
   lowSum : M.IsOrdinalAddition I a.lowHeight a.lamPlusPlus a.omega
   thetaAbove : M.mem a.lowHeight a.theta
-  thetaRegular : M.IsRegularCardinal I a.theta
+  thetaRegular : WindowCard I a.delta a.theta
   highSum : M.IsOrdinalAddition I a.highHeight a.theta a.omega
   lowRank : V_d I a.lowHeight a.low
   middleRank : V_d I a.theta a.thetaRank

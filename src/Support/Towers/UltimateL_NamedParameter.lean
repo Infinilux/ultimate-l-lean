@@ -122,12 +122,12 @@ theorem parameter_at_cuts_internal (enum : Nat → D.Domain)
       ∃ L Q S T J O, a.Realized I L Q S T J O ∧
         ∃ K, ∃ s : NamedStart C a J O K, ∃ t : Fin n → (rt_model_l s.z.B s.z.nb).Domain,
           ∀ i, (s.z.j (t i)).val = v i := by
-  obtain ⟨a,spec,st,_,L,Q,S,T,J,O,real⟩ :=
+  obtain ⟨a,spec,st,model,L,Q,S,T,J,O,real⟩ :=
     realize_at_inaccessible C sc tower cond dm base ki fi lt reg strong
   refine ⟨a,spec,st,L,Q,S,T,J,O,real,?_⟩
   have sc' : Intro.SupercompactAt I a.delta := spec.delta.symm ▸ sc
   exact start_with_parameter_internal C enum onto real.toData sc'
-    (fun na => middle_zfc C na real.toRankData st) real.upper
+    model real.upper
     v (fun i => param_low C real.toRankData (spec.lam.symm ▸ base) (tv i))
 
 end UltimateL.CoveringInternal

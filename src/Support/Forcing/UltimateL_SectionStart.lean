@@ -51,7 +51,7 @@ local notation "I" => kp_pair_l (ZF.modelsKP (ZFC.models_zf_l C))
 
 theorem start_at (wf : WellFounded D.mem) (enum : Nat → D.Domain)
     (onto : Function.Surjective enum) (A : a.Data I)
-    (sc : Intro.SupercompactAt I a.delta) (strongTheta : D.IsStrongLimitCardinal I a.theta)
+    (sc : Intro.SupercompactAt I a.delta) (strongTheta : D.IsRegularCardinal I a.theta ∧ D.IsStrongLimitCardinal I a.theta)
     (upper : a.Upper I W P R) (lift : CaptureLift a I)
     (labels : a.kind = .countable → Seed.CanLabel a I) :
     ∃ K, Nonempty (Start C a P R K) := by
@@ -88,7 +88,7 @@ theorem start_at_cuts (wf : WellFounded D.mem) (enum : Nat → D.Domain)
   intro supply labels
   have sc' : Intro.SupercompactAt I a.delta := spec.delta.symm ▸ sc
   have std := (std_omega_acc_iff_l (ZF.modelsKP Z) real.towerData.omega).mp (wf.apply _)
-  exact start_at C wf enum onto real.toData sc' st real.upper
+  exact start_at C wf enum onto real.toData sc' ⟨spec.theta.symm ▸ reg, st⟩ real.upper
     (named_lemma_2_8 (C := C) std sc' real.toData supply)
     (fun eq => labels (spec.kind.symm.trans eq))
 
