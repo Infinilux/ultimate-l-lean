@@ -7,6 +7,14 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHClubPatterns
+import UltimateL_WoodinGHClubImages
+import UltimateL_WoodinGHClubRows
+import UltimateL_WoodinGHClubLifts
+import UltimateL_WoodinGHCutMeasure
+import UltimateL_WoodinGHDiffuseTower
+import UltimateL_WoodinGHCorrectType
+import UltimateL_WoodinGHClubQuotient
 import UltimateL_WoodinGHMinimumOfClosure
 import UltimateL_WoodinGHTraceMinimum
 import UltimateL_WoodinGHNativeBitFlip
@@ -2311,3 +2319,51 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_rt_decode_truth
 #print axioms UltimateL.Intro.RankMarker.gh_rows_of_coherent_pin
 #print axioms UltimateL.Intro.RankMarker.gh_low_rows_of_coherent_pin
+
+-- Audited declarations in UltimateL_WoodinGHClubPatterns.
+#print axioms UltimateL.Intro.RankMarker.gh_club_measure_exists
+#print axioms UltimateL.Intro.RankMarker.GhInside.mono
+#print axioms UltimateL.Intro.RankMarker.gh_club_filter
+#print axioms UltimateL.Intro.RankMarker.gh_club_maximal
+#print axioms UltimateL.Intro.RankMarker.gh_club_complete
+#print axioms UltimateL.Intro.RankMarker.gh_club_nonprincipal
+
+-- Audited declarations in UltimateL_WoodinGHClubImages.
+#print axioms UltimateL.Intro.RankMarker.gh_image_measure
+#print axioms UltimateL.Intro.RankMarker.gh_image_nonprincipal
+#print axioms UltimateL.Intro.RankMarker.gh_image_projects
+
+-- Audited declarations in UltimateL_WoodinGHClubRows.
+#print axioms UltimateL.Intro.RankMarker.gh_club_row_unique
+#print axioms UltimateL.Intro.RankMarker.gh_club_table
+#print axioms UltimateL.Intro.RankMarker.gh_club_row_measure
+#print axioms UltimateL.Intro.RankMarker.gh_club_table_od
+
+-- Audited declarations in UltimateL_WoodinGHClubLifts.
+#print axioms UltimateL.Intro.RankMarker.GhBranchAssignments.projects
+#print axioms UltimateL.Intro.RankMarker.gh_club_full_lift
+#print axioms UltimateL.Intro.RankMarker.gh_club_strong
+#print axioms UltimateL.Intro.RankMarker.gh_negative_at_of_assignments
+
+-- Audited declarations in UltimateL_WoodinGHCutMeasure.
+#print axioms UltimateL.Intro.RankMarker.gh_nonprincipal_above
+
+-- Audited declarations in UltimateL_WoodinGHDiffuseTower.
+#print axioms UltimateL.Intro.RankMarker.gh_marginal_unique
+#print axioms UltimateL.Intro.RankMarker.gh_nonprincipal_marginal
+#print axioms UltimateL.Intro.RankMarker.gh_project_rows
+#print axioms UltimateL.Intro.RankMarker.gh_diffuse_of_words
+#print axioms UltimateL.Intro.RankMarker.gh_diffuse_diagonal
+#print axioms UltimateL.Intro.RankMarker.gh_diffuse_above
+
+-- Audited declarations in UltimateL_WoodinGHCorrectType.
+#print axioms UltimateL.Intro.RankMarker.gh_correct_space
+#print axioms UltimateL.Intro.RankMarker.gh_correct_normal
+#print axioms UltimateL.Intro.RankMarker.gh_correct_rich
+#print axioms UltimateL.Intro.RankMarker.gh_correct_measure
+#print axioms UltimateL.Intro.RankMarker.gh_correct_reindex
+
+-- Audited declarations in UltimateL_WoodinGHClubQuotient.
+#print axioms UltimateL.Intro.RankMarker.gh_quotient_escape
+#print axioms UltimateL.Intro.RankMarker.gh_quotient_map
+#print axioms UltimateL.Intro.RankMarker.gh_quotient_measure
