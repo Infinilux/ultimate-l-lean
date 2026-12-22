@@ -61,11 +61,10 @@ theorem countable_steel_of_selection (sel : CountableTowerTreeSelection.{u})
   obtain ⟨p,hp⟩ := s.generic.inhabited
   let t : Tower (pairs c.C) .countable c.w c.δ s.V s.P s.U :=
     ⟨c.omega,(inaccessible c.C c.sc).2.2,s.rank,s.carrier,s.order,
-      ct_order_l Z s.carrier s.order,⟨p,hp⟩⟩
+      ct_order_l Z s.carrier s.order,⟨p,(s.generic.proper p hp).1⟩⟩
   exact countable_steel_of_range c.C s.order s.generic c.omega s.rank s.carrier a wf
     c.count (tower_ordinals c.C wf t s.generic a.i) real good
     (fun A sub ub => sel c wf s a R real A sub ub)
 
 #print axioms tower_ordinals
-#print axioms steel_of_selection
 end UltimateL.Sealing
