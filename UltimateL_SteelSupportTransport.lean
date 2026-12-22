@@ -157,4 +157,61 @@ theorem support_retractions {a₀ : M.Domain} (ha : M.mem a₀ X)
 
 #print axioms support_retractions
 #print axioms compose_rank_tables
+
+include Z in
+/-- The same real has a descending rank witness before and after the
+nodewise embeddings. No external choice of an infinite rank sequence. -/
+theorem badBranch_iff_push {S S' : M.Domain}
+    (hw : M.IsOmega w)
+    (fp : Fn0_d (M := M) X X p) (fq : Fn0_d (M := M) Y Y q)
+    (table : Fn0_d (M := M) w C H)
+    (inj : ∀ n i, Rd_entry_d (M := M) n i H → M.IsSetInjectionFromTo I i X Y)
+    (comm : ∀ n m i j, Rd_entry_d (M := M) n i H → Rd_entry_d (M := M) m j H →
+      Step (M := M) Q x n m → Intertwines (M := M) p q i j)
+    (fg : Fn0_d (M := M) w S G) (fg' : Fn0_d (M := M) w S' G')
+    (good : ∀ n μ, Rd_entry_d (M := M) n μ G → FilterZF.Maximal_d (ℳ := M) X μ)
+    (push : ∀ n i μ ν, Rd_entry_d (M := M) n i H → Rd_entry_d (M := M) n μ G →
+      Rd_entry_d (M := M) n ν G' → Ed_push_d X Y μ i ν) :
+    BadBranch (M := M) w X Q p G x ↔ BadBranch (M := M) w Y Q q G' x := by
+  have maps n i ni := fn0_of_function_l (ZF.modelsKP Z) (inj n i ni).1
+  constructor
+  · rintro ⟨θ,U,L,ord,fn,values,drops⟩
+    obtain ⟨z,_,hz⟩ := hw.1.1
+    obtain ⟨μ₀,_,zμ⟩ := fg.2.1 z hz
+    have u := good z μ₀ zμ
+    obtain ⟨a₀,ha⟩ := u.2.1 X u.1.2.1
+    obtain ⟨_,J,fj,rows,rev⟩ := support_retractions Z ha table inj
+    obtain ⟨U',L',fn',values',match'⟩ := compose_rank_tables Z fj fn rows
+      (fun n f nf => values n (fn.bound_l nf).1 f nf)
+    have equal {n i f g} (ni : Rd_entry_d (M := M) n i H)
+        (nf : Rd_entry_d (M := M) n f L) (ng : Rd_entry_d (M := M) n g L') :
+        SameRanks (M := M) i f g := by
+      obtain ⟨j,_,nj⟩ := fj.2.1 n (fn.bound_l nf).1
+      exact fun a y ay v => (match' n j f g nj nf ng y a (rev n i j ni nj a y ay) v).symm
+    refine ⟨θ,U',L',ord,fn',fun n _ => values' n,?_⟩
+    intro n hn m hm step f' h' ν nf' mh' mν
+    obtain ⟨i,_,ni⟩ := table.2.1 n hn
+    obtain ⟨j,_,mj⟩ := table.2.1 m hm
+    obtain ⟨f,_,nf⟩ := fn.2.1 n hn
+    obtain ⟨h,_,mh⟩ := fn.2.1 m hm
+    obtain ⟨μ,_,mμ⟩ := fg.2.1 m hm
+    exact (drops_iff_push Z (good m μ mμ) fp fq (maps n i ni) (maps m j mj)
+      (comm n m i j ni mj step) (push m j μ ν mj mμ mν)
+      (equal ni nf nf') (equal mj mh mh')).mp (drops n hn m hm step f h μ nf mh mμ)
+  · rintro ⟨θ,U,L,ord,fn,values,drops⟩
+    obtain ⟨U',L',fn',values',match'⟩ := compose_rank_tables Z table fn maps
+      (fun n f nf => values n (fn.bound_l nf).1 f nf)
+    refine ⟨θ,U',L',ord,fn',fun n _ => values' n,?_⟩
+    intro n hn m hm step f h μ nf mh mμ
+    obtain ⟨i,_,ni⟩ := table.2.1 n hn
+    obtain ⟨j,_,mj⟩ := table.2.1 m hm
+    obtain ⟨f',_,nf'⟩ := fn.2.1 n hn
+    obtain ⟨h',_,mh'⟩ := fn.2.1 m hm
+    obtain ⟨ν,_,mν⟩ := fg'.2.1 m hm
+    exact (drops_iff_push Z (good m μ mμ) fp fq (maps n i ni) (maps m j mj)
+      (comm n m i j ni mj step) (push m j μ ν mj mμ mν)
+      (match' n i f' f ni nf' nf) (match' m j h' h mj mh' mh)).mpr
+      (drops n hn m hm step f' h' ν nf' mh' mν)
+
+#print axioms badBranch_iff_push
 end UltimateL.Sealing.Measure
