@@ -1,6 +1,7 @@
 import UltimateL_WoodinElementaryOD
 import UltimateL_WoodinHODProjection
 import UltimateL_WoodinRemark44JensenCover
+import UltimateL_WoodinRemark44RealSkolem
 import UltimateL_WoodinChoiceGamma
 import UltimateL_WoodinWeakCollapseTrees
 import UltimateL_WoodinWeakCodeCalibration
@@ -576,3 +577,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.RankMarker.hod_witness_of_od_tree
 #print axioms UltimateL.Intro.RankMarker.hod_witness_of_od_tree
+
+#check UltimateL.Intro.Remark44.Bounded.real_skolem_value_total
+#print axioms UltimateL.Intro.Remark44.Bounded.real_skolem_value_total
+
+#check UltimateL.Intro.Remark44.Bounded.real_skolem_hit_exists
+#print axioms UltimateL.Intro.Remark44.Bounded.real_skolem_hit_exists
