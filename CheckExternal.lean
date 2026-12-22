@@ -188,6 +188,7 @@ import UltimateL_WoodinGHMarkedMap
 import UltimateL_WoodinGHMarkedGraph
 import UltimateL_WoodinGHMarkedReduction
 import UltimateL_WoodinGHMarkedDescent
+import UltimateL_WoodinGHMarkedStrict
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1357,6 +1358,16 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_marked_descent
 #check UltimateL.Intro.RankMarker.gh_descent_with_local_columns
 #print axioms UltimateL.Intro.RankMarker.gh_descent_with_local_columns
+#check UltimateL.Intro.RankMarker.gh_marked_strict
+#print axioms UltimateL.Intro.RankMarker.gh_marked_strict
+#check UltimateL.Intro.RankMarker.gh_marked_separation
+#print axioms UltimateL.Intro.RankMarker.gh_marked_separation
+#check UltimateL.Intro.RankMarker.gh_marked_pointwise
+#print axioms UltimateL.Intro.RankMarker.gh_marked_pointwise
+#check UltimateL.Intro.RankMarker.gh_marked_coded_descent
+#print axioms UltimateL.Intro.RankMarker.gh_marked_coded_descent
+#check UltimateL.Intro.RankMarker.gh_marked_selection
+#print axioms UltimateL.Intro.RankMarker.gh_marked_selection
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
