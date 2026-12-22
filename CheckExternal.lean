@@ -1,4 +1,5 @@
 import UltimateL
+import UltimateL_CofinalSteel
 import UltimateL_OriginalFinalInference
 import UltimateL_OriginalTowerSealing
 import UltimateL_SteelAssembly
@@ -129,6 +130,43 @@ open UltimateL.Sealing UltimateL.Intro UltimateL.Intro.RankMarker
 #print axioms Measure.treeBaire_of_measured_presentations
 #print axioms Measure.sound_of_countable_base_hit
 #print axioms Measure.groundSound
+
+-- Ground recovery, finite powers and the shared countable Steel premise.
+#check @Measure.grounded_sound_iff_measurable_homogeneity
+#check @countableTowerSteel_of_tree_homogeneity
+#check @GroundedMatchInputs.countableTowerSteel
+#check @GroundedMatchInputs.cor38_and_cor39_of_woodin
+#print axioms Measure.Word.lift_exists
+#print axioms Measure.Word.LiftRow.unique
+#print axioms Measure.Word.LiftRow.image
+#print axioms Measure.Word.prefix_edge
+#print axioms Measure.Word.projects
+#print axioms Measure.Word.restrict_table
+#print axioms Measure.Word.extend_table
+#print axioms Measure.Word.restrict_drop
+#print axioms Measure.Word.extend_drop
+#print axioms Measure.Word.label_inj
+#print axioms Measure.Word.thread_iff_no_bad
+#print axioms Measure.Word.lift_graph
+#print axioms Measure.Word.Homogeneous.represents
+#print axioms Measure.Word.diagonal
+#print axioms Measure.Word.of_represents
+#print axioms Measure.ground_generated_of_complete
+#print axioms Measure.checked_support_of_represents
+#print axioms Measure.grounded_of_represents
+#print axioms Measure.cofinalGrounded_of_represents
+#print axioms Measure.represents_of_cofinalGrounded
+#print axioms Measure.cofinalGrounded_iff_represents
+#print axioms Measure.represents_iff_word_homogeneous
+#print axioms Measure.extension_sound_of_countable
+#print axioms Measure.grounded_sound_iff_tree_homogeneity
+#print axioms Measure.cofinal_normal_lifts
+#print axioms Measure.grounded_sound_iff_measurable_homogeneity
+#print axioms steel_inclusion_of_cofinal
+#print axioms countableTowerSteel_of_tree_homogeneity
+#print axioms GroundedMatchInputs.countableTowerSteel
+#print axioms GroundedMatchInputs.cor38_and_cor39_of_woodin
+
 #print axioms Measure.Represents.toRQNodeData
 #print axioms Measure.CompleteOn.toEdComplete
 #print axioms Measure.RQNodeData.pushforward_complete
