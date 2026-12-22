@@ -1077,3 +1077,17 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.RankMarker.hod_hc_code_of_negative_systems
 #print axioms UltimateL.Intro.RankMarker.hod_hc_code_of_negative_systems
+
+-- Fixed-seed names and the actual bounded signed quotient.
+#check UltimateL.Intro.WeakCollapse.OrdinaryTailProof.split_checked_tail
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryTailProof.split_checked_tail
+#check UltimateL.Intro.WeakCollapse.OrdinaryTailProof.ordinary_levy_read_down
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryTailProof.ordinary_levy_read_down
+#check UltimateL.Intro.WeakCollapse.OrdinaryTailProof.bounded_native_tail
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryTailProof.bounded_native_tail
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.clean_birth_of_hom_star
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.clean_birth_of_hom_star
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.clean_real_after_stage
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.clean_real_after_stage
+#check UltimateL.Intro.WeakCollapse.named_old_signs_at_bounded_prefix
+#print axioms UltimateL.Intro.WeakCollapse.named_old_signs_at_bounded_prefix

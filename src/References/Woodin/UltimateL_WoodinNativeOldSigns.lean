@@ -1,3 +1,4 @@
+import UltimateL_WoodinBoundedNativeTail
 import UltimateL_WoodinNativeRaisedSquare
 import UltimateL_WoodinWilsonRealizedProbe
 import UltimateL_BoundedLevyRows
@@ -285,7 +286,14 @@ theorem exact_old_signs_in_actual_raised_quotient
       (lift : A.Domain → Target.Domain),
       (∀ x, Gval_d M Pβ.val Rβ.val Pβ.val G x (jβ.map x)) ∧
       Elementary A Target lift ∧
+      (∀ z, m.map (i.map (p.map z)) = jβ.map z.val) ∧
+      (∀ z, k.map (lift (p.map z)) = jβ.map
+        (real.map ⟨j z.val,(Elementary.mem seed.el z.val X).mpr (inX z.val z.property)⟩)) ∧
       (∀ τ x, Qval_d D P₀ R₀ P₀ H τ x → Qval_d D Pβ Rβ Pβ (G ∘ Subtype.val) τ (i.map x)) ∧
+      (∀ τ x, Qval_d D P₀ R₀ P₀ H τ x → Qval_d M Pβ.val Rβ.val Pβ.val G τ.val (m.map (i.map x))) ∧
+      (∀ τ x, Qval_d D P₀ R₀ P₀ H τ x → Qval_d M Pβ.val Rβ.val Pβ.val G
+        (real.map ⟨j τ.val,(Elementary.mem seed.el τ.val X).mpr (inX τ.val τ.property)⟩)
+        (k.map (lift x))) ∧
       ∀ x, Fn0_d (jβ.map ω) (jβ.map ω) x →
         ∃ (τ : (D).Domain) (y : B.Domain),
         Qval_d D Pβ Rβ Pβ (G ∘ Subtype.val) τ y ∧
@@ -339,7 +347,7 @@ theorem exact_old_signs_in_actual_raised_quotient
     ZD ZJ ZK ZF₀ tt tr tX b (fun _ => rfl) a arange OD₀ pV rV smallP pow atT smallA OβU regU edgeU βU
   dsimp only at raised
   rw (config := { transparency := .all }) [filters] at raised
-  obtain ⟨target,lift,kU,d,kF,elm,dg,kFg,square,_,_⟩ := raised
+  obtain ⟨target,lift,kU,d,kF,elm,dg,kFg,square,liftNames,rightNames⟩ := raised
   have srcChecks x : d x = p.map x := (dg x).unique_l OD₀ ZD hα (pg x)
   let ground := kF.composed mU
   let k := kU.composed mU
@@ -367,10 +375,119 @@ theorem exact_old_signs_in_actual_raised_quotient
       (fun φ fc ρ => (elementary_actual_rank_restriction Z (ZFC.models_zf_l CN) seed.el nT nJ φ fc ρ
         (image_env_l jt ρ) (fun _ => rfl)).symm) OD₀) CJ target)
     (preserves_zf_l ODβ ZD βT) ZE i m k lift elm pair complete om num chartPresent rows
-  refine ⟨βT,target,jβ,i,m,k,lift,jβg,elm,fun τ x vx => keep x τ vx,fun x hx => ?_⟩
+  refine ⟨βT,target,jβ,i,m,k,lift,jβg,elm,
+    fun z => (left z).trans (groundEq ⟨z.val,v_transitive_l I groundU _ TU _ z.property⟩),?_,
+    fun τ x vx => keep x τ vx,
+    fun τ x vx => mkeep _ _ (keep x τ vx),?_,fun x hx => ?_⟩
+  · intro z
+    let u := actual_image_rank_inclusion nJ nX tX tt tr
+    let y := a.map (u.map (jt z))
+    have eq : y.val = real.map ⟨j z.val,(Elementary.mem seed.el z.val X).mpr (inX z.val z.property)⟩ :=
+      (aval _).trans (congrArg real.map (Subtype.ext rfl))
+    exact (right z y eq).trans ((groundEq y).trans (congrArg jβ.map eq))
+  · intro τ x vx
+    let u := actual_image_rank_inclusion nJ nX tX tt tr
+    have hb := mUkeep _ _ (rightNames _ _ (liftNames τ x vx))
+    change Qval_d M Pβ.val Rβ.val Pβ.val G (a.map (u.map (jt τ))).val (k.map (lift x)) at hb
+    have eqτ : (a.map (u.map (jt τ))).val =
+        real.map ⟨j τ.val,(Elementary.mem seed.el τ.val X).mpr (inX τ.val τ.property)⟩ :=
+      (aval _).trans (congrArg real.map (Subtype.ext rfl))
+    rw [eqτ] at hb
+    exact hb
   obtain ⟨τ,y,nreal,ty,tx,out⟩ := capture x hx
   have hwkeep : i.map (p.map w) = lβ.map w := m.inj ((left w).trans ((groundEq ⟨w.val,v_transitive_l I groundU _ TU _ w.property⟩).trans (sourceReal w).symm))
   exact ⟨τ,y,ty,tx,out,by rw [← out]; exact exactSigns y (hwkeep.symm ▸ nreal)⟩
+
+set_option maxHeartbeats 900000 in
+set_option backward.isDefEq.respectTransparency false in
+include sc rank vt cut nX ZK ZF₀ pg gen in
+/-- A single genuine bounded ordinary collapse step. The Wilson native
+pair needs no independently posited tail forcing, tail generic, smallness
+hypothesis or product isomorphism. The lifted trees are evaluated by
+the very same realized ground names at every such step. -/
+theorem named_old_signs_at_bounded_prefix
+    (hw : M.IsOmega ω) (ωδ : M.mem ω δ) (ωθ : M.mem ω θ) (ωχ : M.mem ω χ)
+    (groundT : V_d I θ T) (regularT : M.IsRegularCardinal I θ) (strongT : M.IsStrongLimitCardinal I θ)
+    (groundU : V_d I χ U) (regularU : M.IsRegularCardinal I χ) (strongU : M.IsStrongLimitCardinal I χ)
+    (TU : M.mem T U) (inX : M.MemberSubset T X)
+    (tt : N.TransitiveSet (j T)) (tr : N.TransitiveSet (j X)) (tX : N.mem (j T) (j X))
+    (wX : N.mem W (j X)) (real : FullMap K M)
+    (fixed : ∀ x (xt : M.mem x T), real.map ⟨c x,tr W wX (c x) (cut.inside xt)⟩ = x)
+    {B₀ chart : M.Domain} (bU : M.mem B₀ U) (chartU : M.mem chart U)
+    (ran : ∀ y, M.mem y B₀ ↔ ∃ x, real.map x = y)
+    (chartFn : M.IsSetFunctionFromTo I chart X B₀)
+    (chartRows : ∀ x (hx : M.mem x X), Rd_entry_d x (real.map ⟨j x,(Elementary.mem seed.el x X).mpr hx⟩) chart)
+    {α β K₀ Kβ : D.Domain} (ordα : M.IsOrdinal α.val) (incl : M.MemberSubset α.val β.val)
+    (δT : M.mem δ T) (βδ : M.mem β.val δ)
+    (ordinaryα : Levy Z ω α.val K₀.val P₀.val R₀.val) (ordinaryβ : Levy Z ω β.val Kβ.val Pβ.val Rβ.val)
+    (pV : M.mem P₀.val V) (rV : M.mem R₀.val V)
+    {Y : (D).Domain} {Rr Xr L Fr Tpos Tneg : A.Domain}
+    (pair : GroundPair ZA (p.map ⟨ω,ZF.v_ordinal_mem_l I Z groundT ωθ⟩)
+      Rr Xr L (p.map Y) Fr Tpos Tneg)
+    (bound : WilsonCoverBelow (kp_pair_l (ZF.modelsKP ZA)) (p.map ⟨δ,δT⟩)
+      (p.map ⟨ω,ZF.v_ordinal_mem_l I Z groundT ωθ⟩) (p.map Y) Fr Tpos Tneg) :
+    let jt : (D).Domain → (J).Domain :=
+      fun x => ⟨j x.val,(Elementary.mem seed.el x.val T).mpr x.property⟩
+    let Target := extension_l J ZJ (jt P₀) (jt R₀) (jt P₀) (Em_generic_d jt H)
+    let w : D.Domain := ⟨ω,ZF.v_ordinal_mem_l I Z groundT ωθ⟩
+    ∃ (g : Generic_d D Pβ Rβ Pβ (G ∘ Subtype.val))
+      (_t : Generic_d J (jt P₀) (jt R₀) (jt P₀) (Em_generic_d jt H)),
+    let ZB := preserves_zf_l ODβ ZD g
+    let OE : Cond_order_d M Pβ.val Rβ.val Pβ.val := image_cond_order_l (ZF.modelsKP ZD) Z.1
+      (inRank (n:=nT) (v_transitive_l I groundT)).map (inRank (n:=nT) (v_transitive_l I groundT)).inj
+      (inRank (n:=nT) (v_transitive_l I groundT)).full ODβ
+    let ZE := preserves_zf_l OE Z gen
+    ∃ (jβ : FullMap M E) (i : FullMap A B) (m : FullMap B E) (k : FullMap Target E)
+      (lift : A.Domain → Target.Domain),
+      (∀ x, Gval_d M Pβ.val Rβ.val Pβ.val G x (jβ.map x)) ∧
+      Elementary A Target lift ∧
+      (∀ z, m.map (i.map (p.map z)) = jβ.map z.val) ∧
+      (∀ z, k.map (lift (p.map z)) = jβ.map
+        (real.map ⟨j z.val,(Elementary.mem seed.el z.val X).mpr (inX z.val z.property)⟩)) ∧
+      (∀ τ x, Qval_d D P₀ R₀ P₀ H τ x → Qval_d D Pβ Rβ Pβ (G ∘ Subtype.val) τ (i.map x)) ∧
+      (∀ τ x, Qval_d D P₀ R₀ P₀ H τ x → Qval_d M Pβ.val Rβ.val Pβ.val G τ.val (m.map (i.map x))) ∧
+      (∀ τ x, Qval_d D P₀ R₀ P₀ H τ x → Qval_d M Pβ.val Rβ.val Pβ.val G
+        (real.map ⟨j τ.val,(Elementary.mem seed.el τ.val X).mpr (inX τ.val τ.property)⟩)
+        (k.map (lift x))) ∧
+      ∀ x, Fn0_d (jβ.map ω) (jβ.map ω) x →
+        ∃ (τ : (D).Domain) (y : B.Domain),
+        Qval_d D Pβ Rβ Pβ (G ∘ Subtype.val) τ y ∧
+        Qval_d M Pβ.val Rβ.val Pβ.val G τ.val x ∧ m.map y = x ∧
+        let Pos := fun (t : A.Domain) => Tp_projection_d (kp_pair_l (ZF.modelsKP ZB))
+          (i.map (p.map w)) (i.map (p.map w)) (i.map (p.map Y)) (i.map Fr) (i.map t) y
+        let Lifted := fun (t : A.Domain) => Tp_projection_d (kp_pair_l (ZF.modelsKP ZE))
+          (k.map (lift (p.map w))) (k.map (lift (p.map w))) (k.map (lift (p.map Y))) (k.map (lift Fr)) (k.map (lift t)) x
+        (Lifted Tpos ↔ Pos Tpos) ∧ (Lifted Tneg ↔ Pos Tneg) := by
+  let r : FullMap D M := inRank (v_transitive_l I groundT)
+  let w : D.Domain := ⟨ω,ZF.v_ordinal_mem_l I Z groundT ωθ⟩
+  let d : D.Domain := ⟨δ,δT⟩
+  obtain ⟨v,hv⟩ := ZF.exists_omega ZD
+  have vEq : v = w := r.inj ((image_omega_kp_l r.map r.inj r.full ZD (ZF.modelsKP Z) hv).eq_l Z.1 hw)
+  have hwD : D.IsOmega w := vEq ▸ hv
+  have oα := (image_ordinal_kp_iff_l r.map r.inj r.full (ZF.modelsKP ZD) (ZF.modelsKP Z)).mpr (show M.IsOrdinal (r.map α) from ordα)
+  have ab : D.MemberSubset α β := fun z hz => incl z.val hz
+  obtain ⟨reg,sl,_⟩ := UltimateL.Prelim.inaccessible CM sc
+  have card := KP.kp_cardinal_reflect_l (ZF.modelsKP ZD) (ZF.modelsKP Z) r.map r.inj r.full
+    (a:=d) reg.isCardinal
+  have strictly {b : M.Domain} (bv : M.mem b V) : M.CardinalLess I b δ := by
+    obtain ⟨ν,νδ,⟨f,inj⟩⟩ := ZFC.inaccessible_member_small_l CM hw ωδ reg sl rank bv
+    obtain ⟨_,inc⟩ := ZF.exists_inclusionInjection Z I (reg.isCardinal.1.transitive.memberSubset νδ)
+    refine ⟨ZF.exists_compositionInjection Z I inj inc,fun eq => ?_⟩
+    obtain ⟨_,back⟩ := eq.symm Z I
+    exact ZF.cardinal_not_le_member_l I Z reg.isCardinal νδ (ZF.exists_compositionInjection Z I back.1 inj)
+  obtain ⟨A₀,pow⟩ := ZF.exists_powerSet Z P₀.val
+  have av := v_power_mem_l I rank reg.isLimitOrdinal pV pow
+  have atT := v_transitive_l I groundT V vt A₀ av
+  obtain ⟨Q,S,tail,small,Ht,gt,iso,_⟩ := OrdinaryTailProof.bounded_native_tail CD Z r hα p pg
+    (δ:=d) (w:=w) (α:=α) (β:=β) (K₀:=K₀) (K:=Kβ) (P:=Pβ) (U:=Rβ) (G:=G)
+    hwD ωδ βδ oα ab ordinaryα ordinaryβ gen card
+  have O := image_cond_order_l (ZF.modelsKP ZD) ZA.1 p.map p.inj p.full (tail.poset CD)
+  exact exact_old_signs_in_actual_raised_quotient seed cut sc rank vt nT nJ nX nU CD CJ ZK ZF₀
+    OD₀ ODβ gen hα p pg O gt hw ωδ ωθ ωχ groundT regularT strongT groundU regularU strongU
+    TU inX tt tr tX wX real fixed bU chartU ran chartFn chartRows ordα incl ordinaryα ordinaryβ
+    pV rV (strictly pV) pow atT (strictly av) iso pair bound small
+
+#print axioms named_old_signs_at_bounded_prefix
 
 #print axioms exact_old_signs_in_actual_raised_quotient
 end UltimateL.Intro.WeakCollapse
