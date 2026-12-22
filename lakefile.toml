@@ -158,6 +158,7 @@ globs = [
   "UltimateL_WoodinGHColumnUB",
   "UltimateL_WoodinGHMeasuredDescent",
   "UltimateL_WoodinGHQueryComparison",
+  "UltimateL_WoodinGHCountedQuery",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",
