@@ -1,3 +1,4 @@
+import UltimateL_WoodinHomStarUnion
 import UltimateL_WoodinWilsonBoundedPair
 import UltimateL_WoodinPersistentOrdinaryPair
 import UltimateL_WoodinBoundedPairJoin
@@ -33,6 +34,10 @@ import UltimateL_WoodinHCJensenDescent
 import UltimateL_WoodinHCAnchorChart
 import UltimateL_WoodinHCPackedAnchor
 import UltimateL_WoodinHCPackedPairTree
+import UltimateL_WoodinHCAnchorSyntax
+import UltimateL_WoodinHCValueTransport
+import UltimateL_WoodinHCAnchorODSyntax
+import UltimateL_WoodinHCAnchorOD
 import UltimateL_WoodinChoiceGamma
 import UltimateL_WoodinWeakCollapseTrees
 import UltimateL_WoodinReflectingMeasures
@@ -64,6 +69,10 @@ import UltimateL_WoodinPrefixNames
 import UltimateL_WoodinBoundedHC
 import UltimateL_WoodinDerivedHCAbsoluteness
 import UltimateL_WoodinDerivedHCUnion
+import UltimateL_WoodinDerivedHCTwoFormula
+import UltimateL_WoodinDerivedHCSameReals
+import UltimateL_WoodinDerivedHCSavedWitness
+import UltimateL_WoodinDerivedHCWitnessExistence
 import UltimateL_WoodinSeedFirstSquare
 import UltimateL_WoodinWilsonCheckedChart
 import UltimateL
@@ -729,6 +738,25 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check UltimateL.Intro.RankMarker.hc_packed_row_truth
 #print axioms UltimateL.Intro.RankMarker.hc_packed_row_truth
 
+#check UltimateL.Intro.RankMarker.hc_some_anchor_truth
+#print axioms UltimateL.Intro.RankMarker.hc_some_anchor_truth
+
+#check UltimateL.Intro.RankMarker.hc_anchor_countable_chart_down
+#print axioms UltimateL.Intro.RankMarker.hc_anchor_countable_chart_down
+
+#check UltimateL.Intro.RankMarker.gh_set_level_formula_map
+#print axioms UltimateL.Intro.RankMarker.gh_set_level_formula_map
+
+#check UltimateL.Intro.RankMarker.gh_formula_same_named_value
+#print axioms UltimateL.Intro.RankMarker.gh_formula_same_named_value
+
+#check UltimateL.Intro.RankMarker.hc_anchor_ord_at_truth
+#print axioms UltimateL.Intro.RankMarker.hc_anchor_ord_at_truth
+
+#check UltimateL.Intro.RankMarker.gh_fixed_real_od_name_down
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_real_od_name_down
+
+
 
 
 
@@ -944,3 +972,11 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.wilson_cover_of_persistence
 #check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_wilson_bounded_pair
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_wilson_bounded_pair
+
+-- Actual canonical interpretations in the Wilson derived pointclass.
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.real_after_stage
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.real_after_stage
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.projection_union_iff
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.projection_union_iff
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.hom_star_of_full_ub
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.hom_star_of_full_ub
