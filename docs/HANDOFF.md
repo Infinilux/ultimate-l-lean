@@ -18,6 +18,7 @@
 
 - [TdMeasuredPresentation](../src/Support/MeasuredTrees/UltimateL_TdMeasuredPresentation.lean) 中的 `SupportedBaseHit` 写明所用树、测度表和轨道递归。给出这一命题的证明后，`groundSound_of_supported_base_hit` 可以接出 `GroundSound`。
 - [SteelOldSupport](../src/Support/Normalization/UltimateL_SteelOldSupport.lean) 已证明 `normalized_iff_represents`。扩张中可使用任意支撑和编号。[SteelExtensionReduction](../src/Support/Normalization/UltimateL_SteelExtensionReduction.lean) 的 `recover_of_represents` 从所有完备度的表示恢复同一个塔内集合。
+- 同一文件的 `extensionRepresentation_iff_tree_cardinals` 把剩余目标等价地化成扩张里的问题。给定满足 `TreeBaire` 的实数集和任意内部基数 κ，构造 `Represents`。此等价没有给出所求测度。
 
 ## 另两条独立任务
 

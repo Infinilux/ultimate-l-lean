@@ -322,3 +322,5 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Sealing.Measure.normalized_iff_represents
 #print axioms UltimateL.Sealing.Measure.recover_of_represents
 #print axioms UltimateL.Sealing.Measure.groundSound_of_supported_base_hit
+#check UltimateL.Sealing.Measure.extensionRepresentation_iff_tree_cardinals
+#print axioms UltimateL.Sealing.Measure.extensionRepresentation_iff_tree_cardinals
