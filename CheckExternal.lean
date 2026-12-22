@@ -1,3 +1,6 @@
+import UltimateL_WoodinChartProbeBudgets
+import UltimateL_WoodinSteelSmallForcingUnion
+import UltimateL_WoodinPositiveQueryStages
 import UltimateL_WoodinAlignedPrefixValues
 import UltimateL_WoodinSteelFixedOrdinalPair
 import UltimateL_WoodinSteelClosedPool
@@ -1222,3 +1225,14 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinAlignedPrefixValues.
 #print axioms UltimateL.Intro.WeakCollapse.realized_budget_named_probe_lift_with_values
 #print axioms UltimateL.Intro.WeakCollapse.realized_named_prefix_equalities
+
+-- Audited declarations in UltimateL_WoodinHomStarUnion.
+
+-- Audited declarations in UltimateL_WoodinPositiveQueryStages.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.hom_star_positive_catalog_at_later_stages
+
+-- Audited declarations in UltimateL_WoodinSteelSmallForcingUnion.
+#print axioms UltimateL.Intro.WeakCollapse.steel_fixed_pair_for_all_small_forcings
+
+-- Audited declarations in UltimateL_WoodinChartProbeBudgets.
+#print axioms UltimateL.Intro.WeakCollapse.chart_restriction_realizes_probe_budgets
