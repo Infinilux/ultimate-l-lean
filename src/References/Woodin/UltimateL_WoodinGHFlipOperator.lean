@@ -1,4 +1,4 @@
-import UltimateL_WoodinGHFamilyRange
+import UltimateL_WoodinGHFiniteSupport
 
 /-! Build one internal function on the entire input space.
 Its graph is OD, regardless of whether individual inputs are. -/
@@ -50,7 +50,7 @@ theorem gh_flip_graph (num : GhNumbered Z θ D) (ox : Od_d X)
     (fam : GhFamily (M := M) w P I D X) :
     ∃ p T Y, M.mem p θ ∧ Fn0_d X Y T ∧ Od_d T ∧
       (∀ F A, Rd_entry_d F A T → GhPresentation (M := M) w p I A ∧
-        ∀ x, Fn0_d w w x → (GhAccept (M := M) w p A x ↔ ¬ GhAccept (M := M) w P F x)) ∧
+        GhSupported Z w p A ∧ ∀ x, Fn0_d w w x → (GhAccept (M := M) w p A x ↔ ¬ GhAccept (M := M) w P F x)) ∧
       ∀ F A G B s, Rd_entry_d F A T → Rd_entry_d G B T →
         GhAgrees (M := M) s F G → GhAgrees (M := M) s A B := by
   obtain ⟨κ,kt,p,small,Q,H,pair,space,op,loc⟩ :=
@@ -80,7 +80,8 @@ theorem gh_flip_graph (num : GhNumbered Z θ D) (ox : Od_d X)
   refine ⟨p,T,Y,small,tf,ot,?_,?_⟩
   · intro F A fa
     have a := ((read F A).mp fa).2
-    exact ⟨a.1,a.2.2.1⟩
+    have pres := ((fam F).mp ((read F A).mp fa).1).2
+    exact ⟨a.1,gh_supported_flip Z hw (th.1.mem kt) pres space a,a.2.2.1⟩
   · exact fun F A G B s fa gb =>
       loc F A G B s ((read F A).mp fa).2 ((read G B).mp gb).2
 
