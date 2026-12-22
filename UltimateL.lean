@@ -10,6 +10,7 @@ import UltimateL_CaptureImage
 import UltimateL_CaptureLift
 import UltimateL_CaptureModel
 import UltimateL_CaptureReflection
+import UltimateL_CaptureTheorem
 import UltimateL_CaptureZFC
 import UltimateL_CapturedMeet
 import UltimateL_CollapseHeight
