@@ -56,7 +56,7 @@
 
 关键是到第二个扩张 $E[K]$ 中取并。`stage_union_common_ambient` 在那里构造真正的 Lévy 滤子 $H$，并给出 $E$ 与 $M[H]$ 在旧序数上对齐的嵌入。这样无需假设外部选取的链在 $E$ 中成集。`LocalCapture.alignedCuts` 将共同外模型与双向读取合并。
 
-[matchingUB 和 countable_matching](../src/Integration/UltimateL_MatchingUB.lean) 分别给出原定义的良基版本和任意外部可数模型的匹配。`towerAndMatching` 将后者与极大性、可数塔 Steel 反向包含组装。第 3.7 节仍需 Woodin 4.9(2) 的对象推导 `Derives ZFC WeakCollapse.weakSentence`。第 3.8、3.9 节还需要 `WoodinChoice`，不可证性推论保留一致性前提。
+[matchingUB 和 countable_matching](../src/Integration/UltimateL_MatchingUB.lean) 分别给出原定义的良基版本和任意外部可数模型的匹配。`towerAndMatching` 将后者与极大性、可数塔 Steel 反向包含组装。[woodin49](../src/Integration/UltimateL_Woodin49.lean) 给出 `Derives ZFC WeakCollapse.weakSentence`，`poveda37_derivation` 给出 `Derives (withWoodins supercompactSentence) traceSentence`。第 3.8、3.9 节还需要 `WoodinChoice`，不可证性推论保留一致性前提。
 
 ## 另一条较强的表示路线
 
@@ -92,3 +92,10 @@ $$
 `woodin_rank_trees` 在任意给定的下界以上为 $A$ 和补集构造共用商表的 Martin–Solovay 秩树，正号由负号测度树的秩检验给出，反向亦然。[`homogeneous_of_marked_copy`](../src/Support/MeasuredTrees/UltimateL_RQMarkedSystem.lean) 在具有同步读取映射和分支判据的标记树情形下构造全词空间上的系统。
 
 一般情形仍需从任意弱齐次表示构造仅依赖 $x$ 前缀的相容测度图，同时消去第二个实数。现有可数塔证明允许保留这个实数并在塔内投影，不能直接推出上述 `CofinalGrounded`。可对照 [Steel 的弱齐次表示定理 1.2](https://math.berkeley.edu/~steel/papers/dm2.jul06.pdf#page=3) 和 [Martin–Steel 齐次性定理](https://math.berkeley.edu/~steel/papers/dm.pdf#page=9)。
+
+## 从坍缩读码到局部 Baire 性质
+
+1. [转移](../src/Integration/UltimateL_WeakCollapseTransfer.lean)在匹配坍缩中指定任意起始条件。通过塔模型转移迹句，将力迫目标化到基模型。[首个反例](../src/Integration/UltimateL_FirstEscape.lean)归约只需考察单个参数和固定定义选出的实数集。
+2. [俱乐部读码](../src/Integration/UltimateL_DenseClub.lean)给出较高有界阶段、加强条件、闭包函数和固定真值。闭合可数支撑上的泛片段只要包含指定条件并读出实数，就必须给出这个真值。
+3. [共同稠密映射](../src/Integration/UltimateL_OpenCollapse.lean)把非空开集与有界坍缩条件联系起来。[数字表](../src/Integration/UltimateL_DigitTable.lean)记录连续映射在开集上恒定的坐标。加强条件后缩小开集，每轮同时读一位、满足有限多个稠密要求、处理有限列上的闭包。
+4. [响应树](../src/Integration/UltimateL_CollapseArena.lean)的每条内部路径产生[可数闭合支撑](../src/Integration/UltimateL_CollapseUnion.lean)和[精确读码的片段](../src/Integration/UltimateL_PathReading.lean)。在子开集的余稠密部分便有统一真值。最后[拼合](../src/Integration/UltimateL_LocalBaire.lean)各局部判定。全程使用内部 ω，未要求源空间是 Baire 空间。

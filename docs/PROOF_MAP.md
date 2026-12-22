@@ -13,7 +13,7 @@
 | §3.2 | [theorem32_exact](../src/Paper/Section3/UltimateL_TreeComplement.lean) | 对 ZFC 模型中的实数子集，连接拓扑定义与强迫互补树。 |
 | §3.3 | [lemma33_forced_at](../src/Paper/Section3/UltimateL_TopologicalPreservation.lean) | 局部化到单个强迫条件。 |
 | §3.4、注 3.5 | [theorem34_both_sc](../src/Integration/UltimateL_WeakTowerSteel.lean) | 超紧基数及真类 Woodin 基数假设下得到两种塔的力迫结论。 |
-| §3.7 | [theorem37_of_woodin49](../src/Integration/UltimateL_MatchingUB.lean) | `towerAndMatching` 已给出极大性、Steel 反向包含和匹配。仍需 `Derives ZFC WeakCollapse.weakSentence`。 |
+| §3.7 | [poveda37_derivation](../src/Integration/UltimateL_Woodin49.lean) | `Derives (withWoodins supercompactSentence) traceSentence`。`poveda37` 给出任意模型中的结论。 |
 | §3.8、§3.9 | [cor38_and_cor39_of_woodin](../src/Integration/UltimateL_MatchingUB.lean) | 另需 Woodin 注 4.4 的 `WoodinChoice`。关于不可证性的推论保留一致性前提。 |
 
 **两个范围要分开。** [TraceTests](../src/Paper/Section3/UltimateL_WoodinSealing.lean) 覆盖任意外部可数模型。外部良基模型上的比较结果只覆盖其中一部分。
@@ -25,7 +25,7 @@
 | 来源 | 论文用到什么 | Lean 中的进度 |
 | --- | --- | --- |
 | [Steel 推论 4.6](https://math.berkeley.edu/~steel/papers/dm.pdf#page=23) | §3.4 的反向，即扩张中的普遍贝尔集属于原集合族的塔像。项目在 [SteelInclusion](../src/Paper/Section3/UltimateL_CountableSealing.lean) 单列这个目标。 | [full_steel](../src/References/Steel/UltimateL_SteelFullProof.lean) 已覆盖给定完整塔呈示及超紧性等假设的情形。[countableTowerSteel](../src/Integration/UltimateL_WeakTowerSteel.lean) 给出可数塔的反向包含。 |
-| [Woodin 定理 4.9(2)](https://imsarchives.nus.edu.sg/oldwww2/events/2019/logicss/files/woodin.pdf#page=35) | §3.7 所用的弱封闭结论。 | [theorem37_checked](../src/Paper/Section3/UltimateL_PovedaWeakSealingCitation.lean) 将 `Derives ZFC WeakCollapse.weakSentence` 与塔和匹配条件分开。 |
+| [Woodin 定理 4.9(2)](https://imsarchives.nus.edu.sg/oldwww2/events/2019/logicss/files/woodin.pdf#page=35) | §3.7 所用的弱封闭结论。 | [woodin49](../src/Integration/UltimateL_Woodin49.lean) 已证 `Derives ZFC WeakCollapse.weakSentence`。 |
 | [Woodin 注 4.4](https://imsarchives.nus.edu.sg/oldwww2/events/2019/logicss/files/woodin.pdf#page=33) | §3.8 用到的实数幂集与普遍贝尔集族不相等。 | [cor38_and_cor39_checked](../src/Paper/Section3/UltimateL_PovedaCitation.lean) 从 `WoodinChoice` 和 `TraceTests` 得到条件推论。 |
 | [Woodin 2019 年讲义，第 29 页，定理 2.7(1)](https://imsarchives.nus.edu.sg/oldwww2/events/2019/logicss/files/woodin.pdf#page=29) | 项目另选的上游证明路线。在 V = Ultimate-L 下，每个实数 x 都有某个可随 x 变化的普遍贝尔参数 A，使 x 属于 HODᴸ⁽ᴬ˒ℝ⁾。 | [目标句](../src/Support/Descriptive/UltimateL_Intro_PointwiseSentence.lean) 与点态捕获等价。[当前路线](../src/References/Woodin/UltimateL_WoodinBridge.lean) 需要 `CodedDescent`。 |
 
