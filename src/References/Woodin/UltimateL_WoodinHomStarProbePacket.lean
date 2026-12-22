@@ -1,5 +1,5 @@
 import UltimateL_WoodinWilsonProbeSeed
-import UltimateL_WoodinHomStarOldAlphabet
+import UltimateL_WoodinCleanHomBirth
 
 /-! Evaluate the native-seed construction on an arbitrary Hom-star
 member, rather than presupposing a lower pair, its names, its native
@@ -59,7 +59,7 @@ theorem hom_star_native_probe_packet
         (∀ x, Fn0_d (e.map w) (e.map w) x →
           (Tp_projection_d J (e.map w) (e.map w) (e.map Q) (e.map F) (s.i.map T) x ↔ E.mem x A) ∧
           (Tp_projection_d J (e.map w) (e.map w) (e.map Q) (e.map F) (s.i.map S) x ↔ ¬ E.mem x A)) ∧
-        ∃ θ V, M.IsRegularCardinal I θ ∧ M.IsStrongLimitCardinal I θ ∧ V_d I θ V ∧
+        ∃ D, V_d I δ D ∧ M.mem s.P₀ D ∧ M.mem s.R₀ D ∧ ReadsAllNames C e s ∧ ∃ θ V, M.mem D V ∧ M.IsRegularCardinal I θ ∧ M.IsStrongLimitCardinal I θ ∧ V_d I θ V ∧
           M.mem μ V ∧ M.mem Ω V ∧ M.mem Q V ∧ M.mem F V ∧ M.mem s.α V ∧ M.mem s.K₀ V ∧
           NativeWilsonAt C e s (fun k => [s.j.map Ω,s.j.map Q,s.j.map F,T,S].get k) X V ∧
           (∃ τ : Fin n → M.Domain, ∀ k, M.mem (τ k) V ∧ Qval_d M P U P G (τ k) (v k)) ∧
@@ -70,18 +70,19 @@ theorem hom_star_native_probe_packet
               (∀ x, Nu_image_d I m.ultra.1 x (j x)) ∧
               ∀ {W π σ c}, CutCopy M D V j z W π σ c → D.mem (c μ) (j δ) := by
   obtain ⟨reg,sl,_⟩ := UltimateL.Prelim.inaccessible C sc
-  obtain ⟨Ω,Q,F,oΩ,q,f,s,T,S,R₀,X,_,pair,cov,signs⟩ := old_alphabet_of_hom_star C hi g e eg hw wd reg sl hom
+  obtain ⟨D,dRank⟩ := ZF.v_exists_l I Z reg.isCardinal.1
+  obtain ⟨Ω,Q,F,oΩ,q,f,s,pD,uD,live,T,S,R₀,X,pair,cov,signs⟩ := clean_birth_of_hom_star C hi g e eg hw wd reg sl dRank hom
   have high : UnboundedInaccessibles C := by
     intro a oa
     obtain ⟨Δ,ad,woodin⟩ := pc a oa
     obtain ⟨θ,at',_,_,regular,strong⟩ := woodin_inaccessible_above_l I C hw woodin ad
     exact ⟨θ,at',regular,strong⟩
-  let entries : Fin 5 → M.Domain := fun k => [Ω,Q,F,s.α,s.K₀].get k
+  let entries : Fin 6 → M.Domain := fun k => [Ω,Q,F,s.α,s.K₀,D].get k
   obtain ⟨B₀,_,mem⟩ := ZF.finite_params_l I Z hw entries
   obtain ⟨θ,V,rg,sl',rank,μV,bv,native,names,seed⟩ :=
     fine_probe_seed_with_native_pair C e hi g eg count high sc hw oμ v B₀ s (stage_cardinal C e s hw wd reg) pair cov
   have all k : M.mem (entries k) V := v_transitive_l I rank B₀ bv (entries k) ((mem _).mpr ⟨k,rfl⟩)
-  exact ⟨Ω,Q,F,oΩ,q,f,s,T,S,R₀,X,pair,signs,θ,V,rg,sl',rank,μV,all 0,all 1,all 2,all 3,all 4,native,names,seed⟩
+  exact ⟨Ω,Q,F,oΩ,q,f,s,T,S,R₀,X,pair,signs,D,dRank,pD,uD,live,θ,V,all 5,rg,sl',rank,μV,all 0,all 1,all 2,all 3,all 4,native,names,seed⟩
 
 #print axioms hom_star_native_probe_packet
 end UltimateL.Intro.WeakCollapse.OrdinaryMeasures
