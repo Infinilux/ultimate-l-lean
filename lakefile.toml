@@ -22,6 +22,12 @@ srcDir = "src/Integration"
 globs = [
   "UltimateL_CofinalGrounded",
   "UltimateL_CofinalSteel",
+  "UltimateL_InternalPredicates",
+  "UltimateL_InternalTruthLift",
+  "UltimateL_InternalRows",
+  "UltimateL_WeakTowerSteel",
+  "UltimateL_WoodinMeasured",
+  "UltimateL_WoodinPreservation",
   "UltimateL_DownstreamExtRep",
   "UltimateL_DownstreamGroundSound",
   "UltimateL_DownstreamMaster",
@@ -380,6 +386,12 @@ globs = [
 name = "SupportMeasuredTrees"
 srcDir = "src/Support/MeasuredTrees"
 globs = [
+  "UltimateL_RQClosedRestriction",
+  "UltimateL_RQMarkedSystem",
+  "UltimateL_RQProjectionPull",
+  "UltimateL_RQRealProjection",
+  "UltimateL_RQRunCodes",
+  "UltimateL_RQTreeRetraction",
   "UltimateL_RQWordDescent",
   "UltimateL_RQWordLift",
   "UltimateL_RQWordOrbit",
