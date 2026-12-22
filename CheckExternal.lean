@@ -1,7 +1,9 @@
 import UltimateL_WoodinElementaryOD
+import UltimateL_WoodinHODQueryWitness
 import UltimateL_WoodinHODProjection
 import UltimateL_WoodinRemark44JensenCover
 import UltimateL_WoodinRemark44RealSkolem
+import UltimateL_WoodinRemark44RealHull
 import UltimateL_WoodinChoiceGamma
 import UltimateL_WoodinWeakCollapseTrees
 import UltimateL_WoodinWeakCodeCalibration
@@ -593,3 +595,24 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.Remark44.Bounded.real_skolem_hit_exists
 #print axioms UltimateL.Intro.Remark44.Bounded.real_skolem_hit_exists
+
+#check UltimateL.Intro.RankMarker.hod_witness_of_ob_tree
+#print axioms UltimateL.Intro.RankMarker.hod_witness_of_ob_tree
+
+#check UltimateL.Intro.RankMarker.hb_real_parameter
+#print axioms UltimateL.Intro.RankMarker.hb_real_parameter
+
+#check UltimateL.Intro.RankMarker.hb_witness_of_ob_tree
+#print axioms UltimateL.Intro.RankMarker.hb_witness_of_ob_tree
+
+#check UltimateL.Intro.RankMarker.hc_code_valid_down
+#print axioms UltimateL.Intro.RankMarker.hc_code_valid_down
+
+#check UltimateL.Intro.RankMarker.hod_hc_exists_of_ob_query_tree
+#print axioms UltimateL.Intro.RankMarker.hod_hc_exists_of_ob_query_tree
+
+#check UltimateL.Intro.RankMarker.hod_hc_trace_of_ob_query_trees
+#print axioms UltimateL.Intro.RankMarker.hod_hc_trace_of_ob_query_trees
+
+#check UltimateL.Intro.Remark44.Bounded.real_elementary_hull_surj
+#print axioms UltimateL.Intro.Remark44.Bounded.real_elementary_hull_surj
