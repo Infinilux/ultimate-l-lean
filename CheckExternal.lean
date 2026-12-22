@@ -7,6 +7,21 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHConeOperations
+import UltimateL_WoodinGHConeTerms
+import UltimateL_WoodinGHConeUnique
+import UltimateL_WoodinGHConeHulls
+import UltimateL_WoodinGHConeGame
+import UltimateL_WoodinGHConeMeasure
+import UltimateL_WoodinGHConeComplete
+import UltimateL_WoodinGHConeParameters
+import UltimateL_WoodinGHConeOD
+import UltimateL_WoodinGHKunenPoint
+import UltimateL_WoodinGHKunenImage
+import UltimateL_WoodinGHKunenOD
+import UltimateL_WoodinGHKunenDerivation
+import UltimateL_WoodinGHKunenTransport
+import UltimateL_WoodinGHKunenWords
 import UltimateL_WoodinGHRankRecursion
 import UltimateL_WoodinGHFirstGap
 import UltimateL_WoodinGHGapBounds
@@ -2859,3 +2874,74 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHTraceScope.
 #print axioms UltimateL.Intro.RankMarker.gh_trace_separation_of_positive
+
+-- Audited declarations in UltimateL_WoodinGHConeOperations.
+#print axioms UltimateL.Intro.RankMarker.gh_unpack_unique
+#print axioms UltimateL.Intro.RankMarker.gh_operation_unique
+#print axioms UltimateL.Intro.RankMarker.gh_pack_sequence
+
+-- Audited declarations in UltimateL_WoodinGHConeTerms.
+#print axioms UltimateL.Intro.RankMarker.gh_least_terms
+#print axioms UltimateL.Intro.RankMarker.gh_terms_fixed
+
+-- Audited declarations in UltimateL_WoodinGHConeUnique.
+#print axioms UltimateL.Intro.RankMarker.gh_term_unique
+#print axioms UltimateL.Intro.RankMarker.gh_terms_range_closed
+
+-- Audited declarations in UltimateL_WoodinGHConeHulls.
+#print axioms UltimateL.Intro.RankMarker.gh_hull_exists
+#print axioms UltimateL.Intro.RankMarker.gh_hull_eq
+#print axioms UltimateL.Intro.RankMarker.gh_hull_enumeration
+
+-- Audited declarations in UltimateL_WoodinGHConeGame.
+#print axioms UltimateL.Intro.RankMarker.gh_hull_game
+#print axioms UltimateL.Intro.RankMarker.gh_response_base
+#print axioms UltimateL.Intro.RankMarker.gh_hull_dichotomy
+
+-- Audited declarations in UltimateL_WoodinGHConeMeasure.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_exists
+#print axioms UltimateL.Intro.RankMarker.gh_pair_base
+#print axioms UltimateL.Intro.RankMarker.gh_martin_maximal
+
+-- Audited declarations in UltimateL_WoodinGHConeComplete.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_complete
+#print axioms UltimateL.Intro.RankMarker.gh_martin_fine
+#print axioms UltimateL.Intro.RankMarker.gh_martin_countable
+
+-- Audited declarations in UltimateL_WoodinGHConeParameters.
+#print axioms UltimateL.Intro.RankMarker.gh_od_from_parameters
+#print axioms UltimateL.Intro.RankMarker.gh_pairing_od
+#print axioms UltimateL.Intro.RankMarker.gh_evaluator_od
+#print axioms UltimateL.Intro.RankMarker.gh_od_responses
+
+-- Audited declarations in UltimateL_WoodinGHConeOD.
+#print axioms UltimateL.Intro.RankMarker.gh_power_od
+#print axioms UltimateL.Intro.RankMarker.gh_cone_od
+#print axioms UltimateL.Intro.RankMarker.gh_martin_od
+
+-- Audited declarations in UltimateL_WoodinGHKunenPoint.
+#print axioms UltimateL.Intro.RankMarker.gh_kunen_point
+#print axioms UltimateL.Intro.RankMarker.gh_kunen_selector
+
+-- Audited declarations in UltimateL_WoodinGHKunenImage.
+#print axioms UltimateL.Intro.RankMarker.gh_kunen_image
+#print axioms UltimateL.Intro.RankMarker.gh_kunen_below
+
+-- Audited declarations in UltimateL_WoodinGHKunenOD.
+#print axioms UltimateL.Intro.RankMarker.gh_kunen_sub
+#print axioms UltimateL.Intro.RankMarker.gh_kunen_name_od
+#print axioms UltimateL.Intro.RankMarker.gh_kunen_od
+
+-- Audited declarations in UltimateL_WoodinGHKunenDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_kunen_derivation
+#print axioms UltimateL.Intro.RankMarker.gh_martin_derivation
+
+-- Audited declarations in UltimateL_WoodinGHKunenTransport.
+#print axioms UltimateL.Intro.RankMarker.gh_push_cc
+#print axioms UltimateL.Intro.RankMarker.gh_push_reverse
+#print axioms UltimateL.Intro.RankMarker.gh_push_od
+
+-- Audited declarations in UltimateL_WoodinGHKunenWords.
+#print axioms UltimateL.Intro.RankMarker.gh_word_numbering
+#print axioms UltimateL.Intro.RankMarker.gh_kunen_words
+#print axioms UltimateL.Intro.RankMarker.gh_kunen_words_derivation
