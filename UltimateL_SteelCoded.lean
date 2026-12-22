@@ -54,9 +54,6 @@ theorem realCover_subset_coded
     have hnT : D.mem (i.map n) T := by
       rw [← hs0]; exact i.mem.mpr hns0
     obtain ⟨_, x, hxS, hxn⟩ := (hT (i.map n)).mp hnT
-    -- x ∈ S and i.map eN sends x to i.map n; compare with i.map eN(a) = i.map n.
-    have hnaD : Rd_entry_d (i.map a) (i.map n) (i.map eN) :=
-      (image_entries_l i.map i.full hpair (i.map a) (i.map n)).mpr ⟨a, n, hna, rfl, rfl⟩
     have hxD : Rd_entry_d x (i.map n) (i.map eN) := hxn
     obtain ⟨u, v, huv, hu, hv⟩ :=
       (image_entries_l i.map i.full hpair x (i.map n)).mp hxD
@@ -80,6 +77,40 @@ theorem realCover_subset_coded
 
 end Coded
 
+section Countable
+
+variable {N : Structure.{u}} {D : Structure.{v}} (ZN : N.Models ZF) (ZD : D.Models ZF)
+    (i : FullMap N D) {w : N.Domain}
+
+include ZN ZD in
+/-- The countable-carrier interface in the standard cardinal language:
+`X` has cardinality at most `ω` in `N` (a set-coded injection `X → ω`).
+Then every subset of `i.map X` is in the range of the collapse. -/
+theorem realCover_subset_countable
+    (hRC : RealCover i w)
+    {d e : D.Domain} (hd : D.mem d (i.map w)) (he : D.mem e (i.map w)) (hde : d ≠ e)
+    (X : N.Domain)
+    (hcard : N.CardinalLessOrEqual (kp_pair_l (ZF.modelsKP ZN)) X w)
+    {S : D.Domain} (hsub : D.MemberSubset S (i.map X)) :
+    ∃ s : N.Domain, i.map s = S := by
+  obtain ⟨eN, heN⟩ := hcard
+  have hfun : N.IsSetFunctionFromTo (kp_pair_l (ZF.modelsKP ZN)) eN X w := heN.1
+  have hinjS : N.IsSetInjective (kp_pair_l (ZF.modelsKP ZN)) eN := heN.2
+  have himg : ∀ a, N.mem a X → ∃ n, N.mem n w ∧ Rd_entry_d a n eN := by
+    intro a ha
+    obtain ⟨n, hn, hp⟩ := hfun.2.2 a ha
+    exact ⟨n, hn, hp⟩
+  have hinj : ∀ a a' n, N.mem a X → N.mem a' X →
+      Rd_entry_d a n eN → Rd_entry_d a' n eN → a = a' :=
+    fun a a' n _ _ h1 h2 => hinjS a a' n h1 h2
+  have hpair : ∀ p, N.mem p eN → ∃ a b, KPair_d N p a b :=
+    fun p hp => hfun.1.1 p hp
+  exact realCover_subset_coded ZN ZD i hRC hd he hde X eN himg hinj hpair hsub
+
+end Countable
+
 #print axioms realCover_subset_coded
+#print axioms realCover_subset_countable
 #check realCover_subset_coded
+#check realCover_subset_countable
 end UltimateL.Sealing
