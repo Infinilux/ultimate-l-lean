@@ -91,6 +91,7 @@ import UltimateL_WoodinGHSelectedDescent
 import UltimateL_WoodinGHColumnTrace
 import UltimateL_WoodinGHColumnUB
 import UltimateL_WoodinGHMeasuredDescent
+import UltimateL_WoodinGHQueryComparison
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1166,6 +1167,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_column_query_iff
 #check UltimateL.Intro.RankMarker.gh_measured_descent
 #print axioms UltimateL.Intro.RankMarker.gh_measured_descent
+#check UltimateL.Intro.RankMarker.gh_hod_hc_truth
+#print axioms UltimateL.Intro.RankMarker.gh_hod_hc_truth
+#check UltimateL.Intro.RankMarker.gh_hod_hc_image
+#print axioms UltimateL.Intro.RankMarker.gh_hod_hc_image
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
