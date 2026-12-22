@@ -154,6 +154,7 @@ globs = [
   "UltimateL_WoodinElementaryOD",
   "UltimateL_WoodinHODProjection",
   "UltimateL_WoodinHODQueryWitness",
+  "UltimateL_WoodinHCGuardTrack",
   "UltimateL_WoodinADTransfer",
   "UltimateL_WoodinCutGames",
   "UltimateL_WoodinADLayer",
