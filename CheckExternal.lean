@@ -1,4 +1,5 @@
 import UltimateL
+import UltimateL_SteelExtensionReduction
 import UltimateL_SteelOldSupport
 import UltimateL_SteelSupportTransport
 import UltimateL_SteelRelabel
@@ -315,3 +316,5 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check UltimateL.Sealing.Measure.drops_iff_push
 
 #check UltimateL.Sealing.Measure.TaggedPrefix.image
+
+#check UltimateL.Sealing.Measure.recover_of_represents
