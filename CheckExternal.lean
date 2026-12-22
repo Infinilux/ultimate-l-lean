@@ -12,6 +12,20 @@ import UltimateL_InternalPredicates
 import UltimateL_InternalTruthLift
 import UltimateL_WoodinPreservation
 import UltimateL_WeakTowerSteel
+import UltimateL_MatchedProjection
+import UltimateL_WeakGammaMatch
+import UltimateL_RealSideInference
+import UltimateL_VisibleCollapse
+import UltimateL_StageForcing
+import UltimateL_StageChain
+import UltimateL_TailCoordinate
+import UltimateL_TailSurjection
+import UltimateL_TailAbsorption
+import UltimateL_CutExtension
+import UltimateL_TailWindow
+import UltimateL_RealizeAbsorption
+import UltimateL_LevyLocalCapture
+import UltimateL_MatchingUB
 import UltimateL_OriginalFinalInference
 import UltimateL_OriginalTowerSealing
 import UltimateL_SteelAssembly
@@ -479,3 +493,199 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check @GroundedMatchInputs.theorem37
 #check @GroundedMatchInputs.cor38_and_cor39
 #print axioms GroundedMatchInputs.cor38_and_cor39
+
+-- Exact comparison with the same collapse, including the residual hypotheses.
+open Lean in
+run_cmd do
+  for n in [``Measure.generic_woodins,
+      ``Measure.projection_image,
+      ``Measure.branch_image,
+      ``Measure.transfer_checked_subset,
+      ``Measure.transfer_closed_projection,
+      ``Measure.transfer_weak_at,
+      ``Measure.transfer_weak_ub,
+      ``Measure.weak_gamma_agreement,
+      ``RealCollapseSide.collections,
+      ``RealCollapseSide.matching,
+      ``FullMap.ext_of_ordinals,
+      ``match_iff_realSide,
+      ``match_iff_alignedCuts,
+      ``sameUB_iff_sharedCuts,
+      ``alignedCuts_iff_sharedCuts,
+      ``matchingUB_iff_sharedCuts,
+      ``FilterComparison.traceTests,
+      ``FilterComparison.theorem37,
+      ``FilterComparison.cor38_and_cor39,
+      ``Levy.Visible.seen,
+      ``Levy.visible_start,
+      ``Levy.Visible.extend_to,
+      ``Levy.Visible.higher,
+      ``Levy.visible_collapse,
+      ``Levy.Visible.contains_iff_named,
+      ``Levy.LocalCapture.mutual_reads,
+      ``Levy.LocalCapture.sameUB] do
+    for ax in ← Lean.collectAxioms n do
+      unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{n} depends on unexpected axiom {ax}"
+
+#check @Measure.generic_woodins
+#check @Measure.projection_image
+#check @Measure.branch_image
+#check @Measure.transfer_checked_subset
+#check @Measure.transfer_closed_projection
+#check @Measure.transfer_weak_at
+#check @Measure.transfer_weak_ub
+#check @Measure.weak_gamma_agreement
+#check @RealCollapseSide.collections
+#check @RealCollapseSide.matching
+#check @FullMap.ext_of_ordinals
+#check @match_iff_realSide
+#check @match_iff_alignedCuts
+#check @sameUB_iff_sharedCuts
+#check @alignedCuts_iff_sharedCuts
+#check @matchingUB_iff_sharedCuts
+#check @FilterComparison.traceTests
+#check @FilterComparison.theorem37
+#check @FilterComparison.cor38_and_cor39
+#check @Levy.Visible.seen
+#check @Levy.visible_start
+#check @Levy.Visible.extend_to
+#check @Levy.Visible.higher
+#check @Levy.visible_collapse
+#check @Levy.Visible.contains_iff_named
+#check @Levy.LocalCapture.mutual_reads
+#check @Levy.LocalCapture.sameUB
+
+#print axioms Measure.generic_woodins
+#print axioms Measure.projection_image
+#print axioms Measure.branch_image
+#print axioms Measure.transfer_checked_subset
+#print axioms Measure.transfer_closed_projection
+#print axioms Measure.transfer_weak_at
+#print axioms Measure.transfer_weak_ub
+#print axioms Measure.weak_gamma_agreement
+#print axioms RealCollapseSide.collections
+#print axioms RealCollapseSide.matching
+#print axioms FullMap.ext_of_ordinals
+#print axioms match_iff_realSide
+#print axioms match_iff_alignedCuts
+#print axioms sameUB_iff_sharedCuts
+#print axioms alignedCuts_iff_sharedCuts
+#print axioms matchingUB_iff_sharedCuts
+#print axioms FilterComparison.traceTests
+#print axioms FilterComparison.theorem37
+#print axioms FilterComparison.cor38_and_cor39
+#print axioms Levy.Visible.seen
+#print axioms Levy.visible_start
+#print axioms Levy.Visible.extend_to
+#print axioms Levy.Visible.higher
+#print axioms Levy.visible_collapse
+#print axioms Levy.Visible.contains_iff_named
+#print axioms Levy.LocalCapture.mutual_reads
+#print axioms Levy.LocalCapture.sameUB
+
+-- Original types, including the arbitrary-ground interface and the exact
+-- hypotheses left in the two cited Woodin results.
+#check (Levy.localCapture : ∀ (c : Context) (w : Window c)
+  (a : CountablePresentation c.C w.order w.generic), Levy.LocalCapture c w a)
+#check (filterComparison : FilterComparison)
+#check (matchingUB : MatchingUB)
+#check (wfMatching : WFMatching)
+#check (towerAndMatching : PovedaWeakSealingCitation.TowerAndMatching)
+#check @countable_matching
+#check @traceTests_of_woodin49
+#check @theorem37_of_woodin49
+#check @cor38_and_cor39_of_woodin
+
+open Lean in
+run_cmd do
+  for n in [``Levy.Visible.code,
+      ``Levy.Code.read,
+      ``Levy.Code.prolong,
+      ``Levy.stage_table,
+      ``Levy.decode,
+      ``Levy.encode,
+      ``Levy.Code.visible,
+      ``Levy.stage_forcing,
+      ``Levy.diagonal_stages,
+      ``Levy.Selected.union,
+      ``Levy.selected_generic,
+      ``Levy.aligned_visible_collapse,
+      ``Levy.LocalCapture.alignedCuts,
+      ``Levy.tail_size,
+      ``Levy.fresh_slot,
+      ``Levy.fill_slot,
+      ``Levy.cell_bound,
+      ``Levy.tail_dense,
+      ``Levy.cell_image,
+      ``Levy.cell_pull,
+      ``Levy.coordinate_hits,
+      ``Levy.coordinate_surjection,
+      ``Levy.collapse_at_condition,
+      ``Levy.push_cone,
+      ``Levy.tail_map,
+      ``Levy.absorb_quotient,
+      ``Levy.tower_trace,
+      ``Levy.cut_generic,
+      ``Levy.cut_extension,
+      ``Levy.stage_small,
+      ``Levy.high_coordinate,
+      ``Levy.visible_cut,
+      ``Levy.realize_stage,
+      ``Levy.coordinate_map,
+      ``Levy.localCapture,
+      ``filterComparison,
+      ``matchingUB,
+      ``wfMatching,
+      ``countable_matching,
+      ``towerAndMatching,
+      ``traceTests_of_woodin49,
+      ``theorem37_of_woodin49,
+      ``cor38_and_cor39_of_woodin] do
+    for ax in ← Lean.collectAxioms n do
+      unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{n} depends on unexpected axiom {ax}"
+
+#print axioms Levy.Visible.code
+#print axioms Levy.Code.read
+#print axioms Levy.Code.prolong
+#print axioms Levy.stage_table
+#print axioms Levy.decode
+#print axioms Levy.encode
+#print axioms Levy.Code.visible
+#print axioms Levy.stage_forcing
+#print axioms Levy.diagonal_stages
+#print axioms Levy.Selected.union
+#print axioms Levy.selected_generic
+#print axioms Levy.aligned_visible_collapse
+#print axioms Levy.LocalCapture.alignedCuts
+#print axioms Levy.tail_size
+#print axioms Levy.fresh_slot
+#print axioms Levy.fill_slot
+#print axioms Levy.cell_bound
+#print axioms Levy.tail_dense
+#print axioms Levy.cell_image
+#print axioms Levy.cell_pull
+#print axioms Levy.coordinate_hits
+#print axioms Levy.coordinate_surjection
+#print axioms Levy.collapse_at_condition
+#print axioms Levy.push_cone
+#print axioms Levy.tail_map
+#print axioms Levy.absorb_quotient
+#print axioms Levy.tower_trace
+#print axioms Levy.cut_generic
+#print axioms Levy.cut_extension
+#print axioms Levy.stage_small
+#print axioms Levy.high_coordinate
+#print axioms Levy.visible_cut
+#print axioms Levy.realize_stage
+#print axioms Levy.coordinate_map
+#print axioms Levy.localCapture
+#print axioms filterComparison
+#print axioms matchingUB
+#print axioms wfMatching
+#print axioms countable_matching
+#print axioms towerAndMatching
+#print axioms traceTests_of_woodin49
+#print axioms theorem37_of_woodin49
+#print axioms cor38_and_cor39_of_woodin

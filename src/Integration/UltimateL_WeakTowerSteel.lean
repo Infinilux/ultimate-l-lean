@@ -189,24 +189,35 @@ theorem steel_of_extension_woodins (pc : Wd_proper_d ID)
       (fun _ _ u cm => completeOn_of_ed_complete ZD ak inv.1 u cm)⟩
   · exact steel_empty c s a real good ne
 
-include a in
-theorem extension_woodins : Wd_proper_d ID := by
+/-- Both extensions in the comparison inherit a proper class of Woodins. -/
+theorem generic_woodins {M : Structure.{u}} (C : M.Models ZFC)
+    {w P U : M.Domain} {G : M.Domain → Prop} (hw : M.IsOmega w)
+    (pc : Wd_proper_d (pairs C)) (ord : Cond_order_d M P U P)
+    (gen : Generic_d M P U P G) (k : FullMap M (extension_l M (ZFC.models_zf_l C) P U P G))
+    (ground : ∀ x, Gval_d M P U P G x (k.map x)) :
+    Wd_proper_d (kp_pair_l (ZF.modelsKP (preserves_zf_l ord (ZFC.models_zf_l C) gen))) := by
+  let Z₀ := ZFC.models_zf_l C
+  let I₀ := pairs C
   intro x ox
-  obtain ⟨α,oa,rfl⟩ := every_ordinal_old Z O s.generic a.e a.ground ox
-  obtain ⟨β,V,rank,mem⟩ := cover_parameters c.C [α,s.P,s.U]
-  obtain ⟨δ,bd,wd⟩ := c.pc β (v_ordinal_l I rank)
+  obtain ⟨α,oa,rfl⟩ := every_ordinal_old Z₀ ord gen k ground ox
+  obtain ⟨β,V,rank,mem⟩ := cover_parameters C [α,P,U]
+  obtain ⟨δ,bd,wd⟩ := pc β (v_ordinal_l I₀ rank)
   have ⟨_,Y,_,_,_,_,rY,_⟩ := wd
-  have inside u (hu : u ∈ [α,s.P,s.U]) :=
-    v_transitive_l I rY V (ZF.v_mem_l I Z rank rY bd) u (mem u hu)
-  obtain ⟨b,gb⟩ := s.generic.inhabited
-  have ck (y t) (h : Check_d c.M b y t) : Qval_d c.M s.P s.U s.P s.J t (e y) := by
-    have name := check_name_l c.M (check_range_l c.M Z) (s.generic.proper b gb).1 h
-    obtain ⟨v,hv⟩ := name_value_l (R := s.U) (z := s.P) (U := s.J) name
-    exact ((a.ground _).unique_l O Z s.generic ⟨b,t,gb,h,hv⟩).symm ▸ hv
-  have lt := ZF.v_ordinal_height_l Z rY oa (inside α (by simp))
-  exact ⟨e δ,a.e.mem.mpr lt,small_woodin c.C c.omega wd rY
-    (inside s.P (by simp)) (inside s.U (by simp)) (inside s.P (by simp)) O s.generic gb
-    e a.e.inj a.e.full ck⟩
+  have inside u (hu : u ∈ [α,P,U]) :=
+    v_transitive_l I₀ rY V (ZF.v_mem_l I₀ Z₀ rank rY bd) u (mem u hu)
+  obtain ⟨b,gb⟩ := gen.inhabited
+  have ck (y t) (h : Check_d M b y t) : Qval_d M P U P G t (k.map y) := by
+    have name := check_name_l M (check_range_l M Z₀) (gen.proper b gb).1 h
+    obtain ⟨v,hv⟩ := name_value_l (R := U) (z := P) (U := G) name
+    exact ((ground _).unique_l ord Z₀ gen ⟨b,t,gb,h,hv⟩).symm ▸ hv
+  have lt := ZF.v_ordinal_height_l Z₀ rY oa (inside α (by simp))
+  exact ⟨k.map δ,k.mem.mpr lt,small_woodin C hw wd rY
+    (inside P (by simp)) (inside U (by simp)) (inside P (by simp)) ord gen gb
+    k.map k.inj k.full ck⟩
+
+include a in
+theorem extension_woodins : Wd_proper_d ID :=
+  generic_woodins c.C c.omega c.pc O s.generic a.e a.ground
 
 end UltimateL.Sealing.Measure
 

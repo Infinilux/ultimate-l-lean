@@ -24,6 +24,40 @@
 
 [`restrict_measured_tree`](../src/Support/MeasuredTrees/UltimateL_RQClosedRestriction.lean) 先限制到原树的分支。[`treeBaire_of_closed_projections`](../src/Support/MeasuredTrees/UltimateL_RQRealProjection.lean) 对限制后的测度树做实投影和秩补树构造，在塔中得到 `TreeBaire`。这里没有假设任意 UB 集合在投影下封闭。
 
+## 第 3.7 节的匹配
+
+[实投影的传递](../src/Integration/UltimateL_MatchedProjection.lean) · [UB 集合族的比较](../src/Integration/UltimateL_WeakGammaMatch.lean) · [与原条件的等价性](../src/Integration/UltimateL_RealSideInference.lean) · [可见的坍缩](../src/Integration/UltimateL_VisibleCollapse.lean)
+
+### 给定实数比较图就能比较 UB 集合族
+
+固定可数塔扩张 $A$、Lévy 坍缩扩张 $B$ 和到共同 ZF 模型的满像嵌入 $e,f$。`RealCollapseSide.collections` 在同一张图上由实数空间相等推出 $e(Γ_A)=f(Γ_B)$。不需要 `GroundedMatchInputs.tower` 和 `GroundedMatchInputs.collapse` 的强齐次表示输入。
+
+1. 先在接收侧选测试集合 $V$。用其基数对应的旧序数和两种力迫的大小确定下界。`generic_woodins` 在任意集合力迫扩张中保留真类 Woodin 基数。对非空 UB 集合，在来源侧选择足够完备的弱齐次表示。空集直接给出开集证书。
+2. 把齐次关系延拓到全词空间，单独保留闭树限制。用基模型测度恢复和已核对的序列搬运延拓后的表示。有限词空间可数，用特征实数传递闭树。投影的实数见证限定在已匹配的实数空间内，共同外模型可以有更多实数。
+3. `transfer_weak_at` 逐个处理测试集合。接收侧的投影由满像嵌入的单射性唯一确定，表示本身可随测试集合变化。`treeBaire_of_closed_projections` 恢复 UB 性，再交换两侧。
+
+### 原匹配条件的精确归约
+
+- `match_iff_realSide` 对任意可数基模型成立。反向核对原条件时，`FullMap.ext_of_ordinals` 将旧序数上的一致性提升为所有旧集合上的一致性。在包含待比较对象的传递集上固定一张序数枚举图。两张像图在共同模型内定义分歧集，内部基础公理排除最小分歧。无需假定外部良基。
+- `match_iff_alignedCuts` 将 `Match` 等价地改写为存在一个 Lévy 泛型，双方能读取对方的所有有界泛型片段，且有在旧序数上对齐的共同外模型。下文构造这样的泛型。
+- 外部良基时，`sameUB_iff_sharedCuts` 对每一个固定的坍缩泛型成立。此时已有 `common_outer` 构造共同外模型。`matchingUB_iff_sharedCuts` 是对所有窗口的存在量化版本。
+
+### 用普通 Lévy 尾段吸收小商力迫
+
+给定塔扩张 $E$ 中可见的有界泛型 $s$ 和一个塔实数 $x$，[Levy.localCapture](../src/Integration/UltimateL_LevyLocalCapture.lean) 构造更高的可见阶段，保留 $s$ 的字面限制，并让 $x$ 成为新阶段名字的值。
+
+1. [visible_cut](../src/Integration/UltimateL_TailWindow.lean) 在同一个有界塔截段 $A$ 中读出 $s$ 和 $x$。令 $N=M[s]$，用 `visible_generic_quotient` 把 $A$ 表成 $N[V]$。选取高于旧高度及大小界的不可达基数 $κ<δ$，使其在 $N$ 中仍为基数，商力迫大小小于它。
+2. [普通尾段](../src/Integration/UltimateL_TailCoordinate.lean) 截至 $κ+1$，大小至多为 $κ$。在最后一列，稠密性保证每个内部自然数有值，且每个 $κ$ 中的元素被命中。[读取满射](../src/Integration/UltimateL_TailSurjection.lean)后，用力迫真值定理找到迫使坍缩的条件。整个论证允许非标准的内部 $ω$。
+3. [cut_extension](../src/Integration/UltimateL_CutExtension.lean) 在塔中为 $A$ 取有限序列坍缩泛型。沿上述同构搬运，用 [absorb_quotient](../src/Integration/UltimateL_TailAbsorption.lean) 吸收小商，再通过稠密映射送到普通尾段中该条件下方的锥。[realize_stage](../src/Integration/UltimateL_RealizeAbsorption.lean) 在塔内实现相应泛型，经基模型上的交换图恢复 $x$ 的名字。
+
+### 在外部可能非良基时构造共同外模型
+
+[stage_forcing](../src/Integration/UltimateL_StageForcing.lean) 在 $E$ 内把可见阶段编码成集合力迫，延长关系要求高阶段限制回低阶段。[diagonal_stages](../src/Integration/UltimateL_StageChain.lean) 同时安排高度共尾、塔实数的捕获，以及针对塔内每个稠密集的泛型要求。由此选出 $E$ 上的泛型 $K$。
+
+关键是到第二个扩张 $E[K]$ 中取并。`stage_union_common_ambient` 在那里构造真正的 Lévy 滤子 $H$，并给出 $E$ 与 $M[H]$ 在旧序数上对齐的嵌入。这样无需假设外部选取的链在 $E$ 中成集。`LocalCapture.alignedCuts` 将共同外模型与双向读取合并。
+
+[matchingUB 和 countable_matching](../src/Integration/UltimateL_MatchingUB.lean) 分别给出原定义的良基版本和任意外部可数模型的匹配。`towerAndMatching` 将后者与极大性、可数塔 Steel 反向包含组装。第 3.7 节仍需 Woodin 4.9(2) 的对象推导 `Derives ZFC WeakCollapse.weakSentence`。第 3.8、3.9 节还需要 `WoodinChoice`，不可证性推论保留一致性前提。
+
 ## 另一条较强的表示路线
 
 原来的 `steel_inclusion_of_cofinal` 和 `GroundedMatchInputs.countableTowerSteel` 保留。它们处理从共尾表示出发的情形。独立的 `countableTowerSteel` 不依赖 `GroundedMatchInputs`，也不解决两个扩张之间的实数匹配问题。
