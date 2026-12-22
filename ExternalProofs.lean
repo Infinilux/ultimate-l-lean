@@ -140,6 +140,7 @@ import UltimateL_WoodinGHCodedMeasureTower
 import UltimateL_WoodinGHCodedPowerset
 import UltimateL_WoodinGHCodingChart
 import UltimateL_WoodinGHCodedPresentation
+import UltimateL_WoodinHCMeasureCode
 import UltimateL_WoodinHCGuardTrack
 import UltimateL_WoodinADTransfer
 import UltimateL_WoodinCutGames
