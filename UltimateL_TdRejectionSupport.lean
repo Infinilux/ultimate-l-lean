@@ -115,6 +115,39 @@ theorem common_rejection_support {w R A T B Y V J : M.Domain}
   obtain ⟨rfl,rfl⟩ := kpair_injective_l M pair pair'
   exact ((spec a).mp (read j K edge a ha)).2
 
+include CM in
+/-- Collect the node supports in one function in the ground model. -/
+theorem rejection_support_table {w R A T B Y V J : M.Domain}
+    (d : RQNodeData (M := M) w R A T)
+    (fn : Fn0_d (M := M) B Y V)
+    (rows : ∀ x F, Rd_entry_d (M := M) x F V → RejectionRow w d.X d.Q d.p d.G x F)
+    (index : M.IsCartesianProduct I J B w)
+    (complete : ∀ m : NodeIndex (M := M) w, CompleteOn (M := M) J (d.measures m)) :
+    ∃ P H, M.IsPowerSetOf P d.X ∧ Fn0_d (M := M) w P H ∧
+      ∀ (m : NodeIndex (M := M) w) L, Rd_entry_d (M := M) m.val L H →
+        M.mem L (d.measures m) ∧
+        ∀ a, M.mem a L ↔ M.mem a d.X ∧
+          ∀ x, M.mem x B → ∀ n, M.mem n w → RecordedDrop (M := M) d.Q d.p V x n m.val a := by
+  let z := Z
+  obtainₛ P,power := ⟪𝒫(d.X)⟫
+  obtainₛ (point) H,fnH,law := ⟪m ∈ w ↦ L ∈ P |
+    ∀ a, a ∈ L ↔ a ∈ d.X ∧ ∀ x ∈ B, ∀ n ∈ w, RecordedDrop(d.Q,d.p,V,x,n,m,a)⟫ using I
+  case value =>
+    intro m hm
+    obtainₛ L,hL := ⟪a ∈ d.X | ∀ x ∈ B, ∀ n ∈ w, RecordedDrop(d.Q,d.p,V,x,n,m,a)⟫ using I
+    exact ⟨L,(power L).mpr (fun a ha => ((hL a).mp ha).1),hL,
+      fun L' hL' => Z.1.eq_of_same_members L L' fun a => (hL a).trans (hL' a).symm⟩
+  refine ⟨P,H,power,fn0_of_function_l (ZF.modelsKP Z) fnH,?_⟩
+  intro m L edge
+  have spec := ((law m.val L).mp edge).2
+  refine ⟨?_,spec⟩
+  obtain ⟨L₀,hL₀,drop⟩ := common_rejection_support CM d fn rows index m (complete m)
+  have filter := (d.good m).1.1
+  exact filter.2.2.1 L₀ L hL₀
+    (fun a ha => (spec a).mpr ⟨filter.1 L₀ hL₀ a ha, fun x hx n hn => drop a ha x n hx hn⟩)
+    (fun a ha => ((spec a).mp ha).1)
+
 #print axioms exists_rejection_table
 #print axioms common_rejection_support
+#print axioms rejection_support_table
 end UltimateL.Sealing.Measure
