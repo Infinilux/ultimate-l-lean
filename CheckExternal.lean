@@ -2,6 +2,7 @@ import UltimateL_WoodinChoiceGamma
 import UltimateL_WoodinWeakCollapseTrees
 import UltimateL_WoodinWeakCodeCalibration
 import UltimateL_WoodinWeakQueryTrees
+import UltimateL_WoodinSmallForcingClosure
 import UltimateL
 import UltimateL_SteelAssembly
 import UltimateL_SteelCofinal
@@ -426,3 +427,18 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check UltimateL.Intro.WeakCollapse.query_iff_at_rank
 #check UltimateL.Intro.WeakCollapse.rank_agreement_no_new_reals
 #print axioms UltimateL.Intro.WeakCollapse.query_iff_at_rank
+
+#check UltimateL.Intro.WeakCollapse.subsetCover_of_sequence_closure
+#print axioms UltimateL.Intro.WeakCollapse.subsetCover_of_sequence_closure
+
+#check UltimateL.Intro.WeakCollapse.pull_small_checked_name
+#print axioms UltimateL.Intro.WeakCollapse.pull_small_checked_name
+
+#check UltimateL.Intro.WeakCollapse.common_small_real_pull
+#print axioms UltimateL.Intro.WeakCollapse.common_small_real_pull
+
+#check UltimateL.Intro.WeakCollapse.common_small_subsetCover
+#print axioms UltimateL.Intro.WeakCollapse.common_small_subsetCover
+
+#check UltimateL.Intro.WeakCollapse.common_two_small_real_pull
+#print axioms UltimateL.Intro.WeakCollapse.common_two_small_real_pull
