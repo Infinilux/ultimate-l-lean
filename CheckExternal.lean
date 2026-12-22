@@ -1,4 +1,5 @@
 import UltimateL
+import UltimateL_OriginalTowerSealing
 import UltimateL_SteelAssembly
 import UltimateL_SteelCofinal
 import UltimateL_SteelCriterion
@@ -279,3 +280,11 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms no_obstruction_of_coded_descent
 #print axioms cor38_of_coded_descent
 #print axioms cor39_of_coded_descent
+
+-- Original forcing result and the one remaining comparison for the mixed theorem.
+#check @UltimateL.TowerCopy.theorem_2_1
+#check @theorem34_full_sc
+#check @theorem34_sc_of_countable_steel
+#print axioms UltimateL.TowerCopy.theorem_2_1
+#print axioms theorem34_full_sc
+#print axioms theorem34_sc_of_countable_steel
