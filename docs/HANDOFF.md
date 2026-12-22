@@ -14,11 +14,14 @@
 - [`RQNodeData.measured_tree`](../src/Support/MeasuredTrees/UltimateL_TdMeasuredRepresentation.lean) 把截面、相干性和下降拉回组装成测度表示，同时给出普通投影与测度投影的等价判别。
 - [`Measure.groundSound`](../src/Support/MeasuredTrees/UltimateL_TdGroundSound.lean) 给出 `GroundSound`。[CheckExternal](../CheckExternal.lean) 展开检查了所用的定理和公理，并在 `steel_of_systems` 中只保留扩张侧的 `ExtensionRepresentation`。
 
-## 第 3.7 节的匹配和后续输入
+## 第 3.7 节已解除，剩余缺口
 
 [可数塔 Steel 反向包含](../src/Integration/UltimateL_WeakTowerSteel.lean)与[匹配坍缩](../src/Integration/UltimateL_MatchingUB.lean)已接入 `towerAndMatching`。`countable_matching` 包括外部非良基的可数基模型。详见[证明路线](COFINAL_GROUNDED.md)。
 
-1. [Woodin 4.9(2) 与第 3.7 节](../src/Integration/UltimateL_Woodin49.lean) 已由 `woodin49` 和 `poveda37_derivation` 证明。第 3.8、3.9 节还需 `WoodinChoice`，不可证性推论另保留一致性前提。
+1. [Woodin 4.9(2) 与第 3.7 节](../src/Integration/UltimateL_Woodin49.lean) 已由 `woodin49`（`Derives ZFC WeakCollapse.weakSentence`）和 `poveda37_derivation`（`Derives (withWoodins supercompactSentence) traceSentence`）证明，`WeakCollapse.trace_tests` 随之无条件成立。第 3.8、3.9 节还需 Woodin 注 4.4 的 `WoodinChoice`，或更弱的 `WoodinFree`（`cor38_of_free`、`cor39_of_free`）；不可证性推论另保留一致性前提。
 2. 另一条路线中，[Woodin 点态捕获](../src/References/Woodin/UltimateL_WoodinBridge.lean) 的最终目标为 `Derives ultimateZFC pointwiseSentence`。当前路线需要 `CodedDescent`，不能附加外部良基性。
+3. `steel_of_systems` 路线还保留扩张侧的 `ExtensionRepresentation` 输入；可数塔的独立证明不依赖它。
 
-[下游组装](../src/Integration/UltimateL_DownstreamMaster.lean) 另外列出了比较和主结论需要的输入。[旧日志](../verification) 记录的是导入版本。当下的验证以对应提交的 CI 为准。
+待办（代码整理，未做）：[下游组装](../src/Integration/UltimateL_DownstreamMaster.lean) 的 `MinimalObligations` 仍把 `groundMeasured`、`matchingUB`、`wfWeak`、`traceTests` 列为输入，但它们现在分别可由 `Measure.groundSound`、`Sealing.matchingUB`、`WeakCollapse.trace_tests` 解除，记录可瘦身到只剩 `extensionRep` 与 `codedDescentAtGap`。
+
+[旧日志](../verification) 记录的是导入版本。当下的验证以对应提交的 CI 为准。

@@ -14,7 +14,7 @@
 | §3.3 | [lemma33_forced_at](../src/Paper/Section3/UltimateL_TopologicalPreservation.lean) | 局部化到单个强迫条件。 |
 | §3.4、注 3.5 | [theorem34_both_sc](../src/Integration/UltimateL_WeakTowerSteel.lean) | 超紧基数及真类 Woodin 基数假设下得到两种塔的力迫结论。 |
 | §3.7 | [poveda37_derivation](../src/Integration/UltimateL_Woodin49.lean) | `Derives (withWoodins supercompactSentence) traceSentence`。`poveda37` 给出任意模型中的结论。 |
-| §3.8、§3.9 | [cor38_and_cor39_of_woodin](../src/Integration/UltimateL_MatchingUB.lean) | 另需 Woodin 注 4.4 的 `WoodinChoice`。关于不可证性的推论保留一致性前提。 |
+| §3.8、§3.9 | [cor38_and_cor39_of_woodin](../src/Integration/UltimateL_MatchingUB.lean) | `woodin49` 已证，只另需 Woodin 注 4.4 的 `WoodinChoice`（或更弱的 `WoodinFree`，见 `cor38_of_free`、`cor39_of_free`）。关于不可证性的推论保留一致性前提。 |
 
 **两个范围要分开。** [TraceTests](../src/Paper/Section3/UltimateL_WoodinSealing.lean) 覆盖任意外部可数模型。外部良基模型上的比较结果只覆盖其中一部分。
 
