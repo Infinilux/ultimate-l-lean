@@ -119,6 +119,7 @@ import UltimateL_WoodinGHGraphTest
 import UltimateL_WoodinGHGraphBasis
 import UltimateL_WoodinGHNameSupport
 import UltimateL_WoodinGHNamedFormula
+import UltimateL_WoodinGHSemiscale
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
