@@ -1,3 +1,5 @@
+> 历史记录，保留当时的判断。当前证明范围见[证明路线](../PROOF_MAP.md)。
+
 # GroundSound: formalization checkpoint
 
 ## Current reduction

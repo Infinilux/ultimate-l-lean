@@ -1,4 +1,6 @@
-> 这里保留 v10 压缩包的原始说明。验证范围和进度沿用导入时的记录。当前协作入口见 [README](../README.md)。
+> 历史记录，保留当时的判断。当前证明范围见[证明路线](../PROOF_MAP.md)。
+
+> 这里保留 v10 压缩包的原始说明。验证范围和进度沿用导入时的记录。当前协作入口见 [README](../../README.md)。
 
 # Poveda 的 Ultimate-L 论文：Lean 4 形式化
 
@@ -19,7 +21,7 @@ lake env lean -DwarningAsError=true CheckExternal.lean
 
 ## 本次进展
 
-本版导入 `UltimateL_SteelCriterion` 即可检查 [可数塔测度系统比较](../COUNTABLE_STEEL.md)。已证明下降函数列的双向转移及实数集恢复，最终包含仍依赖两个同质性定理。本版新增 `UltimateL_SteelGroundSound.lean`，将 `GroundSound` 归约为从测度表示构造 `TreeBaire` 互补树；并新增 `UltimateL_SteelRQProjection.lean`，证明 `Projects` 与 RQ 的有限词前缀投影之间的精确接口，以及沿有限链复合投影。两项新增模块均尚待 Lean 编译复验；有限轨道映射和完整 RQ 测度池仍未构造。详见 [GroundSound 进度](../GROUND_SOUND_PROGRESS.md)。其他路线与旧验证日志见 [证明范围和本地验证](../EXTERNAL_PROGRESS.md)。
+本版导入 `UltimateL_SteelCriterion` 即可检查 [可数塔测度系统比较](COUNTABLE_STEEL.md)。已证明下降函数列的双向转移及实数集恢复，最终包含仍依赖两个同质性定理。本版新增 `UltimateL_SteelGroundSound.lean`，将 `GroundSound` 归约为从测度表示构造 `TreeBaire` 互补树；并新增 `UltimateL_SteelRQProjection.lean`，证明 `Projects` 与 RQ 的有限词前缀投影之间的精确接口，以及沿有限链复合投影。两项新增模块均尚待 Lean 编译复验；有限轨道映射和完整 RQ 测度池仍未构造。详见 [GroundSound 进度](GROUND_SOUND_PROGRESS.md)。其他路线与旧验证日志见 [证明范围和本地验证](EXTERNAL_PROGRESS.md)。
 
 ## 已验证的范围
 

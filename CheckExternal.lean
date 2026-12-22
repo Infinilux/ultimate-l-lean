@@ -318,3 +318,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check UltimateL.Sealing.Measure.TaggedPrefix.image
 
 #check UltimateL.Sealing.Measure.recover_of_represents
+
+#print axioms UltimateL.Sealing.Measure.normalized_iff_represents
+#print axioms UltimateL.Sealing.Measure.recover_of_represents
+#print axioms UltimateL.Sealing.Measure.groundSound_of_supported_base_hit
