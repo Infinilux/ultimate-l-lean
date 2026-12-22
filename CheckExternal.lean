@@ -1,3 +1,19 @@
+import UltimateL_WoodinGHDelayedStrategy
+import UltimateL_WoodinGHDescentColor
+import UltimateL_WoodinGHExactClock
+import UltimateL_WoodinGHFullBranchLift
+import UltimateL_WoodinGHHeadColor
+import UltimateL_WoodinGHInvariantChoice
+import UltimateL_WoodinGHLeastODCandidate
+import UltimateL_WoodinGHLeftmostOD
+import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHMinimumOfClosure
+import UltimateL_WoodinGHNativeBitFlip
+import UltimateL_WoodinGHNegativeLiftSystems
+import UltimateL_WoodinGHOnePullbackBaire
+import UltimateL_WoodinGHRelativeDeterminacyBase
+import UltimateL_WoodinGHSelectedDelays
+import UltimateL_WoodinGHSelectorRows
 import UltimateL_WoodinSteelBoundedTwoStep
 import UltimateL_WoodinSteelIteratedRankComplement
 import UltimateL_WoodinSteelUniformWitnessSections
@@ -2206,3 +2222,75 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinSteelUniformWitnessSections.
 #print axioms UltimateL.Intro.WeakCollapse.steel_section_closed_elementary
 #print axioms UltimateL.Intro.WeakCollapse.steel_ground_section_closed_iff_ordinary_births
+
+-- Audited declarations in UltimateL_WoodinGHDelayedStrategy.
+#print axioms UltimateL.Intro.WeakCollapse.gh_first_response_one_delay
+#print axioms UltimateL.Intro.WeakCollapse.gh_signed_delayed_of_wadge_step
+
+-- Audited declarations in UltimateL_WoodinGHDescentColor.
+#print axioms UltimateL.Intro.WeakCollapse.gh_actual_descent_color
+
+-- Audited declarations in UltimateL_WoodinGHExactClock.
+#print axioms UltimateL.Intro.WeakCollapse.gh_clock_exists
+#print axioms UltimateL.Intro.WeakCollapse.GhExactClock.left_prefix
+#print axioms UltimateL.Intro.WeakCollapse.GhExactClock.right_prefix
+
+-- Audited declarations in UltimateL_WoodinGHFullBranchLift.
+#print axioms UltimateL.Intro.RankMarker.gh_full_measure_gives_joint_thread
+#print axioms UltimateL.Intro.RankMarker.gh_full_measure_gives_coherence
+#print axioms UltimateL.Intro.RankMarker.gh_full_measure_gives_sections
+
+-- Audited declarations in UltimateL_WoodinGHHeadColor.
+#print axioms UltimateL.Intro.WeakCollapse.gh_bit_solution_exists
+#print axioms UltimateL.Intro.WeakCollapse.gh_bit_solution_unique
+#print axioms UltimateL.Intro.WeakCollapse.gh_bit_head_exists
+
+-- Audited declarations in UltimateL_WoodinGHInvariantChoice.
+#print axioms UltimateL.Intro.RankMarker.gh_invariant_read_select
+#print axioms UltimateL.Intro.RankMarker.gh_unique_candidate_select
+
+-- Audited declarations in UltimateL_WoodinGHLeastODCandidate.
+#print axioms UltimateL.Intro.RankMarker.gh_least_ob_candidate
+#print axioms UltimateL.Intro.RankMarker.gh_least_ob_real_candidate
+
+-- Audited declarations in UltimateL_WoodinGHLeftmostOD.
+#print axioms UltimateL.Intro.RankMarker.gh_leftmost_ob
+#print axioms UltimateL.Intro.RankMarker.gh_leftmost_of_od_tree_over_real
+
+-- Audited declarations in UltimateL_WoodinGHMarkedLiftSystems.
+#print axioms UltimateL.Intro.RankMarker.gh_negative_at_of_full_lift
+#print axioms UltimateL.Intro.RankMarker.gh_code_systems_of_marked_full_lifts
+#print axioms UltimateL.Intro.RankMarker.gh_finite_strict_of_marked_full_lifts
+
+-- Audited declarations in UltimateL_WoodinGHMinimumOfClosure.
+#print axioms UltimateL.Intro.RankMarker.gh_coded_descent_of_ub_closure
+#print axioms UltimateL.Intro.RankMarker.gh_native_color_not_ground_ub
+#print axioms UltimateL.Intro.RankMarker.gh_relative_descent_produces_non_ub
+#print axioms UltimateL.Intro.RankMarker.gh_relative_no_wadge_descent_of_ub_closure
+#print axioms UltimateL.Intro.RankMarker.gh_ub_minimum_of_ub_closure
+
+-- Audited declarations in UltimateL_WoodinGHNativeBitFlip.
+#print axioms UltimateL.Intro.Category.gh_native_delay_bit_flip
+
+-- Audited declarations in UltimateL_WoodinGHNegativeLiftSystems.
+#print axioms UltimateL.Intro.RankMarker.gh_normalized_prefix_tower
+#print axioms UltimateL.Intro.RankMarker.gh_strong_homogeneity_of_full_lifts
+#print axioms UltimateL.Intro.RankMarker.gh_negative_systems_of_coded_full_lifts
+
+-- Audited declarations in UltimateL_WoodinGHOnePullbackBaire.
+#print axioms UltimateL.Intro.RankMarker.gh_native_color_no_pullback_baire
+#print axioms UltimateL.Intro.RankMarker.gh_native_bit_color_image
+#print axioms UltimateL.Intro.RankMarker.gh_relative_no_descent_of_ad_and_one_pullback
+#print axioms UltimateL.Intro.RankMarker.gh_ub_minimum_of_ad_and_one_pullback
+
+-- Audited declarations in UltimateL_WoodinGHRelativeDeterminacyBase.
+#print axioms UltimateL.Intro.RankMarker.gh_relative_dc_reals
+#print axioms UltimateL.Intro.RankMarker.gh_relative_ad_of_ub_closure
+
+-- Audited declarations in UltimateL_WoodinGHSelectedDelays.
+#print axioms UltimateL.Intro.WeakCollapse.gh_select_delayed_maps
+
+-- Audited declarations in UltimateL_WoodinGHSelectorRows.
+#print axioms UltimateL.Intro.RankMarker.gh_rt_decode_truth
+#print axioms UltimateL.Intro.RankMarker.gh_rows_of_coherent_pin
+#print axioms UltimateL.Intro.RankMarker.gh_low_rows_of_coherent_pin
