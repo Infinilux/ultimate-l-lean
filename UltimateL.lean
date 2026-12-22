@@ -6,6 +6,7 @@ import YesMetaZFC.SetTheory.Stationary.CaptureCondition
 import UltimateL_ActualGeneric
 import UltimateL_BoundedHits
 import UltimateL_BoundedLevyRows
+import UltimateL_LevySolovayTrace
 import UltimateL_BoxConflict
 import UltimateL_BranchName
 import UltimateL_BranchUpsilon
