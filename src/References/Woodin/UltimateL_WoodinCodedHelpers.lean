@@ -1,3 +1,4 @@
+import UltimateL_WoodinLocalUB
 import UltimateL_WoodinBridge
 import UltimateL_TreeComplement
 
@@ -10,7 +11,7 @@ Provides `sorry`-free structural reductions toward `CodedDescent`:
 2. `cut_surjection_up`, `coded_level_down_of_transitive`,
    `capture_from_coded_transitive_level`, and `codedWitness_of_level_surjection`:
    descending transitive Jensen levels `Y = J_β(T)` coded by a surjection `f : r → Y`.
-3. `LocalTreeUB`, `LocalTreeBaire`, `localTreeUB_of_localTreeBaire`:
+3. Imported from `UltimateL_WoodinLocalUB`: `LocalTreeUB`, `LocalTreeBaire`, `localTreeUB_of_localTreeBaire`:
    local complementing-tree characterization on forcings `(P, U) ∈ d.X`.
 4. `levelODAt_of_definable_ordinal`, `levelODAt_of_unary_ordinal`, and
    `levelODAt_of_ja_ordinal`: sufficient ordinal-definability criteria for `LevelODAt`.
@@ -84,30 +85,6 @@ local_alias "K" => d.model Z
 variable (k : K.Models ZF)
 local_alias "J" => kp_pair_l (ZF.modelsKP k)
 local_alias "tr" => v_transitive_l I d.rank
-
-/-- Local `TreeUB`: complementing trees only for forcings `(P, U)` inside `d.X`. -/
-def LocalTreeUB (w A : M.Domain) : Prop :=
-  ∀ P U, M.mem P d.X → M.mem U d.X → Cond_order_d M P U P →
-    ∃ H Y F T S, M.IsOrdinal H ∧ M.IsCartesianProduct I Y w H ∧
-      Fseq_space_d I w Y F ∧ Tree_d (M := M) F T ∧ Tree_d (M := M) F S ∧
-      (∀ x, Fn0_d (M := M) w w x →
-        (Tp_projection_d I w w Y F T x ↔ M.mem x A) ∧
-        (Tp_projection_d I w w Y F S x ↔ ¬ M.mem x A)) ∧
-      Cr_force_cover_d (M := M) P U w Y F T S
-
-/-- Local `TreeBaire`: forced-complement version matching `UltimateL_TreeComplement.lean`. -/
-def LocalTreeBaire (w R A : M.Domain) : Prop :=
-  ∀ P U, M.mem P d.X → M.mem U d.X → Cond_order_d M P U P →
-    ∃ H Y F T S, M.IsOrdinal H ∧ GroundPair Z w R A H Y F T S ∧
-      QComplements (M := M) P U w Y F T S
-
-/-- Convert `LocalTreeBaire` to `LocalTreeUB` via `force_cover_of_complement`. -/
-theorem localTreeUB_of_localTreeBaire {w R A : M.Domain}
-    (h : LocalTreeBaire Z d w R A) : LocalTreeUB Z d w A := by
-  intro P U hP hU ord
-  obtain ⟨H, Y, F, T, S, oh, ⟨_, alpha, words, t, s, pair⟩, comp⟩ := h P U hP hU ord
-  exact ⟨H, Y, F, T, S, oh, alpha, words, t, s, pair,
-    force_cover_of_complement Z ord ((qComplements_iff P U w Y F T S).mp comp)⟩
 
 /-- Lift a coding surjection `g : r → b` already inside `K` back up to `M`. -/
 theorem cut_surjection_up {r b g : K.Domain}

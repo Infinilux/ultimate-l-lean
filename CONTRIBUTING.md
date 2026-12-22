@@ -14,12 +14,12 @@ git switch -c proof/ground-sound
 
 1. 从 [README 的任务表](README.md) 找到对应定理，在 [CheckExternal.lean](CheckExternal.lean) 核对其类型、模型范围和未证假设。
 2. 新增模块时，在 [lakefile.toml](lakefile.toml) 中选一个对应的库注册，并在相应的 Lean 入口导入。保持已有模块名，以免影响下游导入。
-3. 按 [README](README.md) 运行检查。局部验证可先运行 `lake env lean -DwarningAsError=true UltimateL_SteelCriterion.lean`，前提是已构建它的依赖。
+3. 按 [README](README.md) 运行检查。局部验证可先运行 `lake env lean -DwarningAsError=true src/References/Steel/UltimateL_SteelCriterion.lean`，前提是已构建它的依赖。
 
 ## 提交 PR
 
 ```sh
-git add UltimateL_SteelCriterion.lean
+git add src/References/Steel/UltimateL_SteelCriterion.lean
 git commit -m "Prove the ground model lemma"
 git push -u origin HEAD
 ```
