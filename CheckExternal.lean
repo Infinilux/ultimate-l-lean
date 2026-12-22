@@ -4,6 +4,10 @@ import UltimateL_WoodinWeakCodeCalibration
 import UltimateL_WoodinWeakQueryTrees
 import UltimateL_WoodinSmallForcingClosure
 import UltimateL_WoodinSeedCutForcing
+import UltimateL_WoodinGroundUltrapowerLink
+import UltimateL_WoodinBoundedHC
+import UltimateL_WoodinSeedFirstSquare
+import UltimateL_WoodinWilsonCheckedChart
 import UltimateL
 import UltimateL_SteelAssembly
 import UltimateL_SteelCofinal
@@ -455,3 +459,13 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.WeakCollapse.supercompact_inaccessible_two_probe
 #print axioms UltimateL.Intro.WeakCollapse.supercompact_inaccessible_two_probe
+
+#check UltimateL.Intro.WeakCollapse.fine_ultrapower_actual_cut
+#print axioms UltimateL.Intro.WeakCollapse.fine_ultrapower_actual_cut
+#check UltimateL.Intro.WeakCollapse.first_checked_seed_square
+#print axioms UltimateL.Intro.WeakCollapse.first_checked_seed_square
+#check UltimateL.Intro.WeakCollapse.later_projection_of_checked_seed
+#print axioms UltimateL.Intro.WeakCollapse.later_projection_of_checked_seed
+
+#check UltimateL.Sealing.Levy.CheckedRows.hc_union_at_inaccessible
+#print axioms UltimateL.Sealing.Levy.CheckedRows.hc_union_at_inaccessible
