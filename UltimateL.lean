@@ -22,6 +22,7 @@ import UltimateL_CaptureEval
 import UltimateL_CaptureExact
 import UltimateL_CaptureFinal
 import UltimateL_CaptureFixed
+import UltimateL_CaptureGeneric
 import UltimateL_CaptureGraphHull
 import UltimateL_CaptureHull
 import UltimateL_CaptureImage
@@ -195,6 +196,7 @@ import UltimateL_PrelimElem
 import UltimateL_PrelimElementaryTable
 import UltimateL_PrelimForces
 import UltimateL_PrelimForcing
+import UltimateL_PrelimGraphSeed
 import UltimateL_PrelimHeights
 import UltimateL_PrelimImage
 import UltimateL_PrelimInternalAtom
