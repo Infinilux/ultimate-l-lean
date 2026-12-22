@@ -66,6 +66,7 @@ import UltimateL_GroundDecode
 import UltimateL_InaccessibleReflection
 import UltimateL_InducedGeneric
 import UltimateL_InitialCapture
+import UltimateL_Intro_AlternativeMap
 import UltimateL_Intro_Baire
 import UltimateL_Intro_BaireMatrix
 import UltimateL_Intro_Basis
@@ -80,6 +81,11 @@ import UltimateL_Intro_Definable
 import UltimateL_Intro_Extendible
 import UltimateL_Intro_Finite
 import UltimateL_Intro_FreeColor
+import UltimateL_Intro_GameAlternative
+import UltimateL_Intro_GameBattle
+import UltimateL_Intro_GameClosed
+import UltimateL_Intro_GamePlay
+import UltimateL_Intro_GameTurns
 import UltimateL_Intro_Inclusion
 import UltimateL_Intro_Main
 import UltimateL_Intro_Measure
@@ -89,7 +95,9 @@ import UltimateL_Intro_PreorderHeight
 import UltimateL_Intro_PreorderTransfer
 import UltimateL_Intro_ReflectionSchema
 import UltimateL_Intro_RelativeCode
+import UltimateL_Intro_ResidualMeet
 import UltimateL_Intro_Separation
+import UltimateL_Intro_Shift
 import UltimateL_Intro_TailColor
 import UltimateL_Intro_Theta
 import UltimateL_Intro_ThetaDiagonal
