@@ -7,6 +7,7 @@ import UltimateL_SteelRQAdapter
 import UltimateL_SteelRQProjection
 import UltimateL_SteelOrbitAlgebra
 import UltimateL_SteelGroundSound
+import UltimateL_TdGroundSound
 import UltimateL_WoodinBridge
 import UltimateL_SteelOrbitRecursion
 import UltimateL_SteelInternalOrbit
@@ -46,6 +47,10 @@ open UltimateL.Sealing UltimateL.Intro UltimateL.Intro.RankMarker
 #check Measure.sound_of_treeBaire
 #check Measure.GroundTreeBaire
 #check Measure.groundSound_iff_groundTreeBaire
+#check Measure.RQNodeData.exists_base_hit
+#check Measure.RQNodeData.measured_tree
+#check Measure.sound_of_countable_base_hit
+#check Measure.groundSound
 #check Measure.chosenMeasure_edge
 #check Measure.CompleteOn.toEdComplete
 #check Measure.RQNodeData.pushforward_complete
@@ -107,6 +112,22 @@ open UltimateL.Sealing UltimateL.Intro UltimateL.Intro.RankMarker
 #print axioms Measure.sound_iff_treeBaire
 #print axioms Measure.sound_of_treeBaire
 #print axioms Measure.groundSound_iff_groundTreeBaire
+#print axioms Measure.BaseHit.choose_witnesses
+#print axioms Measure.BaseHit.tree_exists
+#print axioms Measure.BaseHit.real_fiber
+#print axioms Measure.BaseHit.complete_reals
+#print axioms Measure.BaseHit.simultaneous
+#print axioms Measure.BaseHit.allowed_snoc
+#print axioms Measure.BaseHit.last_comparison
+#print axioms Measure.BaseHit.large_levels
+#print axioms Measure.BaseHit.base_preimage
+#print axioms Measure.BaseHit.projection_sound
+#print axioms Measure.RQNodeData.exists_base_hit
+#print axioms Measure.InternalRealTower.buildTdTower_from_orbit
+#print axioms Measure.RQNodeData.measured_tree
+#print axioms Measure.treeBaire_of_measured_presentations
+#print axioms Measure.sound_of_countable_base_hit
+#print axioms Measure.groundSound
 #print axioms Measure.Represents.toRQNodeData
 #print axioms Measure.CompleteOn.toEdComplete
 #print axioms Measure.RQNodeData.pushforward_complete
@@ -171,8 +192,8 @@ open UltimateL.Sealing UltimateL.Intro UltimateL.Intro.RankMarker
 #print axioms gap_witness
 
 universe u
-example (s : Measure.GroundSound.{u}) (r : Measure.ExtensionRepresentation.{u}) : WFSteel.{u} :=
-  Measure.steel_of_systems s r
+example (r : Measure.ExtensionRepresentation.{u}) : WFSteel.{u} :=
+  Measure.steel_of_systems Measure.groundSound r
 example (sel : CountableTowerTreeSelection.{u}) : WFSteel.{u} := steel_of_selection sel
 example (h : ¬ Obstruction) : Derives ultimateZFC pointwiseSentence :=
   pointwise_iff_derives.mp (woodin_iff_no_obstruction.mpr h)

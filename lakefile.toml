@@ -366,6 +366,7 @@ globs = [
   "UltimateL_SteelRQAdapter",
   "UltimateL_SteelRQComplement",
   "UltimateL_SteelRQProjection",
+  "UltimateL_SteelRecodedComplement",
 ]
 
 [[lean_lib]]
@@ -376,7 +377,13 @@ globs = [
   "UltimateL_TdCoherence",
   "UltimateL_TdComplete",
   "UltimateL_TdDescRepsPullback",
+  "UltimateL_TdGroundSound",
+  "UltimateL_TdHitInduction",
+  "UltimateL_TdHitMeasure",
+  "UltimateL_TdHitProjection",
+  "UltimateL_TdHitTree",
   "UltimateL_TdMeasuredAssemble",
+  "UltimateL_TdMeasuredRepresentation",
   "UltimateL_TdSections",
   "UltimateL_TdTowerBuild",
 ]

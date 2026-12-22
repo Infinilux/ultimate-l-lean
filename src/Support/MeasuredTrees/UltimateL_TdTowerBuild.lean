@@ -97,28 +97,27 @@ private theorem coherent_step_of_rq_project
     (rq_words_l Z).mp hY |> fun h u => (h u).trans ⟨fn0_of_function_l (ZF.modelsKP Z), fn0_function_l (ZF.modelsKP Z)⟩,
     hstep⟩
 
-/-- Main Focus Sprint construction: from an internal real tower `tw` over a
-possibly nonstandard `ω`, construct the internal measure sequence `N : ω → U_t`
-(`Fn0_d ω U_t N`) inside `M` whose value at every `n ∈ ω` is the pushforward
-of `d.measures (L(x ↾ n))` along the length-`n` internal orbit map `g_n`,
-together with:
-- the exact `OrbitPoolRow_d` characterization of `π : Idx ↠ U_t`,
-- stepwise `Rq_project_at_d d.X k sk ν_k ν_sk` for every `k, sk ∈ ω` with
-  `M.SuccessorOf sk k`,
-- full coherence `Td_coherent_tower_d d.X N`, and
-- the packaged `RQOrbitPoolData` witness. -/
-theorem InternalRealTower.buildTdTower
+/-- Construct a real's measure sequence from a previously fixed orbit
+family. The pool rows depend on that family and the node measures. -/
+theorem InternalRealTower.buildTdTower_from_orbit
     {ω R A κ x : M.Domain}
     (hw : M.IsOmega ω)
     (real : Baire_d I ω R)
     (d : RQNodeData (M := M) ω R A κ)
     (m : InternalLabelMaps (M := M) d)
     (hx : M.mem x R)
-    (tw : InternalRealTower (M := M) d m x) :
-    ∃ (S W Idx U_t π pairTower N : M.Domain)
+    (tw : InternalRealTower (M := M) d m x)
+    {S W : M.Domain}
+    (space : Fseq_space_d I ω d.X S)
+    (hWseq : M.IsSequenceOfLength I W ω)
+    (hslice : ∀ n, M.mem n ω → ∃ g, IsOrbitSlice_d d.X W n g)
+    (hstep : ∀ k sk gk gsk, M.mem k ω → M.mem sk ω → M.SuccessorOf sk k →
+      Rd_entry_d (M := M) k gk W → Rd_entry_d (M := M) sk gsk W →
+      ∀ a v, Rd_entry_d (M := M) a v gsk ↔
+        M.mem a d.X ∧ ∃ y r, Rd_entry_d (M := M) a y d.p ∧
+          Rd_entry_d (M := M) y r gk ∧ OrbitSnoc_d (ZF.modelsKP Z) k r a v) :
+    ∃ (Idx U_t π pairTower N : M.Domain)
       (fam : BoundedOrbitFamily (M := M) (ω := ω) (P := d.X) d),
-      Fseq_space_d I ω d.X S ∧
-      M.IsSequenceOfLength I W ω ∧
       M.IsCartesianProduct I Idx ω ω ∧
       fam.Idx = Idx ∧
       fam.H_words = S ∧
@@ -145,8 +144,6 @@ theorem InternalRealTower.buildTdTower
       Td_coherent_tower_d d.X N ∧
       RQOrbitPoolData (M := M) (ω := ω) (P := d.X) (U_t := U_t) d := by
   let kp := ZF.modelsKP Z
-  obtain ⟨S, W, space, hWseq, hslice, _hbase, hstep⟩ :=
-    internal_orbit_family_exists Z hw d.projection
   obtain ⟨Idx, hIdx⟩ := ZF.exists_cartesianProduct Z I ω ω
   obtain ⟨P₁, hP₁⟩ := ZF.exists_powerSet Z S
   obtain ⟨P₂, hP₂⟩ := ZF.exists_powerSet Z P₁
@@ -495,11 +492,120 @@ theorem InternalRealTower.buildTdTower
     intro U hU
     obtain ⟨_, idx, hidx, hrow⟩ := (hU_t U).mp hU
     exact ⟨idx, hidx, (eπ idx U).mpr ⟨hidx, hU, hrow⟩⟩
-  exact ⟨S, W, Idx, U_t, π, pairTower, N, fam, space, hWseq, hIdx, rfl, rfl,
-    fn0_of_function_l kp fπ, eπ, onto,
-    fn0_of_function_l kp fpt, ept,
-    fn0_of_function_l kp fN, hN_spec,
-    step_rq, coh, pool⟩
+  exact ⟨Idx, U_t, π, pairTower, N, fam, hIdx, rfl, rfl,
+    fn0_of_function_l kp fπ, eπ, onto, fn0_of_function_l kp fpt, ept,
+    fn0_of_function_l kp fN, hN_spec, step_rq, coh, pool⟩
+
+/-- Main Focus Sprint construction: from an internal real tower `tw` over a
+possibly nonstandard `ω`, construct the internal measure sequence `N : ω → U_t`
+(`Fn0_d ω U_t N`) inside `M` whose value at every `n ∈ ω` is the pushforward
+of `d.measures (L(x ↾ n))` along the length-`n` internal orbit map `g_n`,
+together with:
+- the exact `OrbitPoolRow_d` characterization of `π : Idx ↠ U_t`,
+- stepwise `Rq_project_at_d d.X k sk ν_k ν_sk` for every `k, sk ∈ ω` with
+  `M.SuccessorOf sk k`,
+- full coherence `Td_coherent_tower_d d.X N`, and
+- the packaged `RQOrbitPoolData` witness, and
+- the recursion law for the same orbit slices used to form the measures. -/
+theorem InternalRealTower.buildTdTower_with_orbit
+    {ω R A κ x : M.Domain}
+    (hw : M.IsOmega ω)
+    (real : Baire_d I ω R)
+    (d : RQNodeData (M := M) ω R A κ)
+    (m : InternalLabelMaps (M := M) d)
+    (hx : M.mem x R)
+    (tw : InternalRealTower (M := M) d m x) :
+    ∃ (S W Idx U_t π pairTower N : M.Domain)
+      (fam : BoundedOrbitFamily (M := M) (ω := ω) (P := d.X) d),
+      Fseq_space_d I ω d.X S ∧
+      M.IsSequenceOfLength I W ω ∧
+      M.IsCartesianProduct I Idx ω ω ∧
+      fam.Idx = Idx ∧
+      fam.H_words = S ∧
+      Fn0_d (M := M) Idx U_t π ∧
+      (∀ idx U, Rd_entry_d (M := M) idx U π ↔
+        M.mem idx Idx ∧ M.mem U U_t ∧ OrbitPoolRow_d ω ω d.X W d.G idx U) ∧
+      (∀ U, M.mem U U_t → ∃ idx, M.mem idx Idx ∧ M.PairMember I idx U π) ∧
+      Fn0_d (M := M) ω Idx pairTower ∧
+      (∀ n idx, Rd_entry_d (M := M) n idx pairTower ↔
+        M.mem n ω ∧ M.mem idx Idx ∧ PairTowerRow_d tw.labelTower n idx) ∧
+      Fn0_d (M := M) ω U_t N ∧
+      (∀ n U, Rd_entry_d (M := M) n U N ↔
+        ∃ label Xn g ν,
+          M.mem n ω ∧
+          Rd_entry_d (M := M) n label tw.labelTower ∧
+          IsOrbitSlice_d d.X W n g ∧
+          (∀ u, M.mem u Xn ↔ Fn0_d n d.X u) ∧
+          Rd_entry_d (M := M) label ν d.G ∧
+          Ed_push_d d.X Xn ν g U) ∧
+      (∀ k sk νk νsk,
+        M.mem k ω → M.mem sk ω → M.SuccessorOf sk k →
+        Rd_entry_d (M := M) k νk N → Rd_entry_d (M := M) sk νsk N →
+        Rq_project_at_d d.X k sk νk νsk) ∧
+      Td_coherent_tower_d d.X N ∧
+      RQOrbitPoolData (M := M) (ω := ω) (P := d.X) (U_t := U_t) d ∧
+      (∀ n, M.mem n ω → ∃ g, IsOrbitSlice_d d.X W n g) ∧
+      (∀ k sk gk gsk,
+        M.mem k ω → M.mem sk ω → M.SuccessorOf sk k →
+        IsOrbitSlice_d d.X W k gk → IsOrbitSlice_d d.X W sk gsk →
+        ∀ a v, Rd_entry_d (M := M) a v gsk ↔
+          M.mem a d.X ∧ ∃ y r,
+            Rd_entry_d (M := M) a y d.p ∧
+            Rd_entry_d (M := M) y r gk ∧
+            OrbitSnoc_d (ZF.modelsKP Z) k r a v) := by
+  obtain ⟨S, W, space, seq, slices, _, stepLaw⟩ :=
+    internal_orbit_family_exists Z hw d.projection
+  obtain ⟨Idx, U_t, π, pairTower, N, fam, idx, eqIdx, eqWords, fnπ, rows, onto,
+    fnPair, pairRows, fnN, spec, step, coh, pool⟩ :=
+    tw.buildTdTower_from_orbit Z hw real d m hx space seq slices stepLaw
+  refine ⟨S, W, Idx, U_t, π, pairTower, N, fam, space, seq, idx, eqIdx, eqWords,
+    fnπ, rows, onto, fnPair, pairRows, fnN, spec, step, coh, pool, slices, ?_⟩
+  intro k sk gk gsk hk hsk succ slice succSlice
+  exact stepLaw k sk gk gsk hk hsk succ slice.1 succSlice.1
+
+/-- The original tower interface, omitting the orbit recursion witnesses. -/
+theorem InternalRealTower.buildTdTower
+    {ω R A κ x : M.Domain}
+    (hw : M.IsOmega ω)
+    (real : Baire_d I ω R)
+    (d : RQNodeData (M := M) ω R A κ)
+    (m : InternalLabelMaps (M := M) d)
+    (hx : M.mem x R)
+    (tw : InternalRealTower (M := M) d m x) :
+    ∃ (S W Idx U_t π pairTower N : M.Domain)
+      (fam : BoundedOrbitFamily (M := M) (ω := ω) (P := d.X) d),
+      Fseq_space_d I ω d.X S ∧
+      M.IsSequenceOfLength I W ω ∧
+      M.IsCartesianProduct I Idx ω ω ∧
+      fam.Idx = Idx ∧
+      fam.H_words = S ∧
+      Fn0_d (M := M) Idx U_t π ∧
+      (∀ idx U, Rd_entry_d (M := M) idx U π ↔
+        M.mem idx Idx ∧ M.mem U U_t ∧ OrbitPoolRow_d ω ω d.X W d.G idx U) ∧
+      (∀ U, M.mem U U_t → ∃ idx, M.mem idx Idx ∧ M.PairMember I idx U π) ∧
+      Fn0_d (M := M) ω Idx pairTower ∧
+      (∀ n idx, Rd_entry_d (M := M) n idx pairTower ↔
+        M.mem n ω ∧ M.mem idx Idx ∧ PairTowerRow_d tw.labelTower n idx) ∧
+      Fn0_d (M := M) ω U_t N ∧
+      (∀ n U, Rd_entry_d (M := M) n U N ↔
+        ∃ label Xn g ν,
+          M.mem n ω ∧
+          Rd_entry_d (M := M) n label tw.labelTower ∧
+          IsOrbitSlice_d d.X W n g ∧
+          (∀ u, M.mem u Xn ↔ Fn0_d n d.X u) ∧
+          Rd_entry_d (M := M) label ν d.G ∧
+          Ed_push_d d.X Xn ν g U) ∧
+      (∀ k sk νk νsk,
+        M.mem k ω → M.mem sk ω → M.SuccessorOf sk k →
+        Rd_entry_d (M := M) k νk N → Rd_entry_d (M := M) sk νsk N →
+        Rq_project_at_d d.X k sk νk νsk) ∧
+      Td_coherent_tower_d d.X N ∧
+      RQOrbitPoolData (M := M) (ω := ω) (P := d.X) (U_t := U_t) d := by
+  obtain ⟨S, W, Idx, U_t, π, pairTower, N, fam, space, seq, idx, eqIdx, eqWords, fnπ,
+    rows, onto, fnPair, pairRows, fnN, spec, step, coh, pool, _, _⟩ :=
+    tw.buildTdTower_with_orbit Z hw real d m hx
+  exact ⟨S, W, Idx, U_t, π, pairTower, N, fam, space, seq, idx, eqIdx, eqWords, fnπ,
+    rows, onto, fnPair, pairRows, fnN, spec, step, coh, pool⟩
 
 /-- Corollary reducing `Td_measured_projection_d ω d.X Q D U_t x` directly to the
 two remaining obligations:
@@ -528,6 +634,47 @@ theorem InternalRealTower.buildTdTower_toMeasuredProjection
     tw.buildTdTower Z hw real d m hx
   obtain ⟨sections, complete⟩ := h_rest U_t N hN coh
   exact ⟨U_t, pool, N, hN, sections, coh, complete⟩
+
+/-- Two pools indexed by the same orbit family consist of the same
+pushforward measures, regardless of the real used to build the tower. -/
+theorem orbit_pool_eq
+    {w X W G Idx U V π ρ : M.Domain}
+    (seq : M.IsSequenceOfLength I W w)
+    {C : M.Domain} (measureGraph : Fn0_d (M := M) w C G)
+    (fπ : Fn0_d (M := M) Idx U π) (fρ : Fn0_d (M := M) Idx V ρ)
+    (rowsπ : ∀ idx μ, Rd_entry_d (M := M) idx μ π ↔
+      M.mem idx Idx ∧ M.mem μ U ∧ OrbitPoolRow_d w w X W G idx μ)
+    (rowsρ : ∀ idx μ, Rd_entry_d (M := M) idx μ ρ ↔
+      M.mem idx Idx ∧ M.mem μ V ∧ OrbitPoolRow_d w w X W G idx μ)
+    (ontoπ : ∀ μ, M.mem μ U → ∃ idx, M.mem idx Idx ∧ M.PairMember I idx μ π)
+    (ontoρ : ∀ μ, M.mem μ V → ∃ idx, M.mem idx Idx ∧ M.PairMember I idx μ ρ) :
+    U = V := by
+  have unique {idx A B} (hA : OrbitPoolRow_d w w X W G idx A)
+      (hB : OrbitPoolRow_d w w X W G idx B) : A = B := by
+    obtain ⟨l,_,n,_,Xn,g,μ,pair,slice,words,edge,push⟩ := hA
+    obtain ⟨l',_,n',_,Xn',g',μ',pair',slice',words',edge',push'⟩ := hB
+    obtain ⟨rfl,rfl⟩ := kpair_injective_l M pair pair'
+    have eqX := Z.1.eq_of_same_members Xn Xn' fun a => (words a).trans (words' a).symm
+    have eqg := seq.2.1.2 n g g' slice.1 slice'.1
+    have eqμ := unique_edge measureGraph edge edge'
+    subst Xn' g' μ'
+    exact Z.1.eq_of_same_members A B fun a => (push a).trans (push' a).symm
+  apply Z.1.eq_of_same_members
+  intro μ
+  constructor
+  · intro hμ
+    obtain ⟨idx,hi,h⟩ := ontoπ μ hμ
+    obtain ⟨ν,hν,edge⟩ := fρ.2.1 idx hi
+    have eq := unique ((rowsπ idx μ).mp h).2.2 ((rowsρ idx ν).mp edge).2.2
+    exact eq.symm ▸ hν
+  · intro hμ
+    obtain ⟨idx,hi,h⟩ := ontoρ μ hμ
+    obtain ⟨ν,hν,edge⟩ := fπ.2.1 idx hi
+    have eq := unique ((rowsρ idx μ).mp h).2.2 ((rowsπ idx ν).mp edge).2.2
+    exact eq.symm ▸ hν
+
+#print axioms orbit_pool_eq
+#print axioms InternalRealTower.buildTdTower_from_orbit
 
 end Build
 

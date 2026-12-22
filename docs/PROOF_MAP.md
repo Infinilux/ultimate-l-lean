@@ -31,6 +31,6 @@
 
 ## 三、项目为 Lean 补写的证明
 
-[测度比较](../src/References/Steel/UltimateL_SteelComparison.lean)、[轨道递归](../src/Support/MeasureSystems/UltimateL_SteelInternalOrbit.lean)、[测度池](../src/Support/MeasureSystems/UltimateL_SteelOrbitPoolBuild.lean) 和 [BaseHit 归约](../src/Support/MeasuredTrees/UltimateL_TdBaseHit.lean) 服务于可数塔反向。这里记录本仓库采用的证明方法，不将具体编码或中间引理归为 Poveda 或 Steel 原文中的步骤。
+[测度比较](../src/References/Steel/UltimateL_SteelComparison.lean)、[轨道递归](../src/Support/MeasureSystems/UltimateL_SteelInternalOrbit.lean)、[测度池](../src/Support/MeasureSystems/UltimateL_SteelOrbitPoolBuild.lean) 和 [BaseHit 证明](BASE_HIT.md) 服务于可数塔反向。[`Measure.groundSound`](../src/Support/MeasuredTrees/UltimateL_TdGroundSound.lean) 消去了基模型这一侧的前提，扩张侧仍需 `ExtensionRepresentation`。这里记录本仓库采用的证明方法，不将具体编码或中间引理归为 Poveda 或 Steel 原文中的步骤。
 
 [下游组装](../src/Integration/UltimateL_DownstreamMaster.lean) 展示这些输入足以推出什么。构造出一条条件推导后，仍须逐一给出其前提的证明。
