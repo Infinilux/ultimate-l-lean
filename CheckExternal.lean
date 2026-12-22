@@ -7,6 +7,11 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHCodingGame
+import UltimateL_WoodinGHCodingBounds
+import UltimateL_WoodinGHCodingLadders
+import UltimateL_WoodinGHCodingClass
+import UltimateL_WoodinGHMartinPartition
 import UltimateL_WoodinGHRootDiffuse
 import UltimateL_WoodinGHPositiveDescent
 import UltimateL_WoodinGHKleeneBrouwer
@@ -2515,3 +2520,24 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_negative_of_positive
 #print axioms UltimateL.Intro.RankMarker.gh_code_systems_of_positive
 #print axioms UltimateL.Intro.RankMarker.gh_separation_of_positive
+
+-- Audited declarations in UltimateL_WoodinGHCodingGame.
+#print axioms UltimateL.Intro.RankMarker.gh_joint_swap
+#print axioms UltimateL.Intro.RankMarker.gh_leads_total
+#print axioms UltimateL.Intro.RankMarker.gh_game_response
+
+-- Audited declarations in UltimateL_WoodinGHCodingBounds.
+#print axioms UltimateL.Intro.RankMarker.gh_common_bound
+#print axioms UltimateL.Intro.RankMarker.gh_response_club
+
+-- Audited declarations in UltimateL_WoodinGHCodingLadders.
+#print axioms UltimateL.Intro.RankMarker.gh_joint_unique
+#print axioms UltimateL.Intro.RankMarker.gh_play_ladders
+
+-- Audited declarations in UltimateL_WoodinGHCodingClass.
+#print axioms UltimateL.Intro.RankMarker.gh_digit_class
+#print axioms UltimateL.Intro.RankMarker.gh_prefix_class
+
+-- Audited declarations in UltimateL_WoodinGHMartinPartition.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_club
+#print axioms UltimateL.Intro.RankMarker.gh_martin_weak
