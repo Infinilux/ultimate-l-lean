@@ -1,3 +1,12 @@
+import UltimateL_WoodinFixedChartNamedLift
+import UltimateL_WoodinFixedChartProbeCover
+import UltimateL_WoodinHomStarToGamma
+import UltimateL_WoodinJoinedNamedProbe
+import UltimateL_WoodinSteelAccessibleRankCopy
+import UltimateL_WoodinSteelBoundedWitnessRead
+import UltimateL_WoodinSteelCheckedDescent
+import UltimateL_WoodinSteelCheckedPush
+import UltimateL_WoodinSteelWindowWordIndex
 import UltimateL_WoodinNativePrefixComparison
 import UltimateL_WoodinMovedPrefixProbe
 import UltimateL_WoodinRealizedPrefixOrder
@@ -1309,3 +1318,41 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinNativePrefixComparison.
 #print axioms UltimateL.Intro.WeakCollapse.realized_native_prefix_comparison
+
+-- Audited declarations in UltimateL_WoodinFixedChartNamedLift.
+#print axioms UltimateL.Intro.WeakCollapse.native_probe_auxiliary_budget
+#print axioms UltimateL.Intro.WeakCollapse.fixed_chart_hits_probe_and_reads_tree_names
+
+-- Audited declarations in UltimateL_WoodinFixedChartProbeCover.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.actual_probe_cover_by_exact_raised_names
+
+-- Audited declarations in UltimateL_WoodinHomStarToGamma.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.joined_probe_of_actual_birth
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.mem_gamma_of_hom_star
+
+-- Audited declarations in UltimateL_WoodinJoinedNamedProbe.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinal_pair_of_wilson_probe
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.joined_probe_signed_fields
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.hom_star_subset_baire
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.mem_gamma_of_hom_star_cofinal_named_probes
+
+-- Audited declarations in UltimateL_WoodinSteelAccessibleRankCopy.
+#print axioms UltimateL.Intro.WeakCollapse.steelRankCopy
+#print axioms UltimateL.Intro.WeakCollapse.steel_rank_copies_agree
+
+-- Audited declarations in UltimateL_WoodinSteelBoundedWitnessRead.
+#print axioms UltimateL.Intro.WeakCollapse.hc_witness_of_bounded_copies
+#print axioms UltimateL.Intro.WeakCollapse.hc_witness_of_common_bounded_level
+#print axioms UltimateL.Intro.WeakCollapse.hc_point_reflect_via_bounded_level
+
+-- Audited declarations in UltimateL_WoodinSteelCheckedDescent.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_checked_lift_read
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_checked_table_step
+
+-- Audited declarations in UltimateL_WoodinSteelCheckedPush.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_subset_of_checked_preimage
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_checked_surjective_push
+
+-- Audited declarations in UltimateL_WoodinSteelWindowWordIndex.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_fixed_word_dictionary
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_word_number_congr
