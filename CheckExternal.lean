@@ -7,6 +7,9 @@ import UltimateL_WoodinRemark44RealSkolem
 import UltimateL_WoodinRemark44RealHull
 import UltimateL_WoodinRemark44DownwardJensen
 import UltimateL_WoodinHCJensenDecode
+import UltimateL_WoodinHCJensenInterpret
+import UltimateL_WoodinHCNameQuery
+import UltimateL_WoodinHCNameForward
 import UltimateL_WoodinChoiceGamma
 import UltimateL_WoodinWeakCollapseTrees
 import UltimateL_WoodinReflectingMeasures
@@ -631,6 +634,40 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.RankMarker.decode_jensen_below_theta
 #print axioms UltimateL.Intro.RankMarker.decode_jensen_below_theta
+
+#check UltimateL.Intro.RankMarker.hc_raw_formula_truth
+#print axioms UltimateL.Intro.RankMarker.hc_raw_formula_truth
+
+#check UltimateL.Intro.RankMarker.hc_name_edges
+#print axioms UltimateL.Intro.RankMarker.hc_name_edges
+
+#check UltimateL.Intro.RankMarker.hc_name_query_truth
+#print axioms UltimateL.Intro.RankMarker.hc_name_query_truth
+
+#check UltimateL.Intro.RankMarker.rawDefinedAt_iff_some_hc_sentence
+#print axioms UltimateL.Intro.RankMarker.rawDefinedAt_iff_some_hc_sentence
+
+#check UltimateL.Intro.RankMarker.hc_name_query_down
+#print axioms UltimateL.Intro.RankMarker.hc_name_query_down
+
+#check UltimateL.Intro.RankMarker.hc_jensen_ready_and_od_down
+#print axioms UltimateL.Intro.RankMarker.hc_jensen_ready_and_od_down
+
+#check UltimateL.Intro.RankMarker.gh_codePair_exists
+#print axioms UltimateL.Intro.RankMarker.gh_codePair_exists
+
+#check UltimateL.Intro.RankMarker.gh_codePair_inj
+#print axioms UltimateL.Intro.RankMarker.gh_codePair_inj
+
+#check UltimateL.Intro.RankMarker.gh_forward_code
+#print axioms UltimateL.Intro.RankMarker.gh_forward_code
+
+#check UltimateL.Intro.RankMarker.gh_forward_congr
+#print axioms UltimateL.Intro.RankMarker.gh_forward_congr
+
+#check UltimateL.Intro.RankMarker.gh_forward_jensen_sentences
+#print axioms UltimateL.Intro.RankMarker.gh_forward_jensen_sentences
+
 
 
 #check UltimateL.Intro.Remark44.Bounded.real_elementary_hull_surj
