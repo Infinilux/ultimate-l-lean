@@ -56,7 +56,6 @@ end Input
 matching-collapse inputs from §3.7 are not needed. All quantifiers
 over grounds here concern externally countable ZFC models. -/
 structure TowerInputs : Prop where
-  ground : ∀ c : Context.{u}, TopTree (ZFC.models_zf_l c.C)
   woodin : ∀ c : Context.{u}, Woodin_d (pairs c.C) c.δ
   countable : ∀ (c : Context.{u}) (s : Window c)
     (a : CountablePresentation c.C s.order s.generic) (R Γ : c.M.Domain),
@@ -102,7 +101,7 @@ theorem semantic_sealing (h : TowerInputs.{u})
   · let a := actualFull C order g real.1 (h.woodin c) rank car
     obtain ⟨max,steel⟩ := h.full c order g rank car a R Γ real good
     obtain ⟨u,r,x,_,_,cx,re,top⟩ := full_sealing C order g real.1 (h.woodin c)
-      rank car a (h.ground c) max real good steel
+      rank car a max real good steel
     have eqe : e = a.e.map := funext (fun y => (ev y).unique_l ord Z g (a.ground y))
     subst e
     exact (seals_iff Z ZD order g a.e hH table a.quotient a.iso
@@ -112,7 +111,7 @@ theorem semantic_sealing (h : TowerInputs.{u})
     let a := actualTower C order g real.1 (h.woodin c) rank car
     obtain ⟨max,steel⟩ := h.countable c s a R Γ real good
     obtain ⟨re,top⟩ := countable_sealing C order g real.1 (h.woodin c) rank car
-      a (h.ground c) max real good steel
+      a max real good steel
     have eqe : e = a.e.map := funext (fun y => (ev y).unique_l ord Z g (a.ground y))
     subst e
     have points (p : M.Domain) (gp : J p) : ∃ y, M.mem y p := by

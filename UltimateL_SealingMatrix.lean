@@ -1,13 +1,13 @@
-import UltimateL_ResidualBranch
+import UltimateL_FMW
 import UltimateL_Sealing
 
 /-!
 # Poveda §3.4: applying maximality to the topological Π₂ code
 
 Convert the tree-criterion forcing theorem to one for the literal Π₂ formula.
-The tree-to-topological direction in each generic extension is proved, not
-postulated. Only the converse in the initial model is needed in the
-applications to actual stationary towers.
+The two directions of FMW are now available in all models of ZFC.
+The abstract ZF-only variants below retain explicit hypotheses for the
+models where the axiom of choice is not assumed.
 -/
 
 namespace UltimateL.Sealing
@@ -47,14 +47,6 @@ theorem phi_of_box {w R Γ} (bx : BoxPhi CM w R Γ)
     Fin.cases (ck _ _ c₀) (Fin.cases (ck _ _ c₁) (Fin.cases (ck _ _ c₂) (fun k => k.elim0)))
   exact (phi3_sat_l ZE η).mp ((forcing_closed_truth_l Z O g phi3_m phi3_m_freeClosed ρ η values).mp
     ⟨b,gb,force⟩)
-
-/-- The direction still needed in the original ground model. -/
-def TopTree (Z₀ : M.Models ZF) : Prop :=
-  ∀ {w R A}, Baire_d (kp_pair_l (ZF.modelsKP Z₀)) w R → M.MemberSubset A R →
-    UniversalBaire (M := M) w R A → TreeUB Z₀ w A
-
-theorem fmw_of_topTree (ground : TopTree Z) : FMW Z :=
-  fun {_ _ _} real sub => ⟨ground real sub,tree_top Z CM real⟩
 
 /-- The tree criterion implies the literal topological condition
 for every member of an internal collection. -/

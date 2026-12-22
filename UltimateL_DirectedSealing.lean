@@ -105,11 +105,11 @@ theorem phi_maximality_of_directed
 
 /-- The tree criterion and Theorem 3.2 give the ground box needed for
 either of the directed-closure bounds in Theorem 2.1. -/
-theorem directed_box_ground (ground : TopTree Z)
+theorem directed_box_ground
     {w R Γ b κ : M.Domain} (real : Baire_d I w R)
     (good : TopGamma (M := M) w R Γ) (args : Args b w R Γ)
     (lt : M.mem w κ) : DirectedBox CM κ b := by
-  have gamma := (topGamma_iff_gamma Z real (fmw_of_topTree CM ground)).mp good
+  have gamma := (topGamma_iff_gamma Z real (theorem32 CM)).mp good
   have bx := box_of_phi CM real (Γ := Γ) (fun A => (gamma A).mp)
   exact directed_box CM real.1 lt (matrix_box CM args real bx)
 

@@ -2,6 +2,7 @@ import UltimateL_Intro_Extendible
 import UltimateL_Intro_Ultimate
 import UltimateL_Intro_BaireMatrix
 import UltimateL_Sealing
+import UltimateL_FMW
 
 /-!
 # The last inference of Poveda §3, and its metatheoretic scope
@@ -24,12 +25,10 @@ universe u v
 section Semantic
 variable {M : Structure.{u}} {N : Structure.{v}}
 
-/-- Unproved hypotheses: the Feng–Magidor–Woodin characterization,
-Woodin's separation consequence, and the comparison diagram (including
+/-- Unproved hypotheses: Woodin's separation consequence, and the comparison diagram (including
 the countable tower application, Steel's inclusion, and weak sealing).
 Each must hold *inside* the model where Corollary 3.8 is invoked. -/
 structure Obligations (C : M.Models ZFC) : Prop where
-  fmw : FMW (ZFC.models_zf_l C)
   separation : Ultimate (ZFC.models_zf_l C) → ∀ w R Γ,
     Baire_d (pairs C) w R → TopGamma (M := M) w R Γ → ¬ Trace (M := M) R Γ
   comparison : ∀ κ, SupercompactAt (pairs C) κ → Wd_proper_d (pairs C) →
@@ -41,9 +40,9 @@ theorem Obligations.inputs {C : M.Models ZFC} (h : Obligations C) :
     Inputs C (Ultimate (ZFC.models_zf_l C)) (SupercompactAt (pairs C)) :=
   ⟨fun u => u.woodins,
     fun u w R Γ hr hg => h.separation u w R Γ hr
-      ((topGamma_iff_gamma _ hr h.fmw).mpr hg),
+      ((topGamma_iff_gamma _ hr (theorem32 C)).mpr hg),
     fun κ hc hw w R Γ hr hg => h.comparison κ hc hw w R Γ hr
-      ((topGamma_iff_gamma _ hr h.fmw).mpr hg)⟩
+      ((topGamma_iff_gamma _ hr (theorem32 C)).mpr hg)⟩
 
 theorem Obligations.cor38 {C : M.Models ZFC} (h : Obligations C)
     (u : Ultimate (ZFC.models_zf_l C)) : ¬M.SatisfiesSentence supercompactSentence :=
