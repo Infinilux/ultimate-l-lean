@@ -1,3 +1,4 @@
+import YesMetaZFC.Model.Forcing.Closed.Syntax
 import YesMetaZFC.SetTheory.TransitiveClosureImage
 import YesMetaZFC.Model.Forcing.Truth.Isomorphism
 import YesMetaZFC.Model.Forcing.Distributive.NoNewCountable
@@ -289,4 +290,60 @@ theorem forces_kept {w R Γ} (reals : Baire_d I w R) (good : Phi Z w R Γ)
   have same : (fun i => (names i).eval ρ) = (fun i : Fin 3 => [t₀,t₁,t₂].get i) :=
     funext (Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun k => k.elim0))))
   exact (forces_env_l Z.1 _ kept_m_freeClosed _ _ (congrFun same) _).mp force
+
+/-- Lemma 3.3, generic formulation for the tree criterion. The check map j
+is arbitrary subject to the indicated ground-value equations. -/
+theorem phi_no_new_reals {w R Γ} (reals : Baire_d I w R) (good : Phi Z w R Γ)
+    (j : M.Domain → E.Domain) (ground : ∀ a, Gval_d M B U z G a (j a))
+    (same : Baire_d J (j w) (j R)) :
+    Phi ZE (j w) (j R) (j Γ) := by
+  obtain ⟨b,gb⟩ := g.inhabited
+  have hb := g.proper b gb
+  obtain ⟨t₀,c₀,n₀,_⟩ := zf_check_l M Z hb.1 w
+  obtain ⟨t₁,c₁,n₁,_⟩ := zf_check_l M Z hb.1 R
+  obtain ⟨t₂,c₂,n₂,_⟩ := zf_check_l M Z hb.1 Γ
+  have value {x t} (ct : Check_d M b x t) (nt : Name_d M B t) :
+      Qval_d M B U z G t (j x) := by
+    obtain ⟨v,hv⟩ := name_value_l (R := U) (z := z) (U := G) nt
+    exact ((ground _).unique_l O Z g ⟨b,t,gb,ct,hv⟩).symm ▸ hv
+  let ρ : Env M 3 := ⟨fun i => [t₀,t₁,t₂].get i, fun _ => b⟩
+  let η : Env E 3 := ⟨fun i => [j w,j R,j Γ].get i, fun _ => j b⟩
+  have val (i : Fin 3) : Qval_d M B U z G (ρ.bound i) (η.bound i) :=
+    Fin.cases (value c₀ n₀) (Fin.cases (value c₁ n₁) (Fin.cases (value c₂ n₂)
+      (fun k => k.elim0))) i
+  have sat := (forcing_closed_truth_l Z O g kept_m kept_m_freeClosed ρ η val).mp
+    ⟨b,gb,forces_kept CM O reals good hb.1 hb.2 c₀ c₁ c₂⟩
+  exact (kept_sat_l ZE η).mp sat same
+
+/-- In particular, the old collection Γ is included in the new collection.
+Both are actual sets of the respective models, not types of Lean predicates. -/
+theorem lemma33 {w R Γ} (reals : Baire_d I w R) (g₀ : Gamma Z w R Γ)
+    (j : M.Domain → E.Domain) (ground : ∀ a, Gval_d M B U z G a (j a))
+    (same : Baire_d J (j w) (j R))
+    {Γ' : E.Domain} (g₁ : Gamma ZE (j w) (j R) Γ') :
+    E.MemberSubset (j Γ) Γ' := by
+  have ok : Phi Z w R Γ := fun A => (g₀ A).mp
+  exact fun X hx => (g₁ X).mpr (phi_no_new_reals CM O g reals ok j ground same X hx)
+
+/-- Internally countably closed posets add no Baire-space points. -/
+theorem baire_closed {w R} (reals : Baire_d I w R)
+    (hc : Closed_d I B U z w)
+    {b} (gb : G b) (j : M.Domain → E.Domain)
+    (ck : ∀ a t, Check_d M b a t → Qval_d M B U z G t (j a))
+    (ji : Function.Injective j) (jf : ∀ a y, E.mem y (j a) ↔ ∃ x, M.mem x a ∧ j x = y) :
+    Baire_d J (j w) (j R) := by
+  have dist := closed_distributive_l O Z (ZFC.dc_l I CM reals.1) reals.1 hc
+  refine ⟨image_omega_kp_l j ji jf Z (ZF.modelsKP ZE) reals.1,?_⟩
+  intro y
+  constructor
+  · intro hy
+    obtain ⟨x,hx,rfl⟩ := (jf R y).mp hy
+    exact image_function_l j ji jf ((reals.2 x).mp hx)
+  · intro hy
+    obtain ⟨x,hx,eq⟩ := no_new_functions_l O Z g dist gb j ck jf hy
+    exact (jf R y).mpr ⟨x,(reals.2 x).mpr hx,eq⟩
+
+end Preservation
+
+end UltimateL.Sealing
 
