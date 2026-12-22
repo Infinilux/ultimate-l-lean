@@ -94,6 +94,7 @@ import UltimateL_WoodinGHMeasuredDescent
 import UltimateL_WoodinGHQueryComparison
 import UltimateL_WoodinGHCountedQuery
 import UltimateL_WoodinGHSelectedCode
+import UltimateL_WoodinGHFullReals
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1183,6 +1184,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_selected_code_descent
 #check UltimateL.Intro.RankMarker.gh_selected_code_exists
 #print axioms UltimateL.Intro.RankMarker.gh_selected_code_exists
+#check UltimateL.Intro.RankMarker.gh_choice_of_full_reals
+#print axioms UltimateL.Intro.RankMarker.gh_choice_of_full_reals
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
