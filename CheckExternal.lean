@@ -7,6 +7,8 @@ open YesMetaZFC.SetTheory
 open Definitional.Project
 open UltimateL.Sealing UltimateL.Intro UltimateL.Intro.RankMarker
 
+#check CountableTowerTreeSelection
+#check countable_steel_of_selection
 #check steel_of_selection
 #check countable_steel_of_range
 #check full_steel_iff_tree
