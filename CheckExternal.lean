@@ -1,4 +1,5 @@
 import UltimateL
+import UltimateL_SteelRelabel
 import UltimateL_TdMeasuredPresentation
 import UltimateL_TdSupportedTree
 import UltimateL_TdRejectionSupport
@@ -305,3 +306,5 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check UltimateL.Sealing.Measure.measured_presentation_of_base_preimages
 #check UltimateL.Sealing.Measure.groundSound_of_supported_base_hit
 #check UltimateL.Sealing.Measure.wfSteel_of_supported_base_hit
+
+#check UltimateL.Sealing.Measure.exists_label_permutation
