@@ -1,3 +1,6 @@
+import UltimateL_CaptureSeed
+import YesMetaZFC.Model.Forcing.Embedding.Rank
+import YesMetaZFC.SetTheory.InaccessibleHierarchy
 import UltimateL_ReadSequences
 import YesMetaZFC.Model.Forcing.Stage.Extension
 import YesMetaZFC.Model.Forcing.Stage.NameMap.Identity
@@ -332,3 +335,126 @@ end Rows
 #print axioms capture_at_inaccessible
 
 end UltimateL.Sealing.Levy.CheckedRows
+
+
+/-! # Elementary lift through an ordinary bounded Lévy initial collapse
+
+The small-size hypotheses of the elementary forcing lift follow for this
+exact collapse from the supercompact's inaccessibility. The old generic is
+the actual restriction of the given larger Lévy generic.
+-/
+
+namespace UltimateL.CaptureModel
+open YesMetaZFC.SetTheory
+open YesMetaZFC.SetTheory.Definitional.Project
+open YesMetaZFC.SetTheory.Internal
+open YesMetaZFC.SetTheory.InnerModel
+open YesMetaZFC.Model.Forcing.Internal
+open UltimateL.Sealing
+open UltimateL.Sealing.Levy.CheckedRows
+
+universe u v
+variable {M : Structure.{u}} {N : Structure.{v}}
+  {C : M.Models ZFC} {D : N.Models ZFC} {j : M.Domain → N.Domain}
+  {δ T : M.Domain} {s : N.Domain}
+local notation "Z" => ZFC.models_zf_l C
+local notation "ZN" => ZFC.models_zf_l D
+local notation "I" => kp_pair_l (ZF.modelsKP Z)
+
+private theorem Seed.pe_l (h : Seed C D δ T j s) : Pe_d j :=
+  fun φ fc env => (h.el φ fc env (image_env_l j env) (fun _ => rfl)).symm
+
+private theorem Seed.power_image_l (h : Seed C D δ T j s) {A Q : M.Domain}
+    (pow : M.IsPowerSetOf Q A) : N.IsPowerSetOf (j Q) (j A) := by
+  let env : Env M 2 := ⟨Fin.cases Q (fun _ => A),fun _ => Q⟩
+  exact (Formula.satisfies_isPowerSet_iff (image_env_l j env) (.bound 0) (.bound 1)).mp
+    ((h.pe_l (Formula.isPowerSet (.bound 0) (.bound 1))
+      (Formula.isPowerSet_freeClosed _ _ rfl rfl) env).mp
+        ((Formula.satisfies_isPowerSet_iff env (.bound 0) (.bound 1)).mpr pow))
+
+private theorem small_of_mem_rank {w V X : M.Domain} (hw : M.IsOmega w)
+    (wδ : M.mem w δ) (reg : M.IsRegularCardinal I δ) (sl : M.IsStrongLimitCardinal I δ)
+    (rank : V_d I δ V) (xV : M.mem X V) : M.CardinalLess I X δ := by
+  obtain ⟨μ,mδ,f,hf⟩ := ZFC.inaccessible_member_small_l C hw wδ reg sl rank xV
+  obtain ⟨g,hg⟩ := ZF.exists_inclusionInjection Z I (reg.isCardinal.1.transitive μ mδ)
+  refine ⟨ZF.exists_compositionInjection Z I hf hg,?_⟩
+  intro eq
+  obtain ⟨i,hi⟩ := eq.symm Z I
+  exact ZF.cardinal_not_le_member_l I Z reg.isCardinal mδ
+    (ZF.exists_compositionInjection Z I hi.1 hf)
+
+private theorem bounded_levy_rank {w α K P U V : M.Domain}
+    (lim : M.IsLimitOrdinal δ) (wδ : M.mem w δ) (aδ : M.mem α δ)
+    (rank : V_d I δ V) (low : Levy Z w α K P U) : M.mem P V := by
+  have wV := ZF.v_ordinal_mem_l I Z rank wδ
+  have aV := ZF.v_ordinal_mem_l I Z rank aδ
+  have kV := ZF.v_product_mem_l I Z rank lim aV wV low.positions
+  obtain ⟨X,cart⟩ := ZF.exists_cartesianProduct Z I K α
+  have xV := ZF.v_product_mem_l I Z rank lim kV aV cart
+  obtain ⟨Q,pow⟩ := ZF.exists_powerSet Z X
+  have qV := v_power_mem_l I rank lim xV pow
+  apply v_subset_mem_l I rank qV
+  intro p hp
+  have fn := ((low.conditions p).mp hp).1.1
+  apply (pow p).mpr
+  intro a ha
+  obtain ⟨x,y,pair⟩ := fn.1.1 a ha
+  have xy := fn.2 x y ⟨a,pair,ha⟩
+  exact (cart a).mpr ⟨x,xy.1,y,xy.2,pair⟩
+
+/-- The image of the actual restricted ordinary Lévy generic is target
+generic and lifts the seed embedding elementarily on the name quotients.
+The graph of name evaluation is preserved by the same lifted map. -/
+theorem Seed.lift_bounded_levy (h : Seed C D δ T j s)
+    (sc : UltimateL.Intro.SupercompactAt I δ) {w α K P U L B R : M.Domain}
+    (hw : M.IsOmega w) (wδ : M.mem w δ) (aδ : M.mem α δ)
+    (low : Levy Z w α K P U) (high : Levy Z w δ L B R)
+    {G : M.Domain → Prop} (generic : Generic_d M B R B G) :
+    let H := fun p => M.mem p P ∧ G p
+    let H' := Em_generic_d j H
+    let E := extension_l M Z P U P H
+    let F := extension_l N ZN (j P) (j U) (j P) H'
+    Generic_d N (j P) (j U) (j P) H' ∧
+      ∃ f : E.Domain → F.Domain,
+        Pe_d f ∧ Function.Injective f ∧
+        (∀ t x, Qval_d M P U P H t x →
+          Qval_d N (j P) (j U) (j P) H' (j t) (f x)) ∧
+        ∃ a : M.Domain → E.Domain, ∃ b : N.Domain → F.Domain,
+          (∀ x, Gval_d M P U P H x (a x)) ∧
+          (∀ y, Gval_d N (j P) (j U) (j P) H' y (b y)) ∧
+          ∀ x, f (a x) = b (j x) := by
+  let H := fun p => M.mem p P ∧ G p
+  let H' := Em_generic_d j H
+  let E := extension_l M Z P U P H
+  let F := extension_l N ZN (j P) (j U) (j P) H'
+  obtain ⟨reg,sl,lim⟩ := UltimateL.Prelim.inaccessible C sc
+  obtain ⟨V,rank⟩ := ZF.v_exists_l I Z reg.isCardinal.1
+  have pV := bounded_levy_rank (C := C) lim wδ aδ rank low
+  obtain ⟨Q,pow⟩ := ZF.exists_powerSet Z P
+  have qV := v_power_mem_l I rank lim pV pow
+  have smallP := small_of_mem_rank (C := C) hw wδ reg sl rank pV
+  have smallQ := small_of_mem_rank (C := C) hw wδ reg sl rank qV
+  have gen := initial_generic C low high (reg.isCardinal.1.mem aδ)
+    (reg.isCardinal.1.transitive α aδ) hw generic
+  have subs (A : N.Domain) (sub : N.MemberSubset A (j P)) : ∃ X, j X = A := by
+    obtain ⟨X,_,e⟩ := (h.full Q smallQ A).mp ((h.power_image_l pow A).mpr sub)
+    exact ⟨X,e⟩
+  let O := Levy.poset Z low
+  let O' := em_order_l Z.1 ZN.1 j h.pe_l O
+  have g : Generic_d N (j P) (j U) (j P) H' :=
+    em_generic_l Z.1 (ZF.modelsKP ZN) j h.pe_l gen
+      (fun q => (h.full P smallP q).mp) subs
+  have accepted (p : M.Domain) (hp : H p) : H' (j p) := ⟨p,hp,rfl⟩
+  let f : E.Domain → F.Domain :=
+    em_lift_l Z.1 ZN.1 j h.pe_l accepted (P := P) (R := U) (z := P)
+  refine ⟨g,f,?_,em_lift_injective_l Z ZN j h.pe_l accepted O gen g,
+    fun _ _ => em_lift_value_l Z.1 ZN.1 j h.pe_l accepted,?_⟩
+  · intro n φ fc ρ
+    exact em_lift_elementary_l Z ZN j h.pe_l accepted O gen g φ fc ρ
+  · obtain ⟨p,hp⟩ := gen.inhabited
+    obtain ⟨a,b,ha,hb,eq⟩ := em_lift_ground_l Z ZN j h.pe_l accepted O gen g hp
+    exact ⟨a,b,fun x => (gval_check_map_l O Z gen hp a ha x (a x)).mpr rfl,
+      fun y => (gval_check_map_l O' ZN g (accepted p hp) b hb y (b y)).mpr rfl,eq⟩
+
+#print axioms Seed.lift_bounded_levy
+end UltimateL.CaptureModel

@@ -3,6 +3,7 @@ import UltimateL_WoodinWeakCollapseTrees
 import UltimateL_WoodinWeakCodeCalibration
 import UltimateL_WoodinWeakQueryTrees
 import UltimateL_WoodinSmallForcingClosure
+import UltimateL_WoodinSeedCutForcing
 import UltimateL
 import UltimateL_SteelAssembly
 import UltimateL_SteelCofinal
@@ -442,3 +443,15 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.WeakCollapse.common_two_small_real_pull
 #print axioms UltimateL.Intro.WeakCollapse.common_two_small_real_pull
+
+#check UltimateL.Intro.WeakCollapse.common_lift_of_set_range
+#print axioms UltimateL.Intro.WeakCollapse.common_lift_of_set_range
+
+#check UltimateL.Intro.WeakCollapse.subsetCover_push_generic
+#print axioms UltimateL.Intro.WeakCollapse.subsetCover_push_generic
+
+#check UltimateL.Intro.WeakCollapse.two_probe_of_cutCopy
+#print axioms UltimateL.Intro.WeakCollapse.two_probe_of_cutCopy
+
+#check UltimateL.Intro.WeakCollapse.supercompact_inaccessible_two_probe
+#print axioms UltimateL.Intro.WeakCollapse.supercompact_inaccessible_two_probe
