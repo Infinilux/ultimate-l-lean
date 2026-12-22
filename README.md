@@ -14,7 +14,8 @@
 | 要看什么 | 源码入口 | 证明范围 |
 | --- | --- | --- |
 | Poveda 的论文主线 | [第 2 节](src/Paper/Section2) · [第 3 节](src/Paper/Section3) | 定态塔、正向包含、比较及条件推论 |
-| Steel 反向包含 | [完整塔](src/References/Steel/UltimateL_SteelFullProof.lean) · [可数塔](src/References/Steel/UltimateL_SteelCriterion.lean) | 完整塔有独立证明，可数塔已证 `GroundSound`，仍需 `ExtensionRepresentation` |
+| Steel 反向包含 | [完整塔](src/References/Steel/UltimateL_SteelFullProof.lean) · [可数塔](src/Integration/UltimateL_WeakTowerSteel.lean) | 两塔的反向包含已证，可数塔使用弱齐次表示和塔内投影 |
+| 第 3.7 节的坍缩匹配 | [MatchingUB](src/Integration/UltimateL_MatchingUB.lean) · [证明路线](docs/COFINAL_GROUNDED.md) | `countable_matching` 覆盖任意外部可数基模型。第 3.7 节的迹结论仍需 Woodin 4.9(2) |
 | Woodin 点态捕获 | [定理 2.7(1)](src/References/Woodin/UltimateL_WoodinBridge.lean) | 已接通条件推导，仍需证明下降条件 |
 | 项目补证 | [测度系统](src/Support/MeasureSystems) · [测度树](src/Support/MeasuredTrees) | 有限轨道、测度池、截面及下降见证 |
 | 各部分如何连接 | [下游组装](src/Integration/UltimateL_DownstreamMaster.lean) · [接口检查](CheckExternal.lean) | 显式列出保留的前提和模型范围 |

@@ -314,7 +314,7 @@ structure GroundedMatchInputs : Prop where
     ∀ R, Baire_d (kp_pair_l (ZF.modelsKP (Collapse.zf c h))) (l.map c.w) R →
       ∀ floor, c.M.IsOrdinal floor → CofinalGrounded l c.w floor R ∧ Sound (l.map c.w) R
 
-private theorem common_size_floor {M : Structure.{u}} (C : M.Models ZFC) (A B : M.Domain) :
+theorem common_size_floor {M : Structure.{u}} (C : M.Models ZFC) (A B : M.Domain) :
     ∃ floor, M.IsOrdinal floor ∧ M.CardinalLessOrEqual (pairs C) A floor ∧
       M.CardinalLessOrEqual (pairs C) B floor := by
   let Z := ZFC.models_zf_l C
