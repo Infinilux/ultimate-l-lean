@@ -62,16 +62,16 @@ include data
 
 /-- Choosing an inaccessible Θ suffices to obtain the full local ZFC
 models used by the forcing library. Mere regularity is not asserted to do so. -/
-theorem middle_zfc (strongTheta : D.IsStrongLimitCardinal I a.theta) : (N).Models ZFC := by
+theorem middle_zfc (strongTheta : D.IsRegularCardinal I a.theta ∧ D.IsStrongLimitCardinal I a.theta) : (N).Models ZFC := by
   have dt := data.thetaRegular.isCardinal.1.transitive _ data.thetaAbove _ (data.delta_low Z)
   have wt := data.thetaRegular.isCardinal.1.transitive _ dt _ data.above
   obtain ⟨_,_,sm,th⟩ := zc_inaccessible_l C data.towerData.omega wt
-    data.thetaRegular strongTheta data.middleRank
+    strongTheta.1 strongTheta.2 data.middleRank
   exact th.membership_l I Z data.towerData.omega sm na
 
 include h pe in
 theorem CollapsedSide.local_zfc (side : Side a I P R)
-    (gen : Generic_d D P R P K) (strongTheta : D.IsStrongLimitCardinal I a.theta) :
+    (gen : Generic_d D P R P K) (strongTheta : D.IsRegularCardinal I a.theta ∧ D.IsStrongLimitCardinal I a.theta) :
     (M).Models ZFC :=
   models_of_embedding pe
     (rt_model_ext_l (preserves_zf_l (side.cond_order C) Z gen).1 h.collapse.transitive nb)

@@ -51,6 +51,7 @@ import UltimateL_CaptureRanks
 import UltimateL_CaptureReflection
 import UltimateL_CaptureRelativize
 import UltimateL_CaptureRestricted
+import UltimateL_CaptureRichChart
 import UltimateL_CaptureSeed
 import UltimateL_CaptureSeparation
 import UltimateL_CaptureSkolem
@@ -205,6 +206,7 @@ import UltimateL_NamedPullback
 import UltimateL_NamedRead
 import UltimateL_NamedReduction
 import UltimateL_NamedStart
+import UltimateL_NamedWindow
 import UltimateL_NativeCollapse
 import UltimateL_NativeCountable
 import UltimateL_NativeCover
@@ -315,6 +317,9 @@ import UltimateL_StationaryChain
 import UltimateL_StationarySlices
 import UltimateL_TopologicalPreservation
 import UltimateL_TowerCopy
+import UltimateL_TowerCut
+import UltimateL_TowerFragments
+import UltimateL_TowerMaximality
 import UltimateL_TowerMaximalityWF
 import UltimateL_TowerReduction
 import UltimateL_TowerSealing
@@ -326,7 +331,10 @@ import UltimateL_WellFoundedHull
 import UltimateL_WellFoundedSealing
 import UltimateL_WellFoundedTrace
 import UltimateL_WindowExtension
+import UltimateL_WindowHull
 import UltimateL_WindowLos
+import UltimateL_WindowMaximality
+import UltimateL_WindowQuotient
 import UltimateL_WoodinHeight
 import UltimateL_WoodinLimit
 import UltimateL_WoodinMap

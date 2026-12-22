@@ -7,7 +7,7 @@ import YesMetaZFC.SetTheory.CumulativeFunction
 # Feeding the actual covering lemma into the full-tower factor
 
 The ground universe W need not be the target N = V_Θ of the inverse
-collapse.  A regularity calculation puts the cover and its cardinality
+collapse.  A cofinality calculation puts the cover and its cardinality
 witness inside V_Θ. The inclusion is only membership-full and injective;
 in particular it need not be elementary.
 -/
@@ -37,10 +37,10 @@ theorem reflect_injection (n : N.Models KP) (w : W.Models KP)
     inj (h.2 (ι x) (ι y) (ι z) (KP.kp_edge_image_l n w ι inj full hx)
       (KP.kp_edge_image_l n w ι inj full hy))⟩
 
-/-- A δ-small subset of V_Θ, with Θ regular above δ, is in V_Θ and
+/-- A δ-small subset of V_Θ, with cf(Θ) ≥ δ, is in V_Θ and
 has a cardinality witness there. -/
 theorem small_in_rank (z : W.Models ZF) {δ θ V s : W.Domain}
-    (reg : W.IsRegularCardinal (kp_pair_l (ZF.modelsKP z)) θ)
+    (reg : Prelim.WindowCard (kp_pair_l (ZF.modelsKP z)) δ θ)
     (card : W.IsCardinal (kp_pair_l (ZF.modelsKP z)) δ)
     (lt : W.mem δ θ) (rank : V_d (kp_pair_l (ZF.modelsKP z)) θ V)
     (sub : W.MemberSubset s V) (size : W.CardinalLess (kp_pair_l (ZF.modelsKP z)) s δ) :
@@ -50,10 +50,10 @@ theorem small_in_rank (z : W.Models ZF) {δ θ V s : W.Domain}
   let I := kp_pair_l w
   obtain ⟨i, hi, bound⟩ := ZF.ordinal_small_bound_l I z card.1 size
   obtain ⟨η, g, hη, _, bij⟩ := ZF.small_enumeration_l I z card hi bound
-  have hηθ := reg.isCardinal.1.transitive δ lt η hη
+  obtain ⟨ν,cof,hν⟩ := reg.bound
   have enum : W.IsSetFunctionFromTo I g η V := ⟨bij.1.1.1, bij.1.1.2.1,
     fun a ha => (bij.1.1.2.2 a ha).imp fun b hb => ⟨sub b hb.1, hb.2⟩⟩
-  obtain ⟨β, B, hβ, hB, fn⟩ := ZF.v_small_range_l z reg hηθ
+  obtain ⟨β, B, hβ, hB, fn⟩ := ZF.v_small_range_l z cof (hν _ hη)
     (ZF.exists_inclusionInjection z I (fun _ h => h)) rank enum
   have sv : W.mem s V := by
     apply v_subset_mem_l I rank (ZF.v_mem_l I z hB rank hβ)
