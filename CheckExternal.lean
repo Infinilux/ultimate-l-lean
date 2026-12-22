@@ -75,6 +75,7 @@ import UltimateL_WoodinGHSelectedLimit
 import UltimateL_WoodinGHDegree
 import UltimateL_WoodinGHLimitOD
 import UltimateL_WoodinGHLimitCapture
+import UltimateL_WoodinGHSeedTest
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1126,6 +1127,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_level_od_at
 #check UltimateL.Intro.RankMarker.gh_ready_pull
 #print axioms UltimateL.Intro.RankMarker.gh_ready_pull
+#check UltimateL.Intro.Remark44.Bounded.gh_some_seed_iff
+#print axioms UltimateL.Intro.Remark44.Bounded.gh_some_seed_iff
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
