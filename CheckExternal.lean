@@ -199,6 +199,7 @@ import UltimateL_WoodinGHMarkedReduction
 import UltimateL_WoodinGHMarkedDescent
 import UltimateL_WoodinGHMarkedStrict
 import UltimateL_WoodinGHTraceGraph
+import UltimateL_WoodinGHRealRowSyntax
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1382,6 +1383,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_descent_of_trace_graph
 #check UltimateL.Intro.RankMarker.gh_native_marked_parameter
 #print axioms UltimateL.Intro.RankMarker.gh_native_marked_parameter
+#check UltimateL.Intro.RankMarker.gh_real_row_hc_truth
+#print axioms UltimateL.Intro.RankMarker.gh_real_row_hc_truth
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample

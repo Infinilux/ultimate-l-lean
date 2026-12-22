@@ -179,6 +179,7 @@ globs = [
   "UltimateL_WoodinGHMarkedDescent",
   "UltimateL_WoodinGHMarkedStrict",
   "UltimateL_WoodinGHTraceGraph",
+  "UltimateL_WoodinGHRealRowSyntax",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",
