@@ -14,12 +14,12 @@
 | 要看什么 | 源码入口 | 证明范围 |
 | --- | --- | --- |
 | Poveda 的论文主线 | [第 2 节](src/Paper/Section2) · [第 3 节](src/Paper/Section3) | 定态塔、正向包含、比较及条件推论 |
-| Steel 反向包含 | [完整塔](src/References/Steel/UltimateL_SteelFullProof.lean) · [可数塔](src/References/Steel/UltimateL_SteelCriterion.lean) | 完整塔有独立证明，可数塔仍有缺口 |
+| Steel 反向包含 | [完整塔](src/References/Steel/UltimateL_SteelFullProof.lean) · [可数塔](src/References/Steel/UltimateL_SteelCriterion.lean) | 完整塔有独立证明，可数塔已证 `GroundSound`，仍需 `ExtensionRepresentation` |
 | Woodin 点态捕获 | [定理 2.7(1)](src/References/Woodin/UltimateL_WoodinBridge.lean) | 已接通条件推导，仍需证明下降条件 |
 | 项目补证 | [测度系统](src/Support/MeasureSystems) · [测度树](src/Support/MeasuredTrees) | 有限轨道、测度池、截面及下降见证 |
 | 各部分如何连接 | [下游组装](src/Integration/UltimateL_DownstreamMaster.lean) · [接口检查](CheckExternal.lean) | 显式列出保留的前提和模型范围 |
 
-**正在协作** · [BaseHit 接口](src/Support/MeasuredTrees/UltimateL_TdBaseHit.lean) · [任务交接](docs/HANDOFF.md) · [提交 PR](CONTRIBUTING.md) · [目录索引](docs/MODULES.md)
+**正在协作** · [BaseHit 证明](docs/BASE_HIT.md) · [任务交接](docs/HANDOFF.md) · [提交 PR](CONTRIBUTING.md) · [目录索引](docs/MODULES.md)
 
 ## 构建与复验
 
