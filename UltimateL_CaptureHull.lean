@@ -117,8 +117,8 @@ local notation "I₀" => kp_pair_l (ZF.modelsKP (ZFC.models_zf_l C))
 /-- Exact trace with different windows for the values and their graphs.
 A finite tuple is extracted from the actual least hull by `fc_seed_finite_l`,
 rather than assuming all elements already occur in a one-step closure. -/
-theorem seed_exact (hw : M.IsOmega ω) (std : Omega_std_d ω) (rank : V_d I₀ b B)
-    (sk : SkolemGraph I₀ ω A D T G r) (ex : Elem M r A X) (en : Elem M r B N)
+theorem seed_exact {r' : M.Domain → M.Domain → Prop} (hw : M.IsOmega ω) (std : Omega_std_d ω) (rank : V_d I₀ b B)
+    (sk : SkolemGraph I₀ ω A D T G r) (ex : Elem M r A X) (en : Elem M r' B N)
     (contain : ∀ v, M.mem v X → M.mem v B → M.mem v N)
     (seed : Trace M N R S) (h : Fc_seed_d I₀ ω A T G X S J)
     (code : BoundedGraphs I₀ ω A X R B T G r) :
@@ -188,4 +188,3 @@ theorem lemma_2_6 (hw : M.IsOmega ω) (std : Omega_std_d ω)
 
 end Kuratowski
 end UltimateL.CaptureModel
-

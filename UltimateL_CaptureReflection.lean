@@ -125,6 +125,72 @@ theorem image_below (rank : V_d I₀ κ R)
   have hxr := ZF.v_ordinal_mem_l I₀ (ZFC.models_zf_l C) rank hx
   exact (fn.2 x x y (fixed x hxr) edge) ▸ hx
 
+/-- Target argument with one additional named operation u. The witness
+is the actual trace of H; no requirement that u belong to that trace. -/
+theorem target_witness (hw : M.IsOmega ω)
+    (above : M.mem ω δ) (reg : M.IsRegularCardinal I₀ δ)
+    (strong : M.IsStrongLimitCardinal I₀ δ)
+    (vr : V_d I₀ κ R) (rank : V_d I₀ δ V)
+    (rb : Sub M R B) (vw : Sub M V W)
+    (wa : M.mem W A) (trans : M.TransitiveSet A)
+    (sk : SkolemGraph I₀ ω A D T G r) (tuples : Fseq_space_d I₀ ω A L)
+    (prod : M.IsCartesianProduct I₀ D T L)
+    (carrier : Carrier I₀ k ω V P) (pred : TowerPredense I₀ k ω V E)
+    (ap : M.mem a P) (ua : Support M a B)
+    (fa : M.mem f A) (fn : M.IsSetFunctionFromTo I₀ f B W)
+    (crit : M.PairMember I₀ κ δ f)
+    (reflects : ∀ x y u v, M.PairMember I₀ x y f → M.PairMember I₀ u v f →
+      M.mem y v → M.mem x u)
+    (fixed : ∀ x, M.mem x R → M.PairMember I₀ x x f)
+    {u : M.Domain} (ua' : M.mem u A) :
+    ∃ m H N, M.mem m a ∧ Elem M r A H ∧ M.mem u H ∧ Trace M H W N ∧
+      Elem M r W N ∧ Small I₀ k ω δ N ∧
+      (∀ J, (∀ y, M.mem y J ↔ ∃ x, M.mem x m ∧ M.PairMember I₀ x y f) →
+        EndExt M δ (V_d I₀) N J) ∧ Ch_capture_d E N := by
+  let Z := ZFC.models_zf_l C
+  let K := ZF.modelsKP Z
+  obtain ⟨b, q, be, bp, qp, qa, qb⟩ := pred.common carrier ap
+  obtain ⟨qv, U, S', uq, stat⟩ := carrier.refines.valid q qp
+  obtain ⟨bv, Db, _, ub, _⟩ := carrier.refines.valid b bp
+  obtain ⟨bu, proj⟩ := ft_le_read_l Z.1 uq ua qa
+  have wa' : Sub M W A := trans W wa
+  have tv := v_transitive_l I₀ rank
+  have inside : Sub M U A := by
+    intro x hx
+    obtain ⟨z, zq, xz⟩ := (uq x).mp hx
+    exact wa' x (vw x (tv z (tv q qv z zq) x xz))
+  let params : Fin 4 → M.Domain := push f (push W (push b (fun _ => u)))
+  have ha : ∀ i, M.mem (params i) A :=
+    push_mem fa (push_mem wa (push_mem (wa' b (vw b bv)) (fun _ => ua')))
+  have kb := fn.input_mem_of_pairMember crit
+  obtain ⟨H, t, eh, sh, par, tq, ht⟩ := stationary_model C hw above reg.isCardinal
+    sk tuples prod stat inside ⟨κ, bu _ kb⟩
+    (condition_small C hw above reg strong rank carrier qp) params ha
+  obtain ⟨m, ma, tm⟩ := proj t tq
+  have hm : Trace M H B m := Sp_inter_d.comp_l bu ht tm
+  obtain ⟨N, hn⟩ := KP.intersection_exists_d K H W
+  have tr : Trace M H W N := hn
+  refine ⟨m,H,N,ma,eh,par 3,tr,eh.trace wa' (par 1) tr,sh.mono Z tr.left,
+    fun J image => ⟨?_, ?_⟩, ?_⟩
+  · intro y yj
+    obtain ⟨x, xm, edge⟩ := (image y).mp yj
+    exact (tr y).mpr ⟨graph_value_mem K eh trans (hm.left x xm) (par 0) fn.1 edge,
+      fn.output_mem_of_pairMember edge⟩
+  · rintro x ⟨β, βj, βδ, U', vu, xu⟩ xn
+    obtain ⟨α, _, αβ⟩ := (image β).mp βj
+    have βκ := image_below C vr crit reflects fixed fn.1 αβ βδ
+    have xr := v_transitive_l I₀ vr U' (ZF.v_mem_l I₀ Z vu vr βκ) x xu
+    exact (image x).mpr ⟨x, (hm x).mpr ⟨tr.left x xn, rb x xr⟩, fixed x xr⟩
+  · have hq : Captures M H q := ⟨U, t, uq, ht, tq⟩
+    have hb := (captures_iff (X := H) (M := M) (p := b) (S := Db) ub).mpr
+      ⟨par 2, hq.weaken qb Z.1⟩
+    have bw : sub (towerSupport M b) (members M W) := by
+      rintro x ⟨z, zb, xz⟩
+      exact vw x (tv z (tv b bv z zb) x xz)
+    refine capture_iff_meets.mpr ⟨b, be, ?_⟩
+    rw [members_trace tr]
+    exact hb.restrict (vw b bv) bw
+
 /-- Target-side contradiction in Claim 2.8.1.
 
 B = V(κ+1), W = V(δ+1), δ = j(κ), E = j(antichain), f = j restricted to B.
@@ -150,50 +216,10 @@ theorem target_contradiction (hw : M.IsOmega ω)
     (moved : ∀ m, M.mem m a → ∃ J, (∀ y, M.mem y J ↔
       ∃ x, M.mem x m ∧ M.PairMember I₀ x y f) ∧ ¬Good I₀ k ω δ r W E J) :
     False := by
-  let Z := ZFC.models_zf_l C
-  let K := ZF.modelsKP Z
-  obtain ⟨b, q, be, bp, qp, qa, qb⟩ := pred.common carrier ap
-  obtain ⟨qv, U, S', uq, stat⟩ := carrier.refines.valid q qp
-  obtain ⟨bv, Db, _, ub, _⟩ := carrier.refines.valid b bp
-  obtain ⟨bu, proj⟩ := ft_le_read_l Z.1 uq ua qa
-  have wa' : Sub M W A := trans W wa
-  have tv := v_transitive_l I₀ rank
-  have inside : Sub M U A := by
-    intro x hx
-    obtain ⟨z, zq, xz⟩ := (uq x).mp hx
-    exact wa' x (vw x (tv z (tv q qv z zq) x xz))
-  let params : Fin 3 → M.Domain := push f (push W (fun _ => b))
-  have ha : ∀ i, M.mem (params i) A :=
-    push_mem fa (push_mem wa (fun _ => wa' b (vw b bv)))
-  have kb := fn.input_mem_of_pairMember crit
-  obtain ⟨H, t, eh, sh, par, tq, ht⟩ := stationary_model C hw above reg.isCardinal
-    sk tuples prod stat inside ⟨κ, bu _ kb⟩
-    (condition_small C hw above reg strong rank carrier qp) params ha
-  obtain ⟨m, ma, tm⟩ := proj t tq
-  have hm : Trace M H B m := Sp_inter_d.comp_l bu ht tm
+  obtain ⟨m,_,N,ma,_,_,_,en,sn,ext,cap⟩ := target_witness C hw above reg strong vr rank
+    rb vw wa trans sk tuples prod carrier pred ap ua fa fn crit reflects fixed fa
   obtain ⟨J, image, bad⟩ := moved _ ma
-  obtain ⟨N, hn⟩ := KP.intersection_exists_d K H W
-  have tr : Trace M H W N := hn
-  apply bad
-  refine ⟨N, eh.trace wa' (par 1) tr, sh.mono Z tr.left, ⟨?_, ?_⟩, ?_⟩
-  · intro y yj
-    obtain ⟨x, xm, edge⟩ := (image y).mp yj
-    exact (tr y).mpr ⟨graph_value_mem K eh trans (hm.left x xm) (par 0) fn.1 edge,
-      fn.output_mem_of_pairMember edge⟩
-  · rintro x ⟨β, βj, βδ, U', vu, xu⟩ xn
-    obtain ⟨α, _, αβ⟩ := (image β).mp βj
-    have βκ := image_below C vr crit reflects fixed fn.1 αβ βδ
-    have xr := v_transitive_l I₀ vr U' (ZF.v_mem_l I₀ Z vu vr βκ) x xu
-    exact (image x).mpr ⟨x, (hm x).mpr ⟨tr.left x xn, rb x xr⟩, fixed x xr⟩
-  · have hq : Captures M H q := ⟨U, t, uq, ht, tq⟩
-    have hb := (captures_iff (X := H) (M := M) (p := b) (S := Db) ub).mpr
-      ⟨par 2, hq.weaken qb Z.1⟩
-    have bw : sub (towerSupport M b) (members M W) := by
-      rintro x ⟨z, zb, xz⟩
-      exact vw x (tv z (tv b bv z zb) x xz)
-    refine capture_iff_meets.mpr ⟨b, be, ?_⟩
-    rw [members_trace tr]
-    exact hb.restrict (vw b bv) bw
+  exact bad ⟨N,en,sn,ext J image,cap⟩
 
 end Target
 end UltimateL.CaptureModel

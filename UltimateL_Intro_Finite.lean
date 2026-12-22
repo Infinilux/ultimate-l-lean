@@ -61,7 +61,9 @@ definition of the conjectured class, not an axiom of class existence. -/
 def ProvesCandidate (T : YesMetaZFC.SetTheory.Theory) (χ : UnarySchema 1) : Prop :=
   ∀ L : List Test, (∀ q, q ∈ L → Requirements χ q) → Derives T (instanceSentence L)
 
-variable (all : ∀ (N : Structure.{0}) (C : N.Models ZFC), Obligations C)
+namespace OfNoCandidates
+
+variable (all : ∀ M : Structure.{0}, ¬ Candidate M)
 include all
 
 /-- Compactness supplies a single finite obstruction, uniformly for *all*
@@ -77,7 +79,7 @@ theorem finite_obstruction (χ : UnarySchema 1) :
     intro no
     exact none ⟨L, sub, fun M c sat => no ⟨M,c,(instanceSentence_iff L).mp sat⟩⟩
   obtain ⟨M, c, _, r⟩ := parameter_compactness (Requirements χ) fin
-  exact no_candidate M all (Realizes.candidate c r)
+  exact all M (Realizes.candidate c r)
 
 omit all in
 private theorem zfc_ext : Derives ZFC Axioms.extensionality := by
@@ -97,7 +99,7 @@ theorem finite_refutation (χ : UnarySchema 1) :
     satisfies_negative.mpr (ref M c)⟩
 
 /-- For the displayed formalization of definable classes, the only
-metatheoretic cost beyond the set-theoretic obligations for §3.8 is
+metatheoretic cost beyond the nonexistence of semantic candidates is
 consistency of ZFC + "there is an extendible cardinal". -/
 theorem not_proves_candidate_iff_consistent (χ : UnarySchema 1) :
     (¬ ProvesCandidate conjectureTheory χ) ↔ Consistent conjectureTheory := by
@@ -119,5 +121,36 @@ theorem no_definable_candidate (con : Consistent conjectureTheory) :
     ¬ ∃ χ : UnarySchema 1, ProvesCandidate conjectureTheory χ := by
   rintro ⟨χ, hχ⟩
   exact (not_proves_candidate_iff_consistent all χ).mpr con hχ
+
+end OfNoCandidates
+
+variable (all : ∀ (N : Structure.{0}) (C : N.Models ZFC), Obligations C)
+include all
+
+/-- Compactness supplies a single finite obstruction, uniformly for *all*
+models of ZFC, not a separate list for each model or parameter. -/
+theorem finite_obstruction (χ : UnarySchema 1) :
+    ∃ L : List Test, (∀ q, q ∈ L → Requirements χ q) ∧
+      ∀ M : Structure.{0}, M.Models ZFC → ¬ M.SatisfiesSentence (instanceSentence L) := by
+  exact OfNoCandidates.finite_obstruction (fun M => no_candidate M all) χ
+
+/-- No consistency assumption is needed to produce a *refutation*. -/
+theorem finite_refutation (χ : UnarySchema 1) :
+    ∃ L : List Test, (∀ q, q ∈ L → Requirements χ q) ∧
+      Derives ZFC (negative (instanceSentence L)) := by
+  exact OfNoCandidates.finite_refutation (fun M => no_candidate M all) χ
+
+/-- For the displayed formalization of definable classes, the only
+metatheoretic cost beyond the set-theoretic obligations for §3.8 is
+consistency of ZFC + "there is an extendible cardinal". -/
+theorem not_proves_candidate_iff_consistent (χ : UnarySchema 1) :
+    (¬ ProvesCandidate conjectureTheory χ) ↔ Consistent conjectureTheory := by
+  exact OfNoCandidates.not_proves_candidate_iff_consistent (fun M => no_candidate M all) χ
+
+/-- Corollary 3.9 for a uniformly definable class with a set parameter.
+We drop δ-genericity, hence also exclude any such stronger presentation. -/
+theorem no_definable_candidate (con : Consistent conjectureTheory) :
+    ¬ ∃ χ : UnarySchema 1, ProvesCandidate conjectureTheory χ := by
+  exact OfNoCandidates.no_definable_candidate (fun M => no_candidate M all) con
 
 end UltimateL.Intro

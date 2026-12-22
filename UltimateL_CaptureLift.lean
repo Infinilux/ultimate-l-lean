@@ -64,12 +64,12 @@ local notation "I₀" => kp_pair_l (ZF.modelsKP (ZFC.models_zf_l C))
 V(δ+1) or a larger rank, E is a family of tower conditions in Vδ.
 The elementary local extension is the input of this lifting theorem;
 its existence is the separate reflection problem. -/
-theorem capture_lift (hw : M.IsOmega ω) (std : Omega_std_d ω)
+theorem capture_lift {r' : M.Domain → M.Domain → Prop} (hw : M.IsOmega ω) (std : Omega_std_d ω)
     (above : M.mem ω δ) (card : M.IsCardinal I₀ δ)
     (rank : V_d I₀ b B) (vr : V_d I₀ δ R) (db : M.mem δ b)
     (ba : Sub M B A) (below : Sub M E R)
     (sk : SkolemGraph I₀ ω A D T G r) (hx : XCond I₀ k ω δ r A names X)
-    (tr : Trace M X B J) (good : Good I₀ k ω δ r B E J)
+    (tr : Trace M X B J) (good : Good I₀ k ω δ r' B E J)
     (code : BoundedGraphs I₀ ω A X R B T G r) :
     ∃ Y, XCond I₀ k ω δ r A names Y ∧ EndExt M δ (V_d I₀) Y X ∧ Ch_capture_d E Y := by
   let Z := ZFC.models_zf_l C
@@ -149,4 +149,3 @@ theorem stationary_without_small_cut (I : 𝒞.Interpretation M) (Z : M.Models Z
   exact KP.mem_irrefl_d (ZF.modelsKP Z) _ h
 
 end UltimateL.CaptureModel
-

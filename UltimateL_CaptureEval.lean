@@ -240,8 +240,8 @@ theorem tuple_mem (K : M.Models KP) (e : Elem M r A X)
 /-- The low-rank implication used in Claims 2.6.1 and 2.8.2.
 The graph g is definable upstairs from X. It is evaluated downstairs
 inside Y, because X ∩ B ⊆ Y and the input coordinates belong to Y. -/
-theorem restricted_value_mem {B Y : M.Domain}
-    (K : M.Models KP) (ex : Elem M r A X) (ey : Elem M r B Y)
+theorem restricted_value_mem {B Y : M.Domain} {r' : M.Domain → M.Domain → Prop}
+    (K : M.Models KP) (ex : Elem M r A X) (ey : Elem M r' B Y)
     (tr : M.TransitiveSet B) (contain : ∀ v, M.mem v X → M.mem v B → M.mem v Y)
     (std : Omega_std_d ω) (hn : M.mem n ω)
     (arg : M.IsSetFunctionFromTo (kp_pair_l K) s n Y)
@@ -256,4 +256,3 @@ theorem restricted_value_mem {B Y : M.Domain}
   exact graph_value_mem K ey tr (tuple_mem K ey tr sB num arg) gy fn edge
 
 end UltimateL.CaptureModel
-
