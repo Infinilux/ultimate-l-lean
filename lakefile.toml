@@ -227,6 +227,8 @@ globs = [
   "UltimateL_WoodinProductDescent",
   "UltimateL_WoodinPrefixNames",
   "UltimateL_WoodinBoundedHC",
+  "UltimateL_WoodinDerivedHCAbsoluteness",
+  "UltimateL_WoodinDerivedHCUnion",
   "UltimateL_WoodinSeedPosetAlignment",
   "UltimateL_WoodinSeedFirstSquare",
   "UltimateL_WoodinWilsonCheckedChart",

@@ -46,6 +46,8 @@ import UltimateL_WoodinWilsonCombinedBudget
 import UltimateL_WoodinProductDescent
 import UltimateL_WoodinPrefixNames
 import UltimateL_WoodinBoundedHC
+import UltimateL_WoodinDerivedHCAbsoluteness
+import UltimateL_WoodinDerivedHCUnion
 import UltimateL_WoodinSeedFirstSquare
 import UltimateL_WoodinWilsonCheckedChart
 import UltimateL
