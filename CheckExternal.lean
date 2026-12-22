@@ -241,6 +241,7 @@ import UltimateL_WoodinGHTraceReal
 import UltimateL_WoodinGHFiniteReal
 import UltimateL_WoodinGHRealPin
 import UltimateL_WoodinGHFiniteBasis
+import UltimateL_WoodinGHFiniteStrict
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1458,6 +1459,14 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_choose_finite_rows
 #check UltimateL.Intro.RankMarker.gh_hits_of_sigma_rows
 #print axioms UltimateL.Intro.RankMarker.gh_hits_of_sigma_rows
+#check UltimateL.Intro.RankMarker.gh_finite_strict
+#print axioms UltimateL.Intro.RankMarker.gh_finite_strict
+#check UltimateL.Intro.RankMarker.gh_finite_separation
+#print axioms UltimateL.Intro.RankMarker.gh_finite_separation
+#check UltimateL.Intro.RankMarker.gh_finite_pointwise
+#print axioms UltimateL.Intro.RankMarker.gh_finite_pointwise
+#check UltimateL.Intro.RankMarker.gh_finite_coded_descent
+#print axioms UltimateL.Intro.RankMarker.gh_finite_coded_descent
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
