@@ -1,3 +1,10 @@
+import UltimateL_WoodinBoundedPositiveBirth
+import UltimateL_WoodinHomStarCatalog
+import UltimateL_WoodinNumberedHomStarBirth
+import UltimateL_WoodinNumberedNegativeQuery
+import UltimateL_WoodinNumberedRankComplement
+import UltimateL_WoodinNumberedSmallProbes
+import UltimateL_WoodinSectionQueryClosure
 import UltimateL_WoodinClosureInterface
 import UltimateL_WoodinClosureReduction
 import UltimateL_WoodinCofinalQueryRejection
@@ -1488,3 +1495,40 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinSteelMixedStableTree.
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_mixed_node_after_full_copy
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_mixed_tree_after_full_copy
+
+-- Audited declarations in UltimateL_WoodinBoundedPositiveBirth.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.countable_old_ordinal_after_stage
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.bounded_positive_has_hom_star_birth
+
+-- Audited declarations in UltimateL_WoodinHomStarCatalog.
+#print axioms UltimateL.Intro.WeakCollapse.bounded_relative_output_graph
+#print axioms UltimateL.Intro.WeakCollapse.bounded_output_graph
+#print axioms UltimateL.Intro.WeakCollapse.bounded_output_indices
+#print axioms UltimateL.Intro.WeakCollapse.bounded_relative_output_indices
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.HomStarCatalog.eq
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.HomStarCatalog.same_layer
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.hom_star_catalog
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.HomStarCatalog.bounded_queries
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.HomStarCatalog.bounded_closure_table
+
+-- Audited declarations in UltimateL_WoodinNumberedHomStarBirth.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.numbered_hom_star_of_preserved_cap
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.numbered_positive_has_hom_star_birth
+
+-- Audited declarations in UltimateL_WoodinNumberedNegativeQuery.
+#print axioms UltimateL.Intro.WeakCollapse.raw_shared_exists_negative_of_numbered
+
+-- Audited declarations in UltimateL_WoodinNumberedRankComplement.
+#print axioms UltimateL.Intro.WeakCollapse.fixed_negative_tree_of_numbered_positive
+
+-- Audited declarations in UltimateL_WoodinNumberedSmallProbes.
+#print axioms UltimateL.Intro.WeakCollapse.checked_regular_of_small_probe
+#print axioms UltimateL.Intro.WeakCollapse.fixed_numbered_pair_for_all_small_probes
+
+-- Audited declarations in UltimateL_WoodinSectionQueryClosure.
+#print axioms UltimateL.Sealing.Reduction.map_image_on_all_reals
+#print axioms UltimateL.Sealing.Reduction.reduces_image_on_all_reals
+#print axioms UltimateL.Sealing.Reduction.fixed_real_pair_is_continuous
+#print axioms UltimateL.Intro.WeakCollapse.hom_star_of_internal_reducible_query
+#print axioms UltimateL.Intro.WeakCollapse.hom_star_of_internal_section_query
+#print axioms UltimateL.Intro.WeakCollapse.internal_section_has_canonical_query_and_witness
