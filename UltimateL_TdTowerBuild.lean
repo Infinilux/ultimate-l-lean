@@ -106,8 +106,9 @@ together with:
 - stepwise `Rq_project_at_d d.X k sk ν_k ν_sk` for every `k, sk ∈ ω` with
   `M.SuccessorOf sk k`,
 - full coherence `Td_coherent_tower_d d.X N`, and
-- the packaged `RQOrbitPoolData` witness. -/
-theorem InternalRealTower.buildTdTower
+- the packaged `RQOrbitPoolData` witness, and
+- the recursion law for the same orbit slices used to form the measures. -/
+theorem InternalRealTower.buildTdTower_with_orbit
     {ω R A κ x : M.Domain}
     (hw : M.IsOmega ω)
     (real : Baire_d I ω R)
@@ -143,7 +144,16 @@ theorem InternalRealTower.buildTdTower
         Rd_entry_d (M := M) k νk N → Rd_entry_d (M := M) sk νsk N →
         Rq_project_at_d d.X k sk νk νsk) ∧
       Td_coherent_tower_d d.X N ∧
-      RQOrbitPoolData (M := M) (ω := ω) (P := d.X) (U_t := U_t) d := by
+      RQOrbitPoolData (M := M) (ω := ω) (P := d.X) (U_t := U_t) d ∧
+      (∀ n, M.mem n ω → ∃ g, IsOrbitSlice_d d.X W n g) ∧
+      (∀ k sk gk gsk,
+        M.mem k ω → M.mem sk ω → M.SuccessorOf sk k →
+        IsOrbitSlice_d d.X W k gk → IsOrbitSlice_d d.X W sk gsk →
+        ∀ a v, Rd_entry_d (M := M) a v gsk ↔
+          M.mem a d.X ∧ ∃ y r,
+            Rd_entry_d (M := M) a y d.p ∧
+            Rd_entry_d (M := M) y r gk ∧
+            OrbitSnoc_d (ZF.modelsKP Z) k r a v) := by
   let kp := ZF.modelsKP Z
   obtain ⟨S, W, space, hWseq, hslice, _hbase, hstep⟩ :=
     internal_orbit_family_exists Z hw d.projection
@@ -495,11 +505,57 @@ theorem InternalRealTower.buildTdTower
     intro U hU
     obtain ⟨_, idx, hidx, hrow⟩ := (hU_t U).mp hU
     exact ⟨idx, hidx, (eπ idx U).mpr ⟨hidx, hU, hrow⟩⟩
-  exact ⟨S, W, Idx, U_t, π, pairTower, N, fam, space, hWseq, hIdx, rfl, rfl,
+  refine ⟨S, W, Idx, U_t, π, pairTower, N, fam, space, hWseq, hIdx, rfl, rfl,
     fn0_of_function_l kp fπ, eπ, onto,
     fn0_of_function_l kp fpt, ept,
     fn0_of_function_l kp fN, hN_spec,
-    step_rq, coh, pool⟩
+    step_rq, coh, pool, hslice, ?_⟩
+  intro k sk gk gsk hk hsk succ slice succSlice
+  exact hstep k sk gk gsk hk hsk succ slice.1 succSlice.1
+
+/-- The original tower interface, omitting the orbit recursion witnesses. -/
+theorem InternalRealTower.buildTdTower
+    {ω R A κ x : M.Domain}
+    (hw : M.IsOmega ω)
+    (real : Baire_d I ω R)
+    (d : RQNodeData (M := M) ω R A κ)
+    (m : InternalLabelMaps (M := M) d)
+    (hx : M.mem x R)
+    (tw : InternalRealTower (M := M) d m x) :
+    ∃ (S W Idx U_t π pairTower N : M.Domain)
+      (fam : BoundedOrbitFamily (M := M) (ω := ω) (P := d.X) d),
+      Fseq_space_d I ω d.X S ∧
+      M.IsSequenceOfLength I W ω ∧
+      M.IsCartesianProduct I Idx ω ω ∧
+      fam.Idx = Idx ∧
+      fam.H_words = S ∧
+      Fn0_d (M := M) Idx U_t π ∧
+      (∀ idx U, Rd_entry_d (M := M) idx U π ↔
+        M.mem idx Idx ∧ M.mem U U_t ∧ OrbitPoolRow_d ω ω d.X W d.G idx U) ∧
+      (∀ U, M.mem U U_t → ∃ idx, M.mem idx Idx ∧ M.PairMember I idx U π) ∧
+      Fn0_d (M := M) ω Idx pairTower ∧
+      (∀ n idx, Rd_entry_d (M := M) n idx pairTower ↔
+        M.mem n ω ∧ M.mem idx Idx ∧ PairTowerRow_d tw.labelTower n idx) ∧
+      Fn0_d (M := M) ω U_t N ∧
+      (∀ n U, Rd_entry_d (M := M) n U N ↔
+        ∃ label Xn g ν,
+          M.mem n ω ∧
+          Rd_entry_d (M := M) n label tw.labelTower ∧
+          IsOrbitSlice_d d.X W n g ∧
+          (∀ u, M.mem u Xn ↔ Fn0_d n d.X u) ∧
+          Rd_entry_d (M := M) label ν d.G ∧
+          Ed_push_d d.X Xn ν g U) ∧
+      (∀ k sk νk νsk,
+        M.mem k ω → M.mem sk ω → M.SuccessorOf sk k →
+        Rd_entry_d (M := M) k νk N → Rd_entry_d (M := M) sk νsk N →
+        Rq_project_at_d d.X k sk νk νsk) ∧
+      Td_coherent_tower_d d.X N ∧
+      RQOrbitPoolData (M := M) (ω := ω) (P := d.X) (U_t := U_t) d := by
+  obtain ⟨S, W, Idx, U_t, π, pairTower, N, fam, space, seq, idx, eqIdx, eqWords, fnπ,
+    rows, onto, fnPair, pairRows, fnN, spec, step, coh, pool, _, _⟩ :=
+    tw.buildTdTower_with_orbit Z hw real d m hx
+  exact ⟨S, W, Idx, U_t, π, pairTower, N, fam, space, seq, idx, eqIdx, eqWords, fnπ,
+    rows, onto, fnPair, pairRows, fnN, spec, step, coh, pool⟩
 
 /-- Corollary reducing `Td_measured_projection_d ω d.X Q D U_t x` directly to the
 two remaining obligations:
