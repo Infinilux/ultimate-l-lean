@@ -75,4 +75,46 @@ theorem TaggedPrefix.image {N : Structure.{u}} (ZN : N.Models ZF) (e : FullMap M
       exact (edge v y r).trans ((pre _ (e.mem.mpr hv) (e.map y)).trans (edge v y b).symm)
 
 #print axioms TaggedPrefix.image
+
+include Z in
+theorem Step.length_succ {Q x n m s t k l : M.Domain}
+    (hw : M.IsOmega w) (labels : Labels (M := M) w Q)
+    (step : Step (M := M) Q x n m)
+    (ns : Rd_entry_d (M := M) n s Q) (mt : Rd_entry_d (M := M) m t Q)
+    (hk : M.mem k w) (hl : M.mem l w)
+    (fs : Fn0_d (M := M) k w s) (ft : Fn0_d (M := M) l w t) :
+    M.SuccessorOf l k := by
+  let K := ZF.modelsKP Z
+  obtain ⟨_,fq⟩ := labels.1
+  obtain ⟨s',t',ns',mt',sub,_,b,bt,bs,one⟩ := step
+  obtain rfl := unique_edge fq ns' ns
+  obtain rfl := unique_edge fq mt' mt
+  obtain ⟨i,hi,y,_,pair⟩ := ft.1 b bt
+  have ne : ¬ M.mem i k := by
+    intro ik
+    obtain ⟨v,_,p,hp,ps⟩ := fs.2.1 i ik
+    obtain rfl := unique_edge ft ⟨p,hp,sub p ps⟩ ⟨b,pair,bt⟩
+    exact bs (I.unique hp pair ▸ ps)
+  have ol := (hw.isOrdinal K).mem hl
+  have kl : M.mem k l := by
+    rcases KP.ordinal_trichotomy_l K ((hw.isOrdinal K).mem hk) (ol.mem hi) with eq | lt | gt
+    · exact eq.symm ▸ hi
+    · exact ol.transitive.memberSubset hi k lt
+    · exact (ne gt).elim
+  have missing (j : M.Domain) (hj : M.mem j l) (nj : ¬ M.mem j k) : j = i := by
+    obtain ⟨v,_,p,hp,pt⟩ := ft.2.1 j hj
+    have pb := one p pt (fun ps => nj (fs.bound_l ⟨p,hp,ps⟩).1)
+    exact (I.injective (pb ▸ hp) pair).1
+  intro j
+  constructor
+  · intro hj
+    by_cases jk : M.mem j k
+    · exact .inl jk
+    · have eq := (missing j hj jk).trans (missing k kl (KP.mem_irrefl_d K k)).symm
+      exact .inr (eq ▸ fun _ => Iff.rfl)
+  · rintro (jk | eq)
+    · exact ol.transitive.memberSubset kl j jk
+    · exact (Z.1.eq_of_same_members j k eq).symm ▸ kl
+
+#print axioms Step.length_succ
 end UltimateL.Sealing.Measure
