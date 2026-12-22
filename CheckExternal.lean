@@ -1,3 +1,4 @@
+import UltimateL_WoodinWilsonBoundedPair
 import UltimateL_WoodinPersistentOrdinaryPair
 import UltimateL_WoodinBoundedPairJoin
 import UltimateL_WoodinOrdinaryMeasureCodes
@@ -908,3 +909,27 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.RankMarker.hod_local_tree_baire_of_strong_presentations
 #print axioms UltimateL.Intro.RankMarker.hod_local_tree_baire_of_strong_presentations
+
+-- Forced totality for every small forcing over the same actual bounded stage.
+#check UltimateL.Intro.WeakCollapse.OrdinaryTailProof.ordinary_tail_factor
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryTailProof.ordinary_tail_factor
+#check UltimateL.Intro.WeakCollapse.OrdinaryTailProof.ordinary_tail_two_factors
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryTailProof.ordinary_tail_two_factors
+#check UltimateL.Intro.WeakCollapse.OrdinaryTailProof.ordinary_last_row_dense
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryTailProof.ordinary_last_row_dense
+#check UltimateL.Intro.WeakCollapse.OrdinaryTailProof.ordinary_whole_tail_dense
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryTailProof.ordinary_whole_tail_dense
+#check UltimateL.Intro.WeakCollapse.OrdinaryTailProof.join_checked_tail
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryTailProof.join_checked_tail
+#check UltimateL.Intro.WeakCollapse.OrdinaryTailProof.spare_coordinate
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryTailProof.spare_coordinate
+#check UltimateL.Intro.WeakCollapse.OrdinaryTailProof.small_into_whole_interval
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryTailProof.small_into_whole_interval
+#check UltimateL.Intro.WeakCollapse.OrdinaryTailProof.small_extension_into_full_continuation
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryTailProof.small_extension_into_full_continuation
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.literal_prefix
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.literal_prefix
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.wilson_cover_of_persistence
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.wilson_cover_of_persistence
+#check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_wilson_bounded_pair
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_wilson_bounded_pair
