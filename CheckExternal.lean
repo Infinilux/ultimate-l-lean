@@ -7,6 +7,15 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHLocalMaps
+import UltimateL_WoodinGHLocalCoherence
+import UltimateL_WoodinGHLocalThread
+import UltimateL_WoodinGHLocalFlip
+import UltimateL_WoodinGHFlipDerivation
+import UltimateL_WoodinGHFamilyDomain
+import UltimateL_WoodinGHFamilyRange
+import UltimateL_WoodinGHFlipOperator
+import UltimateL_WoodinGHNumberedFlip
 import UltimateL_WoodinGHRealCollection
 import UltimateL_WoodinGHThetaBound
 import UltimateL_WoodinGHThetaRegular
@@ -3167,3 +3176,46 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHPoolDerivation.
 #print axioms UltimateL.Intro.RankMarker.gh_under_seeds_derivation
 #print axioms UltimateL.Intro.RankMarker.gh_uniform_pool_derivation
+
+-- Audited declarations in UltimateL_WoodinGHLocalMaps.
+#print axioms UltimateL.Intro.RankMarker.gh_plain_table
+#print axioms UltimateL.Intro.RankMarker.gh_plain_maps
+#print axioms UltimateL.Intro.RankMarker.gh_local_read
+#print axioms UltimateL.Intro.RankMarker.gh_local_congr
+
+-- Audited declarations in UltimateL_WoodinGHLocalCoherence.
+#print axioms UltimateL.Intro.RankMarker.gh_local_stage
+#print axioms UltimateL.Intro.RankMarker.gh_local_coherent
+
+-- Audited declarations in UltimateL_WoodinGHLocalThread.
+#print axioms UltimateL.Intro.RankMarker.gh_image_thread
+#print axioms UltimateL.Intro.RankMarker.gh_local_path
+
+-- Audited declarations in UltimateL_WoodinGHLocalFlip.
+#print axioms UltimateL.Intro.RankMarker.gh_accept_iff
+#print axioms UltimateL.Intro.RankMarker.gh_local_flip
+
+-- Audited declarations in UltimateL_WoodinGHFlipDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_flip_family
+#print axioms UltimateL.Intro.RankMarker.gh_flip_derivation
+
+-- Audited declarations in UltimateL_WoodinGHFamilyDomain.
+#print axioms UltimateL.Intro.RankMarker.gh_family
+#print axioms UltimateL.Intro.RankMarker.gh_in_family
+#print axioms UltimateL.Intro.RankMarker.gh_family_cover
+
+-- Audited declarations in UltimateL_WoodinGHFamilyRange.
+#print axioms UltimateL.Intro.RankMarker.gh_occurs_measure
+#print axioms UltimateL.Intro.RankMarker.gh_outputs
+#print axioms UltimateL.Intro.RankMarker.gh_outputs_cover
+#print axioms UltimateL.Intro.RankMarker.gh_outputs_numbered
+
+-- Audited declarations in UltimateL_WoodinGHFlipOperator.
+#print axioms UltimateL.Intro.RankMarker.gh_numbered_cover
+#print axioms UltimateL.Intro.RankMarker.gh_flip_unique
+#print axioms UltimateL.Intro.RankMarker.gh_flip_graph
+
+-- Audited declarations in UltimateL_WoodinGHNumberedFlip.
+#print axioms UltimateL.Intro.RankMarker.gh_transform
+#print axioms UltimateL.Intro.RankMarker.gh_numbered_flip
+#print axioms UltimateL.Intro.RankMarker.gh_numbered_flip_derivation
