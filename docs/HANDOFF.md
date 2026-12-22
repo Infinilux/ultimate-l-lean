@@ -4,7 +4,7 @@
 
 ## 分支
 
-从 `main` 开分支并向 `main` 提 PR。[后续证明分支](https://github.com/Infinilux/ultimate-l-lean/compare/main...codex/ground-sound-downstream) 包含尚未并入主线的工作。旧的 `countable-steel-v10` 保留导入历史。
+原文推理在 [main](https://github.com/Infinilux/ultimate-l-lean/tree/main) 上维护，引用定理在 [references](https://github.com/Infinilux/ultimate-l-lean/tree/references) 上补证。协作者的 PR 仍以 `main` 为目标。参考[原文出处](collab-source-map.md)和[两条分支的差异](https://github.com/Infinilux/ultimate-l-lean/compare/main...references)。
 
 ## BaseHit 协作入口
 

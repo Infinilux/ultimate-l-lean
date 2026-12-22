@@ -60,6 +60,8 @@ globs = [
   "UltimateL_Intro_TraceCapture",
   "UltimateL_Intro_Ultimate",
   "UltimateL_NativeTrace",
+  "UltimateL_PovedaCitation",
+  "UltimateL_PovedaWeakSealingCitation",
   "UltimateL_Sealing",
   "UltimateL_SealingCode",
   "UltimateL_SealingMatrix",
