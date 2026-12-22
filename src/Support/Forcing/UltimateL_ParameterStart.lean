@@ -34,7 +34,7 @@ theorem param_low (A : a.RankData I) {τ B : D.Domain} (vb : V_d I a.lam B)
 
 theorem start_with_parameter (wf : WellFounded D.mem) (enum : Nat → D.Domain)
     (onto : Function.Surjective enum) (A : a.Data I)
-    (sc : Intro.SupercompactAt I a.delta) (strongTheta : D.IsStrongLimitCardinal I a.theta)
+    (sc : Intro.SupercompactAt I a.delta) (strongTheta : D.IsRegularCardinal I a.theta ∧ D.IsStrongLimitCardinal I a.theta)
     (upper : a.Upper I W P R)
     {n : Nat} (v : Fin n → D.Domain) (tv : ∀ i, D.mem (v i) a.low) :
     ∃ K, ∃ s : Start C a P R K, ∃ t : Fin n → (rt_model_l s.z.B s.z.nb).Domain,
@@ -78,7 +78,7 @@ theorem parameter_at_cuts (wf : WellFounded D.mem) (enum : Nat → D.Domain)
     realize_at_inaccessible C sc tower cond dm base ki fi lt reg strong
   refine ⟨a,spec,st,L,Q,S,T,J,O,real,?_⟩
   have sc' : Intro.SupercompactAt I a.delta := spec.delta.symm ▸ sc
-  exact start_with_parameter C wf enum onto real.toData sc' st real.upper
+  exact start_with_parameter C wf enum onto real.toData sc' ⟨spec.theta.symm ▸ reg, st⟩ real.upper
     v (fun i => param_low C real.toRankData (spec.lam.symm ▸ base) (tv i))
 
 theorem parameter_for_woodins (wf : WellFounded D.mem) (enum : Nat → D.Domain)

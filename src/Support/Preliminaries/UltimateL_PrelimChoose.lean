@@ -90,13 +90,14 @@ theorem woodin_cut (woods : M.SatisfiesSentence Axioms.woodin_proper)
 variable {a : Parameters M}
 
 theorem Parameters.RankData.middle_zfc (d : a.RankData J)
+    (reg : M.IsRegularCardinal J a.theta)
     (strong : M.IsStrongLimitCardinal J a.theta)
     (ne : Nonempty {x // M.mem x a.thetaRank}) :
     (rt_model_l a.thetaRank ne).Models ZFC := by
   have above := d.thetaRegular.isCardinal.1.transitive _ d.thetaAbove _
     ((v_ordinal_l J d.lowRank).transitive _ (d.delta_low Z) _ d.above)
   obtain ⟨_,_,mem,model⟩ := zc_inaccessible_l z d.towerData.omega above
-    d.thetaRegular strong d.middleRank
+    reg strong d.middleRank
   exact model.membership_l J Z d.towerData.omega mem ne
 
 
@@ -139,6 +140,39 @@ theorem low_below (strong : M.IsStrongLimitCardinal J θ) (hw : M.IsOmega ω)
   sum_below Z strong.1 hw above
     (successor_below z strong (successor_below z strong lt s₁) s₂) above sum
 
+/-- Preserve the lower parameters at any sufficiently tall window of
+cofinality at least δ. Neither regularity nor a strong limit at Θ is needed. -/
+theorem realize_at_window (sc : Intro.SupercompactAt J δ)
+    (tower : Tower J k ω δ V P R) (cond : M.mem p P) (dm : M.mem δ μ)
+    (base : V_d J μ B) (ki : M.mem κ B) (fi : M.mem f B)
+    (window : WindowCard J δ θ)
+    (bound : ∀ μ₁ μ₂ η, M.IsCardinalSuccessor J μ₁ μ → M.IsCardinalSuccessor J μ₂ μ₁ →
+      M.IsOrdinalAddition J η μ₂ ω → M.mem η θ) :
+    ∃ a : Parameters M, a.ForInput k ω κ δ μ θ V P R p f ∧
+      ∃ L C O H D T, a.Realized J L C O H D T := by
+  obtain ⟨μ₁,μ₂,η,A,s₁,s₂,sum,low,_,sub⟩ := lower_algebra_cut z tower.omega base
+  obtain ⟨a,spec,_,_,_,_,rest⟩ := realize_at_cofinal z sc tower cond dm s₁ s₂ sum low
+    (sub _ ki) (sub _ fi) (bound _ _ _ s₁ s₂ sum) window
+  exact ⟨a,spec,rest⟩
+
+/-- The reflected theory of V_Θ is supplied separately: large cofinality
+alone is *not* a reflection principle. -/
+theorem realize_at_window_zfc {E : M.Domain} (sc : Intro.SupercompactAt J δ)
+    (tower : Tower J k ω δ V P R) (cond : M.mem p P) (dm : M.mem δ μ)
+    (base : V_d J μ B) (ki : M.mem κ B) (fi : M.mem f B)
+    (window : WindowCard J δ θ)
+    (bound : ∀ μ₁ μ₂ η, M.IsCardinalSuccessor J μ₁ μ → M.IsCardinalSuccessor J μ₂ μ₁ →
+      M.IsOrdinalAddition J η μ₂ ω → M.mem η θ)
+    (rank : V_d J θ E) (model : ∀ ne, (rt_model_l E ne).Models ZFC) :
+    ∃ a : Parameters M, a.ForInput k ω κ δ μ θ V P R p f ∧
+      (∀ ne, (rt_model_l a.thetaRank ne).Models ZFC) ∧
+      ∃ L C O H D T, a.Realized J L C O H D T := by
+  obtain ⟨a,spec,L,C,O,H,D,T,r⟩ := realize_at_window z sc tower cond dm base ki fi window bound
+  refine ⟨a,spec,?_,L,C,O,H,D,T,r⟩
+  have eq : a.thetaRank = E := ZF.v_unique_l J Z (spec.theta ▸ r.middleRank) rank
+  rw [eq]
+  exact model
+
 /-- Preserve *both* prescribed cut ordinals. The inequality
 μ⁺⁺ + ω < θ follows from the assumptions, rather than being stipulated. -/
 theorem realize_at_inaccessible (sc : Intro.SupercompactAt J δ)
@@ -157,7 +191,7 @@ theorem realize_at_inaccessible (sc : Intro.SupercompactAt J δ)
   obtain ⟨a,spec,_,_,_,_,L,C,O,H,D,T,r⟩ := realize_at z sc tower cond dm s₁ s₂ sum low
     (sub _ ki) (sub _ fi) bound reg
   have atθ : M.IsStrongLimitCardinal J a.theta := spec.theta.symm ▸ strong
-  exact ⟨a,spec,atθ,r.toRankData.middle_zfc z atθ,L,C,O,H,D,T,r⟩
+  exact ⟨a,spec,atθ,r.toRankData.middle_zfc z (spec.theta.symm ▸ reg) atθ,L,C,O,H,D,T,r⟩
 
 /-- Preserve the caller's reflected cut μ, tower, condition and
 representative. With proper-class Woodins the chosen regular upper

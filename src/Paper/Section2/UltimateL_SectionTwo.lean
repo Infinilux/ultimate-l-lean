@@ -102,7 +102,7 @@ local notation "W" => extension_l D (ZFC.models_zf_l C) P R P K
 
 theorem section_two (wf : WellFounded D.mem) (A : a.Data I)
     (strong : D.IsStrongLimitCardinal I a.delta)
-    (strongTheta : D.IsStrongLimitCardinal I a.theta)
+    (strongTheta : D.IsRegularCardinal I a.theta ∧ D.IsStrongLimitCardinal I a.theta)
     (side : Side a I P R) (gen : Generic_d D P R P K)
     (lift : CaptureLift a I) (labels : a.kind = .countable → Seed.CanLabel a I) :
     Nonempty (Alignment C a P R K) := by
@@ -132,7 +132,7 @@ theorem section_two (wf : WellFounded D.mem) (A : a.Data I)
 
 theorem section_two_full (wf : WellFounded D.mem) (A : a.Data I)
     (strong : D.IsStrongLimitCardinal I a.delta)
-    (strongTheta : D.IsStrongLimitCardinal I a.theta)
+    (strongTheta : D.IsRegularCardinal I a.theta ∧ D.IsStrongLimitCardinal I a.theta)
     (side : Side a I P R) (gen : Generic_d D P R P K)
     (lift : CaptureLift a I) (kind : a.kind = .full) :
     Nonempty (Alignment C a P R K) := by
