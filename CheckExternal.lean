@@ -7,6 +7,13 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHTaggedSeed
+import UltimateL_WoodinGHRealParameter
+import UltimateL_WoodinGHProfileRows
+import UltimateL_WoodinGHProfileClasses
+import UltimateL_WoodinGHCommonProfile
+import UltimateL_WoodinGHHodRows
+import UltimateL_WoodinGHHodExtension
 import UltimateL_WoodinGHDegreeClass
 import UltimateL_WoodinGHRealSplit
 import UltimateL_WoodinGHConeRead
@@ -2588,3 +2595,36 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHHodConcentration.
 #print axioms UltimateL.Intro.RankMarker.gh_hod_concentration
+
+-- Audited declarations in UltimateL_WoodinGHTaggedSeed.
+#print axioms UltimateL.Intro.RankMarker.gh_tag_exists
+#print axioms UltimateL.Intro.RankMarker.gh_tag_ob
+#print axioms UltimateL.Intro.RankMarker.gh_tag_generates
+#print axioms UltimateL.Intro.RankMarker.gh_op_seed
+#print axioms UltimateL.Intro.RankMarker.gh_tagged_constructible
+
+-- Audited declarations in UltimateL_WoodinGHRealParameter.
+#print axioms UltimateL.Intro.RankMarker.gh_read_value_unique
+#print axioms UltimateL.Intro.RankMarker.gh_sequence_ob
+#print axioms UltimateL.Intro.RankMarker.gh_one_real_parameter
+
+-- Audited declarations in UltimateL_WoodinGHProfileRows.
+#print axioms UltimateL.Intro.RankMarker.gh_profile_rows
+
+-- Audited declarations in UltimateL_WoodinGHProfileClasses.
+#print axioms UltimateL.Intro.RankMarker.gh_profile_unique
+#print axioms UltimateL.Intro.RankMarker.gh_profile_exists
+
+-- Audited declarations in UltimateL_WoodinGHCommonProfile.
+#print axioms UltimateL.Intro.RankMarker.gh_hod_graph
+#print axioms UltimateL.Intro.RankMarker.gh_common_profile
+
+-- Audited declarations in UltimateL_WoodinGHHodRows.
+#print axioms UltimateL.Intro.RankMarker.gh_hod_row_decision
+
+-- Audited declarations in UltimateL_WoodinGHHodExtension.
+#print axioms UltimateL.Intro.RankMarker.gh_upward_filter
+#print axioms UltimateL.Intro.RankMarker.gh_upward_maximal
+#print axioms UltimateL.Intro.RankMarker.gh_upward_complete
+#print axioms UltimateL.Intro.RankMarker.gh_upward_nonprincipal
+#print axioms UltimateL.Intro.RankMarker.gh_hod_extension
