@@ -161,6 +161,8 @@ globs = [
   "UltimateL_WoodinThetaCut",
   "UltimateL_WoodinUniform",
   "UltimateL_WoodinWeakCollapseTrees",
+  "UltimateL_WoodinWeakCodeCalibration",
+  "UltimateL_WoodinWeakQueryTrees",
 ]
 
 [[lean_lib]]
@@ -288,6 +290,7 @@ srcDir = "src/Support/Forcing"
 globs = [
   "UltimateL_ActualGeneric",
   "UltimateL_BoundedHits",
+  "UltimateL_BoundedLevyRows",
   "UltimateL_BoxConflict",
   "UltimateL_BranchName",
   "UltimateL_BranchUpsilon",

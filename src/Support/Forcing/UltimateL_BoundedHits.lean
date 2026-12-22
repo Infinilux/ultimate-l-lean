@@ -52,14 +52,14 @@ theorem hits_selection (ord : Cond_order_d M P U P) (g : Generic_d M P U P G)
   obtain ⟨_,a,ha,ra⟩ := (he r).mp m
   exact ⟨a,g.upward r a gr (sp a (sub a ha)) ra,ha⟩
 
-theorem Levy.bounded_hits (hw : M.IsOmega w) (l : Levy Z w δ K P U) (wd : Woodin_d I δ)
-    (rank : V_d I δ V) (g : Generic_d M P U P G) : BoundedHits C w δ P U G := by
+/-- The actual bounded-hit argument needs regularity and a ground
+chain-condition bound, not any embedding characterization of the height. -/
+theorem bounded_hits_of_chain (hw : M.IsOmega w) (wδ : M.mem w δ)
+    (reg : M.IsRegularCardinal I δ) (rank : V_d I δ V)
+    (ord : Cond_order_d M P U P) (sub : M.MemberSubset P V)
+    (cc : ∀ A, Antichain_d M P U P A → M.CardinalLess I A δ)
+    (g : Generic_d M P U P G) : BoundedHits C w δ P U G := by
   intro F Y fn rows
-  obtain ⟨sub,_,cc⟩ := Levy.bounds C hw l wd rank
-  obtain ⟨w',_,hw',wδ,reg,_,_,_⟩ := wd
-  have eq := hw'.eq_l Z.1 hw
-  subst w'
-  let ord := Levy.poset Z l
   let ρ : Env M 3 := ⟨fun i => [P,U,F].get i,fun _ => P⟩
   let φ : BinarySchema 3 := {code := closedₛ
     (selects_m (.bound 2) (.bound 3) (.bound 4) (.bound 1) .newest)}
@@ -83,6 +83,14 @@ theorem Levy.bounded_hits (hw : M.IsOmega w) (l : Levy Z w δ K P U) (wd : Woodi
   subst D'
   obtain ⟨p,gp,pa⟩ := hits_selection C ord g (rows n D nD).1 (rows n D nD).2 ad maxi
   exact ⟨p,gp,ad _ pa,v_transitive_l I rW A aw p pa⟩
+
+theorem Levy.bounded_hits (hw : M.IsOmega w) (l : Levy Z w δ K P U) (wd : Woodin_d I δ)
+    (rank : V_d I δ V) (g : Generic_d M P U P G) : BoundedHits C w δ P U G := by
+  obtain ⟨sub,_,cc⟩ := Levy.bounds C hw l wd rank
+  obtain ⟨w',_,hw',wδ,reg,_,_,_⟩ := wd
+  exact bounded_hits_of_chain C hw (hw'.eq_l Z.1 hw ▸ wδ) reg rank (Levy.poset Z l) sub cc g
+
+#print axioms bounded_hits_of_chain
 
 /-- The corresponding fact for Q<δ is not an appeal to the δ-chain
 condition. The countable tower's capture theorem first chooses one
