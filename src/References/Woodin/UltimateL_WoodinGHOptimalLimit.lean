@@ -33,7 +33,7 @@ theorem gh_optimal_table :
     ∃ A, Od_d A ∧ Fn0_d I D A ∧ ∀ s U, Rd_entry_d s U A ↔ M.mem s I ∧
       GhChosenRow (M := M) w W N H s U := by
   have ord := hw.isOrdinal K
-  have all := gh_optimal_stages Z hw idx enum ob op bij ok ne
+  have all := gh_optimal_stages Z hw (gh_lookup Z idx enum) ob op bij.1 ok ne
   let φ : BinarySchema 4 := ⟨closedₛ ghChosenRow_m (.bound 2) (.bound 3) (.bound 4) (.bound 5)
     (.bound 1) .newest⟩
   let ρ : Env M 4 := ⟨fun i => [w,W,N,H].get i,fun _ => w⟩
@@ -50,8 +50,8 @@ theorem gh_optimal_table :
     obtain ⟨l,lw,k,kl,ks,G,u,g,sv⟩ := b
     obtain ⟨m,mw,jm,lm⟩ := gh_max_nat Z ord jw lw
     obtain ⟨A,y,best⟩ := all m mw
-    have first := (gh_optimal_entries Z hw idx enum bij ok jw mw h best ij (jm i ij)).1 s is' U
-    have last := (gh_optimal_entries Z hw idx enum bij ok lw mw g best kl (lm k kl)).1 s ks V
+    have first := (gh_optimal_entries Z hw (gh_lookup Z idx enum) bij.1 ok jw mw h best ij (jm i ij)).1 s is' U
+    have last := (gh_optimal_entries Z hw (gh_lookup Z idx enum) bij.1 ok lw mw g best kl (lm k kl)).1 s ks V
     exact (fn0_function_l K (ok A y best.1).1).1.2 _ _ _ (first.mp su) (last.mp sv)
   have oi := gh_words_od Z hw (od_ordinal_l Z ord) idx
   obtain ⟨B,A,af,oa,read⟩ := gh_table Z φ hw ρ (GhChosenRow (M := M) w W N H) (by
@@ -70,10 +70,12 @@ theorem gh_optimal_table :
     obtain ⟨U,_,su⟩ := af.2.1 s si
     exact ⟨U,bound s U su,su⟩
 
-include hw idx enum ob op bij ok ne in
+variable (scan : GhSlotScan (M := M) w I N) (inj : M.IsSetInjectionFromTo J H D β)
+
+include hw scan ob op inj ok ne in
 theorem gh_optimal_ranks :
     ∃ y, Fn0_d w p y ∧ ∀ i a, Rd_entry_d i a y ↔ M.mem i w ∧ GhChosenRank (M := M) w W N H i a := by
-  have all := gh_optimal_stages Z hw idx enum ob op bij ok ne
+  have all := gh_optimal_stages Z hw scan ob op inj ok ne
   obtainₛ (point) y,yf,read := ⟪i ∈ w ↦ a ∈ p | GhChosenRank(w,W,N,H,i,a)⟫ using J
   case value =>
     intro i iw
@@ -82,7 +84,7 @@ theorem gh_optimal_ranks :
     obtain ⟨a,ap,ia⟩ := (ok F t best.1).2.2.1 i iw
     refine ⟨a,ap,⟨j,jw,h.predecessor_mem,F,t,best,ia⟩,?_⟩
     rintro b ⟨l,lw,il,G,u,g,ib⟩
-    have same := (gh_optimal_entries Z hw idx enum bij ok jw lw best g h.predecessor_mem il).2 b
+    have same := (gh_optimal_entries Z hw scan inj ok jw lw best g h.predecessor_mem il).2 b
     exact (fn0_function_l K (ok F t best.1).2).1.2 _ _ _ ia (same.mpr ib)
   exact ⟨y,fn0_of_function_l K yf,read⟩
 

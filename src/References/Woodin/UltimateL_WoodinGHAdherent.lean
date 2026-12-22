@@ -29,12 +29,12 @@ set_option maxHeartbeats 850000 in
 theorem gh_adherent_od :
     ∃ F t, Od_d F ∧ Fn0_d I D F ∧ Fn0_d w p t ∧ GhAdherent (M := M) w W N F t := by
   obtain ⟨F,od,ff,read⟩ := gh_optimal_table Z hw idx enum ob op bij ok ne ow on' oh
-  obtain ⟨t,tf,rank⟩ := gh_optimal_ranks Z hw idx enum ob op bij ok ne
+  obtain ⟨t,tf,rank⟩ := gh_optimal_ranks Z hw ob op ok ne (gh_lookup Z idx enum) bij.1
   refine ⟨F,t,od,ff,tf,?_⟩
   intro n nw
   obtain ⟨m,mw,bnd⟩ := gh_prefix_bound Z hw idx enum n nw
   obtain ⟨l,lw,ml,nl⟩ := gh_max_nat Z (hw.isOrdinal K) mw nw
-  obtain ⟨G,u,h⟩ := gh_optimal_stages Z hw idx enum ob op bij ok ne l lw
+  obtain ⟨G,u,h⟩ := gh_optimal_stages Z hw (gh_lookup Z idx enum) ob op bij.1 ok ne l lw
   obtain ⟨gf,uf⟩ := ok G u h.1
   refine ⟨G,u,h.1,?_,?_⟩
   · intro i hi s is' v U vs
