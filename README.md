@@ -1,23 +1,22 @@
 # Ultimate-L 的 Lean 4 形式化
 
-本项目用 Lean 4 形式化 Alejandro Poveda 的《The Failure of the Ultimate-L Conjecture》。**论文主结论仍有未证前提。** 请从 `main` 创建工作分支，并向 `main` 提交 PR。
+本项目形式化 Alejandro Poveda 的 *The Failure of the Ultimate-L Conjecture*。**主结论仍有未证前提。** [证明路线](docs/PROOF_MAP.md) 逐项区分论文中的推导、引用的结果与本项目为 Lean 补写的证明。
 
-[参与协作](CONTRIBUTING.md) · [交接说明](HANDOFF.md) · [Lean 总入口](UltimateL.lean) · [接口和公理检查](CheckExternal.lean) · [全部模块](docs/MODULES.md)
+## 从哪里读
 
-## 从哪里开始
-
-| 方向 | 代码入口 | 当前证明范围 |
+| 要看什么 | 源码入口 | 证明范围 |
 | --- | --- | --- |
-| 可数塔反向包含 | [SteelCriterion](UltimateL_SteelCriterion.lean) | `steel_of_systems` 需要 `GroundSound` 和 `ExtensionRepresentation`，两项均待证明。 |
-| 基模型中的测度与互补树 | [SteelGroundSound](UltimateL_SteelGroundSound.lean) · [SteelMeasuredBridge](UltimateL_SteelMeasuredBridge.lean) | 追踪从测度表示到 `TreeBaire` 的构造，见[测度与树的进度](GROUND_SOUND_PROGRESS.md)。 |
-| 强迫扩张中的表示 | [SteelExtRep](UltimateL_SteelExtRep.lean) · [SteelCriterion](UltimateL_SteelCriterion.lean) | 核对每个旧指标集所需的表示。参见[可数塔比较](COUNTABLE_STEEL.md)。 |
-| 完整塔反向包含 | [SteelFullProof](UltimateL_SteelFullProof.lean) | `full_steel` 在超紧性、完整塔表示和 `TopGamma` 等原假设下成立，无需外部良基。可数塔有单独的证明目标。 |
-| Woodin 2.7(1) 点态捕获 | [WoodinBridge](UltimateL_WoodinBridge.lean) · [WoodinDescentEndToEnd](UltimateL_WoodinDescentEndToEnd.lean) | `pointwise_of_coded_descent` 依赖 `CodedDescent`。最终目标为 `Derives ultimateZFC pointwiseSentence`。 |
-| 下游定理 | [DownstreamMaster](UltimateL_DownstreamMaster.lean) | `MinimalObligations` 列出这条路线的前提。阅读时区分外部良基模型与任意一阶模型。 |
+| Poveda 的论文主线 | [第 2 节](src/Paper/Section2) · [第 3 节](src/Paper/Section3) | 定态塔、正向包含、比较及条件推论 |
+| Steel 反向包含 | [完整塔](src/References/Steel/UltimateL_SteelFullProof.lean) · [可数塔](src/References/Steel/UltimateL_SteelCriterion.lean) | 完整塔有独立证明，可数塔仍有缺口 |
+| Woodin 点态捕获 | [定理 2.7(1)](src/References/Woodin/UltimateL_WoodinBridge.lean) | 已接通条件推导，仍需证明下降条件 |
+| 项目补证 | [测度系统](src/Support/MeasureSystems) · [测度树](src/Support/MeasuredTrees) | 有限轨道、测度池、截面及下降见证 |
+| 各部分如何连接 | [下游组装](src/Integration/UltimateL_DownstreamMaster.lean) · [接口检查](CheckExternal.lean) | 显式列出保留的前提和模型范围 |
+
+**正在协作** · [BaseHit 接口](src/Support/MeasuredTrees/UltimateL_TdBaseHit.lean) · [任务交接](docs/HANDOFF.md) · [提交 PR](CONTRIBUTING.md) · [目录索引](docs/MODULES.md)
 
 ## 构建与复验
 
-项目使用 [Lean 4.36.0](lean-toolchain) 和 [YesMetaZFC 固定版本](https://github.com/lanxinge/YesMetaZFC/tree/fdf328e5e071457225cbe981b98f7091b7e341b5)。在仓库根目录执行
+使用 [Lean 4.36.0](lean-toolchain) 和 [YesMetaZFC 固定版本](https://github.com/lanxinge/YesMetaZFC/tree/fdf328e5e071457225cbe981b98f7091b7e341b5)。在项目根目录执行
 
 ```sh
 lake update
@@ -26,10 +25,6 @@ lake --wfail build ExternalProofs
 lake env lean -DwarningAsError=true CheckExternal.lean
 ```
 
-[Lake 配置](lakefile.toml) 将项目分成两个库。检查一条定理时，请同时阅读它的类型和 `#print axioms` 输出。类型中要求的证明参数不会出现在公理清单里。
+[默认入口](UltimateL.lean) 和[外部证明入口](ExternalProofs.lean) 保留原模块名。定理类型中的显式前提不会出现在 `#print axioms` 的输出中，复核时请同时查看二者。
 
-## 版本与核验记录
-
-- [原始导入提交](https://github.com/Infinilux/ultimate-l-lean/commit/38f98151262541df5eb6a050cfecc90652de3d4d) 保留 v10 的全部源文件和附带日志。
-- [导入说明](docs/IMPORT_NOTES.md)、[早期改动](V7_CHANGES.md) 和 [外部证明进度](EXTERNAL_PROGRESS.md) 记录不同阶段的结果。
-- [历史日志](verification/) 只反映当时运行的版本。当前分支的检查请看对应 PR 的 [Lean CI](.github/workflows/lean-ci.yml) 或本地复验结果。
+[历史记录](docs/history) · [v10 导入提交](https://github.com/Infinilux/ultimate-l-lean/commit/38f98151262541df5eb6a050cfecc90652de3d4d) · [构建流程](.github/workflows/lean-ci.yml)

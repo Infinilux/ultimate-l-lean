@@ -1,3 +1,5 @@
+> 历史记录，保留当时的判断。当前证明范围见[证明路线](../PROOF_MAP.md)。
+
 # UltimateL Countable Steel — v7 Source-Level Formalization Update
 
 > **Verification Notice**: This archive was assembled in an environment without `lean` / `lake` installed. All 9 static patches and 10 new Lean 4.36.0 modules are **source-level and uncompiled**. Before marking them kernel-verified, run:

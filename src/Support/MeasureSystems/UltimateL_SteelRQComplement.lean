@@ -1,3 +1,4 @@
+import UltimateL_SteelOrbitPool
 import UltimateL_SteelGroundSound
 import YesMetaZFC.SetTheory.LargeCardinal.Demand.MeasureComplement
 import YesMetaZFC.SetTheory.LargeCardinal.Demand.MeasureForcingComplement
@@ -25,64 +26,7 @@ variable {M : Structure.{u}}
 
 /-! ## 1. Cardinal bound choice above `w`, `|𝒫(w)|`, and `|𝒫(w × B)|` -/
 
-/-- Choose a single cardinal `κ` strictly above `w`, `|𝒫(w)|`, and `|𝒫(w × B)|`,
-along with the exact power-set and cardinal-bound witnesses required by both
-`rq_measured_complements_l` and `rq_forcing_complements_l`. -/
-theorem exists_rq_kappa_budget
-    (CM : M.Models ZFC) {w B : M.Domain} (hw : M.IsOmega w) :
-    let Z := ZFC.models_zf_l CM
-    let I := kp_pair_l (ZF.modelsKP Z)
-    ∃ (P_w S_B W_B μ κ : M.Domain),
-      M.IsPowerSetOf P_w w ∧
-      M.IsCartesianProduct I S_B w B ∧
-      M.IsPowerSetOf W_B S_B ∧
-      M.IsCardinal I μ ∧
-      M.IsCardinal I κ ∧
-      M.mem w κ ∧
-      M.mem μ κ ∧
-      M.CardinalLessOrEqual I P_w μ ∧
-      M.CardinalLessOrEqual I W_B μ := by
-  let Z := ZFC.models_zf_l CM
-  let kp := ZF.modelsKP Z
-  let I := kp_pair_l kp
-  obtainₛ P_w, pow_w := ⟪𝒫(w)⟫ using I
-  obtainₛ S_B, prod_B := ⟪w × B⟫ using I
-  obtainₛ W_B, pow_B := ⟪𝒫(S_B)⟫ using I
-  obtain ⟨τ_w, card_w, eq_w⟩ := ZFC.cardinal_rep_l I CM P_w
-  obtain ⟨τ_B, card_B, eq_B⟩ := ZFC.cardinal_rep_l I CM W_B
-  obtain ⟨μ, card_μ, le_w, le_B⟩ :
-      ∃ μ, M.IsCardinal I μ ∧
-        M.CardinalLessOrEqual I P_w μ ∧
-        M.CardinalLessOrEqual I W_B μ := by
-    rcases card_w.1.trichotomy Z.1 card_B.1
-        (KP.difference_exists_d kp) (KP.intersection_exists_d kp τ_w τ_B) with
-      heq | hlt | hgt
-    · have hτ : τ_w = τ_B := Z.1.eq_of_same_members τ_w τ_B heq
-      obtain ⟨fw, hfw⟩ := eq_w.symm Z I
-      obtain ⟨fb, hfb⟩ := eq_B.symm Z I
-      exact ⟨τ_B, card_B, ⟨fw, hτ ▸ hfw.1⟩, ⟨fb, hfb.1⟩⟩
-    · obtain ⟨fw, hfw⟩ := eq_w.symm Z I
-      obtain ⟨fb, hfb⟩ := eq_B.symm Z I
-      obtain ⟨inc, hinc⟩ := ZF.exists_inclusionInjection Z I
-        (card_B.1.transitive.memberSubset hlt)
-      exact ⟨τ_B, card_B, ZF.exists_compositionInjection Z I hfw.1 hinc, ⟨fb, hfb.1⟩⟩
-    · obtain ⟨fw, hfw⟩ := eq_w.symm Z I
-      obtain ⟨fb, hfb⟩ := eq_B.symm Z I
-      obtain ⟨inc, hinc⟩ := ZF.exists_inclusionInjection Z I
-        (card_w.1.transitive.memberSubset hgt)
-      exact ⟨τ_w, card_w, ⟨fw, hfw.1⟩, ZF.exists_compositionInjection Z I hfb.1 hinc⟩
-  have ow := hw.isOrdinal kp
-  obtain ⟨κ, card_κ, wκ, μκ⟩ : ∃ κ, M.IsCardinal I κ ∧ M.mem w κ ∧ M.mem μ κ := by
-    rcases ow.trichotomy Z.1 card_μ.1
-        (KP.difference_exists_d kp) (KP.intersection_exists_d kp w μ) with
-      heq | hlt | hgt
-    · obtain ⟨κ, card_κ, μκ⟩ := ZF.exists_cardinalAbove Z I card_μ.1
-      exact ⟨κ, card_κ, Z.1.eq_of_same_members w μ heq ▸ μκ, μκ⟩
-    · obtain ⟨κ, card_κ, μκ⟩ := ZF.exists_cardinalAbove Z I card_μ.1
-      exact ⟨κ, card_κ, card_κ.1.transitive μ μκ w hlt, μκ⟩
-    · obtain ⟨κ, card_κ, wκ⟩ := ZF.exists_cardinalAbove Z I ow
-      exact ⟨κ, card_κ, wκ, card_κ.1.transitive w wκ μ hgt⟩
-  exact ⟨P_w, S_B, W_B, μ, κ, pow_w, prod_B, pow_B, card_μ, card_κ, wκ, μκ, le_w, le_B⟩
+-- Reuse exists_rq_kappa_budget from UltimateL_SteelOrbitPool.
 
 /-! ## 2. Ground complement tree from `RQOrbitPoolData` + `Td_measured_projection_d` -/
 
