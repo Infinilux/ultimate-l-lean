@@ -26,6 +26,7 @@ globs = [
   "UltimateL_DownstreamTheorem37",
   "UltimateL_DownstreamWoodin",
   "UltimateL_GroundBranchTransfer",
+  "UltimateL_GroundedGammaMatch",
   "UltimateL_OriginalTowerSealing",
   "UltimateL_SteelEndToEndAudit",
   "UltimateL_SteelWFBridge",
