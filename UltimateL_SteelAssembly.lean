@@ -11,7 +11,7 @@ theorem steel_of_selection (sel : CountableTowerTreeSelection.{u}) : WFSteel.{u}
   constructor
   · intro c wf s a R Γ real good
     exact countable_steel_of_selection sel c wf s a R Γ real good
-  · intro c V P U J order g rank car a R Γ real good
+  · intro c _ V P U J order g rank car a R Γ _ good
     exact full_steel c.C order g c.omega rank car a c.sc good
 
 #print axioms steel_of_selection
