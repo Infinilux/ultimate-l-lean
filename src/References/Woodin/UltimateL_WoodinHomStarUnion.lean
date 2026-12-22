@@ -24,7 +24,7 @@ def SameStageNames (s t : Stage) (f : FullMap s.model t.model) : Prop :=
     Qval_d M s.P₀ s.R₀ s.P₀ (fun p => M.mem p s.P₀ ∧ G p) τ x →
       Qval_d M t.P₀ t.R₀ t.P₀ (fun p => M.mem p t.P₀ ∧ G p) τ (f.map x)
 
-private theorem same_names_between (s t : Stage) (oδ : M.IsOrdinal δ) (hw : M.IsOmega w)
+theorem same_names_between (s t : Stage) (oδ : M.IsOrdinal δ) (hw : M.IsOmega w)
     (le : M.MemberSubset s.α t.α) : ∃ f : FullMap s.model t.model, SameStageNames s t f := by
   obtain ⟨_,emb,edge⟩ := initial_embedding C s.low t.low (oδ.mem s.lt) le hw
   apply literal_prefix C s.low t.low t.gen t.j t.ground s.gen s.j s.ground hw (oδ.mem s.lt) le
@@ -32,7 +32,7 @@ private theorem same_names_between (s t : Stage) (oδ : M.IsOrdinal δ) (hw : M.
   exact ⟨fun ⟨hp,gp⟩ => ⟨hp,(emb.domain p p ((edge p p).mpr ⟨hp,rfl⟩)).2.2.1,gp⟩,
     fun ⟨hp,_,gp⟩ => ⟨hp,gp⟩⟩
 
-private theorem maps_on_checked_subsets (s t : Stage) (ZE : E.Models ZF)
+theorem maps_on_checked_subsets (s t : Stage) (ZE : E.Models ZF)
     (f : FullMap s.model t.model) (checks : ∀ z, f.map (s.j.map z) = t.j.map z)
     {B : M.Domain} {x : s.model.Domain} (sub : s.model.MemberSubset x (s.j.map B)) :
     t.i.map (f.map x) = s.i.map x := by
@@ -108,7 +108,7 @@ def HomStarWitness (A : E.Domain) : Prop :=
 
 
 include hi g in
-private theorem projection_at_stage (s t : Stage) (f : FullMap s.model t.model) (names : SameStageNames s t f)
+theorem projection_at_stage (s t : Stage) (f : FullMap s.model t.model) (names : SameStageNames s t f)
     (hw : M.IsOmega w) {Ω Q F : M.Domain} (q : M.IsCartesianProduct I Q w Ω)
     (words : Fseq_space_d I w Q F) {T : s.model.Domain} (tree : Tree_d (s.j.map F) T)
     {y : t.model.Domain} (fy : Fn0_d (t.j.map w) (t.j.map w) y) :
