@@ -98,10 +98,11 @@ theorem box_of_phi {w R Γ} (reals : Baire_d I w R) (good : Phi Z w R Γ) :
 
 end Box
 
-/-- Truth-preserving for the internal first-order set language. This
+/-- Truth-preserving for all formulas with a finite row of formal parameters
+and no leftover unassigned free variables, as in `ft_project_elementary_l`. This
 hypothesis does not say that j enumerates all members of its values. -/
 def Elementary {V : Structure.{u}} {N : Structure.{v}} (j : V.Domain → N.Domain) : Prop :=
-  ∀ {n : Nat} (φ : Formula 1 n) (ρ : Env V n),
+  ∀ {n : Nat} (φ : Formula 1 n), φ.FreeClosed → ∀ ρ : Env V n,
     Formula.satisfies ρ φ ↔ Formula.satisfies (image_env_l j ρ) φ
 
 /-- Transfer the two indicated first-order facts to the inner target.
@@ -116,7 +117,7 @@ theorem gamma_elementary {N : Structure.{v}}
   have rb := (baire_sat_l (kp_pair_l (ZF.modelsKP Z)) Z.1 ρ (.bound 0) (.bound 1)).mpr real
   have gc := (gamma_sat_l Z ρ (.bound 0) (.bound 1) (.bound 2)).mpr good
   exact ⟨(baire_sat_l (kp_pair_l (ZF.modelsKP ZN)) ZN.1 η (.bound 0) (.bound 1)).mp
-    ((el _ ρ).mp rb), (gamma_sat_l ZN η (.bound 0) (.bound 1) (.bound 2)).mp ((el _ ρ).mp gc)⟩
+    ((el _ (baire_m_freeClosed _ _ rfl rfl) ρ).mp rb), (gamma_sat_l ZN η (.bound 0) (.bound 1) (.bound 2)).mp ((el _ (gamma_m_freeClosed _ _ _ rfl rfl rfl) ρ).mp gc)⟩
 
 /-- Package the ω, reals and collection parameters as (ω,(R,Γ)). -/
 def Args (b w R Γ : M.Domain) : Prop :=

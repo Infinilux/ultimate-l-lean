@@ -166,7 +166,7 @@ theorem pull_weak_sealing {W O : Structure.{t}}
     (R := j R) (Γ := j Γ) (R' := i.map (j R)) (Γ' := i.map (j Γ)) rfl rfl traceJ
   let ρ : Env M 2 := ⟨fun i => [R,Γ].get i,fun _ => R⟩
   have sat := (trace_sat_l ZN (image_env_l j ρ) (.bound 0) (.bound 1)).mpr traceM
-  exact (trace_sat_l Z ρ (.bound 0) (.bound 1)).mp ((el _ ρ).mpr sat)
+  exact (trace_sat_l Z ρ (.bound 0) (.bound 1)).mp ((el _ (trace_m_freeClosed _ _ rfl rfl) ρ).mpr sat)
 
 /-- Data still needed for the §3.7 argument. The matching Levy collapse
 and weak sealing theorem are inputs, as are the generic ultrapower data,

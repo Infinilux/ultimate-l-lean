@@ -32,6 +32,7 @@ import UltimateL_Intro_Ultimate
 import UltimateL_Intro_WeakExtender
 import UltimateL_LocalGeneric
 import UltimateL_Maximality
+import UltimateL_NativeCountable
 import UltimateL_NativeFactor
 import UltimateL_NativeFull
 import UltimateL_OldFiber
