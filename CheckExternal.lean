@@ -13,6 +13,7 @@ import UltimateL_WoodinRemark44ContinuousPreimages
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
+import UltimateL_WoodinHCAtomicFibre
 import UltimateL_WoodinHCNameQuery
 import UltimateL_WoodinHCNameForward
 import UltimateL_WoodinChoiceGamma
@@ -792,3 +793,15 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.old_word_generators
 #check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_signed_old_chart
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_signed_old_chart
+
+#check UltimateL.Intro.RankMarker.gh_fibre_branch
+#print axioms UltimateL.Intro.RankMarker.gh_fibre_branch
+
+#check UltimateL.Intro.RankMarker.gh_atomic_fibre_projection
+#print axioms UltimateL.Intro.RankMarker.gh_atomic_fibre_projection
+
+#check UltimateL.Intro.RankMarker.gh_atomic_od_fibre_projection
+#print axioms UltimateL.Intro.RankMarker.gh_atomic_od_fibre_projection
+
+#check UltimateL.Intro.RankMarker.gh_hc_atomic_od_fibre
+#print axioms UltimateL.Intro.RankMarker.gh_hc_atomic_od_fibre
