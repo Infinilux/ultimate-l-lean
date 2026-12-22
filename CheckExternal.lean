@@ -1,3 +1,12 @@
+import UltimateL_WoodinSteelActualPositiveWindow
+import UltimateL_WoodinSteelGluedSeedCandidate
+import UltimateL_WoodinSteelInternalRestrictionTable
+import UltimateL_WoodinSteelMatchedSchedule
+import UltimateL_WoodinSteelMixedSeedCandidate
+import UltimateL_WoodinSteelMovedFiniteCandidate
+import UltimateL_WoodinSteelOrdinaryFiniteCandidate
+import UltimateL_WoodinSteelScheduledRestrictions
+import UltimateL_WoodinSteelTaggedNodeConcentration
 import UltimateL_WoodinGHClosedColumnSystems
 import UltimateL_WoodinGHDelayFixed
 import UltimateL_WoodinGHDelayObstruction
@@ -2062,3 +2071,36 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.Category.gh_single_bit_color_not_ub
 #print axioms UltimateL.Intro.Category.gh_single_flip_residual
 #print axioms UltimateL.Intro.Category.gh_same_open_single_flip
+
+-- Audited declarations in UltimateL_WoodinSteelActualPositiveWindow.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_actual_positive_window
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_positive_window_disjoint
+
+-- Audited declarations in UltimateL_WoodinSteelGluedSeedCandidate.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_glue_new_seed_candidate
+
+-- Audited declarations in UltimateL_WoodinSteelInternalRestrictionTable.
+#print axioms UltimateL.Intro.WeakCollapse.steel_internal_restriction_table
+
+-- Audited declarations in UltimateL_WoodinSteelMatchedSchedule.
+#print axioms UltimateL.Intro.WeakCollapse.steel_schedule_matched_extensions
+#print axioms UltimateL.Intro.WeakCollapse.steel_scheduled_ordinary_of_matching
+
+-- Audited declarations in UltimateL_WoodinSteelMixedSeedCandidate.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_checks_exclude_seed_candidate
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_mixed_candidate_descends
+
+-- Audited declarations in UltimateL_WoodinSteelMovedFiniteCandidate.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_window_finite_candidate_image
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_finite_typed_candidate_absolute
+
+-- Audited declarations in UltimateL_WoodinSteelOrdinaryFiniteCandidate.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_ordinary_finite_candidate
+
+-- Audited declarations in UltimateL_WoodinSteelScheduledRestrictions.
+#print axioms UltimateL.Intro.WeakCollapse.steel_schedule_actual_restrictions
+
+-- Audited declarations in UltimateL_WoodinSteelTaggedNodeConcentration.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_ordinary_node_concentrates
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_tree_tag_section_image
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_tagged_positive_section
