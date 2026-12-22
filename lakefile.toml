@@ -432,6 +432,8 @@ globs = [
   "UltimateL_WoodinGHLeastODCandidate",
   "UltimateL_WoodinGHLeftmostOD",
   "UltimateL_WoodinGHMarkedLiftSystems",
+  "UltimateL_WoodinGHThreadObstruction",
+  "UltimateL_WoodinGHRankLabels",
   "UltimateL_WoodinGHRelativeDC",
   "UltimateL_WoodinGHWeakPartition",
   "UltimateL_WoodinGHBlockJoin",

@@ -7,6 +7,8 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHRankLabels
+import UltimateL_WoodinGHThreadObstruction
 import UltimateL_WoodinGHBinaryClub
 import UltimateL_WoodinGHOmegaBlocks
 import UltimateL_WoodinGHBlockOrder
@@ -2409,3 +2411,16 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_relative_dc_iff
 #print axioms UltimateL.Intro.RankMarker.gh_relative_dc_derivation
 #print axioms UltimateL.Intro.RankMarker.gh_relative_zfdc
+
+-- Audited declarations in UltimateL_WoodinGHRankLabels.
+#print axioms UltimateL.Intro.RankMarker.gh_quotient_unique
+#print axioms UltimateL.Intro.RankMarker.gh_label_read
+#print axioms UltimateL.Intro.RankMarker.gh_label_function
+#print axioms UltimateL.Intro.RankMarker.gh_label_agree
+#print axioms UltimateL.Intro.RankMarker.gh_countable_collect
+#print axioms UltimateL.Intro.RankMarker.gh_label_drop_congr
+
+-- Audited declarations in UltimateL_WoodinGHThreadObstruction.
+#print axioms UltimateL.Intro.RankMarker.gh_drop_tests
+#print axioms UltimateL.Intro.RankMarker.gh_complete_no_representatives
+#print axioms UltimateL.Intro.RankMarker.gh_complete_no_labels
