@@ -308,3 +308,4 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check UltimateL.Sealing.Measure.wfSteel_of_supported_base_hit
 
 #check UltimateL.Sealing.Measure.exists_label_permutation
+#check UltimateL.Sealing.Measure.Represents.relabel

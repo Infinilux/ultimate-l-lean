@@ -63,6 +63,86 @@ theorem SameLabel.step_iff {Q Q' x n m n' m' w U V : M.Domain}
     have eq₂ := unique_edge f' mb m't
     exact ⟨a,b,eq₁.symm ▸ ns,eq₂.symm ▸ mt,rest⟩
 
+include Z in
+theorem exists_relabelled_table {w U e G : M.Domain}
+    (map : M.IsSetBijectionFromTo I e w w)
+    (fn : Fn0_d (M := M) w U G) :
+    ∃ G', Fn0_d (M := M) w U G' ∧
+      ∀ n j, Rd_entry_d (M := M) n j e →
+        ∀ v, Rd_entry_d (M := M) n v G' ↔ Rd_entry_d (M := M) j v G := by
+  let K := ZF.modelsKP Z
+  obtain ⟨G',fg,law⟩ := ZF.exists_compositionFunction Z I map.1.1 (fn0_function_l K fn)
+  refine ⟨G',fn0_of_function_l K fg,?_⟩
+  intro n j nj v
+  refine (law n v).trans ⟨?_,?_⟩
+  · rintro ⟨_,k,nk,kv⟩
+    exact (map.1.1.1.2 n k j nk nj) ▸ kv
+  · intro jv
+    exact ⟨map.1.1.input_mem_of_pairMember nj,j,nj,jv⟩
+
+include Z in
+theorem BadBranch.relabel {w X Q Q' p G G' x U U' e : M.Domain}
+    (map : M.IsSetBijectionFromTo I e w w)
+    (labels : Fn0_d (M := M) w U Q) (labels' : Fn0_d (M := M) w U' Q')
+    (sameString : ∀ n j, Rd_entry_d (M := M) n j e → SameLabel (M := M) Q' Q n j)
+    (agree : ∀ n j, Rd_entry_d (M := M) n j e →
+      ∀ μ, Rd_entry_d (M := M) n μ G' ↔ Rd_entry_d (M := M) j μ G)
+    (bad : BadBranch (M := M) w X Q p G x) :
+    BadBranch (M := M) w X Q' p G' x := by
+  obtain ⟨α,Y,F,ord,fn,values,drops⟩ := bad
+  obtain ⟨F',fn',read⟩ := exists_relabelled_table Z map fn
+  refine ⟨α,Y,F',ord,fn',?_,?_⟩
+  · intro n hn f nf
+    obtain ⟨j,hj,nj⟩ := map.1.1.2.2 n hn
+    exact values j hj f ((read n j nj f).mp nf)
+  · intro n hn m hm step f h μ nf mh mμ
+    obtain ⟨j,hj,nj⟩ := map.1.1.2.2 n hn
+    obtain ⟨k,hk,mk⟩ := map.1.1.2.2 m hm
+    exact drops j hj k hk ((SameLabel.step_iff labels' labels (sameString n j nj) (sameString m k mk)).mp step)
+      f h μ ((read n j nj f).mp nf) ((read m k mk h).mp mh) ((agree m k mk μ).mp mμ)
+
+include Z in
+/-- Changing the finite-string numbering preserves the full measure
+representation, including the test by ordinal descent. -/
+theorem Represents.relabel {w R A T : M.Domain}
+    (rep : Represents (M := M) w R A T) {Q' : M.Domain}
+    (labels' : Labels (M := M) w Q') :
+    ∃ X p S G, Fn0_d (M := M) X X p ∧ Fn0_d (M := M) w S G ∧
+      (∀ n μ, Rd_entry_d (M := M) n μ G →
+        FilterZF.Maximal_d (ℳ := M) X μ ∧ CompleteOn (M := M) T μ) ∧
+      (∀ x, M.mem x R → ∀ n m μ ρ, Rd_entry_d (M := M) n μ G →
+        Rd_entry_d (M := M) m ρ G → Step (M := M) Q' x n m → Projects (M := M) μ ρ p) ∧
+      ∀ x, M.mem x R → (M.mem x A ↔ ¬ BadBranch (M := M) w X Q' p G x) := by
+  obtain ⟨X,Q,p,S,G,labels,fp,fn,good,projects,test⟩ := rep
+  obtain ⟨U,labelFn⟩ := labels.1
+  obtain ⟨U',labelFn'⟩ := labels'.1
+  obtain ⟨e,map,matching⟩ := exists_label_permutation Z labels' labels
+  obtain ⟨e',inv,invert⟩ := ZF.exists_inverseBijectionWithPairs Z I map
+  obtain ⟨G',fn',read⟩ := exists_relabelled_table Z map fn
+  have same n j (edge : Rd_entry_d (M := M) n j e) : SameLabel (M := M) Q' Q n j :=
+    (matching n j (map.1.1.input_mem_of_pairMember edge)).mp edge
+  refine ⟨X,p,S,G',fp,fn',?_,?_,?_⟩
+  · intro n μ edge
+    obtain ⟨j,_,nj⟩ := map.1.1.2.2 n (fn'.bound_l edge).1
+    exact good j μ ((read n j nj μ).mp edge)
+  · intro x hx n m μ ρ nμ mρ step
+    obtain ⟨j,_,nj⟩ := map.1.1.2.2 n (fn'.bound_l nμ).1
+    obtain ⟨k,_,mk⟩ := map.1.1.2.2 m (fn'.bound_l mρ).1
+    exact projects x hx j k μ ρ ((read n j nj μ).mp nμ) ((read m k mk ρ).mp mρ)
+      ((SameLabel.step_iff labelFn' labelFn (same n j nj) (same m k mk)).mp step)
+  · intro x hx
+    have trans : BadBranch (M := M) w X Q p G x ↔ BadBranch (M := M) w X Q' p G' x := by
+      refine ⟨BadBranch.relabel Z map labelFn labelFn' same read,?_⟩
+      intro b
+      apply BadBranch.relabel Z inv labelFn' labelFn ?_ ?_ b
+      · intro j n jn
+        obtain ⟨s,ns,js⟩ := same n j ((invert j n).mp jn)
+        exact ⟨s,js,ns⟩
+      · intro j n jn μ
+        exact (read n j ((invert j n).mp jn) μ).symm
+    exact (test x hx).trans (not_congr trans)
+
 #print axioms exists_label_permutation
+#print axioms Represents.relabel
 #print axioms SameLabel.step_iff
 end UltimateL.Sealing.Measure
