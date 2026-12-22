@@ -7,6 +7,16 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHKleeneBrouwer
+import UltimateL_WoodinGHLeastWords
+import UltimateL_WoodinGHSectionOrder
+import UltimateL_WoodinGHRankAlphabet
+import UltimateL_WoodinGHLabelTree
+import UltimateL_WoodinGHRankWords
+import UltimateL_WoodinGHDefinableTable
+import UltimateL_WoodinGHStageTables
+import UltimateL_WoodinGHLabelLift
+import UltimateL_WoodinGHHomogeneousComplement
 import UltimateL_WoodinGHRankLabels
 import UltimateL_WoodinGHThreadObstruction
 import UltimateL_WoodinGHBinaryClub
@@ -2424,3 +2434,67 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_drop_tests
 #print axioms UltimateL.Intro.RankMarker.gh_complete_no_representatives
 #print axioms UltimateL.Intro.RankMarker.gh_complete_no_labels
+
+-- Audited declarations in UltimateL_WoodinGHKleeneBrouwer.
+#print axioms UltimateL.Intro.RankMarker.gh_kb_exists
+#print axioms UltimateL.Intro.RankMarker.gh_kb_read
+#print axioms UltimateL.Intro.RankMarker.gh_before_cases
+#print axioms UltimateL.Intro.RankMarker.gh_before_trans
+#print axioms UltimateL.Intro.RankMarker.gh_kb_linear
+
+-- Audited declarations in UltimateL_WoodinGHLeastWords.
+#print axioms UltimateL.Intro.RankMarker.gh_best_agree
+#print axioms UltimateL.Intro.RankMarker.gh_best_step
+#print axioms UltimateL.Intro.RankMarker.gh_best_branch
+#print axioms UltimateL.Intro.RankMarker.gh_kb_wellorder
+
+-- Audited declarations in UltimateL_WoodinGHSectionOrder.
+#print axioms UltimateL.Intro.RankMarker.gh_carrier_exists
+#print axioms UltimateL.Intro.RankMarker.gh_carrier_words
+#print axioms UltimateL.Intro.RankMarker.gh_carrier_small
+#print axioms UltimateL.Intro.RankMarker.gh_carrier_finite_order
+#print axioms UltimateL.Intro.RankMarker.gh_carrier_branch_order
+#print axioms UltimateL.Intro.RankMarker.gh_carrier_cut
+#print axioms UltimateL.Intro.RankMarker.gh_carrier_edge
+
+-- Audited declarations in UltimateL_WoodinGHRankAlphabet.
+#print axioms UltimateL.Intro.RankMarker.gh_alphabet
+#print axioms UltimateL.Intro.RankMarker.gh_digit_exists
+#print axioms UltimateL.Intro.RankMarker.gh_digit_unique
+#print axioms UltimateL.Intro.RankMarker.gh_encode_word
+
+-- Audited declarations in UltimateL_WoodinGHLabelTree.
+#print axioms UltimateL.Intro.RankMarker.gh_label_tree
+#print axioms UltimateL.Intro.RankMarker.gh_label_tree_od
+#print axioms UltimateL.Intro.RankMarker.gh_label_branch
+#print axioms UltimateL.Intro.RankMarker.gh_label_tree_sound
+
+-- Audited declarations in UltimateL_WoodinGHRankWords.
+#print axioms UltimateL.Intro.RankMarker.gh_encoding_unique
+#print axioms UltimateL.Intro.RankMarker.gh_encoding_restrict
+#print axioms UltimateL.Intro.RankMarker.gh_encoding_at
+#print axioms UltimateL.Intro.RankMarker.gh_encoding_run
+#print axioms UltimateL.Intro.RankMarker.gh_encoder_read
+#print axioms UltimateL.Intro.RankMarker.gh_encoder
+
+-- Audited declarations in UltimateL_WoodinGHDefinableTable.
+#print axioms UltimateL.Intro.RankMarker.gh_table
+
+-- Audited declarations in UltimateL_WoodinGHStageTables.
+#print axioms UltimateL.Intro.RankMarker.gh_stage
+#print axioms UltimateL.Intro.RankMarker.gh_stage_unique
+#print axioms UltimateL.Intro.RankMarker.gh_stage_map
+#print axioms UltimateL.Intro.RankMarker.gh_sources
+#print axioms UltimateL.Intro.RankMarker.gh_maps
+#print axioms UltimateL.Intro.RankMarker.gh_table_values
+
+-- Audited declarations in UltimateL_WoodinGHLabelLift.
+#print axioms UltimateL.Intro.RankMarker.gh_stage_assignments
+#print axioms UltimateL.Intro.RankMarker.gh_restrict_correct
+#print axioms UltimateL.Intro.RankMarker.gh_branch_cut
+#print axioms UltimateL.Intro.RankMarker.gh_label_lift
+
+-- Audited declarations in UltimateL_WoodinGHHomogeneousComplement.
+#print axioms UltimateL.Intro.RankMarker.gh_words_od
+#print axioms UltimateL.Intro.RankMarker.gh_homogeneous_complement
+#print axioms UltimateL.Intro.RankMarker.gh_homogeneous_systems
