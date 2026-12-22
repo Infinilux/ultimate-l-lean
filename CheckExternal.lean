@@ -1504,6 +1504,18 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_separation_of_local_descent
 #check UltimateL.Intro.RankMarker.gh_finite_local_descent
 #print axioms UltimateL.Intro.RankMarker.gh_finite_local_descent
+open Lean in
+run_cmd do
+  for n in [``UltimateL.Intro.RankMarker.gh_low_hod_trace,
+      ``UltimateL.Intro.RankMarker.gh_finite_hod_graph,
+      ``UltimateL.Intro.RankMarker.gh_seed_section_of_trace,
+      ``UltimateL.Intro.RankMarker.gh_escape_of_trace,
+      ``UltimateL.Intro.RankMarker.gh_separation_of_no_escape] do
+    for ax in ← Lean.collectAxioms n do
+      unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{n} depends on unexpected axiom {ax}"
+#check UltimateL.Intro.RankMarker.gh_separation_of_no_escape
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_no_escape
 #check UltimateL.Intro.RankMarker.gh_descent_of_trace_graph_in
 #print axioms UltimateL.Intro.RankMarker.gh_descent_of_trace_graph_in
 
