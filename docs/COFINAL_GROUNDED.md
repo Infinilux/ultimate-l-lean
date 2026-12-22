@@ -2,11 +2,31 @@
 
 [扩张与基模型](../src/Integration/UltimateL_CofinalGrounded.lean) · [可数塔与最后推论](../src/Integration/UltimateL_CofinalSteel.lean) · [公理检查](../CheckExternal.lean)
 
-## 已消去的前提
+## 可数塔的反向包含
 
-`GroundedMatchInputs.countableTowerSteel` 在原有 `GroundedMatchInputs` 下证明原定义的 `CountableTowerSteel`。证明只取 `H.tower` 给出的 `CofinalGrounded`。一旦有塔侧的共尾表示，`steel_inclusion_of_cofinal` 依次使用规范化、`enough`、`steel_of_homogeneity`，并用 [BaseHit](BASE_HIT.md) 给出基模型的 `Sound`。证明覆盖所有外部可数的 ZFC 模型，允许内部自然数非标准。
+[`countableTowerSteel`](../src/Integration/UltimateL_WeakTowerSteel.lean) 直接证明 [`CountableTowerSteel`](../src/Integration/UltimateL_OriginalTowerSealing.lean) 的原定义。每个外部可数的 ZFC 基模型、每个可数塔窗口和每种指定的呈现都在量词范围内。内部 ω 可以非标准。`towerSteelTests` 用已有的全塔证明补上另一项。`theorem34_both_sc` 由此在任意 ZFC 基模型、原超紧基数及真类 Woodin 基数假设下得到两种塔的 `ForcedSealing`。这里使用仓库第 3.4 节的模型语义和力迫接口。
 
-因此 `GroundedMatchInputs.cor38_and_cor39_of_woodin` 只列出 `GroundedMatchInputs`、Woodin 4.9(2) 的对象推导和 `WoodinChoice` 三个输入。这个推论保留原项目的推导与模型层次。单独的 `CountableTowerSteel` 仍待证明。
+### 从树到测度
+
+1. [`generic_source_of_treeBaire`](../src/Integration/UltimateL_WoodinMeasured.lean) 先选高于完备度的 Woodin 基数，再对相应坍缩取互补树，最后选容纳整套参数的更高不可达秩层。经 YesMetaZFC 的秩层反射、闭包和吸收，`woodin_measured_pair` 给正负两棵树一个共同的内部可数测度池。
+2. [`weak_of_pool`](../src/Support/MeasuredTrees/UltimateL_RQRunCodes.lean) 让第二个实数的第 $n$ 位记录第 $n+1$ 行测度的编号。第零行由空词确定。`run_prefix_unique` 给出前缀决定性，`run_closed` 保证所有合法前缀组成的分支仍可解码。于是 `woodin_weak_homogeneous` 对任意数位配对和指定完备度给出 $A$ 的弱齐次表示。
+3. [`HomogeneousOnTree.extend`](../src/Support/MeasuredTrees/UltimateL_RQTreeRetraction.lean) 把非空关系上的合法图延拓到全词空间。第一次离开活前缀时固定一条延续分支。必须保留原来的闭树限制，才能在延拓后精确恢复原关系。空集另由空开集的 Baire 证书处理。
+
+### 不要求基模型外部良基
+
+[`small_woodin`](../src/Integration/UltimateL_WoodinPreservation.lean) 在选择临界点前，将原集合谓词及其在 $V_{\delta}$ 上的内部满足关系编码为同一谓词。用 ω 标记原集合。公式行的标签都是 Kuratowski 有序对，不可能与传递集 ω 混淆。
+
+[五个固定公式](../src/Integration/UltimateL_InternalPredicates.lean) 传递赋值更新、关系、相等、或非及存在量词的语义。[`Clauses.correct`](../src/Integration/UltimateL_InternalRows.lean) 对程序内部行号作最小反例归纳。[`Table.embedding` 与 `Table.decode`](../src/Integration/UltimateL_InternalTruthLift.lean) 给出全部内部码上的 `Spred_emb_d`，并在每个要求的秩窗口恢复谓词一致性。只用到目标内的赋值和单坐标更新。临界点对 ω 和各变量编号的固定性足够，行标签可以随嵌入移动。
+
+### 如何拉回投影
+
+先选测试界，再取足够完备的齐次关系。测度系统经 `recover_system` 拉回。有限词的集合在内部可数，故闭树可用特征实数编码。[`pull_closed_projection`](../src/Support/MeasuredTrees/UltimateL_RQProjectionPull.lean) 用实数空间的满性拉回闭树和投影。见证关系可以随测试界改变，投影原像由单射性唯一确定。
+
+[`restrict_measured_tree`](../src/Support/MeasuredTrees/UltimateL_RQClosedRestriction.lean) 先限制到原树的分支。[`treeBaire_of_closed_projections`](../src/Support/MeasuredTrees/UltimateL_RQRealProjection.lean) 对限制后的测度树做实投影和秩补树构造，在塔中得到 `TreeBaire`。这里没有假设任意 UB 集合在投影下封闭。
+
+## 另一条较强的表示路线
+
+原来的 `steel_inclusion_of_cofinal` 和 `GroundedMatchInputs.countableTowerSteel` 保留。它们处理从共尾表示出发的情形。独立的 `countableTowerSteel` 不依赖 `GroundedMatchInputs`，也不解决两个扩张之间的实数匹配问题。
 
 ## 两个扩张共有的数学问题
 
@@ -33,6 +53,8 @@ $$
 
 此处原样复用 `references` 分支的三个支撑规范化模块和 `32fb585` 的 Lévy–Solovay 引理。
 
-## 未结义务
+## Martin–Steel 齐次化的边界
 
-`countableTowerSteel_of_tree_homogeneity` 将可数塔所需的实例单列出来。`TreeBaire` 给出各个力迫下互补的树，尚缺从这些树构造上述统一图的证明。`Td_measured_projection_d` 中的塔见证可以依赖整个实数，无法直接读出同一前缀的公共取值。应在从弱齐次到齐次的步骤解决这个量词差异。可对照 [Steel 的弱齐次表示定理 1.2](https://math.berkeley.edu/~steel/papers/dm2.jul06.pdf#page=3) 和 [Martin–Steel 齐次性定理](https://math.berkeley.edu/~steel/papers/dm.pdf#page=9)。
+`woodin_rank_trees` 在任意给定的下界以上为 $A$ 和补集构造共用商表的 Martin–Solovay 秩树，正号由负号测度树的秩检验给出，反向亦然。[`homogeneous_of_marked_copy`](../src/Support/MeasuredTrees/UltimateL_RQMarkedSystem.lean) 在具有同步读取映射和分支判据的标记树情形下构造全词空间上的系统。
+
+一般情形仍需从任意弱齐次表示构造仅依赖 $x$ 前缀的相容测度图，同时消去第二个实数。现有可数塔证明允许保留这个实数并在塔内投影，不能直接推出上述 `CofinalGrounded`。可对照 [Steel 的弱齐次表示定理 1.2](https://math.berkeley.edu/~steel/papers/dm2.jul06.pdf#page=3) 和 [Martin–Steel 齐次性定理](https://math.berkeley.edu/~steel/papers/dm.pdf#page=9)。
