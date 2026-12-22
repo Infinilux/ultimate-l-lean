@@ -45,11 +45,15 @@ theorem gh_separation_of_local_descent (descent : GhLocalDescent) :
   · have code := descent V C cnt u w R B S hr sub ub s d k uk minimum v r real x xr con out od
     exact code.capture _ _ _ real good xr
 
+theorem gh_map_separation (basis : GhFiniteBasis) (covers : GhCodeMapCovers) :
+    Derives ultimateZFC (negative traceSentence) :=
+  gh_separation_of_local_descent (gh_finite_descent_of_map_covers basis covers)
+
 theorem gh_trace_separation (basis : GhFiniteBasis) (systems : GhCodeSystems) :
     Derives ultimateZFC (negative traceSentence) :=
   gh_separation_of_local_descent (gh_finite_local_descent basis systems)
 
-theorem gh_trace_strict (basis : GhFiniteBasis) (systems : GhCodeSystems)
+theorem gh_map_strict (basis : GhFiniteBasis) (covers : GhCodeMapCovers)
     {V : Structure.{v}} (C : V.Models ZFC) (u : Ultimate (ZFC.models_zf_l C))
     {w R Γ S : V.Domain} (real : Baire_d (pairs C) w R) (good : TopGamma (M := V) w R Γ)
     (s : Seed (M := V) Γ R S) :
@@ -62,7 +66,7 @@ theorem gh_trace_strict (basis : GhFiniteBasis) (systems : GhCodeSystems)
   apply Classical.byContradiction
   intro no
   apply satisfies_negative.mp (FirstOrderSemantics.sound_l
-    (models_ultimateZFC.mpr ⟨C,u⟩) (gh_trace_separation basis systems))
+    (models_ultimateZFC.mpr ⟨C,u⟩) (gh_map_separation basis covers))
   refine (satisfies_trace D).mpr ⟨w,R,Γ,real,good,?_⟩
   apply (trace_iff_queries D real good s).mpr
   refine (all_iff D real good s (UniversalBaire (M := V) w R)).mpr ?_
@@ -71,6 +75,17 @@ theorem gh_trace_strict (basis : GhFiniteBasis) (systems : GhCodeSystems)
     no ⟨A,sub,la,fun h => bad ((good _).mp h).2,bad⟩
 
 #print axioms gh_separation_of_local_descent
+theorem gh_trace_strict (basis : GhFiniteBasis) (systems : GhCodeSystems)
+    {V : Structure.{v}} (C : V.Models ZFC) (u : Ultimate (ZFC.models_zf_l C))
+    {w R Γ S : V.Domain} (real : Baire_d (pairs C) w R) (good : TopGamma (M := V) w R Γ)
+    (s : Seed (M := V) Γ R S) :
+    (∀ A, V.mem A Γ → V.MemberSubset A R ∧ La_d S A) ∧
+      ∃ A, V.MemberSubset A R ∧ La_d S A ∧ ¬ V.mem A Γ ∧
+        ¬ UniversalBaire (M := V) w R A :=
+  gh_map_strict basis (gh_code_map_covers_of_systems systems) C u real good s
+
+#print axioms gh_map_separation
+#print axioms gh_map_strict
 #print axioms gh_trace_separation
 #print axioms gh_trace_strict
 end UltimateL.Intro.RankMarker
