@@ -140,9 +140,12 @@ variable {D : Structure.{v}} (CM : M.Models ZFC) (ZD : D.Models ZF)
 local_alias "Z" => ZFC.models_zf_l CM
 variable (i : M.Domain → D.Domain)
 
-/-- The box is evaluated in M, before applying the inclusion i into D = V[J]. -/
+/-- The box is evaluated in M. Only triples that encode the real space correctly
+both there and in D = V[J] are needed for this instance. -/
 def BoxAt (a : D.Domain) : Prop :=
-  ∃ b w R Γ, i b = a ∧ Args b w R Γ ∧ BoxPhi CM w R Γ
+  ∃ b w R Γ, i b = a ∧ Args b w R Γ ∧
+    Baire_d (kp_pair_l (ZF.modelsKP Z)) w R ∧
+    Baire_d (kp_pair_l (ZF.modelsKP ZD)) (i w) (i R) ∧ BoxPhi CM w R Γ
 
 /-- Unpack the parameters and evaluate the tree criterion in D = V[J]. -/
 def TrueAt (a : D.Domain) : Prop :=
@@ -151,7 +154,7 @@ def TrueAt (a : D.Domain) : Prop :=
 /-- Exactly the maximality instance needed, as an explicit hypothesis.
 The reduction of the tree formula to a Π₂ code is not implicit in this definition. -/
 def PhiMaximality : Prop :=
-  TowerMaximality D (fun a => ∃ b, i b = a) (BoxAt CM i) (TrueAt ZD)
+  TowerMaximality D (fun a => ∃ b, i b = a) (BoxAt CM ZD i) (TrueAt ZD)
 
 /-- Remark 3.5: in the forward direction no Steel inclusion is used. -/
 theorem tower_forward
@@ -159,11 +162,12 @@ theorem tower_forward
     (max : PhiMaximality CM ZD i)
     {w R Γ : M.Domain} (real : Baire_d (kp_pair_l (ZF.modelsKP Z)) w R)
     (good : Gamma Z w R Γ)
+    (realD : Baire_d (kp_pair_l (ZF.modelsKP ZD)) (i w) (i R))
     {Γ' : D.Domain} (allD : Gamma ZD (i w) (i R) Γ') :
     D.MemberSubset (i Γ) Γ' := by
   obtain ⟨b,hb⟩ := args_exists Z w R Γ
   have bx := box_of_phi CM real (Γ := Γ) (fun A => (good A).mp)
-  obtain ⟨w',R',G',ha,hφ⟩ := max (i b) ⟨b,rfl⟩ ⟨b,w,R,Γ,rfl,hb,bx⟩
+  obtain ⟨w',R',G',ha,hφ⟩ := max (i b) ⟨b,rfl⟩ ⟨b,w,R,Γ,rfl,hb,real,realD,bx⟩
   obtain ⟨p,hp,hc⟩ := hb
   have old : Args (i b) (i w) (i R) (i Γ) :=
     ⟨i p,image_kpair_l i full hp,image_kpair_l i full hc⟩
@@ -184,10 +188,11 @@ theorem theorem34 {N : Structure.{v}} {D : Structure.{t}}
     (max : PhiMaximality CN ZD i)
     {w R Γ : M.Domain} (real : Baire_d (kp_pair_l (ZF.modelsKP Z)) w R)
     (good : Gamma Z w R Γ) {Γ' : D.Domain}
+    (realD : Baire_d (kp_pair_l (ZF.modelsKP ZD)) (i (j w)) (i (j R)))
     (allD : Gamma ZD (i (j w)) (i (j R)) Γ')
     (steel : D.MemberSubset Γ' (i (j Γ))) : i (j Γ) = Γ' := by
   obtain ⟨rn,gn⟩ := gamma_elementary Z (ZFC.models_zf_l CN) j el real good
-  have forward := tower_forward CN ZD i full max rn gn allD
+  have forward := tower_forward CN ZD i full max rn gn realD allD
   exact ZD.1.eq_of_same_members _ _ fun A => ⟨forward A,steel A⟩
 
 end UltimateL.Sealing

@@ -206,7 +206,7 @@ theorem theorem37 (Z : M.Models ZF) {w R Γ : M.Domain}
     (real : Baire_d (kp_pair_l (ZF.modelsKP Z)) w R)
     (good : Gamma Z w R Γ) (c : Comparison M w R Γ) : Trace R Γ := by
   have sealedΓ := theorem34 Z c.CN c.ZD c.j c.elementary c.i.map c.i.full
-    c.maximality real good c.gammaJ c.steel
+    c.maximality real good c.realJ c.gammaJ c.steel
   exact pull_weak_sealing Z (ZFC.models_zf_l c.CN) c.ZD c.ZW c.ZO c.j c.elementary c.i
     c.e c.f c.ord sealedΓ c.reals_eq c.gamma_eq c.weak_sealing
 
