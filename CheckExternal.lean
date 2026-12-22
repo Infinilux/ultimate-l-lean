@@ -1,4 +1,5 @@
 import UltimateL_WoodinElementaryOD
+import UltimateL_WoodinRemark44JensenCover
 import UltimateL_WoodinChoiceGamma
 import UltimateL_WoodinWeakCollapseTrees
 import UltimateL_WoodinWeakCodeCalibration
@@ -548,3 +549,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.RankMarker.capture_from_elementary_ad_layer
 #print axioms UltimateL.Intro.RankMarker.capture_from_elementary_ad_layer
+
+#check UltimateL.Intro.Remark44.Bounded.ja_flat_rudimentary
+#print axioms UltimateL.Intro.Remark44.Bounded.ja_flat_rudimentary
+
+#check UltimateL.Intro.Remark44.Bounded.ja_below_theta_surjected_by_reals
+#print axioms UltimateL.Intro.Remark44.Bounded.ja_below_theta_surjected_by_reals
