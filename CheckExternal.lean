@@ -1,3 +1,15 @@
+import UltimateL_WoodinPositiveQueryTrace
+import UltimateL_WoodinPositiveQueryTrees
+import UltimateL_WoodinRawQueryOperations
+import UltimateL_WoodinSteelPointwisePool
+import UltimateL_WoodinOrdinaryPoolCoordinate
+import UltimateL_WoodinSteelTagImage
+import UltimateL_WoodinSteelTagConstruction
+import UltimateL_WoodinSteelTaggedUnion
+import UltimateL_WoodinDerivedStrongStage
+import UltimateL_WoodinDerivedHeightWiseWitness
+import UltimateL_WoodinDerivedHCPointWitness
+import UltimateL_WoodinHomStarComplement
 import UltimateL_WoodinDerivedCofinalStrength
 import UltimateL_WoodinHomStarProbePacket
 import UltimateL_WoodinHomStarUnion
@@ -1095,3 +1107,56 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinDerivedCofinalStrength.
 #print axioms UltimateL.Intro.WeakCollapse.cofinal_rank_strength_for_steel
+
+-- Audited declarations in UltimateL_WoodinHomStarComplement.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.hom_star_complement
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.hom_star_complement_iff
+
+-- Audited declarations in UltimateL_WoodinDerivedHCPointWitness.
+#print axioms UltimateL.Intro.WeakCollapse.hc_relative_section_of_ordinal_cofinal_tower
+#print axioms UltimateL.Intro.WeakCollapse.hc_relative_witness_section
+#print axioms UltimateL.Intro.WeakCollapse.hc_saved_section_exists
+#print axioms UltimateL.Intro.WeakCollapse.hc_saved_section_of_aligned_tower
+#print axioms UltimateL.Intro.WeakCollapse.hc_point_witness_of_aligned_tower
+
+-- Audited declarations in UltimateL_WoodinDerivedHeightWiseWitness.
+#print axioms UltimateL.Intro.WeakCollapse.hc_relative_section_of_per_height_towers
+
+-- Audited declarations in UltimateL_WoodinDerivedStrongStage.
+#print axioms UltimateL.Intro.WeakCollapse.strong_stage_captures_hc_row
+
+-- Audited declarations in UltimateL_WoodinSteelTaggedUnion.
+#print axioms UltimateL.Intro.WeakCollapse.fixed_negative_of_collected_tags
+#print axioms UltimateL.Intro.WeakCollapse.tagged_tree_union_exists
+#print axioms UltimateL.Intro.WeakCollapse.tagged_union_projection
+#print axioms UltimateL.Intro.WeakCollapse.tagged_union_image
+
+-- Audited declarations in UltimateL_WoodinSteelTagConstruction.
+#print axioms UltimateL.Intro.WeakCollapse.steel_tagged_projection
+#print axioms UltimateL.Intro.WeakCollapse.steel_tagged_family
+
+-- Audited declarations in UltimateL_WoodinSteelTagImage.
+#print axioms UltimateL.Intro.WeakCollapse.steel_sum_from_old_family
+
+-- Audited declarations in UltimateL_WoodinOrdinaryPoolCoordinate.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_reflecting_pool_bounded
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_last_coordinate_countable
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.bounded_countable_ground_rank
+
+-- Audited declarations in UltimateL_WoodinSteelPointwisePool.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.pointwise_range_of_graph
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.checked_pointwise_pool_numbered
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.steel_actual_numbered_pointwise_pool
+
+-- Audited declarations in UltimateL_WoodinRawQueryOperations.
+#print axioms UltimateL.Intro.WeakCollapse.hc_actual_predicate_slot
+#print axioms UltimateL.Intro.WeakCollapse.hc_shared_exists_slot_filtered
+#print axioms UltimateL.Intro.WeakCollapse.hc_pin_query_slot
+#print axioms UltimateL.Intro.WeakCollapse.hc_bounded_query_with_pins
+
+-- Audited declarations in UltimateL_WoodinPositiveQueryTrees.
+#print axioms UltimateL.Intro.WeakCollapse.hc_raw_shared_positive
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.hom_star_positive_shared_trees
+
+-- Audited declarations in UltimateL_WoodinPositiveQueryTrace.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.hom_star_positive_checked_truth
