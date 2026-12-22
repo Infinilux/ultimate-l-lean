@@ -90,7 +90,7 @@ private theorem initial_reduction (oh : M.IsOrdinal α) (incl : M.MemberSubset �
 
 /-- A ground set witnessing the complete embedding. The graph maps every
 low condition to the very same finite function in the large poset. -/
-private theorem initial_embedding (oh : M.IsOrdinal α) (incl : M.MemberSubset α δ) (hw : M.IsOmega w) :
+theorem initial_embedding (oh : M.IsOrdinal α) (incl : M.MemberSubset α δ) (hw : M.IsOmega w) :
     ∃ F, Reg_embed_d M P₀ U₀ P₀ P U P F ∧
       ∀ p q, Entry_d M p q F ↔ M.mem p P₀ ∧ p = q := by
   have zf := Z
