@@ -683,19 +683,19 @@ theorem kc_validity_projected_tree
 #print axioms kc_validity_projected_tree
 
 
-/-- The product of Ω and ω has a bijection onto an actual ordinal:
-restrict the canonical square enumeration to U, take its real range as
-a subset of an ordinal, and collapse that range in membership order. -/
-private theorem hc_ordinal_witness_alphabet_general {w Ω U : M.Domain}
-    (oo : M.IsOrdinal Ω) (wΩ : M.mem w Ω)
-    (prod : M.IsCartesianProduct I U Ω w) :
+/-- Enumerate a bounded product of ordinals by a genuine ordinal.
+Restrict the canonical square enumeration to the bounded product and
+collapse its literal range in membership order. -/
+private theorem hc_bounded_ordinal_product_chart {a b Ω U : M.Domain}
+    (oo : M.IsOrdinal Ω) (aΩ : M.MemberSubset a Ω) (bΩ : M.MemberSubset b Ω)
+    (prod : M.IsCartesianProduct I U a b) :
     ∃ δ c, M.IsOrdinal δ ∧ M.IsSetBijectionFromTo I c U δ := by
   obtain ⟨P,pP⟩ := ZF.exists_cartesianProduct Z I Ω Ω
   obtain ⟨η,F,sq⟩ := oc_square_exists_l Z oo pP
   have sf := fn0_function_l K sq.2.2.2.1
   have up : M.MemberSubset U P := fun x hx => by
     obtain ⟨i,hi,j,hj,px⟩ := (prod x).mp hx
-    exact (pP x).mpr ⟨i,hi,j,oo.transitive w wΩ j hj,px⟩
+    exact (pP x).mpr ⟨i,aΩ i hi,j,bΩ j hj,px⟩
   obtainₛ D,cut := ⟪F ↾ U⟫ using I
   have df := cut.isSetFunctionFromTo sf up
   obtainₛ S,ran := ⟪ranₛ(D)⟫ using I
@@ -733,6 +733,20 @@ private theorem hc_ordinal_witness_alphabet_general {w Ω U : M.Domain}
   obtain ⟨x,xy⟩ := (cr y).mp hy
   obtain ⟨a,au,ax⟩ := onto x (cFn.input_mem_of_pairMember xy)
   exact ⟨a,au,(read a y).mpr ⟨au,x,ax,xy⟩⟩
+
+theorem hc_ordinal_product_chart {a b U : M.Domain}
+    (oa : M.IsOrdinal a) (ob : M.IsOrdinal b) (prod : M.IsCartesianProduct I U a b) :
+    ∃ δ c, M.IsOrdinal δ ∧ M.IsSetBijectionFromTo I c U δ := by
+  rcases KP.ordinal_trichotomy_l K oa ob with rfl | ab | ba
+  · exact hc_bounded_ordinal_product_chart Z oa (fun _ h => h) (fun _ h => h) prod
+  · exact hc_bounded_ordinal_product_chart Z ob (ob.transitive a ab) (fun _ h => h) prod
+  · exact hc_bounded_ordinal_product_chart Z oa (fun _ h => h) (oa.transitive b ba) prod
+
+private theorem hc_ordinal_witness_alphabet_general {w Ω U : M.Domain}
+    (oo : M.IsOrdinal Ω) (wΩ : M.mem w Ω)
+    (prod : M.IsCartesianProduct I U Ω w) :
+    ∃ δ c, M.IsOrdinal δ ∧ M.IsSetBijectionFromTo I c U δ :=
+  hc_bounded_ordinal_product_chart Z oo (fun _ h => h) (oo.transitive w wΩ) prod
 
 theorem hc_ordinal_witness_alphabet {w Ω U : M.Domain}
     (hw : M.IsOmega w) (oh : M.IsHartogsNumber I Ω w)
@@ -922,6 +936,24 @@ theorem od_hc_guard_pull {d G T S : M.Domain}
     rfl
   exact sat.trans ⟨fun h => Z.1.eq_of_same_members y S (fun p => (h p).trans (defn p).symm),
     fun eq => eq.symm ▸ defn⟩
+
+/-- Relabel a tree by an actual OD bijection, preserving its real
+digit and exactly the projection in both directions. -/
+theorem od_hc_ordinal_relabel {w U δ Q Q' F G T c : M.Domain}
+    (hw : M.IsOmega w)
+    (old : M.IsCartesianProduct I Q w U) (new : M.IsCartesianProduct I Q' w δ)
+    (fs : Fseq_space_d I w Q F) (gs : Fseq_space_d I w Q' G)
+    (tree : Tree_d (M := M) F T) (cc : M.IsSetBijectionFromTo I c U δ)
+    (oc : Od_d (M := M) c) (oq' : Od_d (M := M) Q') (og : Od_d (M := M) G)
+    (ot : Od_d (M := M) T) :
+    ∃ S, Tree_d (M := M) G S ∧ Od_d (M := M) S ∧ ∀ p,
+      Tp_projection_d I w w Q' G S p ↔ Tp_projection_d I w w Q F T p := by
+  obtain ⟨d,S,⟨bij,read⟩,pull,st,proj⟩ := hc_ordinal_guard_projection Z hw old new fs gs tree cc
+  have od := od_hc_guard_decode Z ⟨bij.1.1.1.1,read⟩ oq' oc
+  exact ⟨S,st,od_hc_guard_pull Z pull od og ot,proj⟩
+
+#print axioms hc_ordinal_product_chart
+#print axioms od_hc_ordinal_relabel
 
 #print axioms od_hc_guard_tree
 #print axioms od_hc_guard_decode
