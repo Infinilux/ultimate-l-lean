@@ -44,7 +44,7 @@ theorem gh_transform {Y : M.Domain}
 set_option maxHeartbeats 1800000 in
 set_predicate GhNumberedFlip / ghNumberedFlip_m (w θ P I D) in M using Z, J, Z.1 :=
   ⟪∃ X p T E, Od_d(X) ∧ GhFamily(w,P,I,D,X) ∧ GhTransform(w,θ,I,X,p,T,E) ∧
-    (∀ F A, rd_entry0_sat_l(F,A,T) → ∀ x, Fn0_d(w,w,x) →
+    (∀ F A, rd_entry0_sat_l(F,A,T) → GhSupported(w,p,A) ∧ ∀ x, Fn0_d(w,w,x) →
       (GhAccept(w,p,A,x) ↔ ¬ GhAccept(w,P,F,x))) ∧
     ∀ F A G B s, rd_entry0_sat_l(F,A,T) → rd_entry0_sat_l(G,B,T) →
       GhAgrees(s,F,G) → GhAgrees(s,A,B)⟫

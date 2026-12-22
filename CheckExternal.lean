@@ -7,6 +7,15 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHFiniteSupport
+import UltimateL_WoodinGHJoinRestriction
+import UltimateL_WoodinGHProjectionRow
+import UltimateL_WoodinGHProjectionMaps
+import UltimateL_WoodinGHProjectionTable
+import UltimateL_WoodinGHProjectionOperator
+import UltimateL_WoodinGHTransformComposition
+import UltimateL_WoodinGHUniversalOperator
+import UltimateL_WoodinGHQuantifierDerivation
 import UltimateL_WoodinGHLocalMaps
 import UltimateL_WoodinGHLocalCoherence
 import UltimateL_WoodinGHLocalThread
@@ -3219,3 +3228,45 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_transform
 #print axioms UltimateL.Intro.RankMarker.gh_numbered_flip
 #print axioms UltimateL.Intro.RankMarker.gh_numbered_flip_derivation
+
+-- Audited declarations in UltimateL_WoodinGHFiniteSupport.
+#print axioms UltimateL.Intro.RankMarker.gh_run_node
+#print axioms UltimateL.Intro.RankMarker.gh_flip_support
+#print axioms UltimateL.Intro.RankMarker.gh_supported_flip
+
+-- Audited declarations in UltimateL_WoodinGHJoinRestriction.
+#print axioms UltimateL.Intro.RankMarker.gh_join_subset
+#print axioms UltimateL.Intro.RankMarker.gh_join_restrict
+#print axioms UltimateL.Intro.RankMarker.gh_join_thin_word
+
+-- Audited declarations in UltimateL_WoodinGHProjectionRow.
+#print axioms UltimateL.Intro.RankMarker.gh_project_row
+#print axioms UltimateL.Intro.RankMarker.gh_batch_congr
+#print axioms UltimateL.Intro.RankMarker.gh_project_unique
+
+-- Audited declarations in UltimateL_WoodinGHProjectionMaps.
+#print axioms UltimateL.Intro.RankMarker.gh_plain_sources
+#print axioms UltimateL.Intro.RankMarker.gh_plain_batch_maps
+#print axioms UltimateL.Intro.RankMarker.gh_plain_join
+#print axioms UltimateL.Intro.RankMarker.gh_supported_at
+
+-- Audited declarations in UltimateL_WoodinGHProjectionTable.
+#print axioms UltimateL.Intro.RankMarker.gh_support_choice
+#print axioms UltimateL.Intro.RankMarker.gh_projection_table
+
+-- Audited declarations in UltimateL_WoodinGHProjectionOperator.
+#print axioms UltimateL.Intro.RankMarker.gh_project_output_unique
+#print axioms UltimateL.Intro.RankMarker.gh_project_graph
+
+-- Audited declarations in UltimateL_WoodinGHTransformComposition.
+#print axioms UltimateL.Intro.RankMarker.gh_compose
+#print axioms UltimateL.Intro.RankMarker.gh_compose_slots
+
+-- Audited declarations in UltimateL_WoodinGHUniversalOperator.
+#print axioms UltimateL.Intro.RankMarker.gh_forall_map
+#print axioms UltimateL.Intro.RankMarker.gh_precompose_read
+#print axioms UltimateL.Intro.RankMarker.gh_postcompose_read
+
+-- Audited declarations in UltimateL_WoodinGHQuantifierDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_exists_map
+#print axioms UltimateL.Intro.RankMarker.gh_quantifier_derivation
