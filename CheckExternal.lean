@@ -7,6 +7,14 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHCountableMeet
+import UltimateL_WoodinGHStableSequence
+import UltimateL_WoodinGHSampleThread
+import UltimateL_WoodinGHPairLimit
+import UltimateL_WoodinGHSampleLimit
+import UltimateL_WoodinGHSampleChoice
+import UltimateL_WoodinGHSampleMeet
+import UltimateL_WoodinGHSampleDerivation
 import UltimateL_WoodinGHSectionThread
 import UltimateL_WoodinGHPoolRequest
 import UltimateL_WoodinGHPoolGuard
@@ -3586,3 +3594,39 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHWeakToStrong.
 #print axioms UltimateL.Intro.RankMarker.gh_weak_to_strong
 #print axioms UltimateL.Intro.RankMarker.gh_weak_to_strong_derivation
+
+-- Audited declarations in UltimateL_WoodinGHOptimalLetters.
+#print axioms UltimateL.Intro.RankMarker.gh_lookup
+
+-- Audited declarations in UltimateL_WoodinGHCountableMeet.
+#print axioms UltimateL.Intro.RankMarker.gh_countable_meet
+#print axioms UltimateL.Intro.RankMarker.gh_stable_digit
+
+-- Audited declarations in UltimateL_WoodinGHStableSequence.
+#print axioms UltimateL.Intro.RankMarker.gh_digit_set
+#print axioms UltimateL.Intro.RankMarker.gh_stable_sequence
+
+-- Audited declarations in UltimateL_WoodinGHSampleThread.
+#print axioms UltimateL.Intro.RankMarker.gh_sample_thread
+#print axioms UltimateL.Intro.RankMarker.gh_sample_tower
+
+-- Audited declarations in UltimateL_WoodinGHPairLimit.
+#print axioms UltimateL.Intro.RankMarker.gh_first_limit_unique
+#print axioms UltimateL.Intro.RankMarker.gh_pair_limit
+
+-- Audited declarations in UltimateL_WoodinGHSampleLimit.
+#print axioms UltimateL.Intro.RankMarker.gh_agree_cut
+#print axioms UltimateL.Intro.RankMarker.gh_sample_closed
+
+-- Audited declarations in UltimateL_WoodinGHSampleChoice.
+#print axioms UltimateL.Intro.RankMarker.gh_sample_pick_unique
+#print axioms UltimateL.Intro.RankMarker.gh_sample_pick
+#print axioms UltimateL.Intro.RankMarker.gh_missing_sample
+
+-- Audited declarations in UltimateL_WoodinGHSampleMeet.
+#print axioms UltimateL.Intro.RankMarker.gh_sample_meet
+#print axioms UltimateL.Intro.RankMarker.gh_sample_of_tower
+
+-- Audited declarations in UltimateL_WoodinGHSampleDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_test_chart
+#print axioms UltimateL.Intro.RankMarker.gh_sample_derivation

@@ -12,15 +12,14 @@ local_alias "K" => ZF.modelsKP Z
 local_alias "J" => kp_pair_l K
 
 variable {w N H D β I p W F G t u i j : M.Domain}
-    (hw : M.IsOmega w) (idx : Fseq_space_d J w w I)
-    (enum : GhEnumeration (M := M) w N)
+    (hw : M.IsOmega w) (scan : GhSlotScan (M := M) w I N)
     (ob : M.IsOrdinal β) (op : M.IsOrdinal p)
-    (bij : M.IsSetBijectionFromTo J H D β)
+    (bij : M.IsSetInjectionFromTo J H D β)
     (ok : ∀ F t, Rd_entry_d F t W → Fn0_d I D F ∧ Fn0_d w p t)
 
 variable {k s μ ν a b : M.Domain}
 
-include idx enum bij ok hw in
+include scan bij ok hw in
 theorem gh_optimal_same (iw : M.mem i w) (jw : M.mem j w)
     (h : GhOptimal (M := M) W N H i F t) (l : GhOptimal (M := M) W N H j G u)
     (ki : M.mem k i) (kj : M.mem k j) : GhSame (M := M) N H F t G u k := by
@@ -33,8 +32,8 @@ theorem gh_optimal_same (iw : M.mem i w) (jw : M.mem j w)
   have past : GhPast (M := M) N H F t G u n := fun z zn => Classical.byContradiction
     fun q => min z ((r z).mpr ⟨(ow.mem iw).transitive n ni z zn,(ow.mem jw).transitive n nj z zn,q⟩) zn
   have nw := ow.transitive i iw n ni
-  obtain ⟨d,c,_,_,first⟩ := gh_letter Z idx enum bij ok h.1 nw
-  obtain ⟨e,f,_,_,last⟩ := gh_letter Z idx enum bij ok l.1 nw
+  obtain ⟨d,c,_,_,first⟩ := gh_letter Z scan bij ok h.1 nw
+  obtain ⟨e,f,_,_,last⟩ := gh_letter Z scan bij ok l.1 nw
   obtain ⟨de,cf⟩ := h.2 n ni G u l.1 past d c e f first last
   obtain ⟨ed,fc⟩ := l.2 n nj F t h.1 (fun z zn x y => (past z zn x y).symm) e f d c last first
   obtain rfl := Z.1.eq_of_same_members d e fun x => ⟨de x,ed x⟩
@@ -43,29 +42,29 @@ theorem gh_optimal_same (iw : M.mem i w) (jw : M.mem j w)
   intro x y
   constructor
   · intro xy
-    obtain ⟨rfl,rfl⟩ := gh_letter_unique Z enum bij ok h.1 first xy
+    obtain ⟨rfl,rfl⟩ := gh_letter_unique Z scan bij ok h.1 first xy
     exact last
   · intro xy
-    obtain ⟨rfl,rfl⟩ := gh_letter_unique Z enum bij ok l.1 last xy
+    obtain ⟨rfl,rfl⟩ := gh_letter_unique Z scan bij ok l.1 last xy
     exact first
 
-include idx enum bij ok hw in
+include scan bij ok hw in
 theorem gh_optimal_entries (iw : M.mem i w) (jw : M.mem j w)
     (h : GhOptimal (M := M) W N H i F t) (l : GhOptimal (M := M) W N H j G u)
     (ki : M.mem k i) (kj : M.mem k j) :
     (∀ s, Rd_entry_d k s N → ∀ μ, Rd_entry_d s μ F ↔ Rd_entry_d s μ G) ∧
       ∀ a, Rd_entry_d k a t ↔ Rd_entry_d k a u := by
-  have same := gh_optimal_same Z hw idx enum bij ok iw jw h l ki kj
-  obtain ⟨d,c,_,_,first⟩ := gh_letter Z idx enum bij ok h.1 ((hw.isOrdinal K).transitive i iw k ki)
+  have same := gh_optimal_same Z hw scan bij ok iw jw h l ki kj
+  obtain ⟨d,c,_,_,first⟩ := gh_letter Z scan bij ok h.1 ((hw.isOrdinal K).transitive i iw k ki)
   obtain ⟨s,U,ks,su,ud,kc⟩ := first
   obtain ⟨r,V,kr,rv,vd,kc'⟩ := (same d c).mp ⟨s,U,ks,su,ud,kc⟩
-  obtain rfl := enum.2.1 _ _ _ ks kr
-  obtain rfl := bij.1.2 _ _ _ ud vd
+  obtain rfl := scan.2 _ _ _ ks kr
+  obtain rfl := bij.2 _ _ _ ud vd
   obtain ⟨ff,tf⟩ := ok F t h.1
   obtain ⟨gf,uf⟩ := ok G u l.1
   constructor
   · intro r kr μ
-    obtain rfl := enum.2.1 _ _ _ ks kr
+    obtain rfl := scan.2 _ _ _ ks kr
     exact ⟨fun sm => (fn0_function_l K ff).1.2 _ _ _ su sm ▸ rv,
       fun sm => (fn0_function_l K gf).1.2 _ _ _ rv sm ▸ su⟩
   · intro a

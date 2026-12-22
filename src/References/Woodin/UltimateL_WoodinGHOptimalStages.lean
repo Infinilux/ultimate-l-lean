@@ -12,10 +12,9 @@ local_alias "K" => ZF.modelsKP Z
 local_alias "J" => kp_pair_l K
 
 variable {w N H D β I p W F G t u i j : M.Domain}
-    (hw : M.IsOmega w) (idx : Fseq_space_d J w w I)
-    (enum : GhEnumeration (M := M) w N)
+    (hw : M.IsOmega w) (scan : GhSlotScan (M := M) w I N)
     (ob : M.IsOrdinal β) (op : M.IsOrdinal p)
-    (bij : M.IsSetBijectionFromTo J H D β)
+    (bij : M.IsSetInjectionFromTo J H D β)
     (ok : ∀ F t, Rd_entry_d F t W → Fn0_d I D F ∧ Fn0_d w p t)
 
 include Z in
@@ -27,7 +26,7 @@ theorem gh_ordinal_min_sub {B Y a b : M.Domain} (ord : M.IsOrdinal B)
   · exact (ord.mem bb).transitive.memberSubset h
   · exact (m b by' h).elim
 
-include idx enum ob op bij ok hw in
+include scan ob op bij ok hw in
 set_option maxHeartbeats 900000 in
 theorem gh_optimal_stages (ne : ∃ F t, Rd_entry_d F t W) :
     ∀ i, M.mem i w → ∃ F t, GhOptimal (M := M) W N H i F t := by
@@ -40,7 +39,7 @@ theorem gh_optimal_stages (ne : ∃ F t, Rd_entry_d F t W) :
   · rintro i iw ⟨F,t,best⟩ j suc
     have oi := (hw.isOrdinal K).mem iw
     obtainₛ B,r := ⟪b ∈ β | ∃ G u a, GhOptimal(W,N,H,i,G,u) ∧ GhLetter(N,H,G,u,i,b,a)⟫
-    obtain ⟨b,a,bb,_,h⟩ := gh_letter Z idx enum bij ok best.1 iw
+    obtain ⟨b,a,bb,_,h⟩ := gh_letter Z scan bij ok best.1 iw
     obtain ⟨d,db,min⟩ := KP.mem_minimal_exists_d K ⟨b,(r b).mpr ⟨bb,F,t,a,best,h⟩⟩
     obtain ⟨dβ,G,u,c,good,k⟩ := (r d).mp db
     obtainₛ A,s := ⟪a ∈ p | ∃ G u, GhOptimal(W,N,H,i,G,u) ∧ GhLetter(N,H,G,u,i,d,a)⟫
@@ -54,11 +53,11 @@ theorem gh_optimal_stages (ne : ∃ F t, Rd_entry_d F t W) :
     · exact front.2 n ni L y ly past e f g q step alt
     have same := Z.1.eq_of_same_members n i eq
     subst n
-    obtain ⟨rfl,rfl⟩ := gh_letter_unique Z enum bij ok front.1 uv step
+    obtain ⟨rfl,rfl⟩ := gh_letter_unique Z scan bij ok front.1 uv step
     have other := gh_optimal_move oi front ly past
     have ug := alt.choose_spec.choose_spec.2.2.1
     have iq := alt.choose_spec.choose_spec.2.2.2
-    have gb := ((fn0_of_function_l K bij.1.1).bound_l ug).2
+    have gb := ((fn0_of_function_l K bij.1).bound_l ug).2
     refine ⟨gh_ordinal_min_sub Z ob dβ gb min ((r g).mpr ⟨gb,L,y,q,other,alt⟩),?_⟩
     intro eq
     subst g
