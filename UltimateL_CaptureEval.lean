@@ -158,14 +158,14 @@ private theorem kpair_mem (he : Extensional M) (e : Elem M r A X)
 
 /-- Variables before the three quantifiers: output z, input x, graph g.
 After them: u, t, p, z, x, g. -/
-private def edgeF : Form 3 :=
+def edgeF : Form 3 :=
   .ex (.conj (.mem 0 3) (.ex (.ex
     (.conj (pairF 1 4 4) (.conj (pairF 0 4 3) (pairF 2 1 0))))))
 
-private def edgeArgs (z x g : M.Domain) : Fin 3 → M.Domain :=
+def edgeArgs (z x g : M.Domain) : Fin 3 → M.Domain :=
   push z (push x (fun _ => g))
 
-private theorem edgeSat (K : M.Models KP) (tr : M.TransitiveSet A)
+theorem edgeSat (K : M.Models KP) (tr : M.TransitiveSet A)
     (hx : M.mem x A) (hg : M.mem g A) (hz : M.mem z A) :
     Sat M r A edgeF (edgeArgs z x g) ↔ M.PairMember (kp_pair_l K) x z g := by
   let args (p t u : M.Domain) := push u (push t (push p (edgeArgs z x g)))
