@@ -109,6 +109,7 @@ import UltimateL_WoodinGHSelectedCode
 import UltimateL_WoodinGHFullReals
 import UltimateL_WoodinGHNamedSections
 import UltimateL_WoodinGHLowDefinition
+import UltimateL_WoodinGHRelativeCode
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1208,6 +1209,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_od_of_sigma21
 #check UltimateL.Intro.RankMarker.gh_baire_od
 #print axioms UltimateL.Intro.RankMarker.gh_baire_od
+#check UltimateL.Intro.RankMarker.gh_low_code_descent
+#print axioms UltimateL.Intro.RankMarker.gh_low_code_descent
+#check UltimateL.Intro.RankMarker.gh_relative_code
+#print axioms UltimateL.Intro.RankMarker.gh_relative_code
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
