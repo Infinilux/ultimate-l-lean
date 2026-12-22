@@ -20,6 +20,14 @@ globs = ["ExternalProofs"]
 name = "Integration"
 srcDir = "src/Integration"
 globs = [
+  "UltimateL_CofinalGrounded",
+  "UltimateL_CofinalSteel",
+  "UltimateL_InternalPredicates",
+  "UltimateL_InternalTruthLift",
+  "UltimateL_InternalRows",
+  "UltimateL_WeakTowerSteel",
+  "UltimateL_WoodinMeasured",
+  "UltimateL_WoodinPreservation",
   "UltimateL_DownstreamExtRep",
   "UltimateL_DownstreamGroundSound",
   "UltimateL_DownstreamMaster",
@@ -270,6 +278,7 @@ srcDir = "src/Support/Forcing"
 globs = [
   "UltimateL_ActualGeneric",
   "UltimateL_BoundedHits",
+  "UltimateL_LevySolovayTrace",
   "UltimateL_BoxConflict",
   "UltimateL_BranchName",
   "UltimateL_BranchUpsilon",
@@ -377,6 +386,17 @@ globs = [
 name = "SupportMeasuredTrees"
 srcDir = "src/Support/MeasuredTrees"
 globs = [
+  "UltimateL_RQClosedRestriction",
+  "UltimateL_RQMarkedSystem",
+  "UltimateL_RQProjectionPull",
+  "UltimateL_RQRealProjection",
+  "UltimateL_RQRunCodes",
+  "UltimateL_RQTreeRetraction",
+  "UltimateL_RQWordDescent",
+  "UltimateL_RQWordLift",
+  "UltimateL_RQWordOrbit",
+  "UltimateL_RQWordRanks",
+  "UltimateL_RQWordSystem",
   "UltimateL_TdBaseHit",
   "UltimateL_TdCoherence",
   "UltimateL_TdComplete",
@@ -536,4 +556,13 @@ globs = [
   "UltimateL_WoodinStrength",
   "UltimateL_WoodinSupercompact",
   "UltimateL_WoodinWitness",
+]
+
+[[lean_lib]]
+name = "SupportNormalization"
+srcDir = "src/Support/Normalization"
+globs = [
+  "UltimateL_SteelOldSupport",
+  "UltimateL_SteelRelabel",
+  "UltimateL_SteelSupportTransport",
 ]
