@@ -54,8 +54,8 @@ noncomputable def ghCountedQuery {ω R f g E P : M.Domain}
   read := read
 
 include Z in
-theorem gh_choice_of_dc {ω R : M.Domain} (hw : M.IsOmega ω)
-    (ne : ∃ a, M.mem a R) (dc : Dc_d J ω) : Rcc_d J ω R := by
+theorem gh_restrict_real_choice {ω R : M.Domain}
+    (ne : ∃ a, M.mem a R) (cc : Descriptive.Cc_d J ω R) : Rcc_d J ω R := by
   intro D P sub tot
   obtain ⟨a,ar⟩ := ne
   obtainₛ U,hU := ⟪ω ∪ R⟫
@@ -65,15 +65,24 @@ theorem gh_choice_of_dc {ω R : M.Domain} (hw : M.IsOmega ω)
     · obtain ⟨x,xr,ix⟩ := tot i hi
       exact ⟨x,xr,(read i x).mpr ⟨(hU i).mpr (.inl iw),(hU x).mpr (.inr xr),.inr ix⟩⟩
     · exact ⟨a,ar,(read i a).mpr ⟨(hU i).mpr (.inl iw),(hU a).mpr (.inr ar),.inl hi⟩⟩
-  obtain ⟨F,ff,pass⟩ := dc_uniformize_l Z hw dc total
+  obtain ⟨F,fn,pass⟩ := cc Q total
+  have ff := fn0_of_function_l (ZF.modelsKP Z) fn
   obtainₛ (point) G,gf,gr := ⟪i ∈ D ↦ x ∈ R | rd_entry0_sat_l(i,x,F)⟫ using J
   case value =>
     intro i hi
     obtain ⟨x,xr,ix⟩ := ff.2.1 i (sub i hi)
-    exact ⟨x,xr,ix,fun y iy => (fn0_function_l (ZF.modelsKP Z) ff).1.2 i x y ix iy⟩
+    exact ⟨x,xr,ix,fun y iy => fn.1.2 i x y ix iy⟩
   refine ⟨G,gf,fun i x ix => ?_⟩
   obtain ⟨hi,h⟩ := (gr i x).mp ix
   exact ((read i x).mp (pass i x h)).2.2.resolve_left (fun neg => neg hi)
+
+include Z in
+theorem gh_choice_of_dc {ω R : M.Domain} (hw : M.IsOmega ω)
+    (ne : ∃ a, M.mem a R) (dc : Dc_d J ω) : Rcc_d J ω R := by
+  apply gh_restrict_real_choice Z ne
+  intro P total
+  obtain ⟨F,ff,pass⟩ := dc_uniformize_l Z hw dc total
+  exact ⟨F,fn0_function_l (ZF.modelsKP Z) ff,pass⟩
 
 #print axioms ghCountedQuery
 #print axioms gh_choice_of_dc
