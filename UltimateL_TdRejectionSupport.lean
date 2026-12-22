@@ -215,7 +215,41 @@ theorem InternalRealTower.no_thread_through_rejection_support
   obtain ⟨u',_,sku'⟩ := descend.2.2 sk hsk
   exact minimal u' ((imageLaw u').mpr ⟨sk,sku'⟩) (drops k sk u u' hk hsk succ ku sku')
 
+/-- Completeness holds on any index set that injects into the original
+index set. Unused indices are filled with one fixed large set. -/
+theorem CompleteOn.of_index_injection (Z : M.Models ZF)
+    {J T μ X f : M.Domain}
+    (large : M.mem X μ) (complete : CompleteOn (M := M) T μ)
+    (inj : M.IsSetInjectionFromTo (kp_pair_l (ZF.modelsKP Z)) f J T) :
+    CompleteOn (M := M) J μ := by
+  let I := kp_pair_l (ZF.modelsKP Z)
+  intro G graph
+  obtainₛ (point) F, fF, law := ⟪t ∈ T ↦ B ∈ μ |
+    (∃ j ∈ J, rd_entry0_sat_l(j,t,f) ∧ rd_entry0_sat_l(j,B,G)) ∨
+      ((∀ j ∈ J, ¬ rd_entry0_sat_l(j,t,f)) ∧ B = X)⟫ using I
+  case value =>
+    intro t ht
+    by_cases hit : ∃ j, M.mem j J ∧ Rd_entry_d (M := M) j t f
+    · obtain ⟨j,hj,jt⟩ := hit
+      obtain ⟨B,hB,jB⟩ := graph.2.1 j hj
+      refine ⟨B,hB,Or.inl ⟨j,hj,jt,jB⟩,?_⟩
+      rintro C (⟨k,_,kt,kC⟩ | ⟨miss,_⟩)
+      · obtain rfl := inj.2 j k t jt kt
+        exact unique_edge graph jB kC
+      · exact (miss j hj jt).elim
+    · refine ⟨X,large,Or.inr ⟨fun j hj jt => hit ⟨j,hj,jt⟩,rfl⟩,?_⟩
+      rintro C (⟨j,hj,jt,_⟩ | ⟨_,eq⟩)
+      · exact (hit ⟨j,hj,jt⟩).elim
+      · exact eq.symm
+  obtain ⟨L,hL,sub⟩ := complete F (fn0_of_function_l (ZF.modelsKP Z) fF)
+  refine ⟨L,hL,?_⟩
+  intro j B jB a ha
+  have hj := (graph.bound_l jB).1
+  obtain ⟨t,ht,jt⟩ := inj.1.2.2 j hj
+  exact sub t B ((law t B).mpr ⟨ht,Or.inl ⟨j,hj,jt,jB⟩⟩) a ha
+
 #print axioms exists_rejection_table
+#print axioms CompleteOn.of_index_injection
 #print axioms common_rejection_support
 #print axioms rejection_support_table
 #print axioms InternalRealTower.no_thread_through_rejection_support
