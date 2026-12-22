@@ -13,18 +13,22 @@
 
 ## 两种定态塔
 
-[SteelBoth](UltimateL_SteelBoth.lean) 的 `steel_of_selection` 接入 `WFSteel` 的两个字段，假定 `TowerTreeSelection`。完整塔使用 `TowerCopy.exists_map` 得到无界商映射，并逐点比较所有有界代表。可数塔使用给定的坍缩。`tower_ordinals` 保证两塔均覆盖所有序数。
+[SteelAssembly](UltimateL_SteelAssembly.lean) 的 `steel_of_selection` 只假定 [SteelBoth](UltimateL_SteelBoth.lean) 的 `CountableTowerTreeSelection`。完整塔字段由 [SteelFullProof](UltimateL_SteelFullProof.lean) 的 `full_steel` 给出，不要求外部良基性或树选择。可数塔字段仍是条件结论。
+
+[SteelOneTest](UltimateL_SteelOneTest.lean) 的 `countable_presentation_unique` 证明每个可数塔窗口的表示唯一，无须外部良基性。`wfSteel_iff_one_local_test` 则证明 `WFSteel ↔ OneLocalTest`：在外部良基的情形，每个窗口只需选一个表示和一个实数空间，验证商模型内的 `LocalTrees`。这条等价不要求外层树对落在像内，也不证明局部检验本身。
 
 - [SteelCountable](UltimateL_SteelCountable.lean) 从一棵正树的投影分离出原像，再用每个偏序自己的树对证明树判据。[SteelFull](UltimateL_SteelFull.lean) 对有界坍缩证明任意实数子集有唯一原像。
 - [SteelPull](UltimateL_SteelPull.lean) 的 `force_cover_down` 对外部良基的来源和外部可数的目标下传强迫覆盖。[SteelRange](UltimateL_SteelRange.lean) 进一步下传旧实数上的投影。
-- 缺口是为每个相关偏序选取同在坍缩像中的两棵树。外层 FMW 提供树对，但没有直接给出这两棵树的原像。已证序数覆盖不能代替树的覆盖。尚无无条件的 `WFSteel`，一般模型版也未证明。
+- [SteelCountableProof](UltimateL_SteelCountableProof.lean) 的 `countable_outer_trees` 用外层 FMW 构造互补树，尚不保证它们在坍缩像内。`realCover_subset_omega` 由特征函数恢复自然数子集；[SteelCoded](UltimateL_SteelCoded.lean) 的 `realCover_subset_countable` 将它推广到商模型内可数的载体。
+- [SteelPullback](UltimateL_SteelPullback.lean) 的 `countable_real_cover` 和 `countable_pullback_subset` 在实际的可数塔窗口中消去了额外的实数覆盖与数字假设。`countable_tree_pair_preimages` 证明：若外层标签集是商模型中某个至多可数集合的像，则两棵树均有原像。证明先对齐笛卡尔积和有限序列空间，再拉回它们的子集，无须外部良基性。
+- **尚缺**：一般 FMW 见证的标签集未必在商模型内可数。外部可数性和序数覆盖都不能提供这个条件。要补全可数塔反向包含，仍需处理一般标签的树选择，或直接证明 `OneLocalTest`。尚无无条件的 `WFSteel`，一般模型版的可数塔反向包含也未证明。
 
 ## 复验
 
 ```sh
 lake update
-lake --wfail build
+lake --no-cache --wfail build UltimateL ExternalProofs
 lake env lean -DwarningAsError=true CheckExternal.lean
 ```
 
-[CheckExternal.lean](CheckExternal.lean) 含 15 项公理检查、核心类型和两个有条件的接入示例。检查类型时要保留显式参数。公理列表不反映尚未提供的命题前提。
+`--no-cache` 避免在无对应平台发布包时因下载警告触发 `--wfail`，不会关闭 Lean 检查。[CheckExternal.lean](CheckExternal.lean) 含 26 项公理检查、核心类型和接入示例。检查类型时要保留显式参数。公理列表不反映尚未提供的命题前提。
