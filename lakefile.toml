@@ -187,6 +187,7 @@ globs = [
   "UltimateL_WoodinGHTraceReal",
   "UltimateL_WoodinGHFiniteReal",
   "UltimateL_WoodinGHRealPin",
+  "UltimateL_WoodinGHFiniteBasis",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",
