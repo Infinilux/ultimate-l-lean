@@ -7,6 +7,13 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHPlainProjection
+import UltimateL_WoodinGHNormalize
+import UltimateL_WoodinGHWadgeTable
+import UltimateL_WoodinGHNormalDerivation
+import UltimateL_WoodinGHFirstOmission
+import UltimateL_WoodinGHCommonBound
+import UltimateL_WoodinGHBoundaryDerivation
 import UltimateL_WoodinGHOptimalLetters
 import UltimateL_WoodinGHOptimalStages
 import UltimateL_WoodinGHOptimalAgreement
@@ -3515,3 +3522,33 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHTraceScope.
 #print axioms UltimateL.Intro.RankMarker.gh_trace_separation_by_selection
 #print axioms UltimateL.Intro.RankMarker.gh_trace_separation_of_presentation
+
+-- Audited declarations in UltimateL_WoodinGHPlainProjection.
+#print axioms UltimateL.Intro.RankMarker.gh_raw_negative
+
+-- Audited declarations in UltimateL_WoodinGHNormalize.
+#print axioms UltimateL.Intro.RankMarker.gh_plain_flip
+#print axioms UltimateL.Intro.RankMarker.gh_plain_project
+#print axioms UltimateL.Intro.RankMarker.gh_normalize
+#print axioms UltimateL.Intro.RankMarker.gh_plain_complement
+#print axioms UltimateL.Intro.RankMarker.gh_denormalize
+
+-- Audited declarations in UltimateL_WoodinGHWadgeTable.
+#print axioms UltimateL.Intro.RankMarker.gh_map_pair
+#print axioms UltimateL.Intro.RankMarker.gh_presented_preimage
+#print axioms UltimateL.Intro.RankMarker.gh_presented_down
+
+-- Audited declarations in UltimateL_WoodinGHNormalDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_normal_closure_derivation
+
+-- Audited declarations in UltimateL_WoodinGHFirstOmission.
+#print axioms UltimateL.Intro.RankMarker.gh_initial
+#print axioms UltimateL.Intro.RankMarker.gh_first_omission
+#print axioms UltimateL.Intro.RankMarker.gh_initial_cover
+
+-- Audited declarations in UltimateL_WoodinGHCommonBound.
+#print axioms UltimateL.Intro.RankMarker.gh_first_bound
+#print axioms UltimateL.Intro.RankMarker.gh_support_bound
+
+-- Audited declarations in UltimateL_WoodinGHBoundaryDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_boundary_derivation
