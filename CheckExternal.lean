@@ -1,4 +1,5 @@
 import UltimateL
+import UltimateL_TdProjectionOfBaseHit
 import UltimateL_SteelRecodedComplement
 import UltimateL_SteelAssembly
 import UltimateL_SteelCofinal
@@ -283,3 +284,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Sealing.Measure.rq_ground_pair_forcing
 #check UltimateL.Sealing.Measure.treeBaire_of_measured_presentations
+
+#check UltimateL.Sealing.Measure.InternalRealTower.measureTower_of_pushforward_rows
+#check UltimateL.Sealing.Measure.InternalRealTower.complete_tower_for_projection
