@@ -5,6 +5,7 @@ import UltimateL_WoodinRemark44JensenCover
 import UltimateL_WoodinRemark44RealSkolem
 import UltimateL_WoodinRemark44RealHull
 import UltimateL_WoodinRemark44DownwardJensen
+import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinChoiceGamma
 import UltimateL_WoodinWeakCollapseTrees
 import UltimateL_WoodinReflectingMeasures
@@ -619,6 +620,16 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.RankMarker.hod_hc_trace_of_ob_query_trees
 #print axioms UltimateL.Intro.RankMarker.hod_hc_trace_of_ob_query_trees
+
+#check UltimateL.Intro.RankMarker.collapsed_anchor
+#print axioms UltimateL.Intro.RankMarker.collapsed_anchor
+
+#check UltimateL.Intro.RankMarker.collapse_formula
+#print axioms UltimateL.Intro.RankMarker.collapse_formula
+
+#check UltimateL.Intro.RankMarker.decode_jensen_below_theta
+#print axioms UltimateL.Intro.RankMarker.decode_jensen_below_theta
+
 
 #check UltimateL.Intro.Remark44.Bounded.real_elementary_hull_surj
 #print axioms UltimateL.Intro.Remark44.Bounded.real_elementary_hull_surj

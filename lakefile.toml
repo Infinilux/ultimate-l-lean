@@ -134,6 +134,7 @@ globs = [
   "UltimateL_WoodinRemark44RealSkolem",
   "UltimateL_WoodinRemark44RealHull",
   "UltimateL_WoodinRemark44DownwardJensen",
+  "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinRemarkFinite",
   "UltimateL_WoodinCodedBuild",
   "UltimateL_WoodinCodedCut",
