@@ -1,3 +1,12 @@
+import UltimateL_WoodinNativeFixedProbeCover
+import UltimateL_WoodinNamedProbeProduct
+import UltimateL_WoodinRealizedProbeBudget
+import UltimateL_WoodinNativeActualTailProduct
+import UltimateL_WoodinWilsonActualTailProbe
+import UltimateL_WoodinWilsonResidualSelection
+import UltimateL_WoodinWilsonResidualComplement
+import UltimateL_WoodinWilsonResidualBudget
+import UltimateL_WoodinWilsonResidualProbe
 import UltimateL_WoodinPositiveQueryTrace
 import UltimateL_WoodinPositiveQueryTrees
 import UltimateL_WoodinRawQueryOperations
@@ -1160,3 +1169,35 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinPositiveQueryTrace.
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.hom_star_positive_checked_truth
+
+-- Audited declarations in UltimateL_WoodinWilsonResidualProbe.
+#print axioms UltimateL.Intro.WeakCollapse.checked_product_residual
+#print axioms UltimateL.Intro.WeakCollapse.wilson_residual_probe_cover
+#print axioms UltimateL.Intro.WeakCollapse.wilson_residual_probe_cover_bounded
+
+-- Audited declarations in UltimateL_WoodinWilsonResidualBudget.
+#print axioms UltimateL.Intro.WeakCollapse.lifted_wilson_residual_probe_cover
+
+-- Audited declarations in UltimateL_WoodinWilsonResidualComplement.
+#print axioms UltimateL.Intro.WeakCollapse.wilson_residual_probe_complement_bounded
+#print axioms UltimateL.Intro.WeakCollapse.wilson_residual_probe_complement_from_inner
+
+-- Audited declarations in UltimateL_WoodinWilsonResidualSelection.
+#print axioms UltimateL.Intro.WeakCollapse.product_test_for_arbitrary_residual_probe
+
+-- Audited declarations in UltimateL_WoodinWilsonActualTailProbe.
+#print axioms UltimateL.Intro.WeakCollapse.actual_ordinary_product_for_given_probe
+
+-- Audited declarations in UltimateL_WoodinNativeActualTailProduct.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.fixed_probe_product_with_eight_names
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.native_pair_for_actual_tail_product
+
+-- Audited declarations in UltimateL_WoodinRealizedProbeBudget.
+#print axioms UltimateL.Intro.WeakCollapse.realized_budget_named_probe_lift
+#print axioms UltimateL.Intro.WeakCollapse.fine_seed_realized_budget_cover
+
+-- Audited declarations in UltimateL_WoodinNamedProbeProduct.
+#print axioms UltimateL.Intro.WeakCollapse.exact_named_tail_probe_product
+
+-- Audited declarations in UltimateL_WoodinNativeFixedProbeCover.
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.fixed_probe_forces_native_lift
