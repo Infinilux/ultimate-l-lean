@@ -4,6 +4,16 @@ import UltimateL_WoodinOrdinaryMeasureCodes
 import UltimateL_WoodinElementaryOD
 import UltimateL_WoodinHCGuardTrack
 import UltimateL_WoodinHODQueryWitness
+import UltimateL_WoodinHODMeasureTrace
+import UltimateL_WoodinHODMeasureFamily
+import UltimateL_WoodinHODMeasureCoherence
+import UltimateL_WoodinHODMeasurePool
+import UltimateL_WoodinHODMeasureConcentration
+import UltimateL_WoodinHODMeasureThread
+import UltimateL_WoodinHODMeasurePrefix
+import UltimateL_WoodinHODMeasuredProjection
+import UltimateL_WoodinRankForcingBudget
+import UltimateL_WoodinHODLocalTreeCertificate
 import UltimateL_WoodinHODProjection
 import UltimateL_WoodinRemark44JensenCover
 import UltimateL_WoodinRemark44RealSkolem
@@ -883,3 +893,18 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ground_trace_of_signed_images
 #check UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_bounded_persistent_pair
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_bounded_persistent_pair
+
+#check UltimateL.Intro.RankMarker.hod_countable_complete_measure_pool
+#print axioms UltimateL.Intro.RankMarker.hod_countable_complete_measure_pool
+
+#check UltimateL.Intro.RankMarker.hod_joint_measure_completeness_of_trace
+#print axioms UltimateL.Intro.RankMarker.hod_joint_measure_completeness_of_trace
+
+#check UltimateL.Intro.RankMarker.hod_measured_projection_of_ordinal_definable_homogeneity
+#print axioms UltimateL.Intro.RankMarker.hod_measured_projection_of_ordinal_definable_homogeneity
+
+#check UltimateL.Intro.RankMarker.rank_measured_complement_budgets
+#print axioms UltimateL.Intro.RankMarker.rank_measured_complement_budgets
+
+#check UltimateL.Intro.RankMarker.hod_local_tree_baire_of_strong_presentations
+#print axioms UltimateL.Intro.RankMarker.hod_local_tree_baire_of_strong_presentations
