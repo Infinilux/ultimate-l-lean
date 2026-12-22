@@ -47,6 +47,9 @@ import UltimateL_WoodinHCJensenDescent
 import UltimateL_WoodinHCAnchorChart
 import UltimateL_WoodinHCPackedAnchor
 import UltimateL_WoodinHCPackedPairTree
+import UltimateL_WoodinHCChartLeastStep
+import UltimateL_WoodinHCChartMatrixAddress
+import UltimateL_WoodinHCChartMatrixTree
 import UltimateL_WoodinHCSharedQuery
 import UltimateL_WoodinHCAnchorSyntax
 import UltimateL_WoodinHCValueTransport
@@ -915,6 +918,24 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_hc_packed_pair_od_section
 #check UltimateL.Intro.RankMarker.gh_hc_packed_pair_ordinal_section
 #print axioms UltimateL.Intro.RankMarker.gh_hc_packed_pair_ordinal_section
+#check UltimateL.Intro.RankMarker.gh_chart_extendible_successor
+#print axioms UltimateL.Intro.RankMarker.gh_chart_extendible_successor
+#check UltimateL.Intro.RankMarker.gh_chart_leftmost_exists
+#print axioms UltimateL.Intro.RankMarker.gh_chart_leftmost_exists
+#check UltimateL.Intro.RankMarker.gh_chart_leftmost_unique
+#print axioms UltimateL.Intro.RankMarker.gh_chart_leftmost_unique
+#check UltimateL.Intro.RankMarker.gh_chart_leftmost_row_array
+#print axioms UltimateL.Intro.RankMarker.gh_chart_leftmost_row_array
+#check UltimateL.Intro.RankMarker.gh_chart_row_addresses_bounded
+#print axioms UltimateL.Intro.RankMarker.gh_chart_row_addresses_bounded
+#check UltimateL.Intro.RankMarker.gh_chart_row_branch_tape
+#print axioms UltimateL.Intro.RankMarker.gh_chart_row_branch_tape
+#check UltimateL.Intro.RankMarker.gh_chart_matrix_projection_sound
+#print axioms UltimateL.Intro.RankMarker.gh_chart_matrix_projection_sound
+#check UltimateL.Intro.RankMarker.gh_chart_matrix_projection_complete
+#print axioms UltimateL.Intro.RankMarker.gh_chart_matrix_projection_complete
+#check UltimateL.Intro.RankMarker.gh_chart_matrix_od_projection
+#print axioms UltimateL.Intro.RankMarker.gh_chart_matrix_od_projection
 
 -- Both projected trees descend into a single ordinary bounded stage.
 #check UltimateL.Sealing.LevySolovay.generated_subtree_exists
