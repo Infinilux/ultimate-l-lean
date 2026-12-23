@@ -569,6 +569,11 @@ import UltimateL_WoodinGHVoteObProjection
 import UltimateL_WoodinGHVoteObColumns
 import UltimateL_WoodinGHVoteColumnCover
 import UltimateL_WoodinGHVoteChartedBoundary
+import UltimateL_WoodinGHDiagonalWord
+import UltimateL_WoodinGHDiagonalLimit
+import UltimateL_WoodinGHDiagonalSound
+import UltimateL_WoodinGHDiagonalRows
+import UltimateL_WoodinGHDiagonalComplete
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -2074,6 +2079,30 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_charted_boundary
 #check UltimateL.Intro.RankMarker.gh_solution_of_charted_projection
 #print axioms UltimateL.Intro.RankMarker.gh_solution_of_charted_projection
+#check UltimateL.Intro.RankMarker.gh_diagonal_tree
+#print axioms UltimateL.Intro.RankMarker.gh_diagonal_tree
+#check UltimateL.Intro.RankMarker.gh_diagonal_word_cut
+#print axioms UltimateL.Intro.RankMarker.gh_diagonal_word_cut
+#check UltimateL.Intro.RankMarker.gh_row_prefix_extend
+#print axioms UltimateL.Intro.RankMarker.gh_row_prefix_extend
+#check UltimateL.Intro.RankMarker.gh_tape_extend
+#print axioms UltimateL.Intro.RankMarker.gh_tape_extend
+#check UltimateL.Intro.RankMarker.gh_diagonal_word_limit
+#print axioms UltimateL.Intro.RankMarker.gh_diagonal_word_limit
+#check UltimateL.Intro.RankMarker.gh_row_prefix_bound
+#print axioms UltimateL.Intro.RankMarker.gh_row_prefix_bound
+#check UltimateL.Intro.RankMarker.gh_diagonal_sound
+#print axioms UltimateL.Intro.RankMarker.gh_diagonal_sound
+#check UltimateL.Intro.RankMarker.gh_synced_row
+#print axioms UltimateL.Intro.RankMarker.gh_synced_row
+#check UltimateL.Intro.RankMarker.gh_diagonal_rows
+#print axioms UltimateL.Intro.RankMarker.gh_diagonal_rows
+#check UltimateL.Intro.RankMarker.gh_subword_eq
+#print axioms UltimateL.Intro.RankMarker.gh_subword_eq
+#check UltimateL.Intro.RankMarker.gh_diagonal_projection
+#print axioms UltimateL.Intro.RankMarker.gh_diagonal_projection
+#check UltimateL.Intro.RankMarker.gh_diagonal_complete
+#print axioms UltimateL.Intro.RankMarker.gh_diagonal_complete
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
