@@ -7,6 +7,11 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHRankCost
+import UltimateL_WoodinGHLegalStep
+import UltimateL_WoodinGHPlayPosition
+import UltimateL_WoodinGHPlayChoice
+import UltimateL_WoodinGHPlayPush
 import UltimateL_WoodinGHTrialTree
 import UltimateL_WoodinGHTrialActive
 import UltimateL_WoodinGHTrialRank
@@ -3660,3 +3665,26 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHWilsonDerivation.
 #print axioms UltimateL.Intro.RankMarker.gh_wilson_criterion_derivation
+
+-- Audited declarations in UltimateL_WoodinGHRankCost.
+#print axioms UltimateL.Intro.RankMarker.gh_back_exists
+#print axioms UltimateL.Intro.RankMarker.gh_cost_exists
+#print axioms UltimateL.Intro.RankMarker.gh_cost_drop
+
+-- Audited declarations in UltimateL_WoodinGHLegalStep.
+#print axioms UltimateL.Intro.RankMarker.gh_play_append
+#print axioms UltimateL.Intro.RankMarker.gh_prior_or_last
+#print axioms UltimateL.Intro.RankMarker.gh_legal_step
+
+-- Audited declarations in UltimateL_WoodinGHPlayPosition.
+#print axioms UltimateL.Intro.RankMarker.gh_supply
+#print axioms UltimateL.Intro.RankMarker.gh_position_next
+
+-- Audited declarations in UltimateL_WoodinGHPlayChoice.
+#print axioms UltimateL.Intro.RankMarker.gh_play_choice
+#print axioms UltimateL.Intro.RankMarker.gh_append_unique
+#print axioms UltimateL.Intro.RankMarker.gh_append_family
+
+-- Audited declarations in UltimateL_WoodinGHPlayPush.
+#print axioms UltimateL.Intro.RankMarker.gh_play_projects
+#print axioms UltimateL.Intro.RankMarker.gh_play_active
