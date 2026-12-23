@@ -1,3 +1,6 @@
+import UltimateL_WoodinGHActualUnionRoot
+import UltimateL_WoodinGHNormObstruction
+import UltimateL_WoodinGHReadySignedTable
 import UltimateL_WoodinGHJensenBelowExit
 import UltimateL_WoodinGHOmegaOneJensen
 import UltimateL_WoodinGHReadyLeastGraph
@@ -4877,3 +4880,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_presented_jensen_below_first_exit
 #print axioms UltimateL.Intro.RankMarker.gh_original_decoder_below_first_exit
 #print axioms UltimateL.Intro.RankMarker.gh_original_decoder_or_least_root_above_exit
+
+#print axioms UltimateL.Intro.RankMarker.gh_actual_exit_tree_and_union
+#print axioms UltimateL.Intro.RankMarker.gh_actual_union_exit
+#print axioms UltimateL.Intro.RankMarker.gh_ready_signed_table
+#print axioms UltimateL.Intro.RankMarker.gh_bad_norm_no_edge_gluing
+#print axioms UltimateL.Intro.RankMarker.gh_original_decoder_of_root_edges
