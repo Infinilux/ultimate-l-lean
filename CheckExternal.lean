@@ -62,6 +62,31 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHEchoDecoder
+import UltimateL_WoodinGHEchoDichotomy
+import UltimateL_WoodinGHEchoCofinal
+import UltimateL_WoodinGHEchoPlay
+import UltimateL_WoodinGHEchoAnswers
+import UltimateL_WoodinGHEchoRivals
+import UltimateL_WoodinGHEchoImage
+import UltimateL_WoodinGHEchoRead
+import UltimateL_WoodinGHEchoStep
+import UltimateL_WoodinGHEchoSyntax
+import UltimateL_WoodinGHEchoShape
+import UltimateL_WoodinGHEchoTrial
+import UltimateL_WoodinGHEchoArrow
+import UltimateL_WoodinGHEchoExtend
+import UltimateL_WoodinGHEchoRange
+import UltimateL_WoodinGHEchoGrowth
+import UltimateL_WoodinGHEchoLanguage
+import UltimateL_WoodinGHEchoDerivation
+import UltimateL_WoodinGHEchoMap
+import UltimateL_WoodinGHEchoComplete
+import UltimateL_WoodinGHEchoReflect
+import UltimateL_WoodinGHEchoTruth
+import UltimateL_WoodinGHEchoCover
+import UltimateL_WoodinGHEchoProbe
+import UltimateL_WoodinGHEchoNative
 import UltimateL_WoodinGHPathErase
 import UltimateL_WoodinGHPathExit
 import UltimateL_WoodinGHPathCofinal
@@ -6890,3 +6915,107 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_exit_state_of_anchor
 #print axioms UltimateL.Intro.RankMarker.gh_rich_cofinal_exit_state
 #print axioms UltimateL.Intro.RankMarker.gh_path_uncountable_exit_state
+
+-- Audited declarations in UltimateL_WoodinGHEchoProbe.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_closed
+
+-- Audited declarations in UltimateL_WoodinGHEchoNative.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_probe_read
+#print axioms UltimateL.Intro.RankMarker.gh_echo_link_read
+#print axioms UltimateL.Intro.RankMarker.gh_echo_fault_read
+
+-- Audited declarations in UltimateL_WoodinGHEchoTruth.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_full
+#print axioms UltimateL.Intro.RankMarker.gh_echo_truth
+#print axioms UltimateL.Intro.RankMarker.gh_echo_no_fault
+
+-- Audited declarations in UltimateL_WoodinGHEchoCover.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_cover
+#print axioms UltimateL.Intro.RankMarker.gh_echo_probe_up
+#print axioms UltimateL.Intro.RankMarker.gh_echo_fault_up
+
+-- Audited declarations in UltimateL_WoodinGHEchoComplete.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_row
+#print axioms UltimateL.Intro.RankMarker.gh_echo_of_no_fault
+
+-- Audited declarations in UltimateL_WoodinGHEchoReflect.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_read
+#print axioms UltimateL.Intro.RankMarker.gh_echo_reflect
+
+-- Audited declarations in UltimateL_WoodinGHEchoMap.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_exact
+#print axioms UltimateL.Intro.RankMarker.gh_echo_check
+
+-- Audited declarations in UltimateL_WoodinGHEchoLanguage.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_syntax_closed
+#print axioms UltimateL.Intro.RankMarker.ghEchoLiteral_m_freeClosed
+#print axioms UltimateL.Intro.RankMarker.ghEchoLiteral_sat_l
+#print axioms UltimateL.Intro.RankMarker.gh_echo_literal
+
+-- Audited declarations in UltimateL_WoodinGHEchoDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_derivation
+
+-- Audited declarations in UltimateL_WoodinGHEchoRange.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_range
+#print axioms UltimateL.Intro.RankMarker.gh_echo_graph
+#print axioms UltimateL.Intro.RankMarker.gh_echo_elem_inj
+#print axioms UltimateL.Intro.RankMarker.gh_echo_factor
+
+-- Audited declarations in UltimateL_WoodinGHEchoGrowth.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_growth
+
+-- Audited declarations in UltimateL_WoodinGHEchoArrow.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_mark
+#print axioms UltimateL.Intro.RankMarker.gh_echo_fix
+
+-- Audited declarations in UltimateL_WoodinGHEchoExtend.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_extend
+
+-- Audited declarations in UltimateL_WoodinGHEchoShape.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_shape_delta
+#print axioms UltimateL.Intro.RankMarker.gh_echo_shift_closed
+#print axioms UltimateL.Intro.RankMarker.gh_echo_shift_delta
+#print axioms UltimateL.Intro.RankMarker.gh_echo_shift_read
+
+-- Audited declarations in UltimateL_WoodinGHEchoTrial.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_trial
+#print axioms UltimateL.Intro.RankMarker.gh_echo_rich
+
+-- Audited declarations in UltimateL_WoodinGHEchoSyntax.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_front_closed
+#print axioms UltimateL.Intro.RankMarker.gh_echo_front_delta
+#print axioms UltimateL.Intro.RankMarker.gh_echo_test_closed
+#print axioms UltimateL.Intro.RankMarker.gh_echo_front_read
+
+-- Audited declarations in UltimateL_WoodinGHEchoStep.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_step_read
+#print axioms UltimateL.Intro.RankMarker.gh_echo_tail_read
+
+-- Audited declarations in UltimateL_WoodinGHEchoRead.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_test_read
+#print axioms UltimateL.Intro.RankMarker.gh_echo_read_hc
+
+-- Audited declarations in UltimateL_WoodinGHEchoImage.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_image
+#print axioms UltimateL.Intro.RankMarker.gh_echo_agree
+
+-- Audited declarations in UltimateL_WoodinGHEchoAnswers.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_answers
+#print axioms UltimateL.Intro.RankMarker.gh_echo_rich_answers
+
+-- Audited declarations in UltimateL_WoodinGHEchoRivals.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_rivals
+#print axioms UltimateL.Intro.RankMarker.gh_echo_competition
+
+-- Audited declarations in UltimateL_WoodinGHEchoPlay.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_play
+
+-- Audited declarations in UltimateL_WoodinGHEchoDecoder.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_identify
+#print axioms UltimateL.Intro.RankMarker.gh_echo_decoder
+
+-- Audited declarations in UltimateL_WoodinGHEchoDichotomy.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_dichotomy_derivation
+
+-- Audited declarations in UltimateL_WoodinGHEchoCofinal.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_cofinal
