@@ -810,6 +810,9 @@ import UltimateL_WoodinGHCodingLadders
 import UltimateL_WoodinGHCodingClass
 import UltimateL_WoodinGHMartinPartition
 import UltimateL_WoodinGHRootDiffuse
+import UltimateL_WoodinGHPositiveCarrierDigits
+import UltimateL_WoodinGHMarkedCarrierReflection
+import UltimateL_WoodinGHSCSCarrierSeparation
 import UltimateL_WoodinGHPositiveDescent
 import UltimateL_WoodinGHKleeneBrouwer
 import UltimateL_WoodinGHLeastWords
@@ -7812,3 +7815,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHMartinSourceLimit.
 #print axioms UltimateL.Intro.RankMarker.gh_ms_source_limit_of_descending
+
+-- Positive digit columns and the exact bounded reflection capsule for the marked decoder.
+#print axioms UltimateL.Intro.RankMarker.gh_positive_digit_dual
+#print axioms UltimateL.Intro.RankMarker.gh_reflected_marked_digit_columns
+
+-- Apply Martin to the reflected carrier edge code and read its literal marked column.
+#print axioms UltimateL.Intro.RankMarker.gh_presented_literal_carrier_column
+#print axioms UltimateL.Intro.RankMarker.gh_presented_marked_of_carrier_reflection
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_scs_carrier_martin
