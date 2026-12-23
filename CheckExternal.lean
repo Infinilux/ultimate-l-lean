@@ -1,3 +1,13 @@
+import UltimateL_WoodinGHWellorderedTree
+import UltimateL_WoodinGHOrdinalTreeTrace
+import UltimateL_WoodinGHProjectiveSeed
+import UltimateL_WoodinGHCountableOrdinalNorm
+import UltimateL_WoodinGHSigmaRankSeed
+import UltimateL_WoodinGHProjectivePositive
+import UltimateL_WoodinGHNamedTreePositive
+import UltimateL_WoodinGHCountableTreePositive
+import UltimateL_WoodinGHTraceStageTree
+import UltimateL_WoodinGHCountableTraceStage
 import UltimateL_WoodinGHDelayedStrategy
 import UltimateL_WoodinGHDescentColor
 import UltimateL_WoodinGHExactClock
@@ -4732,3 +4742,19 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHPrefixBase.
 #print axioms UltimateL.Intro.RankMarker.gh_union_with_base
 #print axioms UltimateL.Intro.RankMarker.gh_martin_vote_with_base
+
+#print axioms UltimateL.Intro.RankMarker.gh_wellordered_tree_rank
+
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_tree_projection_absolute
+
+#print axioms UltimateL.Intro.RankMarker.gh_projective_positive_fixed
+
+#print axioms UltimateL.Intro.RankMarker.gh_named_ordinal_tree_fixed
+
+#print axioms UltimateL.Intro.RankMarker.gh_countable_signed_tree_fixed
+
+#print axioms UltimateL.Intro.RankMarker.gh_trace_stage_tree_fixed
+
+#print axioms UltimateL.Intro.RankMarker.gh_trace_countable_stage_union
+
+#print axioms UltimateL.Intro.RankMarker.gh_trace_countable_stage_fixed
