@@ -255,6 +255,7 @@ globs = [
   "UltimateL_WoodinGHSectionFamily",
   "UltimateL_WoodinGHSectionIncidence",
   "UltimateL_WoodinGHSectionCofinal",
+  "UltimateL_WoodinGHSuslinCatalogBound",
   "UltimateL_WoodinGHSectionCone",
   "UltimateL_WoodinGHSectionKernel",
   "UltimateL_WoodinGHSectionCut",
