@@ -873,6 +873,7 @@ import UltimateL_WoodinGHWitnessPowerTest
 import UltimateL_WoodinGHLeastHitHeight
 import UltimateL_WoodinGHHighRankFootprint
 import UltimateL_WoodinGHRealHitHeight
+import UltimateL_WoodinGHWitnessDigitBound
 import UltimateL_WoodinGHUniformExitLimit
 import UltimateL_WoodinGHOriginalColumn
 import UltimateL_WoodinGHOriginalDiagonal
@@ -2815,6 +2816,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_real_sets_above_omega_successor
 #check UltimateL.Intro.RankMarker.gh_real_rank_above_omega
 #print axioms UltimateL.Intro.RankMarker.gh_real_rank_above_omega
+#check UltimateL.Intro.RankMarker.gh_entry_cover_iff
+#print axioms UltimateL.Intro.RankMarker.gh_entry_cover_iff
+#check UltimateL.Intro.RankMarker.gh_entry_cover_bound
+#print axioms UltimateL.Intro.RankMarker.gh_entry_cover_bound
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
