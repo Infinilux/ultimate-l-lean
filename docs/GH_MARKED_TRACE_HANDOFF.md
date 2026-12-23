@@ -46,6 +46,8 @@
 
 **第 3 项的序数代码。** [投影树编码与内模型逐点求值](../src/References/Woodin/UltimateL_WoodinGHOrdinalSuslinCode.lean) 在 ZF 中从一棵已给定的序数投影树构造同一份有界序数子集代码 C；对每个实数 x，固定的一阶测试在实际 L(C,x) 中算出该点是否属于投影。字典、字母表与词空间来自普通 L，不要求树也在 L。对原始 UB 生成元，这在**外层** ZFC 无条件给出了这种代码。不能由此外层结论推断代码属于 L(A,ℝ)，或内层所有实数集均有代码，也没有推出序数决定性。另见 [完整 DC 的已有证明](../src/References/Woodin/UltimateL_WoodinGHRelativeDC.lean)。
 
+**第 3 项：内模型重建整套序数秩。** [gh_native_norm_ranks](../src/References/Woodin/UltimateL_WoodinGHNativeNormRanks.lean) 从内模型里的一张按行比较的严格关系，构造一张内模型序数秩表，逐行保持并反射外部原始秩的等值与严格序。全程不要求外层旧秩、秩图或可数选择函数属于内层。对真实 trace 路线，这一步用于把外部 UB 半尺度的比较信息变为内层秩；接下来仍须安置联合比较码、运输极限律，并兑现 Steel 的 within-scales 论证。这不是全体相对模型的 AD⁺ 证明。
+
 ## 文献怎样用
 
 - [Woodin，*In Search of Ultimate-L*，Theorem 2.4，PDF 第 29 页](https://imsarchives.nus.edu.sg/oldwww2/events/2019/logicss/files/woodin.pdf#page=29)：真类 Woodin 和 UB 的 `A` 给出 `L(A,ℝ) ⊨ AD⁺`；文献中的定理陈述不能当作仓库已有的 Lean 证明。外层 `V` 中 UB 不等于已经给出内层两棵普通树。
