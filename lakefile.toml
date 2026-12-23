@@ -213,6 +213,8 @@ globs = [
   "UltimateL_WoodinGHBinarySolutions",
   "UltimateL_WoodinGHFamilyAlternatives",
   "UltimateL_WoodinGHFamilyObstruction",
+  "UltimateL_WoodinGHSelectedFixed",
+  "UltimateL_WoodinGHSelectionGap",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",
