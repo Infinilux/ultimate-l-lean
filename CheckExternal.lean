@@ -178,6 +178,14 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHUnionHeightLaw
+import UltimateL_WoodinGHUnionTreeCut
+import UltimateL_WoodinGHUnionNormCut
+import UltimateL_WoodinGHUnionHeight
+import UltimateL_WoodinGHUnionSmallCarrier
+import UltimateL_WoodinGHUnionOrdinals
+import UltimateL_WoodinGHUnionTopMap
+import UltimateL_WoodinGHUnionNames
 import UltimateL_WoodinGHUnionMartin
 import UltimateL_WoodinGHUnionMartinLaw
 import UltimateL_WoodinGHParameterColumnLaw
@@ -8363,6 +8371,44 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHUnionMartinLaw.
 #print axioms UltimateL.Intro.RankMarker.gh_union_martin_derivation
+
+-- Audited declarations in UltimateL_WoodinGHUnionNames.
+#print axioms UltimateL.Intro.RankMarker.gh_union_paired
+#print axioms UltimateL.Intro.RankMarker.gh_union_of_binary
+#print axioms UltimateL.Intro.RankMarker.gh_union_recode
+#print axioms UltimateL.Intro.RankMarker.gh_union_pairing_independent
+
+-- Audited declarations in UltimateL_WoodinGHUnionTopMap.
+#print axioms UltimateL.Intro.RankMarker.gh_union_top_map
+
+-- Audited declarations in UltimateL_WoodinGHUnionOrdinals.
+#print axioms UltimateL.Intro.RankMarker.gh_union_successor_norm
+#print axioms UltimateL.Intro.RankMarker.gh_union_norm_quotient
+#print axioms UltimateL.Intro.RankMarker.gh_union_ordinal_iff
+
+-- Audited declarations in UltimateL_WoodinGHUnionSmallCarrier.
+#print axioms UltimateL.Intro.RankMarker.gh_union_small_quotient
+#print axioms UltimateL.Intro.RankMarker.gh_union_extend_onto
+#print axioms UltimateL.Intro.RankMarker.gh_union_small_transitive
+
+-- Audited declarations in UltimateL_WoodinGHUnionHeight.
+#print axioms UltimateL.Intro.RankMarker.gh_union_ordinal_bound
+#print axioms UltimateL.Intro.RankMarker.gh_union_height
+
+-- Audited declarations in UltimateL_WoodinGHUnionNormCut.
+#print axioms UltimateL.Intro.RankMarker.gh_union_omega
+#print axioms UltimateL.Intro.RankMarker.gh_union_of_norm
+#print axioms UltimateL.Intro.RankMarker.gh_union_norm_iff
+#print axioms UltimateL.Intro.RankMarker.gh_union_omega_one
+
+-- Audited declarations in UltimateL_WoodinGHUnionTreeCut.
+#print axioms UltimateL.Intro.RankMarker.gh_union_short_matrix
+#print axioms UltimateL.Intro.RankMarker.gh_union_one_tree
+#print axioms UltimateL.Intro.RankMarker.gh_union_gap_height
+#print axioms UltimateL.Intro.RankMarker.gh_union_success_requires_long_tree
+
+-- Audited declarations in UltimateL_WoodinGHUnionHeightLaw.
+#print axioms UltimateL.Intro.RankMarker.gh_union_height_derivation
 
 -- Audited declarations in UltimateL_WoodinGHParameterSmall.
 #print axioms UltimateL.Intro.RankMarker.gh_parameter_finite
