@@ -822,6 +822,7 @@ import UltimateL_WoodinGHExitCommonModel
 import UltimateL_WoodinGHExitModelBarrier
 import UltimateL_WoodinGHPrincipalThreshold
 import UltimateL_WoodinGHPrincipalCoincidence
+import UltimateL_WoodinGHPrincipalLimit
 import UltimateL_WoodinGHOriginalColumn
 import UltimateL_WoodinGHOriginalDiagonal
 import UltimateL_WoodinGHSectionPrewellorder
@@ -2593,6 +2594,14 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_above_tests_of_unpresented_principal
 #check UltimateL.Intro.RankMarker.gh_coincidence_iff_principal_and_failure
 #print axioms UltimateL.Intro.RankMarker.gh_coincidence_iff_principal_and_failure
+#check UltimateL.Intro.RankMarker.gh_principal_rank_zero_or_limit
+#print axioms UltimateL.Intro.RankMarker.gh_principal_rank_zero_or_limit
+#check UltimateL.Intro.RankMarker.gh_principal_interpolate
+#print axioms UltimateL.Intro.RankMarker.gh_principal_interpolate
+#check UltimateL.Intro.RankMarker.gh_principal_lower_model
+#print axioms UltimateL.Intro.RankMarker.gh_principal_lower_model
+#check UltimateL.Intro.RankMarker.gh_seed_strict_jump_of_ready
+#print axioms UltimateL.Intro.RankMarker.gh_seed_strict_jump_of_ready
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
