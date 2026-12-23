@@ -102,6 +102,8 @@ import UltimateL_WoodinGHCofinalStateCover
 import UltimateL_WoodinGHExitAtState
 import UltimateL_WoodinGHRichCofinalState
 import UltimateL_WoodinGHStateCompetitors
+import UltimateL_WoodinGHOrdinalRealPosition
+import UltimateL_WoodinGHOrdinalNestedDrift
 import UltimateL_WoodinGHThinMap
 import UltimateL_WoodinGHThinCount
 import UltimateL_WoodinGHThinSyntax
@@ -6890,3 +6892,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_exit_state_of_anchor
 #print axioms UltimateL.Intro.RankMarker.gh_rich_cofinal_exit_state
 #print axioms UltimateL.Intro.RankMarker.gh_path_uncountable_exit_state
+
+-- Same fixed countable ordinal and one standard formula on nested HC carriers.
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_real_position
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_nested_drift
