@@ -876,6 +876,8 @@ globs = [
   "UltimateL_WoodinGHMartinProjectionInduction",
   "UltimateL_WoodinGHMartinProjectionScores",
   "UltimateL_WoodinGHMartinProjectionResponse",
+  "UltimateL_WoodinGHMartinProjectionBallot",
+  "UltimateL_WoodinGHMartinPositiveProjection",
   "UltimateL_WoodinGHMartinNormDescent",
   "UltimateL_WoodinGHMartinNormPreorder",
   "UltimateL_WoodinGHMartinNormRank",
