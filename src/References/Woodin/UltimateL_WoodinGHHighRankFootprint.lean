@@ -57,12 +57,10 @@ theorem gh_high_rank_all_presented (ry' : M.mem R Y)
     (gh_high_rank_contains_real_sets Z real ty lim wa xy rank ry' hr hy)
   exact gh_native_carrier_real_section_presented Z real ad dc th idx native ht hr
 
-include ok early bad ar seed ju pres lim wa xy rank xu in
-theorem gh_high_rank_forces_coincidence
-    (gap : GhIndexedGap Z w R θ I x f g) (orig : GhOriginalSeed (M:=M) R x B T Y) :
-    GhExitModelCoincidence Z w R θ x f g := by
-  have bp := gh_high_rank_all_presented Z gap.real ar seed ju orig.2.2.1 gap.ad gap.dc gap.theta
-    gap.idx ok early bad pres lim wa xy rank xu orig.members.2.2 orig.1 orig.members.1
+include ok bad in
+theorem gh_presented_original_coincidence
+    (gap : GhIndexedGap Z w R θ I x f g) (orig : GhOriginalSeed (M:=M) R x B T Y)
+    (bp : GhPresented Z w R θ B) : GhExitModelCoincidence Z w R θ x f g := by
   obtain ⟨D,V,dr,v,all⟩ := gap.generator
   obtain ⟨P,W,point⟩ := gh_principal_point_of_od Z gap.real gap.dc gap.theta dr v all gap.finite
     gap.minimum gap.xr gap.od
@@ -75,8 +73,17 @@ theorem gh_high_rank_forces_coincidence
     (gh_named_root_iff_named_generator Z gap.real gap.theta t gap.xr decode decode_closed).mpr
       ⟨B,T,Y,t.contains_left Z,br,t,tr,ready,root⟩⟩
 
+include ok early bad ar seed ju pres lim wa xy rank xu in
+theorem gh_high_rank_forces_coincidence
+    (gap : GhIndexedGap Z w R θ I x f g) (orig : GhOriginalSeed (M:=M) R x B T Y) :
+    GhExitModelCoincidence Z w R θ x f g := by
+  have bp := gh_high_rank_all_presented Z gap.real ar seed ju orig.2.2.1 gap.ad gap.dc gap.theta
+    gap.idx ok early bad pres lim wa xy rank xu orig.members.2.2 orig.1 orig.members.1
+  exact gh_presented_original_coincidence Z ok bad gap orig bp
+
 #print axioms gh_high_rank_contains_real_sets
 #print axioms gh_high_rank_no_new_real_sets
 #print axioms gh_high_rank_all_presented
+#print axioms gh_presented_original_coincidence
 #print axioms gh_high_rank_forces_coincidence
 end UltimateL.Intro.RankMarker
