@@ -1,3 +1,10 @@
+import UltimateL_WoodinGHCountableFlatTrace
+import UltimateL_WoodinGHFixedEchoChallenge
+import UltimateL_WoodinGHHoldRivalFixedReply
+import UltimateL_WoodinGHMartinCountedPartition
+import UltimateL_WoodinGHMartinGameRow
+import UltimateL_WoodinGHMartinScoredTower
+import UltimateL_WoodinGHUniformFirstWrite
 import UltimateL_WoodinGHCountablySupportedTerms
 import UltimateL_WoodinGHFixedWriteResponse
 import UltimateL_WoodinGHMartinLexAlphabet
@@ -7446,3 +7453,41 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_martin_fixes_neighbourhood
 #print axioms UltimateL.Intro.RankMarker.gh_martin_real_partition
 #print axioms UltimateL.Intro.RankMarker.gh_martin_real_route
+
+-- Audited declarations in UltimateL_WoodinGHCountableFlatTrace.
+#print axioms UltimateL.Intro.RankMarker.gh_bounded_entry_club_flat_trace
+#print axioms UltimateL.Intro.RankMarker.gh_trace_presentation_at_bounded_entries
+#print axioms UltimateL.Intro.RankMarker.gh_one_presented_trace_for_chart
+#print axioms UltimateL.Intro.RankMarker.gh_countable_flat_trace_exact
+
+-- Audited declarations in UltimateL_WoodinGHFixedEchoChallenge.
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_write_nested
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_echo_challenge
+
+-- Audited declarations in UltimateL_WoodinGHHoldRivalFixedReply.
+#print axioms UltimateL.Intro.RankMarker.gh_rival_offer_old_slot
+#print axioms UltimateL.Intro.RankMarker.gh_live_lower_pair_not_rival
+
+-- Audited declarations in UltimateL_WoodinGHMartinCountedPartition.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_counted_lipschitz
+#print axioms UltimateL.Intro.RankMarker.gh_martin_counted_safe
+#print axioms UltimateL.Intro.RankMarker.gh_martin_counted_fixes
+#print axioms UltimateL.Intro.RankMarker.gh_martin_counted_reals
+#print axioms UltimateL.Intro.RankMarker.gh_martin_counted_bijection
+
+-- Audited declarations in UltimateL_WoodinGHMartinGameRow.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_ballot_row
+#print axioms UltimateL.Intro.RankMarker.gh_martin_ballot_up
+#print axioms UltimateL.Intro.RankMarker.gh_martin_ballot_no_iff
+#print axioms UltimateL.Intro.RankMarker.gh_martin_paste_exists
+#print axioms UltimateL.Intro.RankMarker.gh_martin_paste_unique
+#print axioms UltimateL.Intro.RankMarker.gh_martin_ballot_proper
+
+-- Audited declarations in UltimateL_WoodinGHMartinScoredTower.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_actual_game_payoff
+#print axioms UltimateL.Intro.RankMarker.gh_martin_no_bad_scored_play
+#print axioms UltimateL.Intro.RankMarker.gh_martin_scored_tower_thread
+#print axioms UltimateL.Intro.RankMarker.gh_martin_winning_runs_thread
+
+-- Audited declarations in UltimateL_WoodinGHUniformFirstWrite.
+#print axioms UltimateL.Intro.RankMarker.gh_uniform_first_write_escape
