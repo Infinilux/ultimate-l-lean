@@ -1,3 +1,11 @@
+import UltimateL_WoodinGHCardinalQuotientNorm
+import UltimateL_WoodinGHMartinFirstExit
+import UltimateL_WoodinGHMartinSafeChildren
+import UltimateL_WoodinGHMartinWitnessLimit
+import UltimateL_WoodinGHNormSquareRelations
+import UltimateL_WoodinGHRealTableFusion
+import UltimateL_WoodinGHSaturatedNormSubset
+import UltimateL_WoodinGHTruthLastWrite
 import UltimateL_WoodinGHAnchoredEdgeCopy
 import UltimateL_WoodinGHCountedOracleDecoder
 import UltimateL_WoodinGHHoldPivotJoin
@@ -7289,3 +7297,37 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHSecondRowNames.
 #print axioms UltimateL.Intro.RankMarker.gh_true_row_tests_from_second_decoder
 #print axioms UltimateL.Intro.RankMarker.gh_true_measure_tests_from_second_row
+
+-- Audited declarations in UltimateL_WoodinGHCardinalQuotientNorm.
+#print axioms UltimateL.Intro.RankMarker.gh_presented_norm_quotient
+#print axioms UltimateL.Intro.RankMarker.gh_presented_norm_cardinal_bound
+#print axioms UltimateL.Intro.RankMarker.gh_below_omega_two_presented_norm
+
+-- Audited declarations in UltimateL_WoodinGHMartinFirstExit.
+#print axioms UltimateL.Intro.RankMarker.GhMartinFirstExit.allowed
+#print axioms UltimateL.Intro.RankMarker.GhMartinFirstExit.reroute
+#print axioms UltimateL.Intro.RankMarker.gh_martin_first_exit
+#print axioms UltimateL.Intro.RankMarker.gh_martin_split_at_node
+
+-- Audited declarations in UltimateL_WoodinGHMartinSafeChildren.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_safe_children
+
+-- Audited declarations in UltimateL_WoodinGHMartinWitnessLimit.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_leftmost_bad_tail_projects
+#print axioms UltimateL.Intro.RankMarker.gh_martin_exit_witness_limit
+#print axioms UltimateL.Intro.RankMarker.gh_martin_bad_tail_projects
+
+-- Audited declarations in UltimateL_WoodinGHNormSquareRelations.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_binary_relation
+#print axioms UltimateL.Intro.RankMarker.gh_lex_square_norm
+
+-- Audited declarations in UltimateL_WoodinGHRealTableFusion.
+#print axioms UltimateL.Intro.RankMarker.gh_fuse_finite_real_queries
+#print axioms UltimateL.Intro.RankMarker.gh_table_pair
+
+-- Audited declarations in UltimateL_WoodinGHSaturatedNormSubset.
+#print axioms UltimateL.Intro.RankMarker.gh_saturated_norm_subset
+
+-- Audited declarations in UltimateL_WoodinGHTruthLastWrite.
+#print axioms UltimateL.Intro.RankMarker.gh_truth_last_write
+#print axioms UltimateL.Intro.RankMarker.gh_truth_last_write_of_outside
