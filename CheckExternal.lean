@@ -754,6 +754,8 @@ import UltimateL_WoodinGHBoundedCoding
 import UltimateL_WoodinGHCodedTransfer
 import UltimateL_WoodinGHOrdinalGameLocalization
 import UltimateL_WoodinGHOrdinalGamePullback
+import UltimateL_WoodinGHOrdinalGameDC
+import UltimateL_WoodinGHOrdinalGameTrees
 import UltimateL_WoodinGHCodedDerivation
 import UltimateL_WoodinGHWordSlots
 import UltimateL_WoodinGHPackedLetters
@@ -8066,3 +8068,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_local_delta_bound
 #print axioms UltimateL.Intro.RankMarker.gh_local_prewellorder_bound
 #print axioms UltimateL.Intro.RankMarker.gh_local_prewellorder_code_carrier
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_dc_small_powerset
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_dc_power_in_full_model
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_closed_lift
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_pullback_tree

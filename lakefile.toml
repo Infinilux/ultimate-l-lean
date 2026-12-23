@@ -1479,6 +1479,8 @@ globs = [
   "UltimateL_WoodinGHCodedTransfer",
   "UltimateL_WoodinGHOrdinalGameLocalization",
   "UltimateL_WoodinGHOrdinalGamePullback",
+  "UltimateL_WoodinGHOrdinalGameDC",
+  "UltimateL_WoodinGHOrdinalGameTrees",
   "UltimateL_WoodinGHBoundedCoding",
   "UltimateL_WoodinGHImageCoding",
   "UltimateL_WoodinGHImageInterpreter",
