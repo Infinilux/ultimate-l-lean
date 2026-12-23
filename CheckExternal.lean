@@ -7,6 +7,7 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHLocalVote
 import UltimateL_WoodinGHCutEdges
 import UltimateL_WoodinGHCutPrograms
 import UltimateL_WoodinGHCutComparison
@@ -4633,3 +4634,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHLocalCodingDerivation.
 #print axioms UltimateL.Intro.RankMarker.gh_local_coding_derivation
+
+-- Audited declarations in UltimateL_WoodinGHLocalVote.
+#print axioms UltimateL.Intro.RankMarker.gh_plain_pointwise
+#print axioms UltimateL.Intro.RankMarker.gh_exit_pointwise
+#print axioms UltimateL.Intro.RankMarker.gh_exit_vote
+#print axioms UltimateL.Intro.RankMarker.gh_first_exit_alternatives
