@@ -33,12 +33,12 @@ variable (u : Maximal_d (ℳ := M) X U) (cc : FilterZF.Cc_d w X U)
       (M.mem x E ↔ GhVote (M := M) G y U))
 
 include real dc u cc in
-theorem gh_slice_pick {qs : List GhRealQuery} (choice : GhSliceChoice Z U R G f qs)
-    {n} (p : Rt_form_m (n+1)) (hp : (⟨n,p⟩ : GhRealQuery) ∈ qs)
-    (v : Fin n → M.Domain) (vr : ∀ i, M.mem (v i) R)
-    (ne : GhSliceLarge (M := M) U R G f (fun Y => ∃ y, M.mem y R ∧ Rt_truth_d Y R p (Fin.cases y v))) :
+theorem gh_slice_pick_of_selector {n} (p : Rt_form_m (n+1)) (v : Fin n → M.Domain)
+    (sel : ∃ A h, M.mem A U ∧ M.IsSetFunction J h ∧ ∀ d, M.mem d A →
+      ∃ y, Rd_entry_d d y h ∧ M.mem y R ∧ ∀ Y, GhWordSlice (M := M) R G f d Y →
+        Rt_truth_d Y R p (Fin.cases y v)) :
     ∃ y, M.mem y R ∧ GhSliceLarge (M := M) U R G f (fun Y => Rt_truth_d Y R p (Fin.cases y v)) := by
-  obtain ⟨A,h,au,fn,read⟩ := choice p hp v vr ne
+  obtain ⟨A,h,au,fn,read⟩ := sel
   obtain ⟨i,inj,_⟩ := ZF.exists_identityBijection Z J w
   have pool : GhCountedPool (M := M) w w := ⟨i,fn0_of_function_l K inj.1,inj.2⟩
   obtain ⟨B,y,bu,ba,same⟩ := gh_stable_sequence Z real.1 dc u cc au pool (F := h) (by
@@ -53,6 +53,14 @@ theorem gh_slice_pick {qs : List GhRealQuery} (choice : GhSliceChoice Z U R G f 
   obtain ⟨t,at',_,yes⟩ := read a (ba a ab)
   obtain rfl := fn.2 a y t (same a ab) at'
   exact yes Y sl
+
+include real dc u cc in
+theorem gh_slice_pick {qs : List GhRealQuery} (choice : GhSliceChoice Z U R G f qs)
+    {n} (p : Rt_form_m (n+1)) (hp : (⟨n,p⟩ : GhRealQuery) ∈ qs)
+    (v : Fin n → M.Domain) (vr : ∀ i, M.mem (v i) R)
+    (ne : GhSliceLarge (M := M) U R G f (fun Y => ∃ y, M.mem y R ∧ Rt_truth_d Y R p (Fin.cases y v))) :
+    ∃ y, M.mem y R ∧ GhSliceLarge (M := M) U R G f (fun Y => Rt_truth_d Y R p (Fin.cases y v)) := by
+  exact gh_slice_pick_of_selector Z real dc u cc p v (choice p hp v vr ne)
 
 include Z map red in
 theorem gh_slice_atom (xr : M.mem x R) :
@@ -73,6 +81,7 @@ theorem gh_slice_atom (xr : M.mem x R) :
   obtain rfl := (fn0_function_l K map.1).1.2 x y z xy xz
   exact ⟨B,zb,db⟩
 
+#print axioms gh_slice_pick_of_selector
 #print axioms gh_slice_pick
 #print axioms gh_slice_atom
 end UltimateL.Intro.RankMarker
