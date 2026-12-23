@@ -6,6 +6,8 @@ import UltimateL_WoodinGHMartinNestedExit
 import UltimateL_WoodinGHMartinNestedRealMap
 import UltimateL_WoodinGHMartinNestedRange
 import UltimateL_WoodinGHMartinNestedCode
+import UltimateL_WoodinGHMartinProfileShorten
+import UltimateL_WoodinGHMartinProjectionBoundary
 import UltimateL_WoodinGHMartinNormDescent
 import UltimateL_WoodinGHMartinNormPreorder
 import UltimateL_WoodinGHMartinNormRank
@@ -27,6 +29,8 @@ import UltimateL_WoodinGHMartinActualNode
 import UltimateL_WoodinGHMartinActualBallots
 import UltimateL_WoodinGHMartinNestedBadCut
 import UltimateL_WoodinGHMartinNestedBadScore
+import UltimateL_WoodinGHMartinConstantPullback
+import UltimateL_WoodinGHMartinScoreTree
 import UltimateL_WoodinGHMartinNormValues
 import UltimateL_WoodinGHMartinSecondResponse
 import UltimateL_WoodinGHMartinStrategyFeedback
@@ -973,6 +977,7 @@ import UltimateL_WoodinGHNegativeLiftSystems
 import UltimateL_WoodinGHOnePullbackBaire
 import UltimateL_WoodinGHRelativeDeterminacyBase
 import UltimateL_WoodinGHOrdinalSuslinCode
+import UltimateL_WoodinGHNativeNormRanks
 import UltimateL_WoodinGHSelectedDelays
 import UltimateL_WoodinGHSelectorRows
 import UltimateL_WoodinSteelBoundedTwoStep
@@ -8333,6 +8338,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHParameterColumnLaw.
 #print axioms UltimateL.Intro.RankMarker.gh_scs_column_derivation
 
+-- Audited declarations in UltimateL_WoodinGHSCSCarrierSeparation.
+#print axioms UltimateL.Intro.RankMarker.gh_presented_supported_column
+
 -- Audited declarations in UltimateL_WoodinGHParameterSmall.
 #print axioms UltimateL.Intro.RankMarker.gh_parameter_finite
 #print axioms UltimateL.Intro.RankMarker.gh_parameter_small
@@ -8443,6 +8451,17 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_martin_nested_fixed_word
 #print axioms UltimateL.Intro.RankMarker.gh_martin_nested_preimage
 #print axioms UltimateL.Intro.RankMarker.gh_martin_nested_partition
+#print axioms UltimateL.Intro.RankMarker.gh_native_norm_wf
+#print axioms UltimateL.Intro.RankMarker.gh_native_norm_ranks
+#print axioms UltimateL.Intro.RankMarker.gh_martin_profile_shortens
+#print axioms UltimateL.Intro.RankMarker.gh_martin_old_word_subcomparison
+#print axioms UltimateL.Intro.RankMarker.gh_martin_outgoing_child_payoff
+#print axioms UltimateL.Intro.RankMarker.gh_martin_fresh_child_payoff
 
--- Audited declarations in UltimateL_WoodinGHSCSCarrierSeparation.
-#print axioms UltimateL.Intro.RankMarker.gh_presented_supported_column
+-- Actual Martin--Steel score tree and closed constant-code pullback.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_constant_code
+#print axioms UltimateL.Intro.RankMarker.gh_ms_constant_eval
+#print axioms UltimateL.Intro.RankMarker.gh_ms_constant_closed_graph
+#print axioms UltimateL.Intro.RankMarker.gh_ms_constant_pullback
+#print axioms UltimateL.Intro.RankMarker.gh_ms_score_tree
+#print axioms UltimateL.Intro.RankMarker.gh_martin_tail_of_stem

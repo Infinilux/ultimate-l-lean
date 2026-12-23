@@ -41,7 +41,8 @@ private theorem ms_paste_head {u x : M.Domain} (p : GhMSPaste Z w n σ u x) : Gh
     (fun ⟨_,jw,add,_⟩ => ms_add_not_early Z real nw jw add hi)).2⟩
 
 include Z real nw in
-private theorem ms_tail_exists {q : M.Domain} (qr : M.mem q R) (same : GhMartinAgree (M := M) n σ q) :
+/-- A real in the fixed cylinder has a model-internal tail. -/
+theorem gh_martin_tail_of_stem {q : M.Domain} (qr : M.mem q R) (same : GhMartinAgree (M := M) n σ q) :
     ∃ b, M.mem b R ∧ GhMSPaste Z w n σ b q := by
   have ord := real.1.isOrdinal K
   have qf := (real.2 q).mp qr
@@ -107,7 +108,7 @@ theorem gh_martin_cylinder_response :
     intro x xr
     obtain ⟨p,pr,px⟩ := gh_martin_paste_exists Z real nw sf (fn0_of_function_l K ((real.2 x).mp xr))
     obtain ⟨q,qr,pq⟩ := ff.2.1 p pr
-    obtain ⟨y,yr,qy⟩ := ms_tail_exists Z real nw qr (fun i h d =>
+    obtain ⟨y,yr,qy⟩ := gh_martin_tail_of_stem Z real nw qr (fun i h d =>
       (ms_paste_head Z real nw px i h d).trans (fixes p q x pq px i h d))
     exact ⟨y,yr,p,pr,q,qr,px,pq,qy⟩
   case unique =>
