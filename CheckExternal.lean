@@ -75,7 +75,10 @@ import UltimateL_WoodinGHStepLower
 import UltimateL_WoodinGHStepMinimum
 import UltimateL_WoodinGHHoldFrame
 import UltimateL_WoodinGHHoldExitDerivation
+import UltimateL_WoodinGHHoldLiveChild
+import UltimateL_WoodinGHHoldLiveCompetition
 import UltimateL_WoodinGHHoldReturn
+import UltimateL_WoodinGHHoldPinnedChild
 import UltimateL_WoodinGHHoldCompetition
 import UltimateL_WoodinGHHoldDrop
 import UltimateL_WoodinGHHoldShift
@@ -7181,3 +7184,13 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHStepLarge.
 #print axioms UltimateL.Intro.RankMarker.gh_step_large
 #print axioms UltimateL.Intro.RankMarker.gh_step_large_derivation
+
+-- Strict descent on a retained rival witness at a moving assignment.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_live_child
+#print axioms UltimateL.Intro.RankMarker.gh_hold_live_derivation
+#print axioms UltimateL.Intro.RankMarker.gh_hold_live_return
+#print axioms UltimateL.Intro.RankMarker.gh_hold_live_competition
+
+-- Audited declarations in UltimateL_WoodinGHHoldPinnedChild.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_pinned_child
+#print axioms UltimateL.Intro.RankMarker.gh_hold_pinned_no_atom
