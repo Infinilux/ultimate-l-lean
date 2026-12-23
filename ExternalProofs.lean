@@ -1036,6 +1036,9 @@ import UltimateL_WoodinGHMoveTrace
 import UltimateL_WoodinGHMoveUnique
 import UltimateL_WoodinGHRankInstructionExit
 import UltimateL_WoodinGHAnchoredRankExit
+import UltimateL_WoodinGHTruthReach
+import UltimateL_WoodinGHTruthExit
+import UltimateL_WoodinGHTruthRows
 import UltimateL_WoodinGHMoveLocal
 import UltimateL_WoodinGHMoveCommon
 import UltimateL_WoodinGHMoveRud
