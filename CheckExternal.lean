@@ -549,6 +549,11 @@ import UltimateL_WoodinGHSelectedDecoder
 import UltimateL_WoodinGHUnpresentedTests
 import UltimateL_WoodinGHCommonTestBoundary
 import UltimateL_WoodinGHVoteCofinal
+import UltimateL_WoodinGHVoteSlices
+import UltimateL_WoodinGHVoteChoice
+import UltimateL_WoodinGHVoteTruth
+import UltimateL_WoodinGHVoteSolution
+import UltimateL_WoodinGHVoteBarrier
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1938,6 +1943,36 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_measure_cover_of_vote_codes
 #check UltimateL.Intro.RankMarker.gh_vote_code_of_avoidance
 #print axioms UltimateL.Intro.RankMarker.gh_vote_code_of_avoidance
+#check UltimateL.Intro.RankMarker.gh_slice_neg
+#print axioms UltimateL.Intro.RankMarker.gh_slice_neg
+#check UltimateL.Intro.RankMarker.gh_slice_const
+#print axioms UltimateL.Intro.RankMarker.gh_slice_const
+#check UltimateL.Intro.RankMarker.gh_slice_witness
+#print axioms UltimateL.Intro.RankMarker.gh_slice_witness
+#check UltimateL.Intro.RankMarker.gh_slice_and
+#print axioms UltimateL.Intro.RankMarker.gh_slice_and
+#check UltimateL.Intro.RankMarker.gh_slice_mono
+#print axioms UltimateL.Intro.RankMarker.gh_slice_mono
+#check UltimateL.Intro.RankMarker.gh_word_slice_unique
+#print axioms UltimateL.Intro.RankMarker.gh_word_slice_unique
+#check UltimateL.Intro.RankMarker.gh_word_slice
+#print axioms UltimateL.Intro.RankMarker.gh_word_slice
+#check UltimateL.Intro.RankMarker.gh_slice_atom
+#print axioms UltimateL.Intro.RankMarker.gh_slice_atom
+#check UltimateL.Intro.RankMarker.gh_slice_pick
+#print axioms UltimateL.Intro.RankMarker.gh_slice_pick
+#check UltimateL.Intro.RankMarker.gh_vote_truth
+#print axioms UltimateL.Intro.RankMarker.gh_vote_truth
+#check UltimateL.Intro.RankMarker.gh_solution_of_chart
+#print axioms UltimateL.Intro.RankMarker.gh_solution_of_chart
+#check UltimateL.Intro.RankMarker.gh_presented_slice
+#print axioms UltimateL.Intro.RankMarker.gh_presented_slice
+#check UltimateL.Intro.RankMarker.gh_vote_barrier_of_tests
+#print axioms UltimateL.Intro.RankMarker.gh_vote_barrier_of_tests
+#check UltimateL.Intro.RankMarker.gh_failed_slice_query
+#print axioms UltimateL.Intro.RankMarker.gh_failed_slice_query
+#check UltimateL.Intro.RankMarker.gh_separation_of_no_vote_barrier
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_no_vote_barrier
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
