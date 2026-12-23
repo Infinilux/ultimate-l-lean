@@ -602,6 +602,9 @@ import UltimateL_WoodinGHDiagonalCofinal
 import UltimateL_WoodinGHSectionFamily
 import UltimateL_WoodinGHSectionIncidence
 import UltimateL_WoodinGHSectionCofinal
+import UltimateL_WoodinGHSectionCone
+import UltimateL_WoodinGHSectionKernel
+import UltimateL_WoodinGHSectionCut
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -2199,6 +2202,26 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_sections_of_cofinal_matrices
 #check UltimateL.Intro.RankMarker.gh_many_sections_of_matrix
 #print axioms UltimateL.Intro.RankMarker.gh_many_sections_of_matrix
+#check UltimateL.Intro.RankMarker.gh_cone_section_cut
+#print axioms UltimateL.Intro.RankMarker.gh_cone_section_cut
+#check UltimateL.Intro.RankMarker.gh_real_cover_of_cone
+#print axioms UltimateL.Intro.RankMarker.gh_real_cover_of_cone
+#check UltimateL.Intro.RankMarker.gh_kernel_size
+#print axioms UltimateL.Intro.RankMarker.gh_kernel_size
+#check UltimateL.Intro.RankMarker.gh_kernel_section
+#print axioms UltimateL.Intro.RankMarker.gh_kernel_section
+#check UltimateL.Intro.RankMarker.gh_kernel
+#print axioms UltimateL.Intro.RankMarker.gh_kernel
+#check UltimateL.Intro.RankMarker.gh_separation_of_no_kernel_barrier
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_no_kernel_barrier
+#check UltimateL.Intro.RankMarker.gh_kernel_barrier
+#print axioms UltimateL.Intro.RankMarker.gh_kernel_barrier
+#check UltimateL.Intro.RankMarker.gh_presented_of_kernel_at_cut
+#print axioms UltimateL.Intro.RankMarker.gh_presented_of_kernel_at_cut
+#check UltimateL.Intro.RankMarker.gh_kernel_at_cut
+#print axioms UltimateL.Intro.RankMarker.gh_kernel_at_cut
+#check UltimateL.Intro.RankMarker.gh_kernel_cut
+#print axioms UltimateL.Intro.RankMarker.gh_kernel_cut
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
