@@ -870,6 +870,7 @@ import UltimateL_WoodinGHRankFromCover
 import UltimateL_WoodinGHLowLimitRank
 import UltimateL_WoodinGHWitnessRankPrefixes
 import UltimateL_WoodinGHWitnessPowerTest
+import UltimateL_WoodinGHLeastHitHeight
 import UltimateL_WoodinGHUniformExitLimit
 import UltimateL_WoodinGHOriginalColumn
 import UltimateL_WoodinGHOriginalDiagonal
@@ -2784,6 +2785,16 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_rank_iff_power_test
 #check UltimateL.Intro.RankMarker.gh_rank_from_power_test
 #print axioms UltimateL.Intro.RankMarker.gh_rank_from_power_test
+#check UltimateL.Intro.RankMarker.gh_minimum_hit_criterion
+#print axioms UltimateL.Intro.RankMarker.gh_minimum_hit_criterion
+#check UltimateL.Intro.RankMarker.gh_minimum_hit_iff_low
+#print axioms UltimateL.Intro.RankMarker.gh_minimum_hit_iff_low
+#check UltimateL.Intro.RankMarker.gh_minimum_hit_layer
+#print axioms UltimateL.Intro.RankMarker.gh_minimum_hit_layer
+#check UltimateL.Intro.RankMarker.gh_minimum_hit_exists
+#print axioms UltimateL.Intro.RankMarker.gh_minimum_hit_exists
+#check UltimateL.Intro.RankMarker.gh_hit_code_iff_height
+#print axioms UltimateL.Intro.RankMarker.gh_hit_code_iff_height
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
