@@ -235,6 +235,7 @@ globs = [
   "UltimateL_WoodinGHVoteObFiber",
   "UltimateL_WoodinGHVoteTupleCode",
   "UltimateL_WoodinGHVoteObQuery",
+  "UltimateL_WoodinGHVoteOrdinaryTree",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",
