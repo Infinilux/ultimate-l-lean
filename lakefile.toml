@@ -238,6 +238,7 @@ globs = [
   "UltimateL_WoodinGHVoteObProjection",
   "UltimateL_WoodinGHVoteObColumns",
   "UltimateL_WoodinGHVoteColumnCover",
+  "UltimateL_WoodinGHVoteChartedBoundary",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",

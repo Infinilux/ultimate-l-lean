@@ -568,6 +568,7 @@ import UltimateL_WoodinGHVoteObQuery
 import UltimateL_WoodinGHVoteObProjection
 import UltimateL_WoodinGHVoteObColumns
 import UltimateL_WoodinGHVoteColumnCover
+import UltimateL_WoodinGHVoteChartedBoundary
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -2067,6 +2068,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_chart_tests_of_definable_columns
 #check UltimateL.Intro.RankMarker.gh_definable_columns_of_table
 #print axioms UltimateL.Intro.RankMarker.gh_definable_columns_of_table
+#check UltimateL.Intro.RankMarker.gh_separation_of_no_charted_boundary
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_no_charted_boundary
+#check UltimateL.Intro.RankMarker.gh_charted_boundary
+#print axioms UltimateL.Intro.RankMarker.gh_charted_boundary
+#check UltimateL.Intro.RankMarker.gh_solution_of_charted_projection
+#print axioms UltimateL.Intro.RankMarker.gh_solution_of_charted_projection
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
