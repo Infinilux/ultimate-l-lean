@@ -892,6 +892,7 @@ import UltimateL_WoodinGHOnePullbackBaire
 import UltimateL_WoodinGHRelativeDeterminacyBase
 import UltimateL_WoodinGHOrdinalSuslinCode
 import UltimateL_WoodinGHPureTreeCode
+import UltimateL_WoodinGHPresentedLengthBound
 import UltimateL_WoodinGHNativeNormRanks
 import UltimateL_WoodinGHNativeSemiscale
 import UltimateL_WoodinGHTraceScaleJoin
@@ -8054,3 +8055,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.WeakCollapse.leftmost_norm_vector_function_with_read
 #print axioms UltimateL.Intro.RankMarker.gh_individuallyUBScale_of_leftmost_rows
 #print axioms UltimateL.Intro.RankMarker.gh_individuallyUBScale_of_source_tree_production
+#print axioms UltimateL.Intro.RankMarker.gh_uniform_preorder_bound
+#print axioms UltimateL.Intro.RankMarker.gh_local_delta_bound
+#print axioms UltimateL.Intro.RankMarker.gh_local_prewellorder_bound
+#print axioms UltimateL.Intro.RankMarker.gh_local_prewellorder_code_carrier
