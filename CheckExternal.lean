@@ -902,6 +902,8 @@ import UltimateL_WoodinGHTraceScaleJoin
 import UltimateL_WoodinGHUBForcingCutoff
 import UltimateL_WoodinGHUBLeftmostAbsolute
 import UltimateL_WoodinGHUBLeftScaleSource
+import UltimateL_WoodinGHSteelStationaryCore
+import UltimateL_WoodinGHSteelStationaryTranspose
 import UltimateL_WoodinGHSelectedDelays
 import UltimateL_WoodinGHSelectorRows
 import UltimateL_WoodinSteelBoundedTwoStep
@@ -8072,3 +8074,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_dc_power_in_full_model
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_closed_lift
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_pullback_tree
+
+#print axioms UltimateL.Sealing.Measure.steel_ct_high_complete_image_core
+#print axioms UltimateL.Sealing.Measure.steel_ct_uniform_transpose

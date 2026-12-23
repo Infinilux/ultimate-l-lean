@@ -1637,6 +1637,8 @@ globs = [
   "UltimateL_WoodinGHUBForcingCutoff",
   "UltimateL_WoodinGHUBLeftmostAbsolute",
   "UltimateL_WoodinGHUBLeftScaleSource",
+  "UltimateL_WoodinGHSteelStationaryCore",
+  "UltimateL_WoodinGHSteelStationaryTranspose",
   "UltimateL_WoodinGHSelectedDelays",
   "UltimateL_WoodinGHSelectorRows",
   "UltimateL_WoodinNativePrefixComparison",
