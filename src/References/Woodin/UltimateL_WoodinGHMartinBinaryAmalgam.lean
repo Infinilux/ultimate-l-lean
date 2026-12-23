@@ -81,7 +81,7 @@ theorem gh_martin_amalgamate_codes :
   exact ⟨τ,fn0_of_function_l K tf,fun i iw d => (tr i d).trans (and_iff_right iw)⟩
 
 include real fs num in
-private theorem ms_eval_embed {a b x y v v' : M.Domain}
+theorem gh_martin_eval_from_word_labels {a b x y v v' : M.Domain}
     (ar : M.mem a R) (xr : M.mem x R) (yr : M.mem y R) (vr : M.mem v R) (vr' : M.mem v' R)
     (xa : GhMSEval (M:=M) w e a x v) (yb : GhMSEval (M:=M) w e b y v')
     (matchWord : ∀ n s t, M.mem n w → Fn0_d n w s → Fn0_d n w t → M.MemberSubset s x → M.MemberSubset t y →
@@ -115,7 +115,7 @@ private theorem ms_amalgam_embeds_lane {a : M.Domain} (ar : M.mem a R)
     (xa : GhMSEval (M:=M) w e a x v) (yb : GhMSEval (M:=M) w e τ y v') : v=v' := by
   have xr := gf.1.input_mem_of_pairMember xy
   have yr := gf.1.output_mem_of_pairMember xy
-  apply ms_eval_embed Z real fs num ar xr yr vr vr' xa yb
+  apply gh_martin_eval_from_word_labels Z real fs num ar xr yr vr vr' xa yb
   intro n s t nw sf tf sx ty d label
   by_cases sd : M.mem s D
   · have sy := gh_martin_fixes_neighbourhood Z real.1 (fn0_of_function_l K ((real.2 x).mp xr))
@@ -162,5 +162,6 @@ theorem gh_martin_binary_amalgamation
           (pr s t).mpr ⟨(out s).mpr ⟨memI p,miss⟩,wr⟩,p⟩))) xy aa bb xa yb
 
 #print axioms gh_martin_amalgamate_codes
+#print axioms gh_martin_eval_from_word_labels
 #print axioms gh_martin_binary_amalgamation
 end UltimateL.Intro.RankMarker

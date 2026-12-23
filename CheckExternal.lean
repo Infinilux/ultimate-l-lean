@@ -4,6 +4,8 @@ import UltimateL_WoodinGHMartinChildTails
 import UltimateL_WoodinGHMartinMonotoneNumbering
 import UltimateL_WoodinGHMartinNestedExit
 import UltimateL_WoodinGHMartinNestedRealMap
+import UltimateL_WoodinGHMartinNestedRange
+import UltimateL_WoodinGHMartinNestedCode
 import UltimateL_WoodinGHMartinNormDescent
 import UltimateL_WoodinGHMartinNormPreorder
 import UltimateL_WoodinGHMartinNormRank
@@ -7936,3 +7938,11 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_tree_index_set
 #print axioms UltimateL.Intro.RankMarker.gh_suslin_code_reads_in_relative
 #print axioms UltimateL.Intro.RankMarker.gh_ub_generator_ordinal_code
+#print axioms UltimateL.Intro.RankMarker.gh_martin_eval_from_word_labels
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_word_injective
+#print axioms UltimateL.Intro.RankMarker.gh_martin_splice_causal
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_splice
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_inverse_lipschitz
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_fixed_word
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_preimage
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_partition
