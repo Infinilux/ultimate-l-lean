@@ -835,6 +835,7 @@ globs = [
   "UltimateL_WoodinGHCountablySupportedTerms",
   "UltimateL_WoodinGHFixedWriteResponse",
   "UltimateL_WoodinGHMartinLexAlphabet",
+  "UltimateL_WoodinGHMartinLexDual",
   "UltimateL_WoodinGHMartinRealRouting",
   "UltimateL_WoodinGHCountableFlatTrace",
   "UltimateL_WoodinGHFixedEchoChallenge",
