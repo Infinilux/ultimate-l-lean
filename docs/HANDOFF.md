@@ -2,6 +2,8 @@
 
 [证明路线](PROOF_MAP.md) · [提交 PR](../CONTRIBUTING.md) · [早期记录](history)
 
+[§§3.8–3.9 标记迹交接：两个输入、四项待办及已排除的路线](GH_MARKED_TRACE_HANDOFF.md)
+
 ## 分支
 
 原文推理在 [main](https://github.com/Infinilux/ultimate-l-lean/tree/main) 上维护，引用定理在 [references](https://github.com/Infinilux/ultimate-l-lean/tree/references) 上补证。协作者的 PR 仍以 `main` 为目标。参考[原文出处](collab-source-map.md)和[两条分支的差异](https://github.com/Infinilux/ultimate-l-lean/compare/main...references)。

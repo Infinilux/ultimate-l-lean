@@ -18,7 +18,7 @@ variable {w R I E O L P f : M.Domain} (real : Baire_d J w R)
     (fs : Fseq_space_d J w w I) (clock : GhExactClock Z w E O)
 
 include real in
-private theorem ms_delayed_fixed {d : M.Domain} (delay : GhOneDelay Z w R d) :
+theorem gh_martin_delayed_fixed {d : M.Domain} (delay : GhOneDelay Z w R d) :
     ∃ y, M.mem y R ∧ Rd_entry_d y y d := by
   have hw := real.1
   obtain ⟨Y,sp⟩ := ZF.exists_functionSpace Z J R R
@@ -148,7 +148,7 @@ private theorem ms_echo_fixed {x : M.Domain} (xr : M.mem x R) :
     intro p pw q _ qp a _ a' _ b _ b' _ ab ab' near
     exact ms_echo_step Z real left right lo hi slow pw qp ((dr a b).mp ab).2.2 ((dr a' b').mp ab').2.2
       (fun _ _ _ e => e) near
-  obtain ⟨y,yr,yy⟩ := ms_delayed_fixed Z real sd
+  obtain ⟨y,yr,yy⟩ := gh_martin_delayed_fixed Z real sd
   exact ⟨y,yr,((dr y y).mp yy).2.2⟩
 
 include real left right lo hi slow in
@@ -196,6 +196,7 @@ theorem gh_martin_amalgamate_first_strategy {S : M.Domain} (strategy : M.IsSetFu
   obtain ⟨t,tr,ty,tv,rule'⟩ := opponent y v yv
   exact ⟨v,t,vr,tr,ty,tv,rule',law⟩
 
+#print axioms gh_martin_delayed_fixed
 #print axioms gh_martin_amalgamate_first_strategy
 
 end UltimateL.Intro.RankMarker
