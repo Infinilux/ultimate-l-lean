@@ -489,6 +489,8 @@ import UltimateL_WoodinGHMarkedReduction
 import UltimateL_WoodinGHMarkedDescent
 import UltimateL_WoodinGHMarkedStrict
 import UltimateL_WoodinGHTraceGraph
+import UltimateL_WoodinGHDenseBranch
+import UltimateL_WoodinGHMapCover
 import UltimateL_WoodinGHRealRowSyntax
 import UltimateL_WoodinGHChainSyntax
 import UltimateL_WoodinGHMarkSyntax
@@ -500,6 +502,7 @@ import UltimateL_WoodinGHRealPin
 import UltimateL_WoodinGHFiniteBasis
 import UltimateL_WoodinGHFiniteStrict
 import UltimateL_WoodinGHTraceStrict
+import UltimateL_WoodinGHSharedPair
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1739,6 +1742,32 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_finite_local_descent
 #check UltimateL.Intro.RankMarker.gh_descent_of_trace_graph_in
 #print axioms UltimateL.Intro.RankMarker.gh_descent_of_trace_graph_in
+#check UltimateL.Intro.RankMarker.gh_residual_of_dense
+#print axioms UltimateL.Intro.RankMarker.gh_residual_of_dense
+#check UltimateL.Intro.RankMarker.gh_uniform_of_dense
+#print axioms UltimateL.Intro.RankMarker.gh_uniform_of_dense
+#check UltimateL.Intro.RankMarker.gh_map_strict
+#print axioms UltimateL.Intro.RankMarker.gh_map_strict
+#check UltimateL.Intro.RankMarker.gh_map_separation
+#print axioms UltimateL.Intro.RankMarker.gh_map_separation
+#check UltimateL.Intro.RankMarker.gh_finite_descent_of_map_covers
+#print axioms UltimateL.Intro.RankMarker.gh_finite_descent_of_map_covers
+#check UltimateL.Intro.RankMarker.gh_code_map_covers_of_systems
+#print axioms UltimateL.Intro.RankMarker.gh_code_map_covers_of_systems
+#check UltimateL.Intro.RankMarker.gh_local_code_of_map_cover
+#print axioms UltimateL.Intro.RankMarker.gh_local_code_of_map_cover
+#check UltimateL.Intro.RankMarker.gh_low_trace
+#print axioms UltimateL.Intro.RankMarker.gh_low_trace
+#check UltimateL.Intro.RankMarker.gh_separation_of_no_missing_pair
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_no_missing_pair
+#check UltimateL.Intro.RankMarker.gh_missing_pair_of_trace
+#print axioms UltimateL.Intro.RankMarker.gh_missing_pair_of_trace
+#check UltimateL.Intro.RankMarker.gh_pair_obstruction
+#print axioms UltimateL.Intro.RankMarker.gh_pair_obstruction
+#check UltimateL.Intro.RankMarker.gh_ub_of_shared_pairs
+#print axioms UltimateL.Intro.RankMarker.gh_ub_of_shared_pairs
+#check UltimateL.Intro.RankMarker.gh_finite_trace_ready
+#print axioms UltimateL.Intro.RankMarker.gh_finite_trace_ready
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample

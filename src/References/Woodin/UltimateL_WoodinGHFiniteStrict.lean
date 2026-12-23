@@ -1,4 +1,5 @@
 import UltimateL_WoodinGHFiniteBasis
+import UltimateL_WoodinGHMapCover
 
 /-! Strict inclusion with no separate section-tree or scale assumption.
 The finite relational basis is used first on the marked sentence,
@@ -31,15 +32,30 @@ def GhLocalDescent : Prop :=
           CodedWitness H d (ZFC.models_zf_l k) v r x
 
 variable (minimum : GhUBMinimum) (basis : GhFiniteBasis) (systems : GhCodeSystems)
-include basis systems
+include basis
 
 set_option maxHeartbeats 2400000 in
-theorem gh_finite_local_descent : GhLocalDescent := by
-  intro V C count u ω R A S hr sub ub t D HZ d k uk minimum v r real x xr _ out od
-  let B := la_model_zf_l S D t.transitive
+/-- With the basis alone, construct the actual HOD trace and verify
+its graph sentence. No generic coverage is used to reach this point. -/
+theorem gh_finite_trace_ready {V : Structure.{0}} (C : V.Models ZFC)
+    (count : ∃ f : Nat → V.Domain, Function.Surjective f) (u : Ultimate (ZFC.models_zf_l C))
+    {ω R A S} (hr : Baire_d (pairs C) ω R) (sub : V.MemberSubset A R)
+    (ub : UniversalBaire (M := V) ω R A) (t : Seed (M := V) A R S) :
+    let D := ZFC.models_zf_l C
+    let B := la_model_zf_l S D t.transitive
+    let HZ := ZFC.models_zf_l (hod_zfc B)
+    ∀ d : RankCut HZ, ∀ k : (d.model HZ).Models ZFC,
+    ∀ {v r x}, Baire_d (pairs k) v r → (d.model HZ).mem x r →
+      V.mem x.val.val.val R → Od_d (M := relativeModel D S) x.val.val →
+      ∃ f g E P T,
+        GhCodeProblem B (t.real D) v.val r.val f g x.val ∧
+        GhLowSolution B (t.real D) v.val f g x.val E P ∧
+        GhMarked B v.val.val (t.real D) f.val g.val P ∧
+        (∀ b, (hod_model_l B).mem b T ↔ (hod_model_l B).mem b r.val ∧
+          (relativeModel D S).mem b.val E) ∧
+        ∃ φ : Formula 1 2, φ.FreeClosed ∧ GhTraceGraph HZ v.val r.val f g x.val T φ := by
+  intro D B HZ d k v r x real xr out od
   let K := hod_model_l B
-  have small := gh_count_submodel (V := V) (N := K) count
-    (fun a => a.val.val) (fun _ _ h => Subtype.ext (Subtype.ext h))
   have lower := cut_baire_up HZ d (ZFC.models_zf_l k) real
   obtain ⟨f,g,idx⟩ := kc_index_exists_l HZ lower.1
   obtain ⟨upper,choice,existsCode⟩ := gh_relative_code C hr sub t (x := x.val) lower.1 idx out od
@@ -74,9 +90,7 @@ theorem gh_finite_local_descent : GhLocalDescent := by
   obtain ⟨P,test,mark⟩ := (gh_trace_real_truth B C e upper full up er xx φ cl).mp pass
   have sol : GhLowSolution B U v.val f g x.val E P :=
     ⟨gh_code_of_graph_test B C e upper full up cl test,low⟩
-  have presentations := systems V C count u.woodins hr sub ub t _ _ _ _ _ problem E P sol mark
-    d k uk v.property r.property
-  obtain ⟨T,trace,cert⟩ := gh_local_code_of_systems B d k real small presentations
+  obtain ⟨T,trace⟩ := gh_low_trace B upper lower sol
   have hit : Rt_truth_d T r.val ψ args := by
     apply (gh_finite_real_truth B lower upper trace ψ hits args vr).mpr
     have same : Subtype.val ∘ args = fun j => [x.val.val,f.val,g.val].get j :=
@@ -87,7 +101,25 @@ theorem gh_finite_local_descent : GhLocalDescent := by
     ⟨fun h => ⟨y,h,rfl⟩,fun ⟨_,h,eq'⟩ => eq' ▸ h⟩⟩
   have tr : K.MemberSubset T r.val := fun b bh => ((trace b).mp bh).1
   have graph := (gh_trace_real_truth HZ (hod_zfc B) refl lower lower idx tr xr φ cl).mp hit
-  exact gh_descent_of_trace_graph_in B d k minimum real idx cl graph cert
+  exact ⟨f,g,E,P,T,problem,sol,mark,trace,φ,cl,graph⟩
+
+theorem gh_finite_descent_of_map_covers (covers : GhCodeMapCovers) : GhLocalDescent := by
+  intro V C count u ω R A S hr sub ub t D HZ d k uk minimum v r real x xr _ out od
+  let B := la_model_zf_l S D t.transitive
+  let K := hod_model_l B
+  have small := gh_count_submodel (V := V) (N := K) count
+    (fun a => a.val.val) (fun _ _ h => Subtype.ext (Subtype.ext h))
+  obtain ⟨f,g,E,P,T,problem,sol,mark,trace,φ,cl,graph⟩ :=
+    gh_finite_trace_ready basis C count u hr sub ub t d k real xr out od
+  have cover := covers V C count u.woodins hr sub ub t _ _ _ _ _ problem E P sol mark
+    d k uk v.property r.property
+  have cert := gh_local_code_of_map_cover B d k problem.2.1 small trace cover
+  exact gh_descent_of_trace_graph_in B d k minimum real problem.2.2.1 cl graph cert
+
+include systems
+
+theorem gh_finite_local_descent : GhLocalDescent :=
+  gh_finite_descent_of_map_covers basis (gh_code_map_covers_of_systems systems)
 
 include minimum
 
@@ -113,6 +145,8 @@ theorem gh_finite_strict {V : Structure.{v}} (C : V.Models ZFC) (u : Ultimate (Z
   Remark44.strict C u real good s (FirstOrderSemantics.sound_l
     (models_ultimateZFC.mpr ⟨C,u⟩) (gh_finite_pointwise minimum basis systems))
 
+#print axioms gh_finite_trace_ready
+#print axioms gh_finite_descent_of_map_covers
 #print axioms gh_finite_local_descent
 #print axioms gh_finite_coded_descent
 #print axioms gh_finite_pointwise
