@@ -522,6 +522,7 @@ globs = [
   "UltimateL_WoodinGHExitSolutionLimit",
   "UltimateL_WoodinGHExitRankCapture",
   "UltimateL_WoodinGHExitPointInterval",
+  "UltimateL_WoodinGHPrincipalRankExclusion",
   "UltimateL_WoodinGHUniformExitLimit",
   "UltimateL_WoodinGHOriginalColumn",
   "UltimateL_WoodinGHOriginalDiagonal",
