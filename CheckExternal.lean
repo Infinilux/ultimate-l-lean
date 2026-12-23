@@ -215,6 +215,9 @@ import UltimateL_WoodinGHMoveTrace
 import UltimateL_WoodinGHMoveUnique
 import UltimateL_WoodinGHRankInstructionExit
 import UltimateL_WoodinGHAnchoredRankExit
+import UltimateL_WoodinGHTruthReach
+import UltimateL_WoodinGHTruthExit
+import UltimateL_WoodinGHTruthRows
 import UltimateL_WoodinGHMoveLocal
 import UltimateL_WoodinGHMoveCommon
 import UltimateL_WoodinGHMoveRud
@@ -6917,6 +6920,19 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_least_signed_states
 #print axioms UltimateL.Intro.RankMarker.gh_anchored_rank_exit_of_subset
 #print axioms UltimateL.Intro.RankMarker.gh_rich_anchored_rank_exit
+
+-- Truth-guided reachability on the actual tape and old assignments.
+#print axioms UltimateL.Intro.RankMarker.gh_truth_start
+#print axioms UltimateL.Intro.RankMarker.gh_truth_follow
+#print axioms UltimateL.Intro.RankMarker.gh_truth_read
+#print axioms UltimateL.Intro.RankMarker.gh_truth_predecessor
+#print axioms UltimateL.Intro.RankMarker.gh_truth_syntax
+#print axioms UltimateL.Intro.RankMarker.gh_truth_step
+#print axioms UltimateL.Intro.RankMarker.gh_truth_rank_exit
+
+-- Agreement on old rows preserves every edge and the least closure.
+#print axioms UltimateL.Intro.RankMarker.gh_truth_edge_iff
+#print axioms UltimateL.Intro.RankMarker.gh_truth_reach_iff
 
 -- Audited erasure of countable ordinal parameters and the exact fixed-code profiles.
 #print axioms UltimateL.Intro.RankMarker.gh_thin_ord_cell
