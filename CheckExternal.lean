@@ -276,6 +276,10 @@ import UltimateL_WoodinGHFixedComparison
 import UltimateL_WoodinGHCanonicalTest
 import UltimateL_WoodinGHOmittedSet
 import UltimateL_WoodinGHCanonicalOmission
+import UltimateL_WoodinGHCapturedProjection
+import UltimateL_WoodinGHCapturedCone
+import UltimateL_WoodinGHLabelLimit
+import UltimateL_WoodinGHLocalLimitBasis
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1577,6 +1581,20 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_canonical_omission_of_trace
 #check UltimateL.Intro.RankMarker.gh_pass_iff_capture_in_cut
 #print axioms UltimateL.Intro.RankMarker.gh_pass_iff_capture_in_cut
+#check UltimateL.Intro.RankMarker.gh_captured_projection
+#print axioms UltimateL.Intro.RankMarker.gh_captured_projection
+#check UltimateL.Intro.RankMarker.gh_captured_projection_dense
+#print axioms UltimateL.Intro.RankMarker.gh_captured_projection_dense
+#check UltimateL.Intro.RankMarker.gh_labelled_captured_limit_dense
+#print axioms UltimateL.Intro.RankMarker.gh_labelled_captured_limit_dense
+#check UltimateL.Intro.RankMarker.gh_strict_of_local_limits
+#print axioms UltimateL.Intro.RankMarker.gh_strict_of_local_limits
+#check UltimateL.Intro.RankMarker.gh_separation_of_local_limits
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_local_limits
+#check UltimateL.Intro.RankMarker.gh_no_omission_of_local_limits
+#print axioms UltimateL.Intro.RankMarker.gh_no_omission_of_local_limits
+#check UltimateL.Intro.RankMarker.gh_escaping_sequence
+#print axioms UltimateL.Intro.RankMarker.gh_escaping_sequence
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
