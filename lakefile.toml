@@ -1570,6 +1570,7 @@ globs = [
   "UltimateL_WoodinGHMarkedCarrierReflection",
   "UltimateL_WoodinGHSCSCarrierSeparation",
   "UltimateL_WoodinGHSteelTrangParameterCarrier",
+  "UltimateL_WoodinGHSteelTrangInnerPowerset",
   "UltimateL_WoodinGHPositiveDescent",
   "UltimateL_WoodinGHRootDiffuse",
   "UltimateL_WoodinGHHomogeneousComplement",
