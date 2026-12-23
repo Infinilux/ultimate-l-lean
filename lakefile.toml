@@ -129,6 +129,19 @@ globs = [
 name = "ReferencesWoodin"
 srcDir = "src/References/Woodin"
 globs = [
+  "UltimateL_WoodinGHOmegaOneJensen",
+  "UltimateL_WoodinGHFlatTotalCarrier",
+  "UltimateL_WoodinGHFlatOmegaOne",
+  "UltimateL_WoodinGHFlatBoundedComparison",
+  "UltimateL_WoodinGHFlatFiniteEvaluation",
+  "UltimateL_WoodinGHFlatApproximation",
+  "UltimateL_WoodinGHReadyLeastGraph",
+  "UltimateL_WoodinGHReadyLeastUniform",
+  "UltimateL_WoodinGHReadyRootSpectrum",
+  "UltimateL_WoodinGHReadyPersistentFailure",
+  "UltimateL_WoodinGHClosedGenerator",
+  "UltimateL_WoodinGHGeneratorRoot",
+  "UltimateL_WoodinGHGeneratorHull",
   "UltimateL_WoodinGHFlatTermCoverage",
   "UltimateL_WoodinGHFlatTermAlgebra",
   "UltimateL_WoodinGHFlatStageTranslation",

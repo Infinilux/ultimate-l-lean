@@ -1,3 +1,7 @@
+import UltimateL_WoodinGHOmegaOneJensen
+import UltimateL_WoodinGHReadyLeastGraph
+import UltimateL_WoodinGHReadyPersistentFailure
+import UltimateL_WoodinGHClosedGenerator
 import UltimateL_WoodinGHFlatStepTranslation
 import UltimateL_WoodinGHReadyUniformRoots
 import UltimateL_WoodinGHReadyStageWidths
@@ -4863,3 +4867,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_od_reals_countable
 #print axioms UltimateL.Intro.RankMarker.gh_cone_seed_norm
 #print axioms UltimateL.Intro.RankMarker.gh_exit_roots_or_seed_closed
+
+#print axioms UltimateL.Intro.RankMarker.gh_presented_jensen_omega_one
+#print axioms UltimateL.Intro.RankMarker.gh_omega_one_original_root_decoder
+#print axioms UltimateL.Intro.RankMarker.gh_graph_at_common_root
+#print axioms UltimateL.Intro.RankMarker.gh_presented_decoder_iff_presented_generator
