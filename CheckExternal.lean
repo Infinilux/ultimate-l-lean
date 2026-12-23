@@ -273,6 +273,9 @@ import UltimateL_WoodinGHSharedPair
 import UltimateL_WoodinGHFixedTest
 import UltimateL_WoodinGHWitnessReflection
 import UltimateL_WoodinGHFixedComparison
+import UltimateL_WoodinGHCanonicalTest
+import UltimateL_WoodinGHOmittedSet
+import UltimateL_WoodinGHCanonicalOmission
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1558,6 +1561,22 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_strict_of_fixed_agreement
 #check UltimateL.Intro.RankMarker.gh_fixed_agreement_of_basis_and_covers
 #print axioms UltimateL.Intro.RankMarker.gh_fixed_agreement_of_basis_and_covers
+#check UltimateL.Intro.RankMarker.gh_fixed_of_capture
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_of_capture
+#check UltimateL.Intro.RankMarker.gh_fixed_pass_iff
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_pass_iff
+#check UltimateL.Intro.RankMarker.gh_index_unique
+#print axioms UltimateL.Intro.RankMarker.gh_index_unique
+#check UltimateL.Intro.RankMarker.gh_omitted_ub
+#print axioms UltimateL.Intro.RankMarker.gh_omitted_ub
+#check UltimateL.Intro.RankMarker.gh_omit_set
+#print axioms UltimateL.Intro.RankMarker.gh_omit_set
+#check UltimateL.Intro.RankMarker.gh_separation_of_no_canonical_omission
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_no_canonical_omission
+#check UltimateL.Intro.RankMarker.gh_canonical_omission_of_trace
+#print axioms UltimateL.Intro.RankMarker.gh_canonical_omission_of_trace
+#check UltimateL.Intro.RankMarker.gh_pass_iff_capture_in_cut
+#print axioms UltimateL.Intro.RankMarker.gh_pass_iff_capture_in_cut
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
