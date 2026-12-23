@@ -811,6 +811,9 @@ import UltimateL_WoodinGHMartinGenerators
 import UltimateL_WoodinGHOmegaOneCover
 import UltimateL_WoodinGHOrdinalEvaluation
 import UltimateL_WoodinGHOriginalBoundary
+import UltimateL_WoodinGHOriginalExitHeight
+import UltimateL_WoodinGHOriginalExitEscape
+import UltimateL_WoodinGHOriginalExitMinimum
 import UltimateL_WoodinGHOriginalColumn
 import UltimateL_WoodinGHOriginalDiagonal
 import UltimateL_WoodinGHSectionPrewellorder
@@ -2504,6 +2507,24 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_separation_of_decoder_task
 #check UltimateL.Intro.RankMarker.gh_decoder_of_vote_or_tree
 #print axioms UltimateL.Intro.RankMarker.gh_decoder_of_vote_or_tree
+#check UltimateL.Intro.RankMarker.gh_original_seed_above_exit
+#print axioms UltimateL.Intro.RankMarker.gh_original_seed_above_exit
+#check UltimateL.Intro.RankMarker.gh_original_seed_native
+#print axioms UltimateL.Intro.RankMarker.gh_original_seed_native
+#check UltimateL.Intro.RankMarker.gh_decoder_at_first_exit
+#print axioms UltimateL.Intro.RankMarker.gh_decoder_at_first_exit
+#check UltimateL.Intro.RankMarker.gh_original_decoder_of_signed_diagonal
+#print axioms UltimateL.Intro.RankMarker.gh_original_decoder_of_signed_diagonal
+#check UltimateL.Intro.RankMarker.gh_original_decoder_of_escape
+#print axioms UltimateL.Intro.RankMarker.gh_original_decoder_of_escape
+#check UltimateL.Intro.RankMarker.gh_original_uniform_escape_test
+#print axioms UltimateL.Intro.RankMarker.gh_original_uniform_escape_test
+#check UltimateL.Intro.RankMarker.gh_original_escape_iff
+#print axioms UltimateL.Intro.RankMarker.gh_original_escape_iff
+#check UltimateL.Intro.RankMarker.gh_least_original_exit_alternative
+#print axioms UltimateL.Intro.RankMarker.gh_least_original_exit_alternative
+#check UltimateL.Intro.RankMarker.gh_original_captured_degrees
+#print axioms UltimateL.Intro.RankMarker.gh_original_captured_degrees
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
