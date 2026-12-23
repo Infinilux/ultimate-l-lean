@@ -25,9 +25,11 @@ variable (ord : M.IsOrdinal θ)
     (fn : ∀ x i j, Rd_entry_d (M := M) x i F → Rd_entry_d x j F → i = j)
     (surj : ∀ i, M.mem i θ → ∃ x, M.mem x R ∧ Rd_entry_d x i F)
 
-include real tags responses prog ord fn surj in
-theorem gh_program_ops : GhCoverOps (M := M) ω R θ F U := by
-  refine ⟨gh_program_add Z real tags prog,gh_program_collect Z real tags responses prog,?_⟩
+include real tags responses ord fn surj in
+theorem gh_filtered_ops {keep : M.Domain → M.Domain → Prop}
+    (valid : ∀ y j, Rd_entry_d y j F → keep y j)
+    (filtered : GhFilteredPrograms Z ω R θ F P a b t u U keep) : GhCoverOps (M := M) ω R θ F U := by
+  refine ⟨gh_filtered_add Z real tags filtered,gh_filtered_collect Z real tags responses filtered,?_⟩
   intro f map
   obtain ⟨c,cr,run⟩ := responses f map
   obtainₛ W,w := ⟪θ ∪ R⟫
@@ -35,8 +37,8 @@ theorem gh_program_ops : GhCoverOps (M := M) ω R θ F U := by
   have law i p (it : M.mem i θ) (pr : M.mem p R) :
       Rd_entry_d i p B ↔ GhReply Z ω R F P t c i p :=
     ⟨fun h => ((bx i p).mp h).2.2,fun h => (bx i p).mpr ⟨(w i).mpr (.inl it),(w p).mpr (.inr pr),h⟩⟩
-  obtain ⟨s,sr,read⟩ := gh_program_final Z real tags prog cr
-  refine ⟨B,s,sr,?_,?_,?_⟩
+  obtain ⟨s,sr,read⟩ := gh_filtered_final Z real tags filtered cr
+  refine ⟨keep,valid,B,s,sr,?_,?_,?_⟩
   · intro i it
     obtain ⟨x,xr,xi⟩ := surj i it
     obtain ⟨r,rr,h⟩ := gh_tag_pair Z real tags.tr cr xr
@@ -45,12 +47,17 @@ theorem gh_program_ops : GhCoverOps (M := M) ω R θ F U := by
   · intro i p it pr ip
     obtain ⟨x,xr,xi,r,rr,h,g⟩ := (law i p it pr).mp ip
     refine ⟨r,rr,(run r p rr pr).mp g,fun y yr =>
-      (gh_program_before Z real tags prog fn cr xr it xi rr h y yr).trans ?_⟩
-    exact ⟨fun ⟨j,ji,q,qr,m,k⟩ => ⟨j,ji,q,qr,(law j q (ord.transitive i it j ji) qr).mpr m,k⟩,
-      fun ⟨j,ji,q,qr,m,k⟩ => ⟨j,ji,q,qr,(law j q (ord.transitive i it j ji) qr).mp m,k⟩⟩
+      (gh_filtered_before Z real tags filtered fn cr xr it xi rr h y yr).trans ?_⟩
+    exact ⟨fun ⟨j,ji,ok,q,qr,m,k⟩ => ⟨j,ji,ok,q,qr,(law j q (ord.transitive i it j ji) qr).mpr m,k⟩,
+      fun ⟨j,ji,ok,q,qr,m,k⟩ => ⟨j,ji,ok,q,qr,(law j q (ord.transitive i it j ji) qr).mp m,k⟩⟩
   · intro y yr
     exact (read y yr).trans ⟨fun ⟨i,it,p,pr,m,k⟩ => ⟨i,it,p,pr,(law i p it pr).mpr m,k⟩,
       fun ⟨i,it,p,pr,m,k⟩ => ⟨i,it,p,pr,(law i p it pr).mp m,k⟩⟩
+
+include real tags responses prog ord fn surj in
+theorem gh_program_ops : GhCoverOps (M := M) ω R θ F U :=
+  gh_filtered_ops Z real tags responses ord fn surj (keep := fun _ _ => True)
+    (fun _ _ _ => trivial) (gh_unfiltered Z prog)
 
 include real ord fn surj in
 theorem gh_moschovakis (ad : AD_d J) :
@@ -64,4 +71,5 @@ theorem gh_moschovakis (ad : AD_d J) :
 
 #print axioms gh_program_ops
 #print axioms gh_moschovakis
+#print axioms gh_filtered_ops
 end UltimateL.Intro.RankMarker
