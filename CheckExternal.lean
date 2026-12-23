@@ -62,6 +62,16 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHSeedCompleteLaw
+import UltimateL_WoodinGHSeedDiagonal
+import UltimateL_WoodinGHSeedSequence
+import UltimateL_WoodinGHSeedMeet
+import UltimateL_WoodinGHSeedIntersection
+import UltimateL_WoodinGHSeedUltraLaw
+import UltimateL_WoodinGHSeedFree
+import UltimateL_WoodinGHSeedUltra
+import UltimateL_WoodinGHSeedField
+import UltimateL_WoodinGHSeedDelta
 import UltimateL_WoodinGHStepCompetition
 import UltimateL_WoodinGHStepCopies
 import UltimateL_WoodinGHStepSelectionLaw
@@ -7273,3 +7283,43 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Internal minimum of actual rival disagreements: only an x-positive existential can persist.
 #print axioms UltimateL.Intro.RankMarker.gh_hold_rival_minimum
 #print axioms UltimateL.Intro.RankMarker.gh_hold_rival_competition
+
+-- Audited declarations in UltimateL_WoodinGHSeedDelta.
+#print axioms UltimateL.Intro.RankMarker.gh_seed_all
+#print axioms UltimateL.Intro.RankMarker.gh_seed_read
+#print axioms UltimateL.Intro.RankMarker.gh_seed_proper
+
+-- Audited declarations in UltimateL_WoodinGHSeedField.
+#print axioms UltimateL.Intro.RankMarker.gh_seed_meet
+#print axioms UltimateL.Intro.RankMarker.gh_seed_decides
+
+-- Audited declarations in UltimateL_WoodinGHSeedUltra.
+#print axioms UltimateL.Intro.RankMarker.gh_seed_ultra
+#print axioms UltimateL.Intro.RankMarker.gh_seed_no_small
+
+-- Audited declarations in UltimateL_WoodinGHSeedFree.
+#print axioms UltimateL.Intro.RankMarker.gh_seed_free
+
+-- Audited declarations in UltimateL_WoodinGHSeedDelta.
+#print axioms UltimateL.Intro.RankMarker.gh_seed_of_step
+#print axioms UltimateL.Intro.RankMarker.gh_seed_of_new
+
+-- Audited declarations in UltimateL_WoodinGHSeedUltraLaw.
+#print axioms UltimateL.Intro.RankMarker.gh_seed_ultra_derivation
+
+-- Audited declarations in UltimateL_WoodinGHSeedIntersection.
+#print axioms UltimateL.Intro.RankMarker.gh_seed_intersection
+
+-- Audited declarations in UltimateL_WoodinGHSeedMeet.
+#print axioms UltimateL.Intro.RankMarker.gh_seed_exact
+#print axioms UltimateL.Intro.RankMarker.gh_seed_inter
+
+-- Audited declarations in UltimateL_WoodinGHSeedSequence.
+#print axioms UltimateL.Intro.RankMarker.gh_seed_sequence
+
+-- Audited declarations in UltimateL_WoodinGHSeedDiagonal.
+#print axioms UltimateL.Intro.RankMarker.gh_seed_diagonal
+#print axioms UltimateL.Intro.RankMarker.gh_seed_not_cc
+
+-- Audited declarations in UltimateL_WoodinGHSeedCompleteLaw.
+#print axioms UltimateL.Intro.RankMarker.gh_seed_complete_derivation
