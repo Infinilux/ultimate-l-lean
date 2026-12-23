@@ -896,6 +896,8 @@ import UltimateL_WoodinGHRelativeDeterminacyBase
 import UltimateL_WoodinGHOrdinalSuslinCode
 import UltimateL_WoodinGHPureTreeCode
 import UltimateL_WoodinGHPresentedLengthBound
+import UltimateL_WoodinGHInfinitaryBooleanPrune
+import UltimateL_WoodinGHInfinitaryWadgePull
 import UltimateL_WoodinGHNativeNormRanks
 import UltimateL_WoodinGHNativeSemiscale
 import UltimateL_WoodinGHTraceScaleJoin
@@ -8077,3 +8079,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #print axioms UltimateL.Sealing.Measure.steel_ct_high_complete_image_core
 #print axioms UltimateL.Sealing.Measure.steel_ct_uniform_transpose
+#print axioms UltimateL.Intro.RankMarker.gh_infinitary_boolean_prune
+#print axioms UltimateL.Intro.RankMarker.gh_pruned_child_prewellorder
+#print axioms UltimateL.Intro.RankMarker.gh_large_pruned_branch_comparison
+#print axioms UltimateL.Intro.RankMarker.gh_packed_rank_reduction_closed
+#print axioms UltimateL.Intro.RankMarker.gh_large_pruned_continuous_pullback

@@ -1631,6 +1631,8 @@ globs = [
   "UltimateL_WoodinGHOrdinalSuslinCode",
   "UltimateL_WoodinGHPureTreeCode",
   "UltimateL_WoodinGHPresentedLengthBound",
+  "UltimateL_WoodinGHInfinitaryBooleanPrune",
+  "UltimateL_WoodinGHInfinitaryWadgePull",
   "UltimateL_WoodinGHNativeNormRanks",
   "UltimateL_WoodinGHNativeSemiscale",
   "UltimateL_WoodinGHTraceScaleJoin",
