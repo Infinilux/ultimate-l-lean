@@ -1,8 +1,40 @@
+import UltimateL_WoodinGHMartinBinaryAmalgam
+import UltimateL_WoodinGHMartinChildShift
+import UltimateL_WoodinGHMartinChildTails
+import UltimateL_WoodinGHMartinNestedExit
+import UltimateL_WoodinGHMartinNestedRealMap
+import UltimateL_WoodinGHMartinNormDescent
+import UltimateL_WoodinGHMartinNormPreorder
+import UltimateL_WoodinGHMartinNormRank
+import UltimateL_WoodinGHMartinActualChildNorm
+import UltimateL_WoodinGHMartinNormValues
+import UltimateL_WoodinGHMartinSecondResponse
+import UltimateL_WoodinGHMartinStrategyFeedback
+import UltimateL_WoodinGHMartinWordLanes
+import UltimateL_WoodinGHCommonEntryTrace
+import UltimateL_WoodinGHDepartureRivalBad
+import UltimateL_WoodinGHFixedEchoMinimum
+import UltimateL_WoodinGHFixedMinimumTransfer
+import UltimateL_WoodinGHFixedTruthMinimum
+import UltimateL_WoodinGHGapConstructibleCut
+import UltimateL_WoodinGHMartinBallotTower
+import UltimateL_WoodinGHMartinDomainGate
+import UltimateL_WoodinGHMartinResponseStrategy
+import UltimateL_WoodinGHMartinStemTransport
+import UltimateL_WoodinGHMartinStrategyArray
+import UltimateL_WoodinGHMartinStrategyThread
+import UltimateL_WoodinGHMovingPinnedTest
+import UltimateL_WoodinGHMovingSourceDigit
+import UltimateL_WoodinGHSameTableEntryClub
+import UltimateL_WoodinGHSteelFiniteAttempt
 import UltimateL_WoodinGHCountableFlatTrace
 import UltimateL_WoodinGHFixedEchoChallenge
 import UltimateL_WoodinGHHoldRivalFixedReply
 import UltimateL_WoodinGHMartinCountedPartition
 import UltimateL_WoodinGHMartinGameRow
+import UltimateL_WoodinGHMartinComparison
+import UltimateL_WoodinGHMartinComparisonRank
+import UltimateL_WoodinGHMartinFixedNormMoves
 import UltimateL_WoodinGHMartinScoredTower
 import UltimateL_WoodinGHUniformFirstWrite
 import UltimateL_WoodinGHCountablySupportedTerms
@@ -170,6 +202,12 @@ import UltimateL_WoodinGHHoldPivotCompetition
 import UltimateL_WoodinGHHoldAtomicExclusion
 import UltimateL_WoodinGHHoldRivalRecurrence
 import UltimateL_WoodinGHHoldRivalUniform
+import UltimateL_WoodinGHHoldRivalNewMember
+import UltimateL_WoodinGHHoldRivalFiniteProbes
+import UltimateL_WoodinGHSectionOld
+import UltimateL_WoodinGHSectionRival
+import UltimateL_WoodinGHSectionBits
+import UltimateL_WoodinGHSectionCounterpoint
 import UltimateL_WoodinGHHoldReturn
 import UltimateL_WoodinGHHoldPinnedChild
 import UltimateL_WoodinGHHoldCompetition
@@ -331,6 +369,14 @@ import UltimateL_WoodinGHMovingInput
 import UltimateL_WoodinGHMovingRank
 import UltimateL_WoodinGHMovingRoot
 import UltimateL_WoodinGHMovingInitial
+import UltimateL_WoodinGHMovingTransport
+import UltimateL_WoodinGHMovingEdge
+import UltimateL_WoodinGHMovingPath
+import UltimateL_WoodinGHMovingReply
+import UltimateL_WoodinGHMovingAnchor
+import UltimateL_WoodinGHMovingAtomic
+import UltimateL_WoodinGHMovingDiagram
+import UltimateL_WoodinGHMovingExit
 import UltimateL_WoodinGHMoveLocal
 import UltimateL_WoodinGHMoveCommon
 import UltimateL_WoodinGHMoveRud
@@ -7086,6 +7132,33 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_moving_init_read
 #print axioms UltimateL.Intro.RankMarker.gh_moving_init_image
 
+-- Transport of the same signed path under independent moving-code echoes.
+#print axioms UltimateL.Intro.RankMarker.gh_moving_transport
+#print axioms UltimateL.Intro.RankMarker.gh_moving_init_unique
+#print axioms UltimateL.Intro.RankMarker.gh_moving_key_init
+#print axioms UltimateL.Intro.RankMarker.gh_moving_image
+#print axioms UltimateL.Intro.RankMarker.gh_moving_split_iff
+#print axioms UltimateL.Intro.RankMarker.gh_moving_edge_image
+#print axioms UltimateL.Intro.RankMarker.gh_moving_writes
+#print axioms UltimateL.Intro.RankMarker.gh_moving_start
+#print axioms UltimateL.Intro.RankMarker.gh_moving_follow
+#print axioms UltimateL.Intro.RankMarker.gh_moving_pull
+#print axioms UltimateL.Intro.RankMarker.gh_moving_path_image
+#print axioms UltimateL.Intro.RankMarker.gh_moving_reply
+#print axioms UltimateL.Intro.RankMarker.gh_moving_pair
+#print axioms UltimateL.Intro.RankMarker.gh_moving_anchor
+#print axioms UltimateL.Intro.RankMarker.gh_moving_descend
+
+-- A reachable quantifier with its own successful update and strict child.
+#print axioms UltimateL.Intro.RankMarker.gh_moving_real
+#print axioms UltimateL.Intro.RankMarker.gh_moving_coordinates
+#print axioms UltimateL.Intro.RankMarker.gh_moving_diagram
+#print axioms UltimateL.Intro.RankMarker.gh_moving_atom_read
+#print axioms UltimateL.Intro.RankMarker.gh_moving_same_atom
+#print axioms UltimateL.Intro.RankMarker.gh_moving_atomic
+#print axioms UltimateL.Intro.RankMarker.gh_moving_nor
+#print axioms UltimateL.Intro.RankMarker.gh_moving_exit
+
 -- Audited erasure of countable ordinal parameters and the exact fixed-code profiles.
 #print axioms UltimateL.Intro.RankMarker.gh_thin_ord_cell
 #print axioms UltimateL.Intro.RankMarker.gh_thin_ord_erase
@@ -7762,3 +7835,182 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_critical_support
 #print axioms UltimateL.Intro.RankMarker.gh_critical_leg
 #print axioms UltimateL.Intro.RankMarker.gh_critical_run
+
+-- Audited declarations in UltimateL_WoodinGHMartinComparison.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_second_response
+#print axioms UltimateL.Intro.RankMarker.gh_ms_compare_determined
+#print axioms UltimateL.Intro.RankMarker.gh_ms_compare_reflexive
+#print axioms UltimateL.Intro.RankMarker.gh_ms_compare_trans
+#print axioms UltimateL.Intro.RankMarker.gh_ms_compare_total
+#print axioms UltimateL.Intro.RankMarker.gh_ms_compare_wellfounded
+#print axioms UltimateL.Intro.RankMarker.gh_ms_comparison_order
+
+-- Successful writes are outside the whole rival image and cannot be uniquely named in the responding carrier.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_rival_new_member
+#print axioms UltimateL.Intro.RankMarker.gh_echo_new_member_not_named
+#print axioms UltimateL.Intro.RankMarker.gh_echo_named_lookup
+#print axioms UltimateL.Intro.RankMarker.gh_hold_rival_new_names_competition
+
+-- Old-parameter sections at a successful rival response.
+#print axioms UltimateL.Intro.RankMarker.gh_section_representative
+#print axioms UltimateL.Intro.RankMarker.gh_section_failure
+#print axioms UltimateL.Intro.RankMarker.gh_section_rival_failure
+#print axioms UltimateL.Intro.RankMarker.gh_section_not_sound
+#print axioms UltimateL.Intro.RankMarker.gh_section_masks
+#print axioms UltimateL.Intro.RankMarker.gh_section_bits_old
+#print axioms UltimateL.Intro.RankMarker.gh_section_finite_old
+#print axioms UltimateL.Intro.RankMarker.gh_section_finite_failure
+
+-- Audited declarations in UltimateL_WoodinGHMartinComparisonRank.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_ordinal_of_preorder
+#print axioms UltimateL.Intro.RankMarker.gh_ms_comparison_rank
+
+-- Audited declarations in UltimateL_WoodinGHMartinFixedNormMoves.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_first_move_response
+#print axioms UltimateL.Intro.RankMarker.gh_ms_norm_sections
+#print axioms UltimateL.Intro.RankMarker.gh_ms_compare_from_first_moves
+#print axioms UltimateL.Intro.RankMarker.gh_ms_compare_first_moves
+
+-- Audited declarations in UltimateL_WoodinGHCommonEntryTrace.
+#print axioms UltimateL.Intro.RankMarker.gh_common_entry_single_trace
+#print axioms UltimateL.Intro.RankMarker.gh_traced_hod_common_entries
+#print axioms UltimateL.Intro.RankMarker.gh_common_entry_support
+#print axioms UltimateL.Intro.RankMarker.gh_common_entry_ready_club
+
+-- Audited declarations in UltimateL_WoodinGHDepartureRivalBad.
+#print axioms UltimateL.Intro.RankMarker.gh_rival_offer_counted
+#print axioms UltimateL.Intro.RankMarker.gh_rival_bad_fixed_iff
+#print axioms UltimateL.Intro.RankMarker.gh_departure_rival_bad
+
+-- Audited declarations in UltimateL_WoodinGHFixedEchoMinimum.
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_echo_minimum
+#print axioms UltimateL.Intro.RankMarker.gh_cofinal_echo_minimum
+
+-- Audited declarations in UltimateL_WoodinGHFixedMinimumTransfer.
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_edge_transfer
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_state_transfer
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_minimum_transfer
+
+-- Audited declarations in UltimateL_WoodinGHFixedTruthMinimum.
+#print axioms UltimateL.Intro.RankMarker.gh_prefix_full_or_exit
+#print axioms UltimateL.Intro.RankMarker.gh_prefix_minimum_exists
+#print axioms UltimateL.Intro.RankMarker.gh_prefix_minimum_write
+#print axioms UltimateL.Intro.RankMarker.gh_prefix_minimum_decreases
+
+-- Audited declarations in UltimateL_WoodinGHGapConstructibleCut.
+#print axioms UltimateL.Intro.RankMarker.gh_hod_constructible_iff
+#print axioms UltimateL.Intro.RankMarker.gh_missed_cut_real_nonconstructible
+#print axioms UltimateL.Intro.RankMarker.gh_countable_ordinal_in_cut
+#print axioms UltimateL.Intro.RankMarker.gh_constructible_counted_height
+#print axioms UltimateL.Intro.RankMarker.gh_cut_constructible_real_iff
+
+-- Audited declarations in UltimateL_WoodinGHMartinBallotTower.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_ballot_strategies
+#print axioms UltimateL.Intro.RankMarker.gh_martin_ballot_tower_complete
+
+-- Audited declarations in UltimateL_WoodinGHMartinDomainGate.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_cut_exact
+#print axioms UltimateL.Intro.RankMarker.gh_martin_input_digit
+#print axioms UltimateL.Intro.RankMarker.gh_martin_domain_gate
+#print axioms UltimateL.Intro.RankMarker.gh_martin_domain_number
+
+-- Audited declarations in UltimateL_WoodinGHMartinResponseStrategy.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_real_response_strategy
+#print axioms UltimateL.Intro.RankMarker.gh_martin_ballot_of_lipschitz
+
+-- Audited declarations in UltimateL_WoodinGHMartinStemTransport.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_norm_relation
+#print axioms UltimateL.Intro.RankMarker.gh_martin_embedding_wins_norm
+#print axioms UltimateL.Intro.RankMarker.gh_martin_cylinder_response
+#print axioms UltimateL.Intro.RankMarker.gh_martin_paste_digit
+#print axioms UltimateL.Intro.RankMarker.gh_martin_strip_unique
+
+-- Audited declarations in UltimateL_WoodinGHMartinStrategyArray.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_simultaneous_strategies
+
+-- Audited declarations in UltimateL_WoodinGHMartinStrategyThread.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_paste_shift
+#print axioms UltimateL.Intro.RankMarker.gh_martin_winning_strategies_thread
+
+-- Audited declarations in UltimateL_WoodinGHMovingPinnedTest.
+#print axioms UltimateL.Intro.RankMarker.gh_moving_pinned_read
+
+-- Audited declarations in UltimateL_WoodinGHMovingSourceDigit.
+#print axioms UltimateL.Intro.RankMarker.gh_moving_digit_arrow
+#print axioms UltimateL.Intro.RankMarker.gh_moving_two_source_digit
+
+-- Audited declarations in UltimateL_WoodinGHSameTableEntryClub.
+#print axioms UltimateL.Intro.RankMarker.gh_support_chart_keep_same_table
+#print axioms UltimateL.Intro.RankMarker.gh_same_omega_one_table_common_entry_club
+
+-- Audited declarations in UltimateL_WoodinGHSteelFiniteAttempt.
+#print axioms UltimateL.Intro.RankMarker.gh_steel_attempt_branch_reflect
+#print axioms UltimateL.Intro.RankMarker.gh_steel_finite_attempt_encode
+#print axioms UltimateL.Intro.RankMarker.gh_steel_attempt_for_matrix
+#print axioms UltimateL.Intro.RankMarker.gh_steel_finite_attempt_tree_od
+#print axioms UltimateL.Intro.RankMarker.gh_steel_finite_attempt_tree
+#print axioms UltimateL.Intro.RankMarker.gh_steel_finite_attempt_decode
+
+-- Audited declarations in UltimateL_WoodinGHMartinBinaryAmalgam.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_amalgamate_codes
+#print axioms UltimateL.Intro.RankMarker.gh_martin_binary_amalgamation
+
+-- Audited declarations in UltimateL_WoodinGHMartinChildShift.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_numbered_child_shift
+
+-- Audited declarations in UltimateL_WoodinGHMartinChildTails.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_child_addresses
+#print axioms UltimateL.Intro.RankMarker.gh_martin_numbered_child_tail
+
+-- Audited declarations in UltimateL_WoodinGHMartinNestedExit.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_numbered_domain
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_exit
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_strict
+
+-- Audited declarations in UltimateL_WoodinGHMartinNestedRealMap.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_lipschitz
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_image_parent
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_table
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_real_map
+
+-- Audited declarations in UltimateL_WoodinGHMartinNormDescent.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_comparison_no_descent
+#print axioms UltimateL.Intro.RankMarker.gh_martin_comparison_minimum
+
+-- Audited declarations in UltimateL_WoodinGHMartinNormPreorder.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_norm_trans
+#print axioms UltimateL.Intro.RankMarker.gh_martin_norm_total
+
+-- Audited declarations in UltimateL_WoodinGHMartinNormRank.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_moschovakis_rank
+
+-- Audited declarations in UltimateL_WoodinGHMartinNormValues.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_comparison_values
+#print axioms UltimateL.Intro.RankMarker.gh_martin_norm_loss_iff
+#print axioms UltimateL.Intro.RankMarker.gh_martin_failed_norm_strict
+
+-- Audited declarations in UltimateL_WoodinGHMartinSecondResponse.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_second_causal
+#print axioms UltimateL.Intro.RankMarker.gh_martin_second_response_graph
+
+-- Audited declarations in UltimateL_WoodinGHMartinStrategyFeedback.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_amalgamate_first_strategy
+
+-- Audited declarations in UltimateL_WoodinGHMartinWordLanes.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_word_route_safe
+#print axioms UltimateL.Intro.RankMarker.gh_martin_word_route_on_run
+#print axioms UltimateL.Intro.RankMarker.gh_martin_finite_word_lanes
+
+-- Each finite named incidence cell of a true write has an old canonical representative.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_finite_probe_trace
+#print axioms UltimateL.Intro.RankMarker.gh_finite_probe_cell_absolute
+#print axioms UltimateL.Intro.RankMarker.gh_hold_rival_nonempty_probe_cell
+#print axioms UltimateL.Intro.RankMarker.gh_hold_rival_cofinal_probe_cells
+
+-- Audited declarations in UltimateL_WoodinGHMartinActualChildNorm.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_paste_same_stem
+#print axioms UltimateL.Intro.RankMarker.gh_ms_paste_cons_child
+#print axioms UltimateL.Intro.RankMarker.gh_ms_star_child_value
+#print axioms UltimateL.Intro.RankMarker.gh_ms_actual_child_sections
+#print axioms UltimateL.Intro.RankMarker.gh_ms_star_compare_first_moves_actual
+#print axioms UltimateL.Intro.RankMarker.gh_ms_actual_moschovakis_rank_small
