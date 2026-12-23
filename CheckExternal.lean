@@ -1,3 +1,12 @@
+import UltimateL_WoodinGHBoundedNativeImage
+import UltimateL_WoodinGHSeedDCWithoutChoice
+import UltimateL_WoodinGHNamedOriginalRoot
+import UltimateL_WoodinGHActualTreeRoot
+import UltimateL_WoodinGHAlternativeOriginalGraph
+import UltimateL_WoodinGHOriginalRootFromSeedPoint
+import UltimateL_WoodinGHOmegaOneSeedNorm
+import UltimateL_WoodinGHTreeBelowSeedTheta
+import UltimateL_WoodinGHOmegaOneTreeRoot
 import UltimateL_WoodinGHWellorderedTree
 import UltimateL_WoodinGHOrdinalTreeTrace
 import UltimateL_WoodinGHProjectiveSeed
@@ -4758,3 +4767,25 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_trace_countable_stage_union
 
 #print axioms UltimateL.Intro.RankMarker.gh_trace_countable_stage_fixed
+
+#print axioms UltimateL.Intro.RankMarker.gh_exact_native_root_full_image
+
+#print axioms UltimateL.Intro.RankMarker.gh_relative_dc_of_dc
+
+#print axioms UltimateL.Intro.RankMarker.gh_actual_named_original_root
+
+#print axioms UltimateL.Intro.RankMarker.gh_actual_named_tree_original_root
+
+#print axioms UltimateL.Intro.RankMarker.gh_named_original_root_iff_alternative_graph
+
+#print axioms UltimateL.Intro.RankMarker.gh_alternative_original_graph_in_trace
+
+#print axioms UltimateL.Intro.RankMarker.gh_named_original_root_of_seed_point
+
+#print axioms UltimateL.Intro.RankMarker.gh_all_tree_codes_below_seed_norm
+
+#print axioms UltimateL.Intro.RankMarker.gh_actual_tree_below_seed_norm_original_root
+
+#print axioms UltimateL.Intro.RankMarker.gh_all_omega_one_tree_codes_in_every_seed
+
+#print axioms UltimateL.Intro.RankMarker.gh_omega_one_suslin_actual_original_root
