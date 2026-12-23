@@ -290,6 +290,8 @@ import UltimateL_WoodinGHFamilyDescent
 import UltimateL_WoodinGHBinarySolutions
 import UltimateL_WoodinGHFamilyAlternatives
 import UltimateL_WoodinGHFamilyObstruction
+import UltimateL_WoodinGHSelectedFixed
+import UltimateL_WoodinGHSelectionGap
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1651,6 +1653,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_separation_of_no_family_obstruction
 #check UltimateL.Intro.RankMarker.gh_family_obstruction_of_trace
 #print axioms UltimateL.Intro.RankMarker.gh_family_obstruction_of_trace
+#check UltimateL.Intro.RankMarker.gh_pass_of_selected_fixed
+#print axioms UltimateL.Intro.RankMarker.gh_pass_of_selected_fixed
+#check UltimateL.Intro.RankMarker.gh_separation_of_no_selection_gap
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_no_selection_gap
+#check UltimateL.Intro.RankMarker.gh_selection_gap_of_trace
+#print axioms UltimateL.Intro.RankMarker.gh_selection_gap_of_trace
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
