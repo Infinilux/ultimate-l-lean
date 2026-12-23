@@ -531,6 +531,8 @@ globs = [
   "UltimateL_WoodinGHHighRankFootprint",
   "UltimateL_WoodinGHRealHitHeight",
   "UltimateL_WoodinGHWitnessDigitBound",
+  "UltimateL_WoodinGHWitnessDigitRead",
+  "UltimateL_WoodinGHWitnessDigitExit",
   "UltimateL_WoodinGHUniformExitLimit",
   "UltimateL_WoodinGHOriginalColumn",
   "UltimateL_WoodinGHOriginalDiagonal",
