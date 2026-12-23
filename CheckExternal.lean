@@ -825,6 +825,7 @@ import UltimateL_WoodinGHPrincipalCoincidence
 import UltimateL_WoodinGHPrincipalLimit
 import UltimateL_WoodinGHPrincipalTheta
 import UltimateL_WoodinGHOmissionTheta
+import UltimateL_WoodinGHDecoderWidth
 import UltimateL_WoodinGHOriginalColumn
 import UltimateL_WoodinGHOriginalDiagonal
 import UltimateL_WoodinGHSectionPrewellorder
@@ -2628,6 +2629,16 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_least_graph_theta_eq
 #check UltimateL.Intro.RankMarker.gh_solution_theta_lower
 #print axioms UltimateL.Intro.RankMarker.gh_solution_theta_lower
+#check UltimateL.Intro.RankMarker.gh_strict_gap_excludes_union_models
+#print axioms UltimateL.Intro.RankMarker.gh_strict_gap_excludes_union_models
+#check UltimateL.Intro.RankMarker.gh_omission_eq_iff_all_omitted_name_point
+#print axioms UltimateL.Intro.RankMarker.gh_omission_eq_iff_all_omitted_name_point
+#check UltimateL.Intro.RankMarker.gh_decoder_width_lower
+#print axioms UltimateL.Intro.RankMarker.gh_decoder_width_lower
+#check UltimateL.Intro.RankMarker.gh_solution_outside_lower_seed
+#print axioms UltimateL.Intro.RankMarker.gh_solution_outside_lower_seed
+#check UltimateL.Intro.RankMarker.gh_projection_below_relative_theta
+#print axioms UltimateL.Intro.RankMarker.gh_projection_below_relative_theta
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
