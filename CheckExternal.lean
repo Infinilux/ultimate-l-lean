@@ -1,3 +1,6 @@
+import UltimateL_WoodinGHReadyUniformTail
+import UltimateL_WoodinGHIndexedTheta
+import UltimateL_WoodinGHLeastTraceDegree
 import UltimateL_WoodinGHActualUnionRoot
 import UltimateL_WoodinGHNormObstruction
 import UltimateL_WoodinGHReadySignedTable
@@ -4886,3 +4889,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ready_signed_table
 #print axioms UltimateL.Intro.RankMarker.gh_bad_norm_no_edge_gluing
 #print axioms UltimateL.Intro.RankMarker.gh_original_decoder_of_root_edges
+
+#print axioms UltimateL.Intro.RankMarker.gh_native_root_support
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_hit_support
+#print axioms UltimateL.Intro.RankMarker.gh_common_below_of_top
+#print axioms UltimateL.Intro.RankMarker.gh_jump_named_root
+#print axioms UltimateL.Intro.RankMarker.gh_indexed_union_theta_above
+#print axioms UltimateL.Intro.RankMarker.gh_first_omission_signed_union
