@@ -62,6 +62,53 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHThinCofinal
+import UltimateL_WoodinGHThinIndexed
+import UltimateL_WoodinGHThinRich
+import UltimateL_WoodinGHThinMap
+import UltimateL_WoodinGHThinCount
+import UltimateL_WoodinGHThinSyntax
+import UltimateL_WoodinGHThinPull
+import UltimateL_WoodinGHThinSeed
+import UltimateL_WoodinGHThinCut
+import UltimateL_WoodinGHThinFailure
+import UltimateL_WoodinGHThinCover
+import UltimateL_WoodinGHThinDerivation
+import UltimateL_WoodinGHThinHod
+import UltimateL_WoodinGHThinTree
+import UltimateL_WoodinGHRichRankDerivation
+import UltimateL_WoodinGHRichNext
+import UltimateL_WoodinGHRichCofinal
+import UltimateL_WoodinGHRichAnswers
+import UltimateL_WoodinGHRichGrowth
+import UltimateL_WoodinGHRichRank
+import UltimateL_WoodinGHRichDerivation
+import UltimateL_WoodinGHRichClub
+import UltimateL_WoodinGHRichPoint
+import UltimateL_WoodinGHRichDecoder
+import UltimateL_WoodinGHRichProfile
+import UltimateL_WoodinGHRichHull
+import UltimateL_WoodinGHRichTruth
+import UltimateL_WoodinGHRichTest
+import UltimateL_WoodinGHRichBounds
+import UltimateL_WoodinGHHcTruthCapture
+import UltimateL_WoodinGHHcTruthClosed
+import UltimateL_WoodinGHHcTruthActual
+import UltimateL_WoodinGHHcTruthModel
+import UltimateL_WoodinGHHcTruthSpace
+import UltimateL_WoodinGHHcTruthDerivation
+import UltimateL_WoodinGHHcTruthScheme
+import UltimateL_WoodinGHHcTruthLanguage
+import UltimateL_WoodinGHHcTruthClub
+import UltimateL_WoodinGHHcTruthDecoder
+import UltimateL_WoodinGHHcTruthRoot
+import UltimateL_WoodinGHHcTruthNative
+import UltimateL_WoodinGHHcTruthBase
+import UltimateL_WoodinGHHcTruthBuild
+import UltimateL_WoodinGHHcTruthRead
+import UltimateL_WoodinGHHcTruthCert
+import UltimateL_WoodinGHHcTruthPack
+import UltimateL_WoodinGHHcTruthIndex
 import UltimateL_WoodinGHMoveDecoder
 import UltimateL_WoodinGHMoveScheme
 import UltimateL_WoodinGHMoveSingle
@@ -6454,6 +6501,205 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHMoveDecoder.
 #print axioms UltimateL.Intro.RankMarker.gh_move_decoder
 #print axioms UltimateL.Intro.RankMarker.gh_move_not_single
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthIndex.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_index_delta
+#print axioms UltimateL.Intro.RankMarker.gh_hc_index_read
+#print axioms UltimateL.Intro.RankMarker.gh_hc_index_make
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthPack.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_square
+#print axioms UltimateL.Intro.RankMarker.gh_hc_family
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthCert.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_name_delta
+#print axioms UltimateL.Intro.RankMarker.gh_hc_name_read
+#print axioms UltimateL.Intro.RankMarker.gh_hc_cert_delta
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthRead.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_compiled
+#print axioms UltimateL.Intro.RankMarker.gh_hc_cert_read
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthBuild.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_one_name
+#print axioms UltimateL.Intro.RankMarker.gh_hc_cert_build
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthBase.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_base
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthNative.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_decode_closed
+#print axioms UltimateL.Intro.RankMarker.gh_hc_decode_read
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthRoot.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_truth_root
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthClub.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_truth_club
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthDecoder.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_truth_decoder
+#print axioms UltimateL.Intro.RankMarker.gh_gap_no_hc_truth
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthLanguage.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_language_read
+#print axioms UltimateL.Intro.RankMarker.ghHcLiteral_m_freeClosed
+#print axioms UltimateL.Intro.RankMarker.ghHcLiteral_sat_l
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthScheme.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_truth_scheme_derivation
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_source_read
+#print axioms UltimateL.Intro.RankMarker.gh_hc_truth_club_derivation
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthSpace.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_exists
+#print axioms UltimateL.Intro.RankMarker.gh_hc_space_transitive
+#print axioms UltimateL.Intro.RankMarker.gh_hc_space_ord
+#print axioms UltimateL.Intro.RankMarker.gh_hc_space_reals
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthModel.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_space_formula
+#print axioms UltimateL.Intro.RankMarker.gh_hc_space_defines
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthClosed.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_hull_rud
+#print axioms UltimateL.Intro.RankMarker.gh_hc_space_closed
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthActual.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_space_decoder
+#print axioms UltimateL.Intro.RankMarker.gh_gap_misses_hc
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthCapture.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_capture_derivation
+
+-- Audited declarations in UltimateL_WoodinGHRichBounds.
+#print axioms UltimateL.Intro.RankMarker.gh_rich_frame_delta
+#print axioms UltimateL.Intro.RankMarker.gh_rich_mark_delta
+#print axioms UltimateL.Intro.RankMarker.gh_rich_mark_closed
+#print axioms UltimateL.Intro.RankMarker.gh_rich_mark_read
+
+-- Audited declarations in UltimateL_WoodinGHRichTest.
+#print axioms UltimateL.Intro.RankMarker.gh_rich_test_closed
+#print axioms UltimateL.Intro.RankMarker.gh_rich_body_delta
+#print axioms UltimateL.Intro.RankMarker.gh_rich_body_read
+
+-- Audited declarations in UltimateL_WoodinGHRichTruth.
+#print axioms UltimateL.Intro.RankMarker.gh_rich_read
+#print axioms UltimateL.Intro.RankMarker.gh_rich_defines
+
+-- Audited declarations in UltimateL_WoodinGHRichHull.
+#print axioms UltimateL.Intro.RankMarker.gh_rich_hull
+#print axioms UltimateL.Intro.RankMarker.gh_rich_lift
+
+-- Audited declarations in UltimateL_WoodinGHRichProfile.
+#print axioms UltimateL.Intro.RankMarker.gh_rich_param
+#print axioms UltimateL.Intro.RankMarker.gh_rich_trace
+#print axioms UltimateL.Intro.RankMarker.gh_rich_profile
+
+-- Audited declarations in UltimateL_WoodinGHRichDecoder.
+#print axioms UltimateL.Intro.RankMarker.gh_rich_identify
+#print axioms UltimateL.Intro.RankMarker.gh_rich_decoder
+#print axioms UltimateL.Intro.RankMarker.gh_rich_digit
+#print axioms UltimateL.Intro.RankMarker.gh_rich_competitor
+
+-- Audited declarations in UltimateL_WoodinGHRichPoint.
+#print axioms UltimateL.Intro.RankMarker.gh_rich_point
+#print axioms UltimateL.Intro.RankMarker.gh_rich_replies
+
+-- Audited declarations in UltimateL_WoodinGHRichClub.
+#print axioms UltimateL.Intro.RankMarker.gh_rich_club
+
+-- Audited declarations in UltimateL_WoodinGHRichDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_rich_derivation
+
+-- Audited declarations in UltimateL_WoodinGHRichRank.
+#print axioms UltimateL.Intro.RankMarker.gh_rich_rank_up
+#print axioms UltimateL.Intro.RankMarker.gh_rich_rank
+
+-- Audited declarations in UltimateL_WoodinGHRichGrowth.
+#print axioms UltimateL.Intro.RankMarker.gh_rich_growth
+#print axioms UltimateL.Intro.RankMarker.gh_rich_change
+
+-- Audited declarations in UltimateL_WoodinGHRichAnswers.
+#print axioms UltimateL.Intro.RankMarker.gh_rich_answers
+#print axioms UltimateL.Intro.RankMarker.gh_rich_pair
+
+-- Audited declarations in UltimateL_WoodinGHRichNext.
+#print axioms UltimateL.Intro.RankMarker.gh_rich_next
+#print axioms UltimateL.Intro.RankMarker.gh_rich_unbounded
+
+-- Audited declarations in UltimateL_WoodinGHRichCofinal.
+#print axioms UltimateL.Intro.RankMarker.gh_rich_conflict
+#print axioms UltimateL.Intro.RankMarker.gh_rich_cofinal
+
+-- Audited declarations in UltimateL_WoodinGHRichRankDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_rich_rank_derivation
+#print axioms UltimateL.Intro.RankMarker.gh_rich_change_derivation
+
+-- Audited declarations in UltimateL_WoodinGHProjectiveBase.
+#print axioms UltimateL.Intro.RankMarker.gh_projective_table
+
+-- Audited declarations in UltimateL_WoodinGHThinTree.
+#print axioms UltimateL.Intro.RankMarker.gh_projective_od_tree
+#print axioms UltimateL.Intro.RankMarker.gh_empty_query_trees
+
+-- Audited declarations in UltimateL_WoodinGHThinHod.
+#print axioms UltimateL.Intro.RankMarker.gh_hod_empty_hc
+#print axioms UltimateL.Intro.RankMarker.gh_hod_empty_witness
+
+-- Audited declarations in UltimateL_WoodinGHThinMap.
+#print axioms UltimateL.Intro.RankMarker.gh_thin_empty
+#print axioms UltimateL.Intro.RankMarker.gh_thin_counted
+#print axioms UltimateL.Intro.RankMarker.gh_thin_compose
+#print axioms UltimateL.Intro.RankMarker.gh_thin_hod
+#print axioms UltimateL.Intro.RankMarker.gh_thin_same_reals
+
+-- Audited declarations in UltimateL_WoodinGHThinCount.
+#print axioms UltimateL.Intro.RankMarker.gh_thin_count
+#print axioms UltimateL.Intro.RankMarker.gh_thin_small
+
+-- Audited declarations in UltimateL_WoodinGHThinSyntax.
+#print axioms UltimateL.Intro.RankMarker.gh_thin_cell
+#print axioms UltimateL.Intro.RankMarker.gh_thin_read
+
+-- Audited declarations in UltimateL_WoodinGHThinPull.
+#print axioms UltimateL.Intro.RankMarker.gh_thin_pull
+#print axioms UltimateL.Intro.RankMarker.gh_thin_set
+#print axioms UltimateL.Intro.RankMarker.gh_thin_captured
+#print axioms UltimateL.Intro.RankMarker.gh_thin_escape
+
+-- Audited declarations in UltimateL_WoodinGHThinSeed.
+#print axioms UltimateL.Intro.RankMarker.gh_thin_seed
+
+-- Audited declarations in UltimateL_WoodinGHThinCut.
+#print axioms UltimateL.Intro.RankMarker.gh_thin_cut
+
+-- Audited declarations in UltimateL_WoodinGHThinFailure.
+#print axioms UltimateL.Intro.RankMarker.gh_thin_omission
+#print axioms UltimateL.Intro.RankMarker.gh_thin_failure
+
+-- Audited declarations in UltimateL_WoodinGHThinCover.
+#print axioms UltimateL.Intro.RankMarker.gh_thin_hod_counted
+#print axioms UltimateL.Intro.RankMarker.gh_thin_hod_down
+#print axioms UltimateL.Intro.RankMarker.gh_thin_hod_cover
+
+-- Audited declarations in UltimateL_WoodinGHThinDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_thin_derivation
+
+-- Audited declarations in UltimateL_WoodinGHThinIndexed.
+#print axioms UltimateL.Intro.RankMarker.gh_thin_counterexample
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_no_thin_counterexample
+
+-- Audited declarations in UltimateL_WoodinGHThinRich.
+#print axioms UltimateL.Intro.RankMarker.gh_thin_pure
+#print axioms UltimateL.Intro.RankMarker.gh_thin_rich
+#print axioms UltimateL.Intro.RankMarker.gh_thin_answers
+
+-- Audited declarations in UltimateL_WoodinGHThinCofinal.
+#print axioms UltimateL.Intro.RankMarker.gh_thin_nonod
+#print axioms UltimateL.Intro.RankMarker.gh_thin_cofinal
 
 -- Audited actual rank-decoder instruction witnesses.
 #print axioms UltimateL.Intro.RankMarker.gh_rank_slice_all
