@@ -20,11 +20,10 @@ private noncomputable def ghNamedLiteralColumn : Rt_form_m 4 :=
   .existsR (.conj (kc_rt_rename_m gh_row_real_t (fun j => [0,1,3,4].get j))
     (kc_rt_rename_m gh_real_edge_t (fun j => [0,2,3,4].get j)))
 
-/-- A presented edge code of any fully named transitive carrier suffices
-for every literal real column. The names f,g,e need not be OD. -/
-theorem gh_presented_literal_carrier_column {w R θ f g T F P B E e : M.Domain}
+/-- Only the reals belonging to E need names. On a positive input the transitive closure of that one real is already contained in the carrier. -/
+theorem gh_presented_supported_column {w R θ f g T F P B E e : M.Domain}
     (real : Baire_d J w R) (ad : AD_d J) (dc : Dc_d J w) (th : Theta J R θ)
-    (idx : Kc_index_d J w f g) (wf : Wc_map_d R P T F) (all : M.MemberSubset R T)
+    (idx : Kc_index_d J w f g) (wf : Wc_map_d R P T F) (support : M.MemberSubset E T)
     (edge : ∀ a b u v, Rd_entry_d a u F → Rd_entry_d b v F → (Rd_entry_d a b P ↔ M.mem u v))
     (read : ∀ a b, Rd_entry_d a b P ↔ M.mem a R ∧ M.mem b R ∧ ∃ c, GhCodePair w f g a b c ∧ M.mem c B)
     (br : M.MemberSubset B R) (pres : GhPresented Z w R θ B) (er : M.MemberSubset E R)
@@ -62,7 +61,13 @@ theorem gh_presented_literal_carrier_column {w R θ f g T F P B E e : M.Domain}
       have ay := gh_real_row_value Z wf (gh_forward_congr Z wf edge) ((row a ar).mp rr)
       exact (edge a e y E ay en).mp ((atom a ar).mp aa)
     · intro positive
-      obtain ⟨a,ar,rr,ay⟩ := gh_real_row_of_cover Z real choice all wf edge yr
+      obtain ⟨W,h,tc,fn,onto,small⟩ := gh_real_tc_enumeration Z real yr
+      obtain ⟨j,jw,jy⟩ := onto y tc.2.1
+      obtain ⟨C,chart,lookup⟩ := gh_counted_chart_in_source Z choice tc.1
+        (tc.2.2 T wf.transitive (support y positive)) fn onto wf edge
+      obtain ⟨a,ar,ja⟩ := chart.names.2.2 j jw
+      have rr : GhRealRow Z w R P a y := ⟨W,h,C,j,tc.1,small,chart,jy,ja⟩
+      have ay := lookup j y a jy ja
       exact ⟨a,ar,(row a ar).mpr rr,(atom a ar).mpr ((edge a e y E ay en).mpr positive)⟩
   have sub : M.MemberSubset X R := by
     obtain ⟨_,_,_,_,_,_,d⟩ := px
@@ -72,6 +77,18 @@ theorem gh_presented_literal_carrier_column {w R θ f g T F P B E e : M.Domain}
     · exact (law y (fn0_of_function_l K ((real.2 y).mp yr))).trans (hr y yr)
     · exact ⟨fun a => (yr (sub y a)).elim,fun a => (yr (er y a)).elim⟩
   exact eq ▸ px
+
+/-- A presented edge code of any fully named transitive carrier suffices
+for every literal real column. The names f,g,e need not be OD. -/
+theorem gh_presented_literal_carrier_column {w R θ f g T F P B E e : M.Domain}
+    (real : Baire_d J w R) (ad : AD_d J) (dc : Dc_d J w) (th : Theta J R θ)
+    (idx : Kc_index_d J w f g) (wf : Wc_map_d R P T F) (all : M.MemberSubset R T)
+    (edge : ∀ a b u v, Rd_entry_d a u F → Rd_entry_d b v F → (Rd_entry_d a b P ↔ M.mem u v))
+    (read : ∀ a b, Rd_entry_d a b P ↔ M.mem a R ∧ M.mem b R ∧ ∃ c, GhCodePair w f g a b c ∧ M.mem c B)
+    (br : M.MemberSubset B R) (pres : GhPresented Z w R θ B) (er : M.MemberSubset E R)
+    (en : Rd_entry_d e E F) : GhPresented Z w R θ E :=
+  gh_presented_supported_column Z real ad dc th idx wf (fun y h => all y (er y h))
+    edge read br pres er en
 
 /-- Coding convention for the Suslin/co-Suslin pointclass: an ordinary
 ordinal-alphabet tree for the set and another one for its literal complement. -/
@@ -156,4 +173,5 @@ theorem gh_separation_of_scs_carrier_martin
 #print axioms gh_presented_literal_carrier_column
 #print axioms gh_presented_marked_of_carrier_reflection
 #print axioms gh_separation_of_scs_carrier_martin
+#print axioms gh_presented_supported_column
 end UltimateL.Intro.RankMarker
