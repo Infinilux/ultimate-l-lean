@@ -178,6 +178,14 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHUnionOldThreshold
+import UltimateL_WoodinGHUnionJump
+import UltimateL_WoodinGHUnionSeedLaw
+import UltimateL_WoodinGHUnionRealSize
+import UltimateL_WoodinGHUnionSeedCut
+import UltimateL_WoodinGHUnionSeedCode
+import UltimateL_WoodinGHUnionSeedMap
+import UltimateL_WoodinGHUnionCone
 import UltimateL_WoodinGHUnionHereditaryLaw
 import UltimateL_WoodinGHUnionHartogs
 import UltimateL_WoodinGHUnionOrdinalSlice
@@ -8510,6 +8518,43 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHUnionHereditaryLaw.
 #print axioms UltimateL.Intro.RankMarker.gh_union_hereditary_derivation
+
+-- Audited declarations in UltimateL_WoodinGHUnionCone.
+#print axioms UltimateL.Intro.RankMarker.gh_union_cone_norm
+#print axioms UltimateL.Intro.RankMarker.gh_union_theta_above
+
+-- Audited declarations in UltimateL_WoodinGHUnionSeedMap.
+#print axioms UltimateL.Intro.RankMarker.gh_union_quotient_map_in_seed
+#print axioms UltimateL.Intro.RankMarker.gh_union_subset_seed
+
+-- Audited declarations in UltimateL_WoodinGHUnionSeedCode.
+#print axioms UltimateL.Intro.RankMarker.ghUnionEntry_delta
+#print axioms UltimateL.Intro.RankMarker.gh_union_entry_image
+#print axioms UltimateL.Intro.RankMarker.gh_union_entry_in_seed
+
+-- Audited declarations in UltimateL_WoodinGHUnionSeedCut.
+#print axioms UltimateL.Intro.RankMarker.gh_union_quotient_of_seed
+#print axioms UltimateL.Intro.RankMarker.gh_union_seed_theta_iff
+#print axioms UltimateL.Intro.RankMarker.gh_union_height_le_seed
+#print axioms UltimateL.Intro.RankMarker.gh_union_seed_equal_iff
+
+-- Audited declarations in UltimateL_WoodinGHUnionRealSize.
+#print axioms UltimateL.Intro.RankMarker.gh_union_small_in_seed
+#print axioms UltimateL.Intro.RankMarker.gh_union_of_small_in_seed
+#print axioms UltimateL.Intro.RankMarker.gh_union_onto_iff_omits
+#print axioms UltimateL.Intro.RankMarker.gh_union_onto_below
+
+-- Audited declarations in UltimateL_WoodinGHUnionSeedLaw.
+#print axioms UltimateL.Intro.RankMarker.gh_union_seed_derivation
+
+-- Audited declarations in UltimateL_WoodinGHUnionJump.
+#print axioms UltimateL.Intro.RankMarker.gh_union_first_strict
+#print axioms UltimateL.Intro.RankMarker.gh_union_theta_jump
+#print axioms UltimateL.Intro.RankMarker.gh_union_old_contains
+#print axioms UltimateL.Intro.RankMarker.gh_union_old_cut
+
+-- Audited declarations in UltimateL_WoodinGHUnionOldThreshold.
+#print axioms UltimateL.Intro.RankMarker.gh_union_indexed_interval
 
 -- Audited declarations in UltimateL_WoodinGHParameterSmall.
 #print axioms UltimateL.Intro.RankMarker.gh_parameter_finite
