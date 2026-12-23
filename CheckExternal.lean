@@ -7,6 +7,7 @@ import UltimateL_WoodinGHMartinNormDescent
 import UltimateL_WoodinGHMartinNormPreorder
 import UltimateL_WoodinGHMartinNormRank
 import UltimateL_WoodinGHMartinActualChildNorm
+import UltimateL_WoodinGHMartinCommonPayoffRank
 import UltimateL_WoodinGHMartinNormValues
 import UltimateL_WoodinGHMartinSecondResponse
 import UltimateL_WoodinGHMartinStrategyFeedback
@@ -7743,3 +7744,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ms_actual_child_sections
 #print axioms UltimateL.Intro.RankMarker.gh_ms_star_compare_first_moves_actual
 #print axioms UltimateL.Intro.RankMarker.gh_ms_actual_moschovakis_rank_small
+
+-- Audited declarations in UltimateL_WoodinGHMartinCommonPayoffRank.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_common_payoff_chart
+#print axioms UltimateL.Intro.RankMarker.gh_ms_common_payoff_rank
