@@ -1546,6 +1546,7 @@ import UltimateL_WoodinGHThetaBound
 import UltimateL_WoodinGHRealCollection
 import UltimateL_WoodinGHCodedDerivation
 import UltimateL_WoodinGHCodedTransfer
+import UltimateL_WoodinGHOrdinalGameLocalization
 import UltimateL_WoodinGHBoundedCoding
 import UltimateL_WoodinGHImageCoding
 import UltimateL_WoodinGHImageInterpreter
@@ -1694,6 +1695,8 @@ import UltimateL_WoodinGHRelativeDeterminacyBase
 import UltimateL_WoodinGHOrdinalSuslinCode
 import UltimateL_WoodinGHNativeNormRanks
 import UltimateL_WoodinGHNativeSemiscale
+import UltimateL_WoodinGHTraceScaleJoin
+import UltimateL_WoodinGHUBForcingCutoff
 import UltimateL_WoodinGHSelectedDelays
 import UltimateL_WoodinGHSelectorRows
 

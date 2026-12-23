@@ -2,25 +2,34 @@
 
 **目标。** 在 `references` 补足 Poveda §§3.8–3.9 所需的严格分离，不重证 `main` 的原文推理。这里走的是比完整 Woodin 注 4.4 选择结论弱的路线：出口是 `Derives ultimateZFC (negative traceSentence)`，不是全体点态捕获、完整的 `WoodinChoice`，也不是 Ultimate-L 猜想本身。
 
-**先读哪段代码？** [最终接线：`gh_separation_of_scs_carrier_martin`](../src/References/Woodin/UltimateL_WoodinGHSCSCarrierSeparation.lean#L122) 已把目标归约为下面两个输入。此接线在 [`affee09`](https://github.com/Infinilux/ultimate-l-lean/commit/affee0946af4ae04aeddaebacd17b1fe9f75a840) 的注册入口及 `CheckExternal.lean` 严格检查通过；这证明的是**若两输入成立则目标成立**，不表示两输入已证。此提交是解码接线基线；后续标度及测度行进展另列于下表。
+**先读哪段代码？** [固定测试的较短接线](../src/References/Woodin/UltimateL_WoodinGHSteelTrangRealHull.lean)（`c025210`）只需要在实际 trace 情形为同一测试找到一个 Suslin 且 co-Suslin（下称 SCS）的成功实数集，再用 Martin 齐次化。较强的[有界载体反射接线](../src/References/Woodin/UltimateL_WoodinGHSCSCarrierSeparation.lean#L122)（`affee09`）同样可用。在 [`c5b1bc4` 的最终 Martin 接线](../src/References/Woodin/UltimateL_WoodinGHMartinTwoSuslin.lean) 后，较强出口只剩载体反射一个输入；走固定测试时同样无需再证明齐次化。这仍不是最终无条件证明。
 
-## 两个必须交付的接口
+## 两个顶层接口：Martin 已完成，反射仍缺
 
-两项都使用 [`GhForRelative`](../src/References/Woodin/UltimateL_WoodinGHStrict.lean)：外部给定可数 ZFC 模型、真类多个 Woodin 基数、该模型的全体实数及其中一个普遍贝尔集（UB）`A`，在实际相对模型 `L(A,ℝ)` 中取值。不能只对一个外部良基模型证明，再套用到任意输入。
+原来的两个较强接口都使用 [`GhForRelative`](../src/References/Woodin/UltimateL_WoodinGHStrict.lean)：从可数 ZFC 模型、真类多个 Woodin 基数、其全体实数和一个普遍贝尔集（UB）`A`，进入实际 `L(A,ℝ)`。固定测试的较短接线只要求其见证部分对 [`GhTraced`](../src/References/Woodin/UltimateL_WoodinGHTraceHeight.lean) 成立，即可额外使用实际反例的 trace 假设。均不能把输入限成外部良基模型。
 
 1. **载体反射。** 给定 `Baire(w,R)`、`x ∈ R` 和实际配对索引 `Kc_index(w,f,g)`，给出 [`GhSCSCarrierReflection Z w R x f g`](../src/References/Woodin/UltimateL_WoodinGHSCSCarrierSeparation.lean#L85)。对参数恰为 `R,x,f,g` 的自由闭合有界矩阵 `p`，若有 `H` 使 `p(H)` 成立，则可选这样的 `H ∈ T`。要求 `T` 传递，实数名满射到 `T`，名字之间的边**双向精确**表示值的 ∈，且边的实数编码 `B` 与它在 `R` 中的补集各有一个普通序数树投影。允许重名；不要求塌缩映射连续、OD 或 Suslin。
-2. **Martin 齐次化。** 在同一相对模型中，给定实际 `Baire`、`AD_d`、`Dc_d` 和 `Theta`，证明每个 [`GhTwoSuslin Z w R B`](../src/References/Woodin/UltimateL_WoodinGHSCSCarrierSeparation.lean#L78) 都有 `GhPresented Z w R θ B`。前者是 `B` 和补集各有一个普通投影；后者是小于 Θ 的字母表、相干测度表示及正确的接受集合。不要求最初的两棵树本身齐次，也不能把一棵普通树当作测度表。
+2. **Martin 齐次化（已证）。** [最终实现](../src/References/Woodin/UltimateL_WoodinGHMartinTwoSuslin.lean)中的 `gh_martin_relative_scs` 已消去这项外部前提；其 `gh_separation_of_scs_carrier` **只剩载体反射一个输入**。接口的内容是在同一相对模型中，给定实际 `Baire`、`AD_d`、`Dc_d` 和 `Theta`，证明每个 [`GhTwoSuslin Z w R B`](../src/References/Woodin/UltimateL_WoodinGHSCSCarrierSeparation.lean#L78) 都有 `GhPresented Z w R θ B`。前者是 `B` 和补集各有一个普通投影；后者是小于 Θ 的字母表、相干测度表示及正确的接受集合。不要求最初的两棵树本身齐次，也不能把一棵普通树当作测度表。
 
-这“两项”是顶层接口数，不是剩余小引理数。**当前只编号尚未交付的四项。** 原第 1 项比分标度已完成：[实际比分标度 `gh_ms_actual_score_scale`](../src/References/Woodin/UltimateL_WoodinGHMartinScoreScale.lean) 在 [`c75022b`](https://github.com/Infinilux/ultimate-l-lean/commit/c75022ba29e967b25a9cbee08e23751387184a23) 给出 Θ 下的比分序数、实际赢集到比分序列的映射、对角及逐坐标极限结论；[历史的单调编号](../src/References/Woodin/UltimateL_WoodinGHMartinMonotoneNumbering.lean) 也已接入。这些不自动给出测度。原第 6 项是已经验证的条件解码接线，见下一节。
+这“两项”是顶层接口数，不是剩余小引理数。**下表保留原来四项的编号；已完成者不再派重活。** 原第 1 项比分标度已完成：[实际比分标度 `gh_ms_actual_score_scale`](../src/References/Woodin/UltimateL_WoodinGHMartinScoreScale.lean) 在 [`c75022b`](https://github.com/Infinilux/ultimate-l-lean/commit/c75022ba29e967b25a9cbee08e23751387184a23) 给出 Θ 下的比分序数、实际赢集到比分序列的映射、对角及逐坐标极限结论；[历史的单调编号](../src/References/Woodin/UltimateL_WoodinGHMartinMonotoneNumbering.lean) 也已接入。这些不自动给出测度。原第 6 项是已经验证的条件解码接线，见下一节。
 
 | 余下编号（原编号） | 已有结果 | 下一项验收 |
 |---|---|---|
-| 1（原 2）：实际合并与超滤子 | [点态安全合并 ⇒ 投票行为极大真滤子](../src/References/Woodin/UltimateL_WoodinGHMartinBallotMeasure.lean)；[投票行表](../src/References/Woodin/UltimateL_WoodinGHMartinLiveTower.lean) 可内部构造而不预选各行测度。 | 在所需的**同一实际节点**建立 `GhMSNode` 的计分与安全路由条件，包括真实策略编码的合并、好的比分与坏的截断比较；再消费上面的极大性定理。给定抽象合并的条件结论不算完成。 |
-| 2（原 3）：投影与相干可数完备塔 | [`gh_martin_row_complete`](../src/References/Woodin/UltimateL_WoodinGHMartinRowComplete.lean) 从相干性和联合穿线推出每行内部可数完备；[`gh_martin_live_tower`](../src/References/Woodin/UltimateL_WoodinGHMartinLiveTower.lean) 从实际节点、域门及投影前提取得相干塔、联合穿线和逐行可数完备超滤子。 | **投影律仍是输入。** 对每对内部长度 `n⊆m` 的实际 ballot 行，证明 `Rq_project_at_d P n m U V`；验证域门、补树和第 1 项节点都针对同一输入及编码，最后把这座塔接到 `GhPresented` 的双向接受条件。 |
-| 3（原 4）：UB 来源的局部 AD⁺ | [相对决定性基础](../src/References/Woodin/UltimateL_WoodinGHRelativeDeterminacyBase.lean) 及实际 trace 分支可给普通 AD 和所需选择实例；不等于 AD⁺。 | 从实际 UB 种子和真类 Woodin 落地 Woodin 2.4 的内部 AD⁺，或提供足以推出第 4 项的有证据的弱化。 |
-| 4（原 5）：实际 Σ₁ 反射到 SCS 载体 | [有界反射矩阵与文字列](../src/References/Woodin/UltimateL_WoodinGHMarkedCarrierReflection.lean) 已编译。 | 在第 3 项的相对模型中实例化 Steel–Trang，交付上文接口 1；只给等势载体、无实参数的版本或外部存在的树均不足。 |
+| 1（原 2）：实际合并与超滤子 | **已证。** [同一实际节点的投票行](../src/References/Woodin/UltimateL_WoodinGHMartinActualBallots.lean)（`99d0aae`）已给出实际好码比较、坏码安全合并以及极大真滤子；零行也已单独处理。| 不重做节点构造。整塔及投影按第 2 项验收。 |
+| 2（原 3）：投影与相干可数完备塔 | **已证并接入。** [实际正长度投影](../src/References/Woodin/UltimateL_WoodinGHMartinPositiveProjection.lean)（`8d871cb`）及空行、多行相干性、逐行与联合可数完备性进入[最终 Martin 定理](../src/References/Woodin/UltimateL_WoodinGHMartinTwoSuslin.lean)（`c5b1bc4`）：`gh_martin_two_suslin` 由两棵普通树给出 `GhPresented`。 | 不再单派投影或齐次化。此结果没有把第 4 项中的原始任意见证变成 SCS 见证。 |
+| 3（原 4）：UB 来源的局部 AD⁺ | 实际 trace 给出 AD，相对模型有 DC；[同实数半标度传递](../src/References/Woodin/UltimateL_WoodinGHNativeSemiscale.lean)（`0503159`）及[共同 AD 模型中的合码与真树](../src/References/Woodin/UltimateL_WoodinGHTraceScaleJoin.lean)（`0366d88`）已接入。 | **未完成。** 逐坐标 UB 标度来源以及从共同模型到目标 `L(A,ℝ)` 的 ∞-Borel、序数决定性传递，不能从外层有树直接推出。 |
+| 4（原 5）：固定测试见证降为 SCS | [参数载体](../src/References/Woodin/UltimateL_WoodinGHSteelTrangParameterCarrier.lean)（`f52104e`）含 **ℝ 本身**；[内层幂集](../src/References/Woodin/UltimateL_WoodinGHSteelTrangInnerPowerset.lean)（`8ab86a8`）给出本地 `V=L(P(ℝ))`；[固定参数的实数满射壳](../src/References/Woodin/UltimateL_WoodinGHSteelTrangRealHull.lean)（`c025210`）不要求 Θ 正则。 | **未完成。** 要在同一 `L(A,ℝ)` 给出通过原测试的某个 `E′`，并给其正反两棵普通树。实数满射壳本身没有降低边的复杂度。 |
 
-**第 4 项的三个核对点。** (a) `V=L(P(ℝ))` 中的幂集是 **L(A,ℝ) 自己的幂集**，不是外层 V 的。应在内层说明从其 P(ℝ) 可恢复 A、ℝ，再用相对可构造层的最小性。(b) 反射的参数之一是集合 ℝ 本身。传递载体里每个实数都有名字（ℝ⊆T），不等于 ℝ 是载体中的元素（ℝ∈T）。一种**待验证**的参数入口是给 HF、每个实数和顶元素 ℝ 分层贴标，并证明等价和成员边的两面均有普通树；不是已经交付的引理。(c) 取得反射见证 H 后，在含 H 的同一实数编码传递载体 T 中，把商映射与同构合成为真实的满射。成员边按 `Kc_index(w,f,g)` 的数位配对编码；不需要也不能假设整个塌缩映射连续。
+**第 4 项已经核实什么？** 载体包含集合 ℝ，而不仅是包含每个实数；其名字相等和 ∈ 的两种关系都有真实编码。相对模型的 `P(ℝ)` 是它自己的幂集。另一方面，从任一真的有界存在句得到的是保持原参数的实数大小传递壳；没有得到这个新壳的边是 SCS。不能把参数壳的 SCS 性质移给它。额外假设“所有实数集均为 SCS”时 `c025210` 确有形式证明，但该假设**不属于实际的单种子模型**，见下。
+
+## 第 4 项：只需最大 Suslin 基数这一支
+
+此处区分**文献里的定理**与**库内已检查的 Lean 结果**。设 `N=L(A,ℝ)`，其中 `A⊆ℝ` 为一个实际种子；它不同于以整个点类为种子的较大模型 `L(Γ,ℝ)`。
+
+1. **不能指望 N 的所有实数集均 Suslin。** [Larson，*An Introduction to AD⁺*，Solovay 定理 1.3](https://paulblarson.github.io/Tutorial_AD_plus.pdf#page=3) 给出具体障碍：在 AD 下，关系“`y` 不是从 `A,x` 和序数可定义的实数”截面全都非空，却不可能由一个函数一致化；否则取该函数自己的实定义参数便矛盾。故 `N` 不满足 ADℝ。若每个实数关系都是 Suslin，则可由其树上的标度一致化，也与此相抵触。该排除引用文献，并非这里的新 Lean 定理。
+2. **保留哪一支。** [Steel–Trang，Theorem 1 证明，PDF 第 4–5 页](https://math.berkeley.edu/~steel/papers/AD%2Breflection.pdf#page=4) 在 AD⁺ 下明确用“无最大 Suslin 基数 ⇒ ADℝ”。故一旦第 3 项补齐局部 AD⁺，这里仅需最大 Suslin 基数情形，无须处理文中后段的 ADℝ 分支。其常规前置在本库已有 [`gh_real_collection`](../src/References/Woodin/UltimateL_WoodinGHRealCollection.lean)、[`gh_theta_regular`](../src/References/Woodin/UltimateL_WoodinGHThetaRegular.lean) 和上面的实数壳；不必重复形式化 Θ 正则或 DC。
+3. **派生模型路线真正还缺什么。** 先要有适用于这个 `N` 的表示，在某一共同的实数域 `ℝ*` 上把它认作新派生模型，并认出 `Hom*` 恰是 `N` 的 SCS 点类。在此表示下写 `O=L(Hom*,ℝ*)` 为旧派生模型。令 `Φ(E;x,f,g)` 为仓库里的 `GhFixedGoal`（参数只取这三个实数，不准带原图）。足够的**单向比较**是：若 `N ⊨ ∃E⊆ℝ* Φ(E;x,f,g)`，则 `O ⊨ ∃E′⊆ℝ* Φ(E′;x,f,g)`。这不要求保留同一个集合，也不要求全部 Σ₁ 初等性；并未证明。同域使**已有的同一见证**的实数语言真值绝对，却不给旧模型新的集合见证。其后 [Steel，*The Derived Model Theorem*，引理 6.3–6.4](https://math.berkeley.edu/~steel/papers/dm.pdf#page=28) 是从**旧模型中已经有见证**降到 `Hom*` 的文献依据；它不是上述新→旧步骤的证明，也不能拿外层树顶替内层树。
+4. **阅读范围。** [Münster 2010 课程 III 的书目](https://ivv5hpp.uni-muenster.de/u/rds/core_model_induction_and_hod_mice.html) 将最大 Suslin 情形的表示归于 Steel [St4] §2。Steel–Trang 在此还指向 Zhu, *The Derived Model Theorem II*, Lemma 7；本次未能从课程所列 NUS 旧址取得引理正文，因此不把上述单句比较冒称为其逐字结论。[Schlutzenberg，2017 教程的反射证明](https://ivv5hpp.uni-muenster.de/u/rds/MM_2017_schlutzenberg.pdf)有详细旧模型论证，可用来检查后半段，而非替代新模型比较。
 
 ## 为什么已完成的解码接线不用再补树
 
@@ -42,13 +51,15 @@
 
 **值得继续的选择。** 若重开直接路线，要求给出在实际标记测试下可在后续挑战中反复使用的跨侧见证，或严格良基下降且证出每一子状态继续满足同一竞争条件。对包含分支的可数模型、外部有限列、抽象演绎式的试验不能取代内部证明。避免扩大到完整的 Woodin 2.7(1) 或 `WoodinChoice`，除非比两个当前接口更短且确实适用于原目标。
 
-**第 1 项的界线。** 对偶树已使用同一个字典序字母表：每条指定的坏评估分支在原树与新树之间双向对应，且新树投影正是 A* 的补。[零行定理](../src/References/Woodin/UltimateL_WoodinGHMartinZeroRow.lean) 已证明：在好的中心码处，零阶段的实际投票行就是空词上的主超滤子，任何后续真滤子行向它的投影自动成立。构造整塔只需非空阶段的节点，以及较早阶段非空时的投影。非空阶段的好码比较已接上，坏码的截断比较和非零投影仍须单独核验。
+**第 1 项的界线。** [零行定理](../src/References/Woodin/UltimateL_WoodinGHMartinZeroRow.lean) 处理空词；[实际投票行](../src/References/Woodin/UltimateL_WoodinGHMartinActualBallots.lean) 已覆盖原先缺少的非空节点。这里的“第 1 项已完成”不表示第 4 项的反射已完成。
 
 **第 3 项的序数代码。** [投影树编码与内模型逐点求值](../src/References/Woodin/UltimateL_WoodinGHOrdinalSuslinCode.lean) 在 ZF 中从一棵已给定的序数投影树构造同一份有界序数子集代码 C；对每个实数 x，固定的一阶测试在实际 L(C,x) 中算出该点是否属于投影。字典、字母表与词空间来自普通 L，不要求树也在 L。对原始 UB 生成元，这在**外层** ZFC 无条件给出了这种代码。不能由此外层结论推断代码属于 L(A,ℝ)，或内层所有实数集均有代码，也没有推出序数决定性。另见 [完整 DC 的已有证明](../src/References/Woodin/UltimateL_WoodinGHRelativeDC.lean)。
 
 **第 3 项：内模型重建整套序数秩。** [gh_native_norm_ranks](../src/References/Woodin/UltimateL_WoodinGHNativeNormRanks.lean) 从内模型里的一张按行比较的严格关系，构造一张内模型序数秩表，逐行保持并反射外部原始秩的等值与严格序。全程不要求外层旧秩、秩图或可数选择函数属于内层。对真实 trace 路线，这一步用于把外部 UB 半尺度的比较信息变为内层秩；接下来仍须安置联合比较码、运输极限律，并兑现 Steel 的 within-scales 论证。这不是全体相对模型的 AD⁺ 证明。
 
 **第 3 项：从一份比较实数集到内层 Suslin 树。** [gh_native_suslin_of_joined_scale](../src/References/Woodin/UltimateL_WoodinGHNativeSemiscale.lean) 只要求内层有普通外部尺度全部非严格比较的一份联合实数集代码，即可在内层造出一棵真正的序数树，并对每个 x 双向验证投影恰好等于原集合。证明将非严格比较反向取补形成逐行严格序，再重建序数标签并运输极限律。这个方向不要求内外实数相同，也不要求尺度的序数序列属于内层；内层只用对实数的可数选择。实际 trace 应用仍需先证原始尺度有 UB 联合代码，再使用“within scales”的 AD⁺ 推论；不能据此宣布第 3 项已完成。
+
+**第 3 项：联合码和实际同实数 AD 外模型。** [gh_trace_common_ad_scale_cover](../src/References/Woodin/UltimateL_WoodinGHTraceScaleJoin.lean) 从每个外部 UB 集各有一条逐坐标 UB 的普通尺度，构造共同的 AD 内模型 D=L(Γ∞,ℝ)。对于每个目标 L(A,ℝ) 的实数集，D 内都存在逐点准确的 Suslin 树。联合码不再是前提：用原始 trace 恒等式、对实数集的外层可数并与有界绝对性，把外层单独的 UB 比较集拼回 D；D 不必含该外部序列。这里的尺度来源仍是 [Goldberg–Hathaway 定义 2.16、事实 2.17](https://arxiv.org/html/2505.01393v3#S2) 中归于 Steel 的部分。把共同 AD 模型中的表示转为较小 L(A,ℝ) 的 AD⁺，另须 [Larson 教程第 3.4、4、6 节](https://paulblarson.github.io/Tutorial_AD_plus.pdf) 的序数决定性与 ∞-Borel 向下论证。
 
 ## 文献怎样用
 
