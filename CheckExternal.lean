@@ -823,6 +823,7 @@ import UltimateL_WoodinGHExitModelBarrier
 import UltimateL_WoodinGHPrincipalThreshold
 import UltimateL_WoodinGHPrincipalCoincidence
 import UltimateL_WoodinGHPrincipalLimit
+import UltimateL_WoodinGHPrincipalTheta
 import UltimateL_WoodinGHOriginalColumn
 import UltimateL_WoodinGHOriginalDiagonal
 import UltimateL_WoodinGHSectionPrewellorder
@@ -2602,6 +2603,18 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_principal_lower_model
 #check UltimateL.Intro.RankMarker.gh_seed_strict_jump_of_ready
 #print axioms UltimateL.Intro.RankMarker.gh_seed_strict_jump_of_ready
+#check UltimateL.Intro.RankMarker.gh_presented_theta_bound
+#print axioms UltimateL.Intro.RankMarker.gh_presented_theta_bound
+#check UltimateL.Intro.RankMarker.gh_seed_theta_below_iff_closed
+#print axioms UltimateL.Intro.RankMarker.gh_seed_theta_below_iff_closed
+#check UltimateL.Intro.RankMarker.gh_seed_theta_below_iff
+#print axioms UltimateL.Intro.RankMarker.gh_seed_theta_below_iff
+#check UltimateL.Intro.RankMarker.gh_seed_theta_iff_point
+#print axioms UltimateL.Intro.RankMarker.gh_seed_theta_iff_point
+#check UltimateL.Intro.RankMarker.gh_principal_theta_iff
+#print axioms UltimateL.Intro.RankMarker.gh_principal_theta_iff
+#check UltimateL.Intro.RankMarker.gh_seed_theta_ordinal
+#print axioms UltimateL.Intro.RankMarker.gh_seed_theta_ordinal
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
