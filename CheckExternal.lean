@@ -283,6 +283,10 @@ import UltimateL_WoodinGHLocalLimitBasis
 import UltimateL_WoodinGHLocalPiece
 import UltimateL_WoodinGHAmbientTest
 import UltimateL_WoodinGHDisjointFailures
+import UltimateL_WoodinGHChangeWitness
+import UltimateL_WoodinGHFamilyTruth
+import UltimateL_WoodinGHFamilyUnion
+import UltimateL_WoodinGHFamilyDescent
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1618,6 +1622,18 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_disjoint_failures_of_trace
 #check UltimateL.Intro.RankMarker.gh_failure_set_unique
 #print axioms UltimateL.Intro.RankMarker.gh_failure_set_unique
+#check UltimateL.Intro.RankMarker.gh_change_witness
+#print axioms UltimateL.Intro.RankMarker.gh_change_witness
+#check UltimateL.Intro.RankMarker.gh_real_hit_of_finite_basis
+#print axioms UltimateL.Intro.RankMarker.gh_real_hit_of_finite_basis
+#check UltimateL.Intro.RankMarker.gh_family_truth
+#print axioms UltimateL.Intro.RankMarker.gh_family_truth
+#check UltimateL.Intro.RankMarker.gh_trace_of_family
+#print axioms UltimateL.Intro.RankMarker.gh_trace_of_family
+#check UltimateL.Intro.RankMarker.gh_family_union_od
+#print axioms UltimateL.Intro.RankMarker.gh_family_union_od
+#check UltimateL.Intro.RankMarker.gh_family_bad_trace
+#print axioms UltimateL.Intro.RankMarker.gh_family_bad_trace
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
