@@ -875,6 +875,8 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHFoldGraph
+import UltimateL_WoodinGHFoldExact
 import UltimateL_WoodinGHHfCriterion
 import UltimateL_WoodinGHPackDerivation
 import UltimateL_WoodinGHPackStore

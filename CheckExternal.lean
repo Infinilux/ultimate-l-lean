@@ -62,6 +62,8 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHFoldGraph
+import UltimateL_WoodinGHFoldExact
 import UltimateL_WoodinGHHfCriterion
 import UltimateL_WoodinGHPackDerivation
 import UltimateL_WoodinGHPackStore
@@ -6180,3 +6182,13 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHHfCriterion.
 #print axioms UltimateL.Intro.RankMarker.gh_hf_support_iff
 #print axioms UltimateL.Intro.RankMarker.gh_hf_criterion_derivation
+
+-- Audited declarations in UltimateL_WoodinGHFoldGraph.
+#print axioms UltimateL.Intro.RankMarker.gh_fold_step_delta
+#print axioms UltimateL.Intro.RankMarker.gh_fold_graph_delta
+#print axioms UltimateL.Intro.RankMarker.gh_fold_graph
+#print axioms UltimateL.Intro.RankMarker.gh_fold_step_mono
+
+-- Audited declarations in UltimateL_WoodinGHFoldExact.
+#print axioms UltimateL.Intro.RankMarker.gh_fold_exact
+#print axioms UltimateL.Intro.RankMarker.gh_fold_next
