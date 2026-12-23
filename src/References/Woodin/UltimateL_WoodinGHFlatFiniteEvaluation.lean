@@ -82,14 +82,14 @@ theorem gh_flat_evaluation_union (table : GhFlatTable (M:=M) w R z f g S F B C D
 
 include real ad dc th idx in
 set_option maxHeartbeats 2100000 in
-theorem gh_flat_local_match (ez : ∀ v, ¬ M.mem v z)
+theorem gh_flat_local_match_of_match (ez : ∀ v, ¬ M.mem v z)
     (table : GhFlatTable (M:=M) w R z f g S F B C D)
     (chart : GhNativeAt Z w R θ f g U H) (uc : M.MemberSubset U C)
-    (base : GhStageLift Z w R θ f g F H)
+    (base : GhBinaryTest Z w R θ (GhChartMatch (M:=M) F H))
     (leaf : GhBinaryTest Z w R θ (fun p q => ∃ X, GhJensenLeaf (M:=M) w z f g S B p X ∧ Rd_entry_d q X H))
     (sub : ∀ p x, Rd_entry_d p x D → M.mem x U) :
     GhBinaryTest Z w R θ (GhChartMatch (M:=M) D H) := by
-  obtain ⟨V,L,lf,vo,step⟩ := gh_flat_approximants Z real ad dc th idx ez table chart uc base @leaf sub
+  obtain ⟨V,L,lf,vo,step⟩ := gh_flat_approximants_of_match Z real ad dc th idx ez table chart uc @base @leaf sub
   have val := gh_flat_evaluation_union Z real table lf (fun G gv => (vo G gv).1) step
   intro p q pn qn
   obtain ⟨P,_,pl⟩ := pn.1
@@ -122,6 +122,20 @@ theorem gh_flat_local_match (ez : ∀ v, ¬ M.mem v z)
   · rintro ⟨y,py,qy⟩
     obtain ⟨i,iw,G,ig,h⟩ := (val _ _).mp py
     exact ⟨i,iw,(law i iw G ig x xf).mpr ⟨y,h,qy⟩⟩
+
+include real ad dc th idx in
+set_option maxHeartbeats 2100000 in
+theorem gh_flat_local_match (ez : ∀ v, ¬ M.mem v z)
+    (table : GhFlatTable (M:=M) w R z f g S F B C D)
+    (chart : GhNativeAt Z w R θ f g U H) (uc : M.MemberSubset U C)
+    (base : GhStageLift Z w R θ f g F H)
+    (leaf : GhBinaryTest Z w R θ (fun p q => ∃ X, GhJensenLeaf (M:=M) w z f g S B p X ∧ Rd_entry_d q X H))
+    (sub : ∀ p x, Rd_entry_d p x D → M.mem x U) :
+    GhBinaryTest Z w R θ (GhChartMatch (M:=M) D H) := by
+  intro p q pn qn
+  have b : GhBinaryTest Z w R θ (GhChartMatch (M:=M) F H) := by
+    intro a t na nt; exact gh_stage_chart_match Z real ad dc th chart base na nt
+  exact gh_flat_local_match_of_match Z real ad dc th idx ez table chart uc @b @leaf sub pn qn
 
 #print axioms gh_flat_directed
 #print axioms gh_flat_evaluation_union
