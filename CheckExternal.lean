@@ -178,6 +178,21 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHUnionGeneratingTheta
+import UltimateL_WoodinGHUnionNestedClass
+import UltimateL_WoodinGHUnionMoveGap
+import UltimateL_WoodinGHUnionNativePrincipal
+import UltimateL_WoodinGHUnionTestOrigin
+import UltimateL_WoodinGHUnionTraceGap
+import UltimateL_WoodinGHUnionSeedOD
+import UltimateL_WoodinGHUnionSeedHOD
+import UltimateL_WoodinGHUnionRankRestriction
+import UltimateL_WoodinGHUnionRankTransfer
+import UltimateL_WoodinGHUnionHODCut
+import UltimateL_WoodinGHUnionProjectionUp
+import UltimateL_WoodinGHUnionSeedImage
+import UltimateL_WoodinGHUnionGenerator
+import UltimateL_WoodinGHUnionPrincipalGap
 import UltimateL_WoodinGHUnionPrincipalRank
 import UltimateL_WoodinGHUnionWadgeTheta
 import UltimateL_WoodinGHUnionSubrank
@@ -8748,6 +8763,75 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_union_principal_step
 #print axioms UltimateL.Intro.RankMarker.gh_union_below_principal
 #print axioms UltimateL.Intro.RankMarker.gh_union_principal_supremum
+
+-- Audited declarations in UltimateL_WoodinGHUnionProjectionUp.
+#print axioms UltimateL.Intro.RankMarker.gh_union_ad_down
+#print axioms UltimateL.Intro.RankMarker.gh_union_projection_up
+#print axioms UltimateL.Intro.RankMarker.gh_union_two_suslin_up
+#print axioms UltimateL.Intro.RankMarker.gh_union_decoder_iff
+
+-- Audited declarations in UltimateL_WoodinGHUnionSeedImage.
+#print axioms UltimateL.Intro.RankMarker.gh_union_inner_la
+#print axioms UltimateL.Intro.RankMarker.gh_union_seed_self
+#print axioms UltimateL.Intro.RankMarker.gh_union_miss_down
+
+-- Audited declarations in UltimateL_WoodinGHUnionGenerator.
+#print axioms UltimateL.Intro.RankMarker.gh_union_graph_contains_principal
+#print axioms UltimateL.Intro.RankMarker.gh_union_principal_generates
+#print axioms UltimateL.Intro.RankMarker.gh_union_generating_iff
+
+-- Audited declarations in UltimateL_WoodinGHUnionPrincipalGap.
+#print axioms UltimateL.Intro.RankMarker.gh_union_principal_gap
+#print axioms UltimateL.Intro.RankMarker.gh_union_generating_counterexample
+#print axioms UltimateL.Intro.RankMarker.gh_union_separation_of_no_generating
+
+-- Audited declarations in UltimateL_WoodinGHUnionSeedOD.
+#print axioms UltimateL.Intro.RankMarker.gh_union_od_code
+#print axioms UltimateL.Intro.RankMarker.gh_union_native_power
+#print axioms UltimateL.Intro.RankMarker.gh_union_native_od_parameter
+
+-- Audited declarations in UltimateL_WoodinGHUnionSeedHOD.
+#print axioms UltimateL.Intro.RankMarker.gh_union_od_congr
+#print axioms UltimateL.Intro.RankMarker.gh_union_seed_od_up
+#print axioms UltimateL.Intro.RankMarker.gh_union_seed_hod_up
+#print axioms UltimateL.Intro.RankMarker.gh_union_hod_inclusion
+
+-- Audited declarations in UltimateL_WoodinGHUnionRankRestriction.
+#print axioms UltimateL.Intro.RankMarker.gh_union_local_step
+#print axioms UltimateL.Intro.RankMarker.gh_union_local_rank
+
+-- Audited declarations in UltimateL_WoodinGHUnionRankTransfer.
+#print axioms UltimateL.Intro.RankMarker.gh_union_rank_at_image
+#print axioms UltimateL.Intro.RankMarker.gh_union_pull_rankcut
+#print axioms UltimateL.Intro.RankMarker.gh_union_rankcut_map
+
+-- Audited declarations in UltimateL_WoodinGHUnionHODCut.
+#print axioms UltimateL.Intro.RankMarker.gh_union_principal_cut
+#print axioms UltimateL.Intro.RankMarker.gh_union_od_point_retained
+#print axioms UltimateL.Intro.RankMarker.gh_union_marked_cut
+
+-- Audited declarations in UltimateL_WoodinGHUnionNestedClass.
+#print axioms UltimateL.Intro.RankMarker.gh_union_nested_iso
+#print axioms UltimateL.Intro.RankMarker.gh_union_trace_closed
+
+-- Audited declarations in UltimateL_WoodinGHUnionMoveGap.
+#print axioms UltimateL.Intro.RankMarker.gh_union_relocate_gap
+
+-- Audited declarations in UltimateL_WoodinGHUnionNativePrincipal.
+#print axioms UltimateL.Intro.RankMarker.gh_union_native_principal
+
+-- Audited declarations in UltimateL_WoodinGHUnionTestOrigin.
+#print axioms UltimateL.Intro.RankMarker.gh_union_test_origin
+
+-- Audited declarations in UltimateL_WoodinGHUnionTraceGap.
+#print axioms UltimateL.Intro.RankMarker.gh_union_native_counterexample
+#print axioms UltimateL.Intro.RankMarker.gh_union_separation_of_no_native_counterexample
+#print axioms UltimateL.Intro.RankMarker.gh_union_separation_of_native_reduction
+
+-- Audited declarations in UltimateL_WoodinGHUnionGeneratingTheta.
+#print axioms UltimateL.Intro.RankMarker.gh_union_theta_top
+#print axioms UltimateL.Intro.RankMarker.gh_union_generating_top
+#print axioms UltimateL.Intro.RankMarker.gh_union_proper_supremum
 
 -- Audited declarations in UltimateL_WoodinGHParameterSmall.
 #print axioms UltimateL.Intro.RankMarker.gh_parameter_finite
