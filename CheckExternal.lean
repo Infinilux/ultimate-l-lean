@@ -876,6 +876,7 @@ import UltimateL_WoodinGHNegativeLiftSystems
 import UltimateL_WoodinGHOnePullbackBaire
 import UltimateL_WoodinGHRelativeDeterminacyBase
 import UltimateL_WoodinGHOrdinalSuslinCode
+import UltimateL_WoodinGHNativeNormRanks
 import UltimateL_WoodinGHSelectedDelays
 import UltimateL_WoodinGHSelectorRows
 import UltimateL_WoodinSteelBoundedTwoStep
@@ -7964,3 +7965,5 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_martin_nested_fixed_word
 #print axioms UltimateL.Intro.RankMarker.gh_martin_nested_preimage
 #print axioms UltimateL.Intro.RankMarker.gh_martin_nested_partition
+#print axioms UltimateL.Intro.RankMarker.gh_native_norm_wf
+#print axioms UltimateL.Intro.RankMarker.gh_native_norm_ranks
