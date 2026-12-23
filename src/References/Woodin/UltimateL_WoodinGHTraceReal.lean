@@ -15,9 +15,10 @@ noncomputable def ghTraceReal (φ : Formula 1 2) (cl : φ.FreeClosed) : Rt_form_
   kc_rt_rename_m (ghFourReal (kh_rename_m (ghTraceHC φ cl) (fun i => [1,2,3,4].get i)))
     (fun i => [0,0,1,2].get i)
 
-theorem gh_trace_real_truth {V : Structure.{0}} (C : V.Models ZFC)
-    (e : FullMap M V) {ω R f g E x : M.Domain} (real : Baire_d J ω R)
-    (full : Baire_d (pairs C) (e.map ω) (e.map R)) (idx : Kc_index_d J ω f g)
+private theorem gh_trace_real_truth_from_row {ω R f g E x : M.Domain} (real : Baire_d J ω R)
+    (row : ∀ ψ : Kh_form_m 5, Rt_truth_d E R (ghFourReal ψ) (fun j => [x,x,f,g].get j) ↔
+      Kh_truth_d E (Kh_counted_d ω) ψ (fun j => [x,x,ω,f,g].get j))
+    (idx : Kc_index_d J ω f g)
     (sub : M.MemberSubset E R) (xr : M.mem x R) (φ : Formula 1 2) (cl : φ.FreeClosed) :
     Rt_truth_d E R (ghTraceReal φ cl) (fun i => [x,f,g].get i) ↔
       GhTraceGraph Z ω R f g x E φ := by
@@ -32,8 +33,24 @@ theorem gh_trace_real_truth {V : Structure.{0}} (C : V.Models ZFC)
   have h' := kh_rename_truth_l (M := M) (A := E) (P := Kh_counted_d ω) (ghTraceHC φ cl)
     (fun i => [1,2,3,4].get i) (fun j : Fin 5 => [x,x,ω,f,g].get j)
   rw [eq'] at h'
-  exact h.trans ((gh_four_real_truth Z C e real full idx sub xr xr ψ).trans
+  exact h.trans ((row ψ).trans
     (h'.trans (gh_trace_hc_truth Z real idx xr sub φ cl)))
+
+theorem gh_trace_real_truth {V : Structure.{0}} (C : V.Models ZFC)
+    (e : FullMap M V) {ω R f g E x : M.Domain} (real : Baire_d J ω R)
+    (full : Baire_d (pairs C) (e.map ω) (e.map R)) (idx : Kc_index_d J ω f g)
+    (sub : M.MemberSubset E R) (xr : M.mem x R) (φ : Formula 1 2) (cl : φ.FreeClosed) :
+    Rt_truth_d E R (ghTraceReal φ cl) (fun i => [x,f,g].get i) ↔
+      GhTraceGraph Z ω R f g x E φ :=
+  gh_trace_real_truth_from_row Z real (gh_four_real_truth Z C e real full idx sub xr xr) idx sub xr φ cl
+
+/-- The graph decoder can be read inside the ZF + DC model itself. -/
+theorem gh_trace_real_truth_dc {ω R f g E x : M.Domain} (real : Baire_d J ω R)
+    (dc : Dc_d J ω) (idx : Kc_index_d J ω f g)
+    (sub : M.MemberSubset E R) (xr : M.mem x R) (φ : Formula 1 2) (cl : φ.FreeClosed) :
+    Rt_truth_d E R (ghTraceReal φ cl) (fun i => [x,f,g].get i) ↔
+      GhTraceGraph Z ω R f g x E φ :=
+  gh_trace_real_truth_from_row Z real (gh_four_real_truth_dc Z real dc idx sub xr xr) idx sub xr φ cl
 
 attribute [irreducible] ghTraceReal
 
@@ -62,5 +79,6 @@ theorem gh_marked_basis_of_real_basis (basis : GhRealBasisPrinciple) : GhMarkedB
   exact ⟨E',P',test',mark',defs⟩
 
 #print axioms gh_trace_real_truth
+#print axioms gh_trace_real_truth_dc
 #print axioms gh_marked_basis_of_real_basis
 end UltimateL.Intro.RankMarker

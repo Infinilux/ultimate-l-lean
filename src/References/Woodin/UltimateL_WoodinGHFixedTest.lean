@@ -63,6 +63,18 @@ theorem gh_fixed_marked_graph_exists {ω R f g x A S : M.Domain}
   exact (edge a b y B (mark y a yr ya) bb).trans
     (gh_column_query_iff Z real choice allR wf edge bb yr).symm
 
+/-- In the actual decoder task a real solution exists already for every genuine
+pairing index and OD real in the generated model. No presentation is asserted. -/
+theorem gh_fixed_internal_dc {ω R f g x A S : M.Domain}
+    (real : Baire_d J ω R) (dc : Dc_d J ω) (idx : Kc_index_d J ω f g)
+    (sub : M.MemberSubset A R) (seed : Seed (M := M) A R S) (all : ∀ y, La_d S y)
+    (xr : M.mem x R) (od : Od_d x) :
+    ∃ E, M.MemberSubset E R ∧
+      Rt_truth_d E R (ghTraceReal decode decode_closed) (fun j => [x,f,g].get j) := by
+  obtain ⟨E,er,graph⟩ := gh_fixed_marked_graph_exists Z real idx
+    (gh_choice_of_dc Z real.1 ⟨x,xr⟩ dc) sub seed all xr od
+  exact ⟨E,er,(gh_trace_real_truth_dc Z real dc idx er xr decode decode_closed).mpr graph⟩
+
 set_option maxHeartbeats 1600000 in
 theorem gh_fixed_relative {V : Structure.{0}} (C : V.Models ZFC)
     {ω R A S : V.Domain} (real : Baire_d (pairs C) ω R)
@@ -99,5 +111,6 @@ theorem gh_fixed_relative {V : Structure.{0}} (C : V.Models ZFC)
 
 #print axioms gh_decode_at_od
 #print axioms gh_fixed_marked_graph_exists
+#print axioms gh_fixed_internal_dc
 #print axioms gh_fixed_relative
 end UltimateL.Intro.RankMarker
