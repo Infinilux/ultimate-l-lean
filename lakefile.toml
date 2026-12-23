@@ -1631,6 +1631,8 @@ globs = [
   "UltimateL_WoodinGHNativeSemiscale",
   "UltimateL_WoodinGHTraceScaleJoin",
   "UltimateL_WoodinGHUBForcingCutoff",
+  "UltimateL_WoodinGHUBLeftmostAbsolute",
+  "UltimateL_WoodinGHUBLeftScaleSource",
   "UltimateL_WoodinGHSelectedDelays",
   "UltimateL_WoodinGHSelectorRows",
   "UltimateL_WoodinNativePrefixComparison",
