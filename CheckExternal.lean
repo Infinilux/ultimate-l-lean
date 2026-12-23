@@ -178,6 +178,8 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHUnionMartin
+import UltimateL_WoodinGHUnionMartinLaw
 import UltimateL_WoodinGHParameterColumnLaw
 import UltimateL_WoodinGHParameterSigma
 import UltimateL_WoodinGHParameterColumn
@@ -8349,6 +8351,15 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHSCSCarrierSeparation.
 #print axioms UltimateL.Intro.RankMarker.gh_presented_supported_column
+
+-- Audited declarations in UltimateL_WoodinGHUnionMartin.
+#print axioms UltimateL.Intro.RankMarker.gh_union_presented_iff
+#print axioms UltimateL.Intro.RankMarker.gh_union_two_suslin_iff
+#print axioms UltimateL.Intro.RankMarker.gh_union_marked_iff
+#print axioms UltimateL.Intro.RankMarker.gh_gap_refutes_union
+
+-- Audited declarations in UltimateL_WoodinGHUnionMartinLaw.
+#print axioms UltimateL.Intro.RankMarker.gh_union_martin_derivation
 
 -- Audited declarations in UltimateL_WoodinGHParameterSmall.
 #print axioms UltimateL.Intro.RankMarker.gh_parameter_finite

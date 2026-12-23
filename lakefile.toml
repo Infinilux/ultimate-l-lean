@@ -797,6 +797,8 @@ globs = [
   "UltimateL_WoodinGHLeastODCandidate",
   "UltimateL_WoodinGHLeftmostOD",
   "UltimateL_WoodinGHMarkedLiftSystems",
+  "UltimateL_WoodinGHUnionMartin",
+  "UltimateL_WoodinGHUnionMartinLaw",
   "UltimateL_WoodinGHParameterColumnLaw",
   "UltimateL_WoodinGHParameterSigma",
   "UltimateL_WoodinGHParameterColumn",
