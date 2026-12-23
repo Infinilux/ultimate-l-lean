@@ -69,6 +69,7 @@ import UltimateL_WoodinGHHoldLiveCompetition
 import UltimateL_WoodinGHHoldLiveFactor
 import UltimateL_WoodinGHHoldPivotCopies
 import UltimateL_WoodinGHHoldPivotCompetition
+import UltimateL_WoodinGHHoldAtomicExclusion
 import UltimateL_WoodinGHHoldReturn
 import UltimateL_WoodinGHHoldPinnedChild
 import UltimateL_WoodinGHHoldCompetition
@@ -7153,3 +7154,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_hold_live_factor
 #print axioms UltimateL.Intro.RankMarker.gh_hold_pivot_copies
 #print axioms UltimateL.Intro.RankMarker.gh_hold_pivot_competition
+
+-- A retained existential witness cannot first win on a positive atom.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_atomic_excluded
