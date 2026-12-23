@@ -7,6 +7,16 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHNoRealList
+import UltimateL_WoodinGHRealProbe
+import UltimateL_WoodinGHProbeVote
+import UltimateL_WoodinGHEscapeBound
+import UltimateL_WoodinGHMeasureCoding
+import UltimateL_WoodinGHTreeFiber
+import UltimateL_WoodinGHFiberPick
+import UltimateL_WoodinGHTreeUniform
+import UltimateL_WoodinGHEscapeRelations
+import UltimateL_WoodinGHEscapeDerivation
 import UltimateL_WoodinGHPlayReal
 import UltimateL_WoodinGHPlayWord
 import UltimateL_WoodinGHPlayRound
@@ -3768,3 +3778,50 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHWilsonTree.
 #print axioms UltimateL.Intro.RankMarker.gh_wilson_tree
 #print axioms UltimateL.Intro.RankMarker.gh_wilson_tree_derivation
+
+-- Audited declarations in UltimateL_WoodinGHNoRealList.
+#print axioms UltimateL.Intro.RankMarker.gh_avoid_sample
+#print axioms UltimateL.Intro.RankMarker.gh_no_real_list
+
+-- Audited declarations in UltimateL_WoodinGHRealProbe.
+#print axioms UltimateL.Intro.RankMarker.gh_bit_unique
+#print axioms UltimateL.Intro.RankMarker.gh_probe_key
+#print axioms UltimateL.Intro.RankMarker.gh_probe_key_unique
+#print axioms UltimateL.Intro.RankMarker.gh_probe_key_decode
+#print axioms UltimateL.Intro.RankMarker.gh_escape_exists
+
+-- Audited declarations in UltimateL_WoodinGHProbeVote.
+#print axioms UltimateL.Intro.RankMarker.gh_decision_iff
+#print axioms UltimateL.Intro.RankMarker.gh_decisions_realized
+
+-- Audited declarations in UltimateL_WoodinGHEscapeBound.
+#print axioms UltimateL.Intro.RankMarker.gh_escape_diagonal
+#print axioms UltimateL.Intro.RankMarker.gh_diagonal_bit
+#print axioms UltimateL.Intro.RankMarker.gh_diagonal_avoids
+#print axioms UltimateL.Intro.RankMarker.gh_vote_code
+
+-- Audited declarations in UltimateL_WoodinGHMeasureCoding.
+#print axioms UltimateL.Intro.RankMarker.gh_vote_read
+#print axioms UltimateL.Intro.RankMarker.gh_vote_unique
+#print axioms UltimateL.Intro.RankMarker.gh_words_inside
+#print axioms UltimateL.Intro.RankMarker.gh_measure_coding
+
+-- Audited declarations in UltimateL_WoodinGHTreeFiber.
+#print axioms UltimateL.Intro.RankMarker.gh_play_projects_real
+#print axioms UltimateL.Intro.RankMarker.gh_fiber_closed
+
+-- Audited declarations in UltimateL_WoodinGHFiberPick.
+#print axioms UltimateL.Intro.RankMarker.gh_fiber_unique
+#print axioms UltimateL.Intro.RankMarker.gh_fiber_pick
+
+-- Audited declarations in UltimateL_WoodinGHTreeUniform.
+#print axioms UltimateL.Intro.RankMarker.gh_tree_uniformize
+
+-- Audited declarations in UltimateL_WoodinGHEscapeRelations.
+#print axioms UltimateL.Intro.RankMarker.gh_tree_choice
+#print axioms UltimateL.Intro.RankMarker.gh_escape_relation
+#print axioms UltimateL.Intro.RankMarker.gh_cover_of_choice
+
+-- Audited declarations in UltimateL_WoodinGHEscapeDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_escape_obstruction
+#print axioms UltimateL.Intro.RankMarker.gh_escape_derivation
