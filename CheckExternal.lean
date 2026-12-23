@@ -634,6 +634,12 @@ import UltimateL_WoodinGHVoteBranch
 import UltimateL_WoodinGHVoteLocalTests
 import UltimateL_WoodinGHVoteOscillation
 import UltimateL_WoodinGHVoteFragment
+import UltimateL_WoodinGHVoteEdgeMeasure
+import UltimateL_WoodinGHVoteTagMap
+import UltimateL_WoodinGHVoteAttachSlices
+import UltimateL_WoodinGHVoteEdgeColumns
+import UltimateL_WoodinGHVoteEdgeObstruction
+import UltimateL_WoodinGHDecoderTask
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -2283,6 +2289,34 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_solution_of_fragments
 #check UltimateL.Intro.RankMarker.gh_unmixed_of_fragment
 #print axioms UltimateL.Intro.RankMarker.gh_unmixed_of_fragment
+#check UltimateL.Intro.RankMarker.gh_edge_measure
+#print axioms UltimateL.Intro.RankMarker.gh_edge_measure
+#check UltimateL.Intro.RankMarker.gh_one_color
+#print axioms UltimateL.Intro.RankMarker.gh_one_color
+#check UltimateL.Intro.RankMarker.gh_vote_tag_map
+#print axioms UltimateL.Intro.RankMarker.gh_vote_tag_map
+#check UltimateL.Intro.RankMarker.gh_attach_slices
+#print axioms UltimateL.Intro.RankMarker.gh_attach_slices
+#check UltimateL.Intro.RankMarker.gh_tagged_word_pointclass
+#print axioms UltimateL.Intro.RankMarker.gh_tagged_word_pointclass
+#check UltimateL.Intro.RankMarker.gh_word_column_pointclass
+#print axioms UltimateL.Intro.RankMarker.gh_word_column_pointclass
+#check UltimateL.Intro.RankMarker.gh_edge_no_common
+#print axioms UltimateL.Intro.RankMarker.gh_edge_no_common
+#check UltimateL.Intro.RankMarker.gh_edge_inhabited
+#print axioms UltimateL.Intro.RankMarker.gh_edge_inhabited
+#check UltimateL.Intro.RankMarker.gh_edge_columns
+#print axioms UltimateL.Intro.RankMarker.gh_edge_columns
+#check UltimateL.Intro.RankMarker.gh_edge_read
+#print axioms UltimateL.Intro.RankMarker.gh_edge_read
+#check UltimateL.Intro.RankMarker.gh_pointwise_vote_obstruction
+#print axioms UltimateL.Intro.RankMarker.gh_pointwise_vote_obstruction
+#check UltimateL.Intro.RankMarker.gh_edge_empty_vote
+#print axioms UltimateL.Intro.RankMarker.gh_edge_empty_vote
+#check UltimateL.Intro.RankMarker.gh_separation_of_decoder_task
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_decoder_task
+#check UltimateL.Intro.RankMarker.gh_decoder_of_vote_or_tree
+#print axioms UltimateL.Intro.RankMarker.gh_decoder_of_vote_or_tree
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
