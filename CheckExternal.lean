@@ -149,6 +149,7 @@ import UltimateL_WoodinGHHoldRivalRecurrence
 import UltimateL_WoodinGHHoldRivalUniform
 import UltimateL_WoodinGHHoldRivalNewMember
 import UltimateL_WoodinGHHoldRivalFiniteProbes
+import UltimateL_WoodinGHHoldRivalSlotCell
 import UltimateL_WoodinGHSectionOld
 import UltimateL_WoodinGHSectionRival
 import UltimateL_WoodinGHSectionBits
@@ -7748,3 +7749,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHMartinCommonPayoffRank.
 #print axioms UltimateL.Intro.RankMarker.gh_ms_common_payoff_chart
 #print axioms UltimateL.Intro.RankMarker.gh_ms_common_payoff_rank
+
+-- Internally finite named slot cells have canonical counterpoints, without requiring the successful write in the echo.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_rival_internal_slot_cell
+#print axioms UltimateL.Intro.RankMarker.gh_hold_rival_cofinal_slot_cells
