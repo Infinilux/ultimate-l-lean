@@ -512,6 +512,7 @@ globs = [
   "UltimateL_WoodinGHExitModelBarrier",
   "UltimateL_WoodinGHPrincipalThreshold",
   "UltimateL_WoodinGHPrincipalCoincidence",
+  "UltimateL_WoodinGHPrincipalLimit",
   "UltimateL_WoodinGHOriginalColumn",
   "UltimateL_WoodinGHOriginalDiagonal",
   "UltimateL_WoodinGHSectionPrewellorder",
