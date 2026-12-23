@@ -62,6 +62,23 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHMoveDecoder
+import UltimateL_WoodinGHMoveScheme
+import UltimateL_WoodinGHMoveSingle
+import UltimateL_WoodinGHMoveSigma
+import UltimateL_WoodinGHMoveCofinal
+import UltimateL_WoodinGHMoveDerivation
+import UltimateL_WoodinGHMoveFork
+import UltimateL_WoodinGHMoveTrace
+import UltimateL_WoodinGHMoveUnique
+import UltimateL_WoodinGHMoveLocal
+import UltimateL_WoodinGHMoveCommon
+import UltimateL_WoodinGHMoveRud
+import UltimateL_WoodinGHMoveConflict
+import UltimateL_WoodinGHMoveSplit
+import UltimateL_WoodinGHMoveRead
+import UltimateL_WoodinGHMoveMatrix
+import UltimateL_WoodinGHMoveHull
 import UltimateL_WoodinGHHullCountableRoot
 import UltimateL_WoodinGHHullOmega
 import UltimateL_WoodinGHHullScheme
@@ -6370,3 +6387,69 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_hull_roots
 #print axioms UltimateL.Intro.RankMarker.gh_hull_decoder
 #print axioms UltimateL.Intro.RankMarker.gh_gap_no_hc_graph
+
+-- Audited declarations in UltimateL_WoodinGHMoveHull.
+#print axioms UltimateL.Intro.RankMarker.gh_move_hull
+#print axioms UltimateL.Intro.RankMarker.gh_move_support
+
+-- Audited declarations in UltimateL_WoodinGHMoveRead.
+#print axioms UltimateL.Intro.RankMarker.gh_move_read
+#print axioms UltimateL.Intro.RankMarker.gh_move_point
+
+-- Audited declarations in UltimateL_WoodinGHMoveMatrix.
+#print axioms UltimateL.Intro.RankMarker.gh_move_frame_delta
+#print axioms UltimateL.Intro.RankMarker.gh_move_matrix_closed
+#print axioms UltimateL.Intro.RankMarker.gh_move_matrix_delta
+#print axioms UltimateL.Intro.RankMarker.gh_move_matrix_read
+
+-- Audited declarations in UltimateL_WoodinGHMoveConflict.
+#print axioms UltimateL.Intro.RankMarker.gh_move_conflict
+#print axioms UltimateL.Intro.RankMarker.gh_move_shrink
+
+-- Audited declarations in UltimateL_WoodinGHMoveSplit.
+#print axioms UltimateL.Intro.RankMarker.gh_move_split
+
+-- Audited declarations in UltimateL_WoodinGHMoveRud.
+#print axioms UltimateL.Intro.RankMarker.gh_move_rud_closed
+#print axioms UltimateL.Intro.RankMarker.gh_move_rud_read
+#print axioms UltimateL.Intro.RankMarker.gh_move_with_rud
+
+-- Audited declarations in UltimateL_WoodinGHMoveCommon.
+#print axioms UltimateL.Intro.RankMarker.gh_move_stable
+#print axioms UltimateL.Intro.RankMarker.gh_move_common
+
+-- Audited declarations in UltimateL_WoodinGHMoveLocal.
+#print axioms UltimateL.Intro.RankMarker.gh_move_local
+
+-- Audited declarations in UltimateL_WoodinGHMoveTrace.
+#print axioms UltimateL.Intro.RankMarker.gh_move_trace
+#print axioms UltimateL.Intro.RankMarker.gh_move_height
+
+-- Audited declarations in UltimateL_WoodinGHMoveUnique.
+#print axioms UltimateL.Intro.RankMarker.gh_move_unique
+
+-- Audited declarations in UltimateL_WoodinGHMoveFork.
+#print axioms UltimateL.Intro.RankMarker.gh_move_pair_read
+#print axioms UltimateL.Intro.RankMarker.gh_move_fork
+
+-- Audited declarations in UltimateL_WoodinGHMoveDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_move_domain
+#print axioms UltimateL.Intro.RankMarker.gh_move_rigidity_derivation
+
+-- Audited declarations in UltimateL_WoodinGHMoveCofinal.
+#print axioms UltimateL.Intro.RankMarker.gh_move_cofinal
+
+-- Audited declarations in UltimateL_WoodinGHMoveSigma.
+#print axioms UltimateL.Intro.RankMarker.gh_move_sigma_read
+#print axioms UltimateL.Intro.RankMarker.gh_move_sigma
+
+-- Audited declarations in UltimateL_WoodinGHMoveSingle.
+#print axioms UltimateL.Intro.RankMarker.gh_move_digit
+#print axioms UltimateL.Intro.RankMarker.gh_move_graph
+
+-- Audited declarations in UltimateL_WoodinGHMoveScheme.
+#print axioms UltimateL.Intro.RankMarker.gh_move_scheme_derivation
+
+-- Audited declarations in UltimateL_WoodinGHMoveDecoder.
+#print axioms UltimateL.Intro.RankMarker.gh_move_decoder
+#print axioms UltimateL.Intro.RankMarker.gh_move_not_single
