@@ -546,6 +546,8 @@ import UltimateL_WoodinGHFamilyObstruction
 import UltimateL_WoodinGHSelectedFixed
 import UltimateL_WoodinGHSelectionGap
 import UltimateL_WoodinGHSelectedDecoder
+import UltimateL_WoodinGHUnpresentedTests
+import UltimateL_WoodinGHCommonTestBoundary
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1915,6 +1917,18 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_selection_gap_of_trace
 #check UltimateL.Intro.RankMarker.gh_pass_of_selected_decoder
 #print axioms UltimateL.Intro.RankMarker.gh_pass_of_selected_decoder
+#check UltimateL.Intro.RankMarker.gh_separation_of_no_unpresented_tests
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_no_unpresented_tests
+#check UltimateL.Intro.RankMarker.gh_unpresented_of_selection_gap
+#print axioms UltimateL.Intro.RankMarker.gh_unpresented_of_selection_gap
+#check UltimateL.Intro.RankMarker.gh_separation_of_no_common_test_boundary
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_no_common_test_boundary
+#check UltimateL.Intro.RankMarker.gh_common_test_boundary
+#print axioms UltimateL.Intro.RankMarker.gh_common_test_boundary
+#check UltimateL.Intro.RankMarker.gh_hard_cone
+#print axioms UltimateL.Intro.RankMarker.gh_hard_cone
+#check UltimateL.Intro.RankMarker.gh_presented_of_built_from
+#print axioms UltimateL.Intro.RankMarker.gh_presented_of_built_from
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
