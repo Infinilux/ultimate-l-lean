@@ -611,6 +611,8 @@ import UltimateL_WoodinGHVoteMixedAnswers
 import UltimateL_WoodinGHVoteUnmixed
 import UltimateL_WoodinGHVoteBranch
 import UltimateL_WoodinGHVoteLocalTests
+import UltimateL_WoodinGHVoteOscillation
+import UltimateL_WoodinGHVoteFragment
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -2248,6 +2250,18 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_pointwise_vote_exists
 #check UltimateL.Intro.RankMarker.gh_unmixed_of_local_tests
 #print axioms UltimateL.Intro.RankMarker.gh_unmixed_of_local_tests
+#check UltimateL.Intro.RankMarker.gh_mixed_closed_part
+#print axioms UltimateL.Intro.RankMarker.gh_mixed_closed_part
+#check UltimateL.Intro.RankMarker.gh_cylinder_tests
+#print axioms UltimateL.Intro.RankMarker.gh_cylinder_tests
+#check UltimateL.Intro.RankMarker.gh_separation_of_no_fragment_barrier
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_no_fragment_barrier
+#check UltimateL.Intro.RankMarker.gh_fragment_barrier
+#print axioms UltimateL.Intro.RankMarker.gh_fragment_barrier
+#check UltimateL.Intro.RankMarker.gh_solution_of_fragments
+#print axioms UltimateL.Intro.RankMarker.gh_solution_of_fragments
+#check UltimateL.Intro.RankMarker.gh_unmixed_of_fragment
+#print axioms UltimateL.Intro.RankMarker.gh_unmixed_of_fragment
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample

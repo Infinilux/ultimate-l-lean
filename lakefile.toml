@@ -264,6 +264,8 @@ globs = [
   "UltimateL_WoodinGHVoteUnmixed",
   "UltimateL_WoodinGHVoteBranch",
   "UltimateL_WoodinGHVoteLocalTests",
+  "UltimateL_WoodinGHVoteOscillation",
+  "UltimateL_WoodinGHVoteFragment",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",
