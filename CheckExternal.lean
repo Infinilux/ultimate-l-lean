@@ -221,6 +221,7 @@ import UltimateL_WoodinGHTruthExit
 import UltimateL_WoodinGHTruthRows
 import UltimateL_WoodinGHTruthAnchor
 import UltimateL_WoodinGHTruthEcho
+import UltimateL_WoodinGHTruthDerivation
 import UltimateL_WoodinGHMoveLocal
 import UltimateL_WoodinGHMoveCommon
 import UltimateL_WoodinGHMoveRud
@@ -6943,6 +6944,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_truth_anchor
 #print axioms UltimateL.Intro.RankMarker.gh_truth_echo_rows
 #print axioms UltimateL.Intro.RankMarker.gh_truth_echo
+#print axioms UltimateL.Intro.RankMarker.gh_truth_anchor_derivation
+#print axioms UltimateL.Intro.RankMarker.gh_truth_echo_derivation
 
 -- Audited erasure of countable ordinal parameters and the exact fixed-code profiles.
 #print axioms UltimateL.Intro.RankMarker.gh_thin_ord_cell
