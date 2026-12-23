@@ -605,6 +605,12 @@ import UltimateL_WoodinGHSectionCofinal
 import UltimateL_WoodinGHSectionCone
 import UltimateL_WoodinGHSectionKernel
 import UltimateL_WoodinGHSectionCut
+import UltimateL_WoodinGHVoteReady
+import UltimateL_WoodinGHVoteAnswerProfile
+import UltimateL_WoodinGHVoteMixedAnswers
+import UltimateL_WoodinGHVoteUnmixed
+import UltimateL_WoodinGHVoteBranch
+import UltimateL_WoodinGHVoteLocalTests
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -2222,6 +2228,26 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_kernel_at_cut
 #check UltimateL.Intro.RankMarker.gh_kernel_cut
 #print axioms UltimateL.Intro.RankMarker.gh_kernel_cut
+#check UltimateL.Intro.RankMarker.gh_vote_of_ready
+#print axioms UltimateL.Intro.RankMarker.gh_vote_of_ready
+#check UltimateL.Intro.RankMarker.gh_answer_profile
+#print axioms UltimateL.Intro.RankMarker.gh_answer_profile
+#check UltimateL.Intro.RankMarker.gh_word_profile
+#print axioms UltimateL.Intro.RankMarker.gh_word_profile
+#check UltimateL.Intro.RankMarker.gh_mixed_answers
+#print axioms UltimateL.Intro.RankMarker.gh_mixed_answers
+#check UltimateL.Intro.RankMarker.gh_fixed_of_unmixed
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_of_unmixed
+#check UltimateL.Intro.RankMarker.gh_solution_of_one_vote
+#print axioms UltimateL.Intro.RankMarker.gh_solution_of_one_vote
+#check UltimateL.Intro.RankMarker.gh_ready_of_false_queries
+#print axioms UltimateL.Intro.RankMarker.gh_ready_of_false_queries
+#check UltimateL.Intro.RankMarker.gh_solution_of_local_tests
+#print axioms UltimateL.Intro.RankMarker.gh_solution_of_local_tests
+#check UltimateL.Intro.RankMarker.gh_pointwise_vote_exists
+#print axioms UltimateL.Intro.RankMarker.gh_pointwise_vote_exists
+#check UltimateL.Intro.RankMarker.gh_unmixed_of_local_tests
+#print axioms UltimateL.Intro.RankMarker.gh_unmixed_of_local_tests
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
