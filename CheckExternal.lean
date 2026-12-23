@@ -6,6 +6,8 @@ import UltimateL_WoodinGHMartinNestedExit
 import UltimateL_WoodinGHMartinNestedRealMap
 import UltimateL_WoodinGHMartinNestedRange
 import UltimateL_WoodinGHMartinNestedCode
+import UltimateL_WoodinGHMartinProfileShorten
+import UltimateL_WoodinGHMartinProjectionBoundary
 import UltimateL_WoodinGHMartinNormDescent
 import UltimateL_WoodinGHMartinNormPreorder
 import UltimateL_WoodinGHMartinNormRank
@@ -7967,3 +7969,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_martin_nested_partition
 #print axioms UltimateL.Intro.RankMarker.gh_native_norm_wf
 #print axioms UltimateL.Intro.RankMarker.gh_native_norm_ranks
+#print axioms UltimateL.Intro.RankMarker.gh_martin_profile_shortens
+#print axioms UltimateL.Intro.RankMarker.gh_martin_old_word_subcomparison
+#print axioms UltimateL.Intro.RankMarker.gh_martin_outgoing_child_payoff
+#print axioms UltimateL.Intro.RankMarker.gh_martin_fresh_child_payoff

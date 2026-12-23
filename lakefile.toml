@@ -871,6 +871,8 @@ globs = [
   "UltimateL_WoodinGHMartinNestedRealMap",
   "UltimateL_WoodinGHMartinNestedRange",
   "UltimateL_WoodinGHMartinNestedCode",
+  "UltimateL_WoodinGHMartinProfileShorten",
+  "UltimateL_WoodinGHMartinProjectionBoundary",
   "UltimateL_WoodinGHMartinNormDescent",
   "UltimateL_WoodinGHMartinNormPreorder",
   "UltimateL_WoodinGHMartinNormRank",
