@@ -218,6 +218,7 @@ globs = [
   "UltimateL_WoodinGHSelectedDecoder",
   "UltimateL_WoodinGHUnpresentedTests",
   "UltimateL_WoodinGHCommonTestBoundary",
+  "UltimateL_WoodinGHVoteCofinal",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",
