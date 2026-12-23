@@ -7,6 +7,23 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHPrefixBase
+import UltimateL_WoodinGHMartinVoteDerivation
+import UltimateL_WoodinGHPrefixTruth
+import UltimateL_WoodinGHPrefixAgreement
+import UltimateL_WoodinGHCountableTower
+import UltimateL_WoodinGHCountableUnion
+import UltimateL_WoodinGHCountableComponents
+import UltimateL_WoodinGHCountableRows
+import UltimateL_WoodinGHCountableBounds
+import UltimateL_WoodinGHMartinUnion
+import UltimateL_WoodinGHVoteTransport
+import UltimateL_WoodinGHExitVote
+import UltimateL_WoodinGHVoteLetters
+import UltimateL_WoodinGHExitSup
+import UltimateL_WoodinGHExitMeasure
+import UltimateL_WoodinGHExitBound
+import UltimateL_WoodinGHExitRegular
 import UltimateL_WoodinGHLocalVote
 import UltimateL_WoodinGHCutEdges
 import UltimateL_WoodinGHCutPrograms
@@ -4640,3 +4657,78 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_exit_pointwise
 #print axioms UltimateL.Intro.RankMarker.gh_exit_vote
 #print axioms UltimateL.Intro.RankMarker.gh_first_exit_alternatives
+
+-- Audited declarations in UltimateL_WoodinGHExitBound.
+#print axioms UltimateL.Intro.RankMarker.gh_pc_exit_segment
+#print axioms UltimateL.Intro.RankMarker.gh_exit_short_bound
+
+-- Audited declarations in UltimateL_WoodinGHExitRegular.
+#print axioms UltimateL.Intro.RankMarker.gh_exit_limit
+#print axioms UltimateL.Intro.RankMarker.gh_exit_regular
+
+-- Audited declarations in UltimateL_WoodinGHExitSup.
+#print axioms UltimateL.Intro.RankMarker.gh_rank_bound_map
+#print axioms UltimateL.Intro.RankMarker.gh_exit_bounds_ranks
+
+-- Audited declarations in UltimateL_WoodinGHExitMeasure.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_at_exit
+#print axioms UltimateL.Intro.RankMarker.gh_tail_nonprincipal
+
+-- Audited declarations in UltimateL_WoodinGHExitVote.
+#print axioms UltimateL.Intro.RankMarker.gh_union_prefixes
+#print axioms UltimateL.Intro.RankMarker.gh_pc_union_prefixes
+#print axioms UltimateL.Intro.RankMarker.gh_union_is_vote
+
+-- Audited declarations in UltimateL_WoodinGHVoteLetters.
+#print axioms UltimateL.Intro.RankMarker.gh_one_letter_map
+#print axioms UltimateL.Intro.RankMarker.gh_pc_letter_row
+#print axioms UltimateL.Intro.RankMarker.gh_attach_ordinal_rows
+
+-- Audited declarations in UltimateL_WoodinGHVoteTransport.
+#print axioms UltimateL.Intro.RankMarker.gh_word_vote_iff
+#print axioms UltimateL.Intro.RankMarker.gh_letter_slice
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_to_actual
+
+-- Audited declarations in UltimateL_WoodinGHMartinUnion.
+#print axioms UltimateL.Intro.RankMarker.gh_prefix_actual_vote
+#print axioms UltimateL.Intro.RankMarker.gh_martin_union_vote
+
+-- Audited declarations in UltimateL_WoodinGHCountableBounds.
+#print axioms UltimateL.Intro.RankMarker.gh_list_failures
+#print axioms UltimateL.Intro.RankMarker.gh_countable_bound
+
+-- Audited declarations in UltimateL_WoodinGHCountableComponents.
+#print axioms UltimateL.Intro.RankMarker.gh_component_alphabets
+#print axioms UltimateL.Intro.RankMarker.gh_countable_components
+
+-- Audited declarations in UltimateL_WoodinGHCountableRows.
+#print axioms UltimateL.Intro.RankMarker.gh_tagged_total
+#print axioms UltimateL.Intro.RankMarker.gh_tagged_unique
+#print axioms UltimateL.Intro.RankMarker.gh_tagged_table
+
+-- Audited declarations in UltimateL_WoodinGHCountableTower.
+#print axioms UltimateL.Intro.RankMarker.gh_tagged_path
+#print axioms UltimateL.Intro.RankMarker.gh_tagged_tower
+#print axioms UltimateL.Intro.RankMarker.gh_tagged_read
+
+-- Audited declarations in UltimateL_WoodinGHCountableUnion.
+#print axioms UltimateL.Intro.RankMarker.gh_countable_union
+#print axioms UltimateL.Intro.RankMarker.gh_exit_uncountable
+
+-- Audited declarations in UltimateL_WoodinGHPrefixTruth.
+#print axioms UltimateL.Intro.RankMarker.gh_prefix_read
+#print axioms UltimateL.Intro.RankMarker.gh_prefix_no_extra
+#print axioms UltimateL.Intro.RankMarker.gh_prefix_retained
+#print axioms UltimateL.Intro.RankMarker.gh_prefix_nested
+
+-- Audited declarations in UltimateL_WoodinGHPrefixAgreement.
+#print axioms UltimateL.Intro.RankMarker.gh_indices_for_tests
+#print axioms UltimateL.Intro.RankMarker.gh_prefix_agreement
+
+-- Audited declarations in UltimateL_WoodinGHMartinVoteDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_concrete_vote
+#print axioms UltimateL.Intro.RankMarker.gh_martin_vote_derivation
+
+-- Audited declarations in UltimateL_WoodinGHPrefixBase.
+#print axioms UltimateL.Intro.RankMarker.gh_union_with_base
+#print axioms UltimateL.Intro.RankMarker.gh_martin_vote_with_base
