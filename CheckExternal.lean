@@ -876,6 +876,7 @@ import UltimateL_WoodinGHRealHitHeight
 import UltimateL_WoodinGHWitnessDigitBound
 import UltimateL_WoodinGHWitnessDigitRead
 import UltimateL_WoodinGHWitnessDigitExit
+import UltimateL_WoodinGHWitnessVote
 import UltimateL_WoodinGHUniformExitLimit
 import UltimateL_WoodinGHOriginalColumn
 import UltimateL_WoodinGHOriginalDiagonal
@@ -2832,6 +2833,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_entry_decoder_at_exit
 #check UltimateL.Intro.RankMarker.gh_entry_ready_club
 #print axioms UltimateL.Intro.RankMarker.gh_entry_ready_club
+#check UltimateL.Intro.RankMarker.gh_witness_vote_real
+#print axioms UltimateL.Intro.RankMarker.gh_witness_vote_real
+#check UltimateL.Intro.RankMarker.gh_witness_vote
+#print axioms UltimateL.Intro.RankMarker.gh_witness_vote
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
