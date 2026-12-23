@@ -144,6 +144,22 @@ theorem gh_trace_native_decoder_iff {w R f g x E : M.Domain}
     sb,seed,⟨st,ready⟩,(wf.function.bound_l ax).2,?_⟩
   exact (gh_carrier_read Z p wf cg a ax (gh_raw_od_m φ)).mp odTest
 
+/-- A particular word is enough: the proof does not use ultrafilter
+membership of that word or construct a uniform family of root witnesses. -/
+theorem gh_decoder_of_native_slice {w R θ f g x P D G n X d Y h : M.Domain}
+    (real : Baire_d J w R) (ad : AD_d J) (dc : Dc_d J w) (th : Theta J R θ)
+    (idx : Kc_index_d J w f g) (xr : M.mem x R)
+    (chart : GhPointwiseChart Z w R θ P D G)
+    (nw : M.mem n w) (xs : Rq_words_d n P X) (dx : M.mem d X)
+    (map : Map (M := M) w R h) (sl : GhWordSlice (M := M) R G h d Y)
+    (φ : Formula 1 2) (cl : φ.FreeClosed)
+    (data : GhNativeDecoderData (M := M) w R f g x Y φ) :
+    GhDecoderWitness Z w R θ (fun i => [x,f,g].get i) := by
+  obtain ⟨space,_,_,cols⟩ := chart
+  have sub : M.MemberSubset Y R := fun y yy => ((sl y).mp yy).1
+  exact ⟨φ,cl,Y,gh_trace_of_native_decoder_data Z real dc idx xr sub φ cl data,
+    gh_presented_slice Z real ad dc th map (cols d (gh_words_inside Z space nw xs d dx)) sl⟩
+
 /-- It is enough that coherent root data hold on a large set of actual
 word slices. This bypasses the scattered syntactic guards entirely. -/
 theorem gh_decoder_of_native_vote {w R θ f g x E P D G X U h : M.Domain}
@@ -155,15 +171,13 @@ theorem gh_decoder_of_native_vote {w R θ f g x E P D G X U h : M.Domain}
     (coherent : GhSliceLarge (M := M) U R G h
       (fun Y => GhNativeDecoderData (M := M) w R f g x Y φ)) :
     GhDecoderWitness Z w R θ (fun i => [x,f,g].get i) := by
-  obtain ⟨space,_,_,cols⟩ := chart
-  obtain ⟨⟨n,nw,xs⟩,u,_,_,map,_⟩ := vote
+  obtain ⟨⟨_,nw,xs⟩,u,_,_,map,_⟩ := vote
   obtain ⟨d,Y,dx,sl,data⟩ := gh_slice_witness Z u coherent
-  have sub : M.MemberSubset Y R := fun y yy => ((sl y).mp yy).1
-  exact ⟨φ,cl,Y,gh_trace_of_native_decoder_data Z real dc idx xr sub φ cl data,
-    gh_presented_slice Z real ad dc th map (cols d (gh_words_inside Z space nw xs d dx)) sl⟩
+  exact gh_decoder_of_native_slice Z real ad dc th idx xr chart nw xs dx map sl φ cl data
 
 #print axioms gh_trace_native_decoder_iff
 #print axioms gh_jensen_mark_iff_anchors
 #print axioms gh_trace_of_native_decoder_data
+#print axioms gh_decoder_of_native_slice
 #print axioms gh_decoder_of_native_vote
 end UltimateL.Intro.RankMarker
