@@ -894,6 +894,7 @@ globs = [
   "UltimateL_WoodinGHMartinBallotMeasure",
   "UltimateL_WoodinGHMartinRowComplete",
   "UltimateL_WoodinGHMartinLiveTower",
+  "UltimateL_WoodinGHMartinZeroRow",
   "UltimateL_WoodinGHMartinWordLanes",
   "UltimateL_WoodinGHHoldLiveFactor",
   "UltimateL_WoodinGHHoldPivotCopies",

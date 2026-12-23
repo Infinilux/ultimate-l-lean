@@ -15,7 +15,7 @@ local_alias "J" => kp_pair_l (ZF.modelsKP Z)
 
 /-- Fix the left sequence AND the right sequence, rather than just the
 existence of some branch having the given left projection. -/
-private theorem play_zip_iff {w Y Q F T x y b : M.Domain} (hw : M.IsOmega w)
+theorem gh_martin_play_zip_iff {w Y Q F T x y b : M.Domain} (hw : M.IsOmega w)
     (pair : M.IsCartesianProduct J Q w Y) (space : Fseq_space_d J w Q F)
     (xf : Fn0_d w w x) (yf : Fn0_d w Y y) (bf : Fn0_d w Q b) (zip : Td_zip_d x y b) : GhPlayBranch (M:=M) w Y Q T x y ↔ Branch_d F T b := by
   constructor
@@ -104,7 +104,7 @@ theorem gh_martin_lex_dual_chart {w R θ I e P Q T : M.Domain}
     have rh := reverse_path Z chart.1 inv hf dr
     have bc := recode_zip Z cj bf cf rh bz cz
     have same := Tr_pull_d.branch_l J Z real.1 cj.inj.1 fs' fs pull (fn0_function_l K bf) bc
-    exact (play_zip_iff Z real.1 prod' fs' sf rf bf bz).trans
+    exact (gh_martin_play_zip_iff Z real.1 prod' fs' sf rf bf bz).trans
       (same.trans (star σ x y f h c sf xf yf ff hf cf zh cz ev))
   · intro r rf
     obtain ⟨h,hf,rh⟩ := ZF.fseq_compose_l J Z bi.1.1 (fn0_function_l K rf)
@@ -158,5 +158,6 @@ theorem gh_martin_lex_dual_actual {w R θ I e P Q G T E N : M.Domain}
 
 #print axioms gh_martin_lex_dual_actual
 
+#print axioms gh_martin_play_zip_iff
 #print axioms gh_martin_lex_dual_chart
 end UltimateL.Intro.RankMarker
