@@ -71,6 +71,7 @@ import UltimateL_WoodinGHHoldPivotCopies
 import UltimateL_WoodinGHHoldPivotCompetition
 import UltimateL_WoodinGHHoldAtomicExclusion
 import UltimateL_WoodinGHHoldRivalRecurrence
+import UltimateL_WoodinGHHoldRivalUniform
 import UltimateL_WoodinGHHoldReturn
 import UltimateL_WoodinGHHoldPinnedChild
 import UltimateL_WoodinGHHoldCompetition
@@ -7190,3 +7191,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Internal minimum of actual rival disagreements: only an x-positive existential can persist.
 #print axioms UltimateL.Intro.RankMarker.gh_hold_rival_minimum
 #print axioms UltimateL.Intro.RankMarker.gh_hold_rival_competition
+
+-- One HC challenge bounds every earlier row and assignment on each genuine rival echo.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_rival_uniform
+#print axioms UltimateL.Intro.RankMarker.gh_hold_rival_uniform_competition
