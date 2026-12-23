@@ -10,6 +10,7 @@ import UltimateL_WoodinGHMartinActualChildNorm
 import UltimateL_WoodinGHMartinCommonPayoffRank
 import UltimateL_WoodinGHMartinCommonScoreVectors
 import UltimateL_WoodinGHMartinSourceLex
+import UltimateL_WoodinGHMartinSourceLimit
 import UltimateL_WoodinGHMartinNormValues
 import UltimateL_WoodinGHMartinSecondResponse
 import UltimateL_WoodinGHMartinStrategyFeedback
@@ -7808,3 +7809,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ms_source_value_shortens
 #print axioms UltimateL.Intro.RankMarker.gh_ms_original_source_of_suslin
 #print axioms UltimateL.Intro.RankMarker.gh_ms_original_source_compare
+
+-- Audited declarations in UltimateL_WoodinGHMartinSourceLimit.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_source_limit_of_descending
