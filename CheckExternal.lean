@@ -104,6 +104,21 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHCriticalRun
+import UltimateL_WoodinGHCriticalGrowth
+import UltimateL_WoodinGHCriticalHeight
+import UltimateL_WoodinGHCriticalTransport
+import UltimateL_WoodinGHCriticalCompetition
+import UltimateL_WoodinGHCriticalTest
+import UltimateL_WoodinGHCriticalStage
+import UltimateL_WoodinGHCriticalCore
+import UltimateL_WoodinGHCriticalPair
+import UltimateL_WoodinGHCriticalLaw
+import UltimateL_WoodinGHCriticalStable
+import UltimateL_WoodinGHCriticalFirst
+import UltimateL_WoodinGHCriticalNormal
+import UltimateL_WoodinGHCriticalPress
+import UltimateL_WoodinGHCriticalPoint
 import UltimateL_WoodinGHSeedDescentLaw
 import UltimateL_WoodinGHSeedCompetition
 import UltimateL_WoodinGHSeedDescent
@@ -7681,3 +7696,69 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHUniformFirstWrite.
 #print axioms UltimateL.Intro.RankMarker.gh_uniform_first_write_escape
+
+-- Audited declarations in UltimateL_WoodinGHCriticalPoint.
+#print axioms UltimateL.Intro.RankMarker.gh_critical_point
+#print axioms UltimateL.Intro.RankMarker.gh_critical_unique
+
+-- Audited declarations in UltimateL_WoodinGHCriticalPress.
+#print axioms UltimateL.Intro.RankMarker.gh_critical_regressive
+#print axioms UltimateL.Intro.RankMarker.gh_critical_fiber
+
+-- Audited declarations in UltimateL_WoodinGHCriticalNormal.
+#print axioms UltimateL.Intro.RankMarker.gh_critical_normal
+#print axioms UltimateL.Intro.RankMarker.gh_critical_measure
+
+-- Audited declarations in UltimateL_WoodinGHCriticalFirst.
+#print axioms UltimateL.Intro.RankMarker.gh_critical_first_unique
+#print axioms UltimateL.Intro.RankMarker.gh_critical_first
+
+-- Audited declarations in UltimateL_WoodinGHCriticalStable.
+#print axioms UltimateL.Intro.RankMarker.gh_critical_pull
+#print axioms UltimateL.Intro.RankMarker.gh_critical_stable
+#print axioms UltimateL.Intro.RankMarker.gh_critical_challenge
+
+-- Audited declarations in UltimateL_WoodinGHCriticalLaw.
+#print axioms UltimateL.Intro.RankMarker.gh_critical_derivation
+
+-- Audited declarations in UltimateL_WoodinGHCriticalPair.
+#print axioms UltimateL.Intro.RankMarker.gh_critical_subset
+#print axioms UltimateL.Intro.RankMarker.gh_critical_pair
+
+-- Audited declarations in UltimateL_WoodinGHCriticalCore.
+#print axioms UltimateL.Intro.RankMarker.gh_critical_core_closed
+#print axioms UltimateL.Intro.RankMarker.gh_critical_core_delta
+#print axioms UltimateL.Intro.RankMarker.gh_critical_core_read
+
+-- Audited declarations in UltimateL_WoodinGHCriticalStage.
+#print axioms UltimateL.Intro.RankMarker.gh_critical_stage_closed
+#print axioms UltimateL.Intro.RankMarker.gh_critical_stage_read
+
+-- Audited declarations in UltimateL_WoodinGHCriticalTest.
+#print axioms UltimateL.Intro.RankMarker.gh_critical_test_closed
+#print axioms UltimateL.Intro.RankMarker.gh_critical_test_read
+#print axioms UltimateL.Intro.RankMarker.gh_critical_read_hc
+
+-- Audited declarations in UltimateL_WoodinGHCriticalCompetition.
+#print axioms UltimateL.Intro.RankMarker.gh_critical_replies
+#print axioms UltimateL.Intro.RankMarker.gh_critical_competition
+
+-- Audited declarations in UltimateL_WoodinGHCriticalTransport.
+#print axioms UltimateL.Intro.RankMarker.gh_critical_cut_closed
+#print axioms UltimateL.Intro.RankMarker.gh_critical_cut_read
+#print axioms UltimateL.Intro.RankMarker.gh_critical_transport
+
+-- Audited declarations in UltimateL_WoodinGHCriticalHeight.
+#print axioms UltimateL.Intro.RankMarker.gh_critical_restrict
+#print axioms UltimateL.Intro.RankMarker.gh_critical_above
+#print axioms UltimateL.Intro.RankMarker.gh_critical_counted_injection
+#print axioms UltimateL.Intro.RankMarker.gh_critical_hartogs
+
+-- Audited declarations in UltimateL_WoodinGHCriticalGrowth.
+#print axioms UltimateL.Intro.RankMarker.gh_critical_dominates
+#print axioms UltimateL.Intro.RankMarker.gh_critical_growth
+
+-- Audited declarations in UltimateL_WoodinGHCriticalRun.
+#print axioms UltimateL.Intro.RankMarker.gh_critical_support
+#print axioms UltimateL.Intro.RankMarker.gh_critical_leg
+#print axioms UltimateL.Intro.RankMarker.gh_critical_run
