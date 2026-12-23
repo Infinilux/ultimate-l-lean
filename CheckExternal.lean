@@ -896,6 +896,8 @@ import UltimateL_WoodinGHNativeNormRanks
 import UltimateL_WoodinGHNativeSemiscale
 import UltimateL_WoodinGHTraceScaleJoin
 import UltimateL_WoodinGHUBForcingCutoff
+import UltimateL_WoodinGHUBLeftmostAbsolute
+import UltimateL_WoodinGHUBLeftScaleSource
 import UltimateL_WoodinGHSelectedDelays
 import UltimateL_WoodinGHSelectorRows
 import UltimateL_WoodinSteelBoundedTwoStep
@@ -8043,3 +8045,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_theta_bound
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_pullback_strategy
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_determinacy_of_outer_scs
+
+-- Fixed-tree generic absoluteness and assembling the actual source scale.
+#print axioms UltimateL.Intro.RankMarker.gh_ub_anchored_branch_reflect
+#print axioms UltimateL.Intro.RankMarker.gh_ub_leftmost_branch_image
+#print axioms UltimateL.Intro.RankMarker.gh_ub_left_digit_image
+#print axioms UltimateL.Intro.RankMarker.gh_ub_left_comparison_absolute
+#print axioms UltimateL.Intro.WeakCollapse.leftmost_norm_vector_function_with_read
+#print axioms UltimateL.Intro.RankMarker.gh_individuallyUBScale_of_leftmost_rows
+#print axioms UltimateL.Intro.RankMarker.gh_individuallyUBScale_of_source_tree_production
