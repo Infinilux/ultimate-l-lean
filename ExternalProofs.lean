@@ -600,6 +600,7 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHLocalVote
 import UltimateL_WoodinGHCutPrograms
 import UltimateL_WoodinGHCutComparison
 import UltimateL_WoodinGHCutFiber

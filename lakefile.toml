@@ -514,6 +514,7 @@ globs = [
   "UltimateL_WoodinGHLeastODCandidate",
   "UltimateL_WoodinGHLeftmostOD",
   "UltimateL_WoodinGHMarkedLiftSystems",
+  "UltimateL_WoodinGHLocalVote",
   "UltimateL_WoodinGHCutPrograms",
   "UltimateL_WoodinGHCutComparison",
   "UltimateL_WoodinGHCutFiber",
