@@ -857,6 +857,7 @@ import UltimateL_WoodinGHSteelTrangParameterCarrier
 import UltimateL_WoodinGHSteelTrangInnerPowerset
 import UltimateL_WoodinGHSteelTrangRealHull
 import UltimateL_WoodinGHSteelTrangOldCoincidence
+import UltimateL_WoodinGHSteelTrangOldThreshold
 import UltimateL_WoodinGHPositiveDescent
 import UltimateL_WoodinGHKleeneBrouwer
 import UltimateL_WoodinGHLeastWords
@@ -7978,6 +7979,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_old_scs_pointclass
 #print axioms UltimateL.Intro.RankMarker.gh_old_scs_witness_of_coincidence
 #print axioms UltimateL.Intro.RankMarker.gh_indexed_old_scs_alternative
+#print axioms UltimateL.Intro.RankMarker.gh_old_marked_iff_principal_mem
+#print axioms UltimateL.Intro.RankMarker.gh_scs_pointclass_in_first_omission
+#print axioms UltimateL.Intro.RankMarker.gh_old_scs_or_first_omission_model
+#print axioms UltimateL.Intro.RankMarker.gh_principal_contains_old_pointclass
+#print axioms UltimateL.Intro.RankMarker.gh_old_marked_iff_principal_theta
+#print axioms UltimateL.Intro.RankMarker.gh_indexed_old_theta_cut
 #print axioms UltimateL.Intro.RankMarker.gh_constructible_word_dictionary
 #print axioms UltimateL.Intro.RankMarker.gh_tree_index_set
 #print axioms UltimateL.Intro.RankMarker.gh_suslin_code_reads_in_relative
