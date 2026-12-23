@@ -817,6 +817,9 @@ import UltimateL_WoodinGHOriginalExitMinimum
 import UltimateL_WoodinGHLeastOriginalModel
 import UltimateL_WoodinGHLeastOriginalEscape
 import UltimateL_WoodinGHExitUnionModel
+import UltimateL_WoodinGHSignedExitDecoder
+import UltimateL_WoodinGHExitCommonModel
+import UltimateL_WoodinGHExitModelBarrier
 import UltimateL_WoodinGHOriginalColumn
 import UltimateL_WoodinGHOriginalDiagonal
 import UltimateL_WoodinGHSectionPrewellorder
@@ -2554,6 +2557,26 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_exit_union_in_every_omitted_seed
 #check UltimateL.Intro.RankMarker.gh_all_exit_unions_in_one_stage
 #print axioms UltimateL.Intro.RankMarker.gh_all_exit_unions_in_one_stage
+#check UltimateL.Intro.RankMarker.gh_decoder_of_closed_signed_exit
+#print axioms UltimateL.Intro.RankMarker.gh_decoder_of_closed_signed_exit
+#check UltimateL.Intro.RankMarker.gh_signed_exit_generator
+#print axioms UltimateL.Intro.RankMarker.gh_signed_exit_generator
+#check UltimateL.Intro.RankMarker.gh_least_graph_in_any_solution
+#print axioms UltimateL.Intro.RankMarker.gh_least_graph_in_any_solution
+#check UltimateL.Intro.RankMarker.gh_low_solution_common_model
+#print axioms UltimateL.Intro.RankMarker.gh_low_solution_common_model
+#check UltimateL.Intro.RankMarker.gh_omitted_principal_forces_long_tree
+#print axioms UltimateL.Intro.RankMarker.gh_omitted_principal_forces_long_tree
+#check UltimateL.Intro.RankMarker.gh_presented_principal_of_signed_exit
+#print axioms UltimateL.Intro.RankMarker.gh_presented_principal_of_signed_exit
+#check UltimateL.Intro.RankMarker.gh_separation_of_no_exit_model_barrier
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_no_exit_model_barrier
+#check UltimateL.Intro.RankMarker.gh_closed_excludes_coincidence
+#print axioms UltimateL.Intro.RankMarker.gh_closed_excludes_coincidence
+#check UltimateL.Intro.RankMarker.gh_above_tests_force_earlier_failure
+#print axioms UltimateL.Intro.RankMarker.gh_above_tests_force_earlier_failure
+#check UltimateL.Intro.RankMarker.gh_exit_model_alternative
+#print axioms UltimateL.Intro.RankMarker.gh_exit_model_alternative
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
