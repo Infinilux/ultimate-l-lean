@@ -753,6 +753,7 @@ import UltimateL_WoodinGHImageCoding
 import UltimateL_WoodinGHBoundedCoding
 import UltimateL_WoodinGHCodedTransfer
 import UltimateL_WoodinGHOrdinalGameLocalization
+import UltimateL_WoodinGHOrdinalGamePullback
 import UltimateL_WoodinGHCodedDerivation
 import UltimateL_WoodinGHWordSlots
 import UltimateL_WoodinGHPackedLetters
@@ -8039,3 +8040,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_pure_ordinal_tree_code
 #print axioms UltimateL.Intro.RankMarker.gh_pure_ub_generator_code
 #print axioms UltimateL.Intro.RankMarker.gh_trace_pure_code_of_ub_scale
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_theta_bound
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_pullback_strategy
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_determinacy_of_outer_scs
