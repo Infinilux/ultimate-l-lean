@@ -1,6 +1,7 @@
 import UltimateL_WoodinGHMartinBinaryAmalgam
 import UltimateL_WoodinGHMartinChildShift
 import UltimateL_WoodinGHMartinChildTails
+import UltimateL_WoodinGHMartinMonotoneNumbering
 import UltimateL_WoodinGHMartinNestedExit
 import UltimateL_WoodinGHMartinNestedRealMap
 import UltimateL_WoodinGHMartinNormDescent
@@ -7749,6 +7750,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHMartinChildTails.
 #print axioms UltimateL.Intro.RankMarker.gh_martin_child_addresses
 #print axioms UltimateL.Intro.RankMarker.gh_martin_numbered_child_tail
+
+-- Audited declaration in UltimateL_WoodinGHMartinMonotoneNumbering.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_monotone_numbering
 
 -- Audited declarations in UltimateL_WoodinGHMartinNestedExit.
 #print axioms UltimateL.Intro.RankMarker.gh_martin_numbered_domain
