@@ -160,6 +160,10 @@ import UltimateL_WoodinGHSectionGraph
 import UltimateL_WoodinGHSectionFilter
 import UltimateL_WoodinGHSectionColumn
 import UltimateL_WoodinGHSectionReply
+import UltimateL_WoodinGHSectionDigits
+import UltimateL_WoodinGHSectionRealCell
+import UltimateL_WoodinGHSectionBoundary
+import UltimateL_WoodinGHSectionLiteral
 import UltimateL_WoodinGHHoldReturn
 import UltimateL_WoodinGHHoldPinnedChild
 import UltimateL_WoodinGHHoldCompetition
@@ -7615,6 +7619,19 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- One original child row at cofinally many actual replies.
 #print axioms UltimateL.Intro.RankMarker.gh_section_competition
+
+-- Complete real representatives of the finite cell and the boundary of the actual child column.
+#print axioms UltimateL.Intro.RankMarker.gh_section_prefix
+#print axioms UltimateL.Intro.RankMarker.gh_section_real_rank
+#print axioms UltimateL.Intro.RankMarker.gh_section_probe_bound
+#print axioms UltimateL.Intro.RankMarker.gh_section_probe_match
+#print axioms UltimateL.Intro.RankMarker.gh_section_real_cell
+#print axioms UltimateL.Intro.RankMarker.gh_section_real_boundary
+#print axioms UltimateL.Intro.RankMarker.gh_section_real_column
+
+-- Continuous literal reading of the actual child on full Baire inputs.
+#print axioms UltimateL.Intro.RankMarker.gh_section_literal
+#print axioms UltimateL.Intro.RankMarker.gh_section_marked_boundary
 
 -- Audited declarations in UltimateL_WoodinGHMartinComparisonRank.
 #print axioms UltimateL.Intro.RankMarker.gh_ms_ordinal_of_preorder
