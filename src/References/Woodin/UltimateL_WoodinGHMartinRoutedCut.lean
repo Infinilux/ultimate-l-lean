@@ -38,9 +38,10 @@ theorem gh_ms_packed_input {w P Q δ E digit x h f r : M.Domain}
     exact same.symm ▸ id'
 
 set_option maxHeartbeats 1500000 in
-theorem gh_ms_cut_from_exit {w R I e n D U V F o o' z g h L H A B δ digit G x r k t s c a : M.Domain}
+theorem gh_ms_cut_from_numbered_exit {w R I e n D δ digit G x r k t s c a : M.Domain}
     (real : Baire_d J w R) (nw : M.mem n w)
-    (data : GhMSActualRoutes Z w R I e n D U V F o o' z g h L H A B)
+    (read : ∀ s, M.mem s D ↔ M.mem s I ∧ ∃ i, M.mem i n ∧ Rd_entry_d s i e)
+    (closed : ∀ p l u, M.mem p D → M.mem l w → Fn0_d l w u → M.MemberSubset u p → M.mem u D)
     (pf : Fn0_d δ w digit) (gate : GhMSDomainGate (M:=M) w δ I e digit G)
     (xf : Fn0_d w w x) (rf : Fn0_d w δ r) (inp : GhMSInputWord (M:=M) digit r x)
     (ex : GhMartinFirstExit (M:=M) w D x k t s c a) :
@@ -54,9 +55,9 @@ theorem gh_ms_cut_from_exit {w R I e n D U V F o o' z g h L H A B δ digit G x r
       GhMSDomain (M:=M) I e n p ↔ M.mem p D := by
     constructor
     · rintro ⟨q,qi,i,in',pq,qi'⟩
-      exact data.closed q j p ((data.domain q).mpr ⟨qi,i,in',qi'⟩) jw jf pq
+      exact closed q j p ((read q).mpr ⟨qi,i,in',qi'⟩) jw jf pq
     · intro pD
-      obtain ⟨pI,i,in',pi⟩ := (data.domain p).mp pD
+      obtain ⟨pI,i,in',pi⟩ := (read p).mp pD
       exact ⟨p,pI,i,in',fun _ => id,pi⟩
   refine ⟨?_,?_⟩
   · intro q qf qx h'
@@ -65,6 +66,15 @@ theorem gh_ms_cut_from_exit {w R I e n D U V F o o' z g h L H A B δ digit G x r
     exact ex.child_missing (eq ▸ (domain ex.tw qf).mp h')
   · intro j jt q qf qx
     exact (domain (hw.transitive K t ex.tw j jt) qf).mpr (ex.earlier j q jt qf qx)
+
+theorem gh_ms_cut_from_exit {w R I e n D U V F o o' z g h L H A B δ digit G x r k t s c a : M.Domain}
+    (real : Baire_d J w R) (nw : M.mem n w)
+    (data : GhMSActualRoutes Z w R I e n D U V F o o' z g h L H A B)
+    (pf : Fn0_d δ w digit) (gate : GhMSDomainGate (M:=M) w δ I e digit G)
+    (xf : Fn0_d w w x) (rf : Fn0_d w δ r) (inp : GhMSInputWord (M:=M) digit r x)
+    (ex : GhMartinFirstExit (M:=M) w D x k t s c a) :
+    ∃ u, Fn0_d t δ u ∧ M.IsRestrictionOf J u r t ∧ GhMSCut (M:=M) w δ G n r u :=
+  gh_ms_cut_from_numbered_exit Z real nw data.domain data.closed pf gate xf rf inp ex
 
 set_option maxHeartbeats 1500000 in
 theorem gh_ms_packed_cut_exists
@@ -77,6 +87,65 @@ theorem gh_ms_packed_cut_exists
   obtain ⟨k,t,s,c,a,ex⟩ := gh_martin_first_exit Z real.1 data.finite data.words data.root xf
   obtain ⟨u,_,_,cu⟩ := gh_ms_cut_from_exit Z real nw data pf gate xf rf inp ex
   exact ⟨u,cu⟩
+
+set_option maxHeartbeats 1900000 in
+theorem gh_ms_compare_changed_prefixes
+    {w P Q δ J₀ x y f h₀ h₁ r₀ r₁ u v t j b b' : M.Domain}
+    (hw : M.IsOmega w) (tw : M.mem t w) (jw : M.mem j w) (jt : M.mem j t)
+    (chart : GhMSLexChart Z w P Q δ J₀)
+    (xf : Fn0_d w w x) (yf : Fn0_d w w y) (ff : Fn0_d w P f)
+    (hf : Fn0_d w Q h₀) (hf' : Fn0_d w Q h₁)
+    (zip : Td_zip_d x f h₀) (zip' : Td_zip_d y f h₁)
+    (rec : Fseq_recode_d J J₀ h₀ r₀) (rec' : Fseq_recode_d J J₀ h₁ r₁)
+    (uf : Fn0_d t δ u) (vf : Fn0_d t δ v) (ur : M.IsRestrictionOf J u r₀ t) (vr : M.IsRestrictionOf J v r₁ t)
+    (jb : Rd_entry_d j b x) (jb' : Rd_entry_d j b' y) (chg : GhMartinChange (M:=M) w j b' x y)
+    (nondec : b = b' ∨ M.mem b b') :
+    GhMSCutLex (M:=M) w u v ∧ (M.mem b b' → GhMSWordStrict (M:=M) w u v) := by
+  have fixed {k d} (ne : k ≠ j) (kw : M.mem k w) : Rd_entry_d k d x ↔ Rd_entry_d k d y := by
+    refine ⟨fun kd => (chg k d).mpr ⟨kw,.inr ⟨ne,kd⟩⟩,?_⟩
+    intro kd
+    exact (((chg k d).mp kd).2.resolve_left (fun e => ne e.1)).2
+  have samePrefix : GhAgree (M:=M) j x y := fun k kj d =>
+    fixed (fun eq => KP.mem_irrefl_d K j (eq ▸ kj)) (hw.transitive K j jw k kj)
+  have packed {i : M.Domain} : GhAgree (M:=M) i r₀ r₁ ↔ GhAgree (M:=M) i x y ∧ GhAgree (M:=M) i f f :=
+    gh_martin_packed_prefix_agree Z chart xf ff hf yf ff hf' zip zip' rec rec'
+  have near : GhAgree (M:=M) j u v := by
+    intro k kj d
+    have kt := ((hw.isOrdinal K).mem tw).transitive j jt k kj
+    have same := packed.mpr ⟨samePrefix,fun _ _ _ => Iff.rfl⟩
+    exact ((ur.2 k d).trans (and_iff_right kt)).trans
+      ((same k kj d).trans ((vr.2 k d).trans (and_iff_right kt)).symm)
+  have strictCut (lt : M.mem b b') : GhMSWordStrict (M:=M) w u v := by
+    obtain ⟨a,aP,ja⟩ := ff.2.1 j jw
+    obtain ⟨p,pp⟩ := J.total b a
+    obtain ⟨q,qp⟩ := J.total b' a
+    have jp := (zip j p).mpr ⟨b,a,jb,ja,pp⟩
+    have jq := (zip' j q).mpr ⟨b',a,jb',ja,qp⟩
+    obtain ⟨k,_,pk⟩ := chart.1.1.1.2.2 p (hf.bound_l jp).2
+    obtain ⟨l,_,ql⟩ := chart.1.1.1.2.2 q (hf'.bound_l jq).2
+    have jk := (ur.2 j k).mpr ⟨jt,(rec.2 j k).mpr ⟨p,jp,pk⟩⟩
+    have jl := (vr.2 j l).mpr ⟨jt,(rec'.2 j l).mpr ⟨q,jq,ql⟩⟩
+    exact ⟨j,jw,near,k,l,jk,jl,(chart.2 p q b a b' a k l (xf.bound_l jb).2 aP
+      (yf.bound_l jb').2 aP pp qp pk ql).mpr (.inl lt)⟩
+  refine ⟨?_,strictCut⟩
+  rcases nondec with eq | lt
+  · left
+    have all : GhAgree (M:=M) t x y := by
+      intro k kt d
+      have kw := hw.transitive K t tw k kt
+      by_cases e : k=j
+      · subst k
+        exact ⟨fun jd => ((fn0_function_l K xf).1.2 _ _ _ jb jd) ▸ eq.symm ▸ jb',
+          fun j'd => ((fn0_function_l K yf).1.2 _ _ _ jb' j'd) ▸ eq ▸ jb⟩
+      · exact fixed e kw
+    have same := packed.mpr ⟨all,fun _ _ _ => Iff.rfl⟩
+    have eq' : u=v := by
+      apply Fn0_d.ext_l Z.1 uf vf
+      intro i it
+      obtain ⟨d,_,id'⟩ := uf.2.1 i it
+      exact ⟨d,id',(vr.2 i d).mpr ⟨it,(same i it d).mp ((ur.2 i d).mp id').2⟩⟩
+    exact eq' ▸ fun _ => Iff.rfl
+  · exact .inr (strictCut lt)
 
 set_option maxHeartbeats 2100000 in
 theorem gh_ms_route_packed_cuts
@@ -105,53 +174,13 @@ theorem gh_ms_route_packed_cuts
   obtain ⟨v,vf,vr,vc⟩ := gh_ms_cut_from_exit Z real nw data pf gate yf rf' in₁ exit'
   obtain ⟨j,b,b',jw,jb,jb',chg,nondec,strict,inside⟩ := gh_martin_route_safe Z hw data.rows move
   have jt := inside t c exit.tw exit.child exit.child_prefix exit.child_missing
-  have fixed {k d} (ne : k ≠ j) (kw : M.mem k w) : Rd_entry_d k d x ↔ Rd_entry_d k d y := by
-    refine ⟨fun kd => (chg k d).mpr ⟨kw,.inr ⟨ne,kd⟩⟩,?_⟩
-    intro kd
-    exact (((chg k d).mp kd).2.resolve_left (fun e => ne e.1)).2
-  have samePrefix : GhAgree (M:=M) j x y := fun k kj d =>
-    fixed (fun eq => KP.mem_irrefl_d K j (eq ▸ kj)) (hw.transitive K j jw k kj)
-  have packed {i : M.Domain} : GhAgree (M:=M) i r₀ r₁ ↔ GhAgree (M:=M) i x y ∧ GhAgree (M:=M) i f f :=
-    gh_martin_packed_prefix_agree Z chart xf ff hf yf ff hf' zip zip' rec rec'
-  have near : GhAgree (M:=M) j u v := by
-    intro k kj d
-    have kt := ((hw.isOrdinal K).mem exit.tw).transitive j jt k kj
-    have same := packed.mpr ⟨samePrefix,fun _ _ _ => Iff.rfl⟩
-    exact ((ur.2 k d).trans (and_iff_right kt)).trans
-      ((same k kj d).trans ((vr.2 k d).trans (and_iff_right kt)).symm)
-  have strictCut (lt : M.mem b b') : GhMSWordStrict (M:=M) w u v := by
-    obtain ⟨a,aP,ja⟩ := ff.2.1 j jw
-    obtain ⟨p,pp⟩ := J.total b a
-    obtain ⟨q,qp⟩ := J.total b' a
-    have jp := (zip j p).mpr ⟨b,a,jb,ja,pp⟩
-    have jq := (zip' j q).mpr ⟨b',a,jb',ja,qp⟩
-    obtain ⟨k,_,pk⟩ := chart.1.1.1.2.2 p (hf.bound_l jp).2
-    obtain ⟨l,_,ql⟩ := chart.1.1.1.2.2 q (hf'.bound_l jq).2
-    have jk := (ur.2 j k).mpr ⟨jt,(rec.2 j k).mpr ⟨p,jp,pk⟩⟩
-    have jl := (vr.2 j l).mpr ⟨jt,(rec'.2 j l).mpr ⟨q,jq,ql⟩⟩
-    exact ⟨j,jw,near,k,l,jk,jl,(chart.2 p q b a b' a k l (xf.bound_l jb).2 aP
-      (yf.bound_l jb').2 aP pp qp pk ql).mpr (.inl lt)⟩
-  refine ⟨u,v,uc,vc,?_,fun h => strictCut (strict h)⟩
-  rcases nondec with eq | lt
-  · left
-    have all : GhAgree (M:=M) t x y := by
-      intro k kt d
-      have kw := hw.transitive K t exit.tw k kt
-      by_cases e : k=j
-      · subst k
-        exact ⟨fun jd => ((fn0_function_l K xf).1.2 _ _ _ jb jd) ▸ eq.symm ▸ jb',
-          fun j'd => ((fn0_function_l K yf).1.2 _ _ _ jb' j'd) ▸ eq ▸ jb⟩
-      · exact fixed e kw
-    have same := packed.mpr ⟨all,fun _ _ _ => Iff.rfl⟩
-    have eq' : u=v := by
-      apply Fn0_d.ext_l Z.1 uf vf
-      intro i it
-      obtain ⟨d,_,id'⟩ := uf.2.1 i it
-      exact ⟨d,id',(vr.2 i d).mpr ⟨it,(same i it d).mp ((ur.2 i d).mp id').2⟩⟩
-    exact eq' ▸ fun _ => Iff.rfl
-  · exact .inr (strictCut lt)
+  obtain ⟨le,strictCut⟩ := gh_ms_compare_changed_prefixes Z hw exit.tw jw jt chart xf yf ff hf hf' zip zip' rec rec'
+    uf vf ur vr jb jb' chg nondec
+  exact ⟨u,v,uc,vc,le,fun h => strictCut (strict h)⟩
 
 #print axioms gh_ms_packed_input
+#print axioms gh_ms_cut_from_numbered_exit
+#print axioms gh_ms_compare_changed_prefixes
 #print axioms gh_ms_cut_from_exit
 #print axioms gh_ms_packed_cut_exists
 #print axioms gh_ms_route_packed_cuts

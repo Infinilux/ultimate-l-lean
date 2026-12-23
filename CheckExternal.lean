@@ -25,6 +25,8 @@ import UltimateL_WoodinGHMartinRoutedCut
 import UltimateL_WoodinGHMartinWeaveBad
 import UltimateL_WoodinGHMartinActualNode
 import UltimateL_WoodinGHMartinActualBallots
+import UltimateL_WoodinGHMartinNestedBadCut
+import UltimateL_WoodinGHMartinNestedBadScore
 import UltimateL_WoodinGHMartinNormValues
 import UltimateL_WoodinGHMartinSecondResponse
 import UltimateL_WoodinGHMartinStrategyFeedback
@@ -7906,6 +7908,15 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Actual common chart selection and its positive ballot measures.
 #print axioms UltimateL.Intro.RankMarker.gh_ms_ballot_inputs_of_dual
 #print axioms UltimateL.Intro.RankMarker.gh_ms_actual_positive_ballot_measure
+
+-- Claim 3: actual nested negative payoff.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_cut_from_numbered_exit
+#print axioms UltimateL.Intro.RankMarker.gh_ms_compare_changed_prefixes
+#print axioms UltimateL.Intro.RankMarker.gh_ms_choose_left_witness
+#print axioms UltimateL.Intro.RankMarker.gh_ms_lift_left_cut
+#print axioms UltimateL.Intro.RankMarker.gh_ms_nested_source_cut
+#print axioms UltimateL.Intro.RankMarker.gh_ms_nested_packed_cuts
+#print axioms UltimateL.Intro.RankMarker.gh_ms_nested_bad_score
 
 -- Positive digit columns and the exact bounded reflection capsule for the marked decoder.
 #print axioms UltimateL.Intro.RankMarker.gh_positive_digit_dual
