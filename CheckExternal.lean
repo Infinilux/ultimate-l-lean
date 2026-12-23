@@ -878,6 +878,9 @@ import UltimateL_WoodinGHBoundedCoding
 import UltimateL_WoodinGHCodedTransfer
 import UltimateL_WoodinGHOrdinalGameLocalization
 import UltimateL_WoodinGHOrdinalGamePullback
+import UltimateL_WoodinGHOrdinalGameDC
+import UltimateL_WoodinGHOrdinalGameTrees
+import UltimateL_WoodinGHOrdinalTwoSmallTrees
 import UltimateL_WoodinGHCodedDerivation
 import UltimateL_WoodinGHWordSlots
 import UltimateL_WoodinGHPackedLetters
@@ -981,6 +984,7 @@ import UltimateL_WoodinGHSteelTrangParameterCarrier
 import UltimateL_WoodinGHSteelTrangInnerPowerset
 import UltimateL_WoodinGHSteelTrangRealHull
 import UltimateL_WoodinGHSteelTrangOldCoincidence
+import UltimateL_WoodinGHSteelTrangOldThreshold
 import UltimateL_WoodinGHPositiveDescent
 import UltimateL_WoodinGHKleeneBrouwer
 import UltimateL_WoodinGHLeastWords
@@ -1017,12 +1021,16 @@ import UltimateL_WoodinGHRelativeDeterminacyBase
 import UltimateL_WoodinGHOrdinalSuslinCode
 import UltimateL_WoodinGHPureTreeCode
 import UltimateL_WoodinGHPresentedLengthBound
+import UltimateL_WoodinGHInfinitaryBooleanPrune
+import UltimateL_WoodinGHInfinitaryWadgePull
 import UltimateL_WoodinGHNativeNormRanks
 import UltimateL_WoodinGHNativeSemiscale
 import UltimateL_WoodinGHTraceScaleJoin
 import UltimateL_WoodinGHUBForcingCutoff
 import UltimateL_WoodinGHUBLeftmostAbsolute
 import UltimateL_WoodinGHUBLeftScaleSource
+import UltimateL_WoodinGHSteelStationaryCore
+import UltimateL_WoodinGHSteelStationaryTranspose
 import UltimateL_WoodinGHSelectedDelays
 import UltimateL_WoodinGHSelectorRows
 import UltimateL_WoodinSteelBoundedTwoStep
@@ -8604,6 +8612,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_old_scs_pointclass
 #print axioms UltimateL.Intro.RankMarker.gh_old_scs_witness_of_coincidence
 #print axioms UltimateL.Intro.RankMarker.gh_indexed_old_scs_alternative
+#print axioms UltimateL.Intro.RankMarker.gh_old_marked_iff_principal_mem
+#print axioms UltimateL.Intro.RankMarker.gh_scs_pointclass_in_first_omission
+#print axioms UltimateL.Intro.RankMarker.gh_old_scs_or_first_omission_model
+#print axioms UltimateL.Intro.RankMarker.gh_principal_contains_old_pointclass
+#print axioms UltimateL.Intro.RankMarker.gh_old_marked_iff_principal_theta
+#print axioms UltimateL.Intro.RankMarker.gh_indexed_old_theta_cut
 #print axioms UltimateL.Intro.RankMarker.gh_constructible_word_dictionary
 #print axioms UltimateL.Intro.RankMarker.gh_tree_index_set
 #print axioms UltimateL.Intro.RankMarker.gh_suslin_code_reads_in_relative
@@ -8685,3 +8699,17 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_local_delta_bound
 #print axioms UltimateL.Intro.RankMarker.gh_local_prewellorder_bound
 #print axioms UltimateL.Intro.RankMarker.gh_local_prewellorder_code_carrier
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_dc_small_powerset
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_dc_power_in_full_model
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_closed_lift
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_pullback_tree
+
+#print axioms UltimateL.Sealing.Measure.steel_ct_high_complete_image_core
+#print axioms UltimateL.Sealing.Measure.steel_ct_uniform_transpose
+#print axioms UltimateL.Intro.RankMarker.gh_infinitary_boolean_prune
+#print axioms UltimateL.Intro.RankMarker.gh_pruned_child_prewellorder
+#print axioms UltimateL.Intro.RankMarker.gh_large_pruned_branch_comparison
+#print axioms UltimateL.Intro.RankMarker.gh_packed_rank_reduction_closed
+#print axioms UltimateL.Intro.RankMarker.gh_large_pruned_continuous_pullback
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_small_pullback
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_two_small_trees
