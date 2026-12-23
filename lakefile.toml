@@ -513,6 +513,7 @@ globs = [
   "UltimateL_WoodinGHPrincipalThreshold",
   "UltimateL_WoodinGHPrincipalCoincidence",
   "UltimateL_WoodinGHPrincipalLimit",
+  "UltimateL_WoodinGHPrincipalTheta",
   "UltimateL_WoodinGHOriginalColumn",
   "UltimateL_WoodinGHOriginalDiagonal",
   "UltimateL_WoodinGHSectionPrewellorder",
