@@ -18,6 +18,11 @@ import UltimateL_WoodinGHMartinScoreScale
 import UltimateL_WoodinGHMartinMergeGood
 import UltimateL_WoodinGHMartinActualLanes
 import UltimateL_WoodinGHMartinWeaveGood
+import UltimateL_WoodinGHMartinCutMinimum
+import UltimateL_WoodinGHMartinRoutedCut
+import UltimateL_WoodinGHMartinWeaveBad
+import UltimateL_WoodinGHMartinActualNode
+import UltimateL_WoodinGHMartinActualBallots
 import UltimateL_WoodinGHMartinNormValues
 import UltimateL_WoodinGHMartinSecondResponse
 import UltimateL_WoodinGHMartinStrategyFeedback
@@ -7883,6 +7888,20 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ms_weave_amalgam
 #print axioms UltimateL.Intro.RankMarker.gh_ms_actual_weave_eval
 #print axioms UltimateL.Intro.RankMarker.gh_ms_actual_weave_good
+
+-- Audited declarations for the negative weave and actual ballot node.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_leftmost_cut_le
+#print axioms UltimateL.Intro.RankMarker.gh_ms_cut_strict_no_reverse
+#print axioms UltimateL.Intro.RankMarker.gh_ms_packed_input
+#print axioms UltimateL.Intro.RankMarker.gh_ms_cut_from_exit
+#print axioms UltimateL.Intro.RankMarker.gh_ms_packed_cut_exists
+#print axioms UltimateL.Intro.RankMarker.gh_ms_route_packed_cuts
+#print axioms UltimateL.Intro.RankMarker.gh_ms_actual_weave_bad
+#print axioms UltimateL.Intro.RankMarker.gh_ms_node_from_actual_charts
+
+-- Actual common chart selection and its positive ballot measures.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_ballot_inputs_of_dual
+#print axioms UltimateL.Intro.RankMarker.gh_ms_actual_positive_ballot_measure
 
 -- Positive digit columns and the exact bounded reflection capsule for the marked decoder.
 #print axioms UltimateL.Intro.RankMarker.gh_positive_digit_dual
