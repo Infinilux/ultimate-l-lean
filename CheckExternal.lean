@@ -8,6 +8,9 @@ import UltimateL_WoodinGHMartinNestedRange
 import UltimateL_WoodinGHMartinNestedCode
 import UltimateL_WoodinGHMartinProfileShorten
 import UltimateL_WoodinGHMartinProjectionBoundary
+import UltimateL_WoodinGHMartinProjectionInduction
+import UltimateL_WoodinGHMartinProjectionScores
+import UltimateL_WoodinGHMartinProjectionResponse
 import UltimateL_WoodinGHMartinNormDescent
 import UltimateL_WoodinGHMartinNormPreorder
 import UltimateL_WoodinGHMartinNormRank
@@ -7987,3 +7990,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_external_scale_table
 #print axioms UltimateL.Intro.RankMarker.gh_native_suslin_of_comparison
 #print axioms UltimateL.Intro.RankMarker.gh_native_suslin_of_joined_scale
+#print axioms UltimateL.Intro.RankMarker.gh_martin_reverse_old_profile
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_good_scores
+#print axioms UltimateL.Intro.RankMarker.gh_martin_full_splice_reply
