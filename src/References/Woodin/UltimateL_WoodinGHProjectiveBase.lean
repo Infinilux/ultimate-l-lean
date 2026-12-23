@@ -1,3 +1,4 @@
+import UltimateL_WoodinGHComputedHits
 import UltimateL_WoodinGHInputTest
 import UltimateL_WoodinGHFourTests
 import UltimateL_WoodinGHPointclass
@@ -94,10 +95,12 @@ private theorem gh_base_compute (real : Baire_d J w R) (ad : AD_d J) (dc : Dc_d 
   exact gh_false_test Z real ad dc th idx oR cover ready
 
 set_option maxHeartbeats 1700000 in
-theorem gh_projective_pointclass (real : Baire_d J w R) (ad : AD_d J) (dc : Dc_d J w)
+theorem gh_projective_table (real : Baire_d J w R) (ad : AD_d J) (dc : Dc_d J w)
     (th : Theta J R θ) {e : M.Domain} (empty : ∀ a, ¬ M.mem a e)
     {k} (p : Rt_form_m k) (v : M.Domain → Fin k → M.Domain) (names : GhVariables (M := M) w v) :
-    GhPointclass Z w R θ (fun x => Rt_truth_d e R p (v x)) := by
+    ∃ q I F Y, M.mem q θ ∧ Fseq_space_d J w w I ∧ Od_d F ∧
+      GhPresentation (M:=M) w q I F ∧ GhAcceptedSet (M:=M) w R q F Y ∧
+      ∀ x, Fn0_d w w x → (M.mem x Y ↔ Rt_truth_d e R p (v x)) := by
   obtain ⟨I,idx⟩ := ZF.fseq_space_exists_l J Z real.1 w
   have oR := gh_baire_od Z real
   obtain ⟨_,G,GF,_,id⟩ := gh_od_identity Z real.1 oR
@@ -108,12 +111,21 @@ theorem gh_projective_pointclass (real : Baire_d J w R) (ad : AD_d J) (dc : Dc_d
     gh_compute_congr Z (gh_base_compute Z real ad dc th idx) (fun _ _ x _ => ⟨False.elim,empty x⟩)
   obtain ⟨q,T,E,tr,law⟩ := gh_template_tests Z real ad dc th idx oR cover coord range labels
     (Y := fun _ => e) input p v names
-  obtain ⟨b,bf,_⟩ := gh_ordinal_id_real Z real.1
+  obtain ⟨b,bf,ob⟩ := gh_ordinal_id_real Z real.1
   obtain ⟨A,ba⟩ := gh_operation_value Z tr ((real.2 b).mpr (fn0_function_l K bf))
   obtain ⟨Y,read⟩ := gh_accepted_sets Z w R q
-  refine ⟨Y A,⟨q,tr.1.1,I,A,idx,gh_operation_out Z tr ba,read A⟩,?_⟩
+  refine ⟨q,I,A,Y A,tr.1.1,idx,gh_transform_od Z real.1 tr ob ba,
+    gh_operation_out Z tr ba,read A,?_⟩
   intro x xf
   exact (read A x).trans ((and_iff_right ((real.2 x).mpr (fn0_function_l K xf))).trans (law b A ba x xf))
 
+theorem gh_projective_pointclass (real : Baire_d J w R) (ad : AD_d J) (dc : Dc_d J w)
+    (th : Theta J R θ) {e : M.Domain} (empty : ∀ a, ¬ M.mem a e)
+    {k} (p : Rt_form_m k) (v : M.Domain → Fin k → M.Domain) (names : GhVariables (M := M) w v) :
+    GhPointclass Z w R θ (fun x => Rt_truth_d e R p (v x)) := by
+  obtain ⟨q,I,F,Y,qt,idx,_,tab,read,yes⟩ := gh_projective_table Z real ad dc th empty p v names
+  exact ⟨Y,⟨q,qt,I,F,idx,tab,read⟩,yes⟩
+
 #print axioms gh_projective_pointclass
+#print axioms gh_projective_table
 end UltimateL.Intro.RankMarker
