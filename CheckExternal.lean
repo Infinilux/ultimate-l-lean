@@ -1,3 +1,4 @@
+import UltimateL_WoodinGHJensenBelowExit
 import UltimateL_WoodinGHOmegaOneJensen
 import UltimateL_WoodinGHReadyLeastGraph
 import UltimateL_WoodinGHReadyPersistentFailure
@@ -4872,3 +4873,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_omega_one_original_root_decoder
 #print axioms UltimateL.Intro.RankMarker.gh_graph_at_common_root
 #print axioms UltimateL.Intro.RankMarker.gh_presented_decoder_iff_presented_generator
+
+#print axioms UltimateL.Intro.RankMarker.gh_presented_jensen_below_first_exit
+#print axioms UltimateL.Intro.RankMarker.gh_original_decoder_below_first_exit
+#print axioms UltimateL.Intro.RankMarker.gh_original_decoder_or_least_root_above_exit
