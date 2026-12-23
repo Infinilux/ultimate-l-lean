@@ -1,3 +1,15 @@
+import UltimateL_WoodinGHMartinBinaryAmalgam
+import UltimateL_WoodinGHMartinChildShift
+import UltimateL_WoodinGHMartinChildTails
+import UltimateL_WoodinGHMartinNestedExit
+import UltimateL_WoodinGHMartinNestedRealMap
+import UltimateL_WoodinGHMartinNormDescent
+import UltimateL_WoodinGHMartinNormPreorder
+import UltimateL_WoodinGHMartinNormRank
+import UltimateL_WoodinGHMartinNormValues
+import UltimateL_WoodinGHMartinSecondResponse
+import UltimateL_WoodinGHMartinStrategyFeedback
+import UltimateL_WoodinGHMartinWordLanes
 import UltimateL_WoodinGHCommonEntryTrace
 import UltimateL_WoodinGHDepartureRivalBad
 import UltimateL_WoodinGHFixedEchoMinimum
@@ -7651,3 +7663,53 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_steel_finite_attempt_tree_od
 #print axioms UltimateL.Intro.RankMarker.gh_steel_finite_attempt_tree
 #print axioms UltimateL.Intro.RankMarker.gh_steel_finite_attempt_decode
+
+-- Audited declarations in UltimateL_WoodinGHMartinBinaryAmalgam.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_amalgamate_codes
+#print axioms UltimateL.Intro.RankMarker.gh_martin_binary_amalgamation
+
+-- Audited declarations in UltimateL_WoodinGHMartinChildShift.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_numbered_child_shift
+
+-- Audited declarations in UltimateL_WoodinGHMartinChildTails.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_child_addresses
+#print axioms UltimateL.Intro.RankMarker.gh_martin_numbered_child_tail
+
+-- Audited declarations in UltimateL_WoodinGHMartinNestedExit.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_numbered_domain
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_exit
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_strict
+
+-- Audited declarations in UltimateL_WoodinGHMartinNestedRealMap.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_lipschitz
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_image_parent
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_table
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_real_map
+
+-- Audited declarations in UltimateL_WoodinGHMartinNormDescent.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_comparison_no_descent
+#print axioms UltimateL.Intro.RankMarker.gh_martin_comparison_minimum
+
+-- Audited declarations in UltimateL_WoodinGHMartinNormPreorder.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_norm_trans
+#print axioms UltimateL.Intro.RankMarker.gh_martin_norm_total
+
+-- Audited declarations in UltimateL_WoodinGHMartinNormRank.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_moschovakis_rank
+
+-- Audited declarations in UltimateL_WoodinGHMartinNormValues.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_comparison_values
+#print axioms UltimateL.Intro.RankMarker.gh_martin_norm_loss_iff
+#print axioms UltimateL.Intro.RankMarker.gh_martin_failed_norm_strict
+
+-- Audited declarations in UltimateL_WoodinGHMartinSecondResponse.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_second_causal
+#print axioms UltimateL.Intro.RankMarker.gh_martin_second_response_graph
+
+-- Audited declarations in UltimateL_WoodinGHMartinStrategyFeedback.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_amalgamate_first_strategy
+
+-- Audited declarations in UltimateL_WoodinGHMartinWordLanes.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_word_route_safe
+#print axioms UltimateL.Intro.RankMarker.gh_martin_word_route_on_run
+#print axioms UltimateL.Intro.RankMarker.gh_martin_finite_word_lanes
