@@ -1,3 +1,7 @@
+import UltimateL_WoodinGHGenuineJensenOmega
+import UltimateL_WoodinGHNativeJensenStep
+import UltimateL_WoodinGHRootColumnFromProtectedLayer
+import UltimateL_WoodinGHBinaryOmegaMartin
 import UltimateL_WoodinGHBoundedNativeImage
 import UltimateL_WoodinGHSeedDCWithoutChoice
 import UltimateL_WoodinGHNamedOriginalRoot
@@ -4789,3 +4793,11 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_all_omega_one_tree_codes_in_every_seed
 
 #print axioms UltimateL.Intro.RankMarker.gh_omega_one_suslin_actual_original_root
+
+#print axioms UltimateL.Intro.RankMarker.gh_martin_decoder_of_protected_layer
+
+#print axioms UltimateL.Intro.RankMarker.gh_presented_martin_entire_pair_slice
+
+#print axioms UltimateL.Intro.RankMarker.gh_native_relative_jensen_step
+
+#print axioms UltimateL.Intro.RankMarker.gh_presented_jensen_omega
