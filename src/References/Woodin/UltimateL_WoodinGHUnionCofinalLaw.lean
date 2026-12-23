@@ -1,0 +1,58 @@
+import UltimateL_WoodinGHUnionCofinal
+
+/-! Object-language form of the Wadge criterion and the first-failure dichotomy. -/
+
+
+namespace UltimateL.Intro.RankMarker
+open YesMetaZFC.SetTheory YesMetaZFC.Model.Forcing.Internal
+open Definitional.Project InnerModel Internal Descriptive LargeCardinal FilterZF Ideal
+open UltimateL.Sealing UltimateL.Sealing.Measure
+variable {M : Structure.{0}} (Z : M.Models ZF)
+local_alias "K" => ZF.modelsKP Z
+local_alias "J" => kp_pair_l K
+
+
+open UltimateL.Sealing.Reduction UltimateL.Intro.Wadge UltimateL.Intro.WeakCollapse
+open UltimateL.Intro.Remark44.Bounded InnerModel.Relative Pmax
+variable {w R X Y T L V A B C D E F G H P Q S a b c d e f g h i j k l m n o p q r s t u v x y z
+  a' b' c' x' y' u' v' z' : M.Domain}
+variable (hw : M.IsOmega w) (real : Baire_d J w R) (idx : Kc_index_d J w f g)
+
+variable {U W I Ω θ : M.Domain}
+
+variable (ad : AD_d J) (dc : Dc_d J w) (th : Theta J R θ)
+variable (un : GhSCSUniverse Z w R f g U)
+
+variable {κ δ η ν ξ α β γ ε : M.Domain}
+
+set_option maxHeartbeats 13000000 in
+set_predicate GhUnionCofinalLaw / ghUnionCofinalLaw_m () bound in M using Z, Z.1, K, J :=
+  ⟪∀ w R θ f g U, baire_sat_l(w,R) → dc_sat_l(w) → Theta(R,θ) →
+    GhParameterIndex(w,f,g) → GhSCSUniverse(w,R,f,g,U) →
+    ∃ δ, GhUnionHeight(U,δ) ∧
+      (∀ κ ∈ δ, (¬ GhUnionClosed(w,R,θ,κ) ↔ ∃ W, GhUnionCofinal(w,R,θ,κ,W))) ∧
+      (∀ κ, Formula.satisfies_isOrdinal_iff(κ) → (∀ i ∈ κ, GhUnionClosed(w,R,θ,i)) →
+        ¬ GhUnionClosed(w,R,θ,κ) →
+        (GhEqual(κ,δ) ∨ (κ ∈ δ ∧ ∃ W, GhUnionCofinal(w,R,θ,κ,W))))⟫
+
+noncomputable def ghUnionCofinalSentence : Sentence :=
+  Sentence.ofFormula ghUnionCofinalLaw_m ghUnionCofinalLaw_m_freeClosed
+
+set_option maxHeartbeats 7800000 in
+theorem gh_union_cofinal_derivation : Derives ZFAD ghUnionCofinalSentence := by
+  apply FirstOrderSemantics.complete_l (complete_ext (.zf .extensionality))
+  intro V C
+  have W : V.Models ZF := ⟨C.1,fun s hs => C.2 s (.zf hs)⟩
+  have ad := (ad_axiom_sat_l (ZF.modelsKP W)).mp (C.2 _ .ad)
+  intro env
+  apply (ghUnionCofinalLaw_sat_l W (⟨Fin.elim0,env⟩ : Env V 0)).mpr
+  rintro w R θ f g U real dc th ⟨ff,gf,pair⟩ un
+  have idx : Kc_index_d (kp_pair_l (ZF.modelsKP W)) w f g := ⟨ff,gf,pair⟩
+  obtain ⟨δ,height,card,_,_⟩ := gh_union_height W real idx ad dc th un
+  refine ⟨δ,height,?_,?_⟩
+  · exact fun κ kd => gh_union_failure_iff W real idx ad dc th un (card.1.mem kd)
+      ((height _).mp kd).1
+  exact fun κ ok small bad => gh_union_first_dichotomy W real idx ad dc th un height card ok small bad
+
+#print axioms gh_union_cofinal_derivation
+end UltimateL.Intro.RankMarker

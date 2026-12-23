@@ -53,7 +53,7 @@ theorem gh_jump_read (ik : M.mem i κ) (ix : Rd_entry_d i X H) (p : M.Domain) :
 
 include seq in
 set_option maxHeartbeats 1600000 in
-theorem gh_jump_strict (real : Baire_d J w R) (ad : AD_d J) (finite : Fseq_space_d J w w I)
+theorem gh_jump_strict_of_semilinear (real : Baire_d J w R) (semi : UnaryWadgeSemilinearity w R) (finite : Fseq_space_d J w w I)
     (tags : ∃ e, M.mem d R ∧ M.mem e R ∧ d ≠ e)
     (ff : M.IsSetFunctionFromTo J F R η) (names : ∀ l, M.mem l κ → ∃ a, M.mem a R ∧ Rd_entry_d a l F)
     (resp : GhResponses (M:=M) w R P)
@@ -63,7 +63,7 @@ theorem gh_jump_strict (real : Baire_d J w R) (ad : AD_d J) (finite : Fseq_space
   have law := gh_jump_read Z seq ik ix
   have xr : M.MemberSubset X R := fun p h => ((law p).mp h).1
   have yr : M.MemberSubset Y R := fun p h => ((gh_jump_read Z seq jk jy p).mp h).1
-  apply gh_wadge_strict_of_not_reverse Z real finite (unary_wadge_semilinearity_of_ad Z real ad) yr xr
+  apply gh_wadge_strict_of_not_reverse Z real finite semi yr xr
   intro red
   obtain ⟨e,dr,er,ne⟩ := tags
   have signed : ∃ s f, M.mem s R ∧ Map (M:=M) w R f ∧
@@ -94,6 +94,17 @@ theorem gh_jump_strict (real : Baire_d J w R) (ad : AD_d J) (finite : Fseq_space
   rintro ⟨y,yr',hit,t⟩
   exact no ((m p pr y yr' ((run p y pr yr').mp hit)).mpr t)
 
+include seq in
+theorem gh_jump_strict (real : Baire_d J w R) (ad : AD_d J) (finite : Fseq_space_d J w w I)
+    (tags : ∃ e, M.mem d R ∧ M.mem e R ∧ d ≠ e)
+    (ff : M.IsSetFunctionFromTo J F R η) (names : ∀ l, M.mem l κ → ∃ a, M.mem a R ∧ Rd_entry_d a l F)
+    (resp : GhResponses (M:=M) w R P)
+    (ik : M.mem i κ) (ix : Rd_entry_d i X H) (ji : M.mem j i) (jy : Rd_entry_d j Y H) :
+    WadgeStrict (D:=M) w R Y X :=
+  gh_jump_strict_of_semilinear Z seq real (unary_wadge_semilinearity_of_ad Z real ad)
+    finite tags ff names resp ik ix ji jy
+
+#print axioms gh_jump_strict_of_semilinear
 #print axioms gh_jump_series
 #print axioms gh_jump_strict
 end UltimateL.Intro.RankMarker
