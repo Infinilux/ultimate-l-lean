@@ -91,6 +91,7 @@ import UltimateL_WoodinGHHoldLiveFactor
 import UltimateL_WoodinGHHoldPivotCopies
 import UltimateL_WoodinGHHoldPivotCompetition
 import UltimateL_WoodinGHHoldAtomicExclusion
+import UltimateL_WoodinGHHoldRivalRecurrence
 import UltimateL_WoodinGHHoldReturn
 import UltimateL_WoodinGHHoldPinnedChild
 import UltimateL_WoodinGHHoldCompetition
@@ -236,6 +237,9 @@ import UltimateL_WoodinGHMoveTrace
 import UltimateL_WoodinGHMoveUnique
 import UltimateL_WoodinGHRankInstructionExit
 import UltimateL_WoodinGHAnchoredRankExit
+import UltimateL_WoodinGHTruthReach
+import UltimateL_WoodinGHTruthExit
+import UltimateL_WoodinGHTruthRows
 import UltimateL_WoodinGHMoveLocal
 import UltimateL_WoodinGHMoveCommon
 import UltimateL_WoodinGHMoveRud
@@ -6939,6 +6943,20 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_anchored_rank_exit_of_subset
 #print axioms UltimateL.Intro.RankMarker.gh_rich_anchored_rank_exit
 
+-- Truth-guided reachability on the actual tape and old assignments.
+#print axioms UltimateL.Intro.RankMarker.gh_truth_start
+#print axioms UltimateL.Intro.RankMarker.gh_truth_follow
+#print axioms UltimateL.Intro.RankMarker.gh_truth_read
+#print axioms UltimateL.Intro.RankMarker.gh_truth_predecessor
+#print axioms UltimateL.Intro.RankMarker.gh_truth_syntax
+#print axioms UltimateL.Intro.RankMarker.gh_truth_step
+#print axioms UltimateL.Intro.RankMarker.gh_truth_rank_exit
+
+-- Agreement on old rows preserves every edge and the least closure.
+#print axioms UltimateL.Intro.RankMarker.gh_truth_edge_iff
+#print axioms UltimateL.Intro.RankMarker.gh_truth_reach_iff
+#print axioms UltimateL.Intro.RankMarker.gh_truth_signed_states
+
 -- Audited erasure of countable ordinal parameters and the exact fixed-code profiles.
 #print axioms UltimateL.Intro.RankMarker.gh_thin_ord_cell
 #print axioms UltimateL.Intro.RankMarker.gh_thin_ord_erase
@@ -7251,3 +7269,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- A retained existential witness cannot first win on a positive atom.
 #print axioms UltimateL.Intro.RankMarker.gh_hold_atomic_excluded
+
+-- Internal minimum of actual rival disagreements: only an x-positive existential can persist.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_rival_minimum
+#print axioms UltimateL.Intro.RankMarker.gh_hold_rival_competition
