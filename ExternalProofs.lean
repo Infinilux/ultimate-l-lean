@@ -486,6 +486,7 @@ import UltimateL_WoodinGHWitnessVote
 import UltimateL_WoodinGHVaryingHits
 import UltimateL_WoodinGHWitnessVoteExit
 import UltimateL_WoodinGHJointSegment
+import UltimateL_WoodinGHJointHit
 import UltimateL_WoodinGHUniformExitLimit
 import UltimateL_WoodinGHOriginalColumn
 import UltimateL_WoodinGHOriginalDiagonal
