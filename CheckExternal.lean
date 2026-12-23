@@ -7,6 +7,28 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHClubDerivation
+import UltimateL_WoodinGHClubReady
+import UltimateL_WoodinGHClubBasis
+import UltimateL_WoodinGHClubProductIndex
+import UltimateL_WoodinGHClubNumber
+import UltimateL_WoodinGHClubPairCode
+import UltimateL_WoodinGHClubWords
+import UltimateL_WoodinGHClubValues
+import UltimateL_WoodinGHClubNative
+import UltimateL_WoodinGHClubPoint
+import UltimateL_WoodinGHClubTargets
+import UltimateL_WoodinGHClubLayerRank
+import UltimateL_WoodinGHClubRanks
+import UltimateL_WoodinGHClubJensen
+import UltimateL_WoodinGHClubImage
+import UltimateL_WoodinGHClubStep
+import UltimateL_WoodinGHClubRud
+import UltimateL_WoodinGHClubRecursion
+import UltimateL_WoodinGHClubUniform
+import UltimateL_WoodinGHClubBounds
+import UltimateL_WoodinGHClubCover
+import UltimateL_WoodinGHClubPrefix
 import UltimateL_WoodinGHBookStepDerivation
 import UltimateL_WoodinGHBookSuccessor
 import UltimateL_WoodinGHBookAdjoin
@@ -5020,3 +5042,100 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHBookStepDerivation.
 #print axioms UltimateL.Intro.RankMarker.gh_book_step_derivation
+
+-- Audited declarations in UltimateL_WoodinGHClubPrefix.
+#print axioms UltimateL.Intro.RankMarker.gh_club_row_delta
+#print axioms UltimateL.Intro.RankMarker.gh_club_prefix_graph
+
+-- Audited declarations in UltimateL_WoodinGHClubCover.
+#print axioms UltimateL.Intro.RankMarker.gh_club_prefix_cert
+
+-- Audited declarations in UltimateL_WoodinGHClubBounds.
+#print axioms UltimateL.Intro.RankMarker.gh_club_short_choice
+#print axioms UltimateL.Intro.RankMarker.gh_club_larger
+#print axioms UltimateL.Intro.RankMarker.gh_club_cert_mono
+
+-- Audited declarations in UltimateL_WoodinGHClubUniform.
+#print axioms UltimateL.Intro.RankMarker.gh_club_uniform
+
+-- Audited declarations in UltimateL_WoodinGHClubRecursion.
+#print axioms UltimateL.Intro.RankMarker.gh_club_rec_step
+#print axioms UltimateL.Intro.RankMarker.gh_club_recursion
+
+-- Audited declarations in UltimateL_WoodinGHClubRud.
+#print axioms UltimateL.Intro.RankMarker.gh_club_rd_step
+#print axioms UltimateL.Intro.RankMarker.gh_club_rd_operation
+#print axioms UltimateL.Intro.RankMarker.gh_club_rd_spreads
+
+-- Audited declarations in UltimateL_WoodinGHClubStep.
+#print axioms UltimateL.Intro.RankMarker.gh_club_closure
+#print axioms UltimateL.Intro.RankMarker.gh_club_adjoin
+#print axioms UltimateL.Intro.RankMarker.gh_club_step_spreads
+
+-- Audited declarations in UltimateL_WoodinGHClubImage.
+#print axioms UltimateL.Intro.RankMarker.gh_club_image
+#print axioms UltimateL.Intro.RankMarker.gh_club_unary
+#print axioms UltimateL.Intro.RankMarker.gh_club_jh_op
+
+-- Audited declarations in UltimateL_WoodinGHClubJensen.
+#print axioms UltimateL.Intro.RankMarker.gh_club_ja_core
+#print axioms UltimateL.Intro.RankMarker.gh_club_ja_join
+#print axioms UltimateL.Intro.RankMarker.gh_club_ja_spreads
+#print axioms UltimateL.Intro.RankMarker.gh_club_ja_certificates
+
+-- Audited declarations in UltimateL_WoodinGHClubRanks.
+#print axioms UltimateL.Intro.RankMarker.gh_club_seed_rank
+#print axioms UltimateL.Intro.RankMarker.gh_club_step_rank
+
+-- Audited declarations in UltimateL_WoodinGHClubLayerRank.
+#print axioms UltimateL.Intro.RankMarker.gh_club_rank_step
+#print axioms UltimateL.Intro.RankMarker.gh_club_low
+
+-- Audited declarations in UltimateL_WoodinGHClubTargets.
+#print axioms UltimateL.Intro.RankMarker.gh_club_target
+#print axioms UltimateL.Intro.RankMarker.gh_club_targets
+
+-- Audited declarations in UltimateL_WoodinGHClubPoint.
+#print axioms UltimateL.Intro.RankMarker.gh_club_ordinal_cut
+#print axioms UltimateL.Intro.RankMarker.gh_club_level_cert
+
+-- Audited declarations in UltimateL_WoodinGHClubNative.
+#print axioms UltimateL.Intro.RankMarker.gh_club_ord_abs
+#print axioms UltimateL.Intro.RankMarker.gh_club_cert_native
+
+-- Audited declarations in UltimateL_WoodinGHClubValues.
+#print axioms UltimateL.Intro.RankMarker.gh_club_seed_inside
+#print axioms UltimateL.Intro.RankMarker.gh_club_all_values
+#print axioms UltimateL.Intro.RankMarker.gh_club_jensen_ready
+
+-- Audited declarations in UltimateL_WoodinGHClubWords.
+#print axioms UltimateL.Intro.RankMarker.gh_club_words
+#print axioms UltimateL.Intro.RankMarker.gh_club_product
+#print axioms UltimateL.Intro.RankMarker.gh_club_word_witness
+
+-- Audited declarations in UltimateL_WoodinGHClubNumber.
+#print axioms UltimateL.Intro.RankMarker.gh_club_number_delta
+#print axioms UltimateL.Intro.RankMarker.gh_club_word_index
+
+-- Audited declarations in UltimateL_WoodinGHClubPairCode.
+#print axioms UltimateL.Intro.RankMarker.gh_club_pair_delta
+#print axioms UltimateL.Intro.RankMarker.gh_club_pair_exists
+#print axioms UltimateL.Intro.RankMarker.gh_club_pair_uniq
+#print axioms UltimateL.Intro.RankMarker.gh_club_pair_inj
+
+-- Audited declarations in UltimateL_WoodinGHClubProductIndex.
+#print axioms UltimateL.Intro.RankMarker.gh_club_cell_delta
+#print axioms UltimateL.Intro.RankMarker.gh_club_product_index
+
+-- Audited declarations in UltimateL_WoodinGHClubBasis.
+#print axioms UltimateL.Intro.RankMarker.gh_club_basis_data
+#print axioms UltimateL.Intro.RankMarker.gh_club_basis_ready
+
+-- Audited declarations in UltimateL_WoodinGHClubReady.
+#print axioms UltimateL.Intro.RankMarker.gh_club_ready
+#print axioms UltimateL.Intro.RankMarker.gh_club_ready_cofinal
+#print axioms UltimateL.Intro.RankMarker.gh_club_ready_at_exit
+
+-- Audited declarations in UltimateL_WoodinGHClubDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_club_test
+#print axioms UltimateL.Intro.RankMarker.gh_club_ready_derivation
