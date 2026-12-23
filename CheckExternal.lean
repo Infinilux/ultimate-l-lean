@@ -34,6 +34,8 @@ import UltimateL_WoodinGHMartinNestedBadCut
 import UltimateL_WoodinGHMartinNestedBadScore
 import UltimateL_WoodinGHMartinConstantPullback
 import UltimateL_WoodinGHMartinScoreTree
+import UltimateL_WoodinGHMartinScoreSection
+import UltimateL_WoodinGHMartinRawAssembly
 import UltimateL_WoodinGHMartinNormValues
 import UltimateL_WoodinGHMartinSecondResponse
 import UltimateL_WoodinGHMartinStrategyFeedback
@@ -7993,3 +7995,11 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_martin_reverse_old_profile
 #print axioms UltimateL.Intro.RankMarker.gh_martin_nested_good_scores
 #print axioms UltimateL.Intro.RankMarker.gh_martin_full_splice_reply
+
+-- Exact section concentration and final raw Martin assembly.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_ballot_row_same_stem
+#print axioms UltimateL.Intro.RankMarker.gh_ms_ballot_section
+#print axioms UltimateL.Intro.RankMarker.gh_ms_full_table
+#print axioms UltimateL.Intro.RankMarker.gh_ms_raw_of_completed_towers
+#print axioms UltimateL.Intro.RankMarker.gh_ms_completed_towers_of_projection
+#print axioms UltimateL.Intro.RankMarker.gh_ms_presented_of_positive_projection
