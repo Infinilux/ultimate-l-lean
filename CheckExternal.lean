@@ -62,6 +62,11 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHFoldCounted
+import UltimateL_WoodinGHFoldDerivation
+import UltimateL_WoodinGHFoldExtend
+import UltimateL_WoodinGHFoldTotal
+import UltimateL_WoodinGHFoldBound
 import UltimateL_WoodinGHTinyDerivation
 import UltimateL_WoodinGHTinyJoint
 import UltimateL_WoodinGHTinyBase
@@ -6279,3 +6284,25 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_tiny_above
 #print axioms UltimateL.Intro.RankMarker.gh_tiny_joint_miss
 #print axioms UltimateL.Intro.RankMarker.gh_tiny_joint_exists
+
+-- Audited declarations in UltimateL_WoodinGHFoldBound.
+#print axioms UltimateL.Intro.RankMarker.gh_fold_bound
+#print axioms UltimateL.Intro.RankMarker.gh_fold_part_delta
+#print axioms UltimateL.Intro.RankMarker.gh_fold_union
+
+-- Audited declarations in UltimateL_WoodinGHFoldExtend.
+#print axioms UltimateL.Intro.RankMarker.gh_fold_below_delta
+#print axioms UltimateL.Intro.RankMarker.gh_fold_value
+#print axioms UltimateL.Intro.RankMarker.gh_fold_add
+
+-- Audited declarations in UltimateL_WoodinGHFoldTotal.
+#print axioms UltimateL.Intro.RankMarker.gh_fold_total
+#print axioms UltimateL.Intro.RankMarker.gh_fold_subset
+
+-- Audited declarations in UltimateL_WoodinGHFoldCounted.
+#print axioms UltimateL.Intro.RankMarker.gh_fold_diagram
+#print axioms UltimateL.Intro.RankMarker.gh_fold_counted
+#print axioms UltimateL.Intro.RankMarker.gh_hc_cut
+
+-- Audited declarations in UltimateL_WoodinGHFoldDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_cut_derivation
