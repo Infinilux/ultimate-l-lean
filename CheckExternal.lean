@@ -1,3 +1,17 @@
+import UltimateL_WoodinGHAnchoredEdgeCopy
+import UltimateL_WoodinGHCountedOracleDecoder
+import UltimateL_WoodinGHHoldPivotJoin
+import UltimateL_WoodinGHHoldPivotOtherCoordinate
+import UltimateL_WoodinGHHoldPriorWrite
+import UltimateL_WoodinGHHoldWriteRead
+import UltimateL_WoodinGHLiteralTargetSections
+import UltimateL_WoodinGHMartinDiagonal
+import UltimateL_WoodinGHNamedRowAlphabet
+import UltimateL_WoodinGHOracleListDecoder
+import UltimateL_WoodinGHPairedProjectionMeasure
+import UltimateL_WoodinGHPinnedRealRows
+import UltimateL_WoodinGHPivotAtomicSupport
+import UltimateL_WoodinGHSecondRowNames
 import UltimateL_WoodinGHReadyUniformTail
 import UltimateL_WoodinGHIndexedTheta
 import UltimateL_WoodinGHLeastTraceDegree
@@ -102,6 +116,7 @@ import UltimateL_WoodinGHHoldPivotCopies
 import UltimateL_WoodinGHHoldPivotCompetition
 import UltimateL_WoodinGHHoldAtomicExclusion
 import UltimateL_WoodinGHHoldRivalRecurrence
+import UltimateL_WoodinGHHoldRivalUniform
 import UltimateL_WoodinGHHoldReturn
 import UltimateL_WoodinGHHoldPinnedChild
 import UltimateL_WoodinGHHoldCompetition
@@ -250,6 +265,9 @@ import UltimateL_WoodinGHAnchoredRankExit
 import UltimateL_WoodinGHTruthReach
 import UltimateL_WoodinGHTruthExit
 import UltimateL_WoodinGHTruthRows
+import UltimateL_WoodinGHTruthAnchor
+import UltimateL_WoodinGHTruthEcho
+import UltimateL_WoodinGHTruthDerivation
 import UltimateL_WoodinGHMoveLocal
 import UltimateL_WoodinGHMoveCommon
 import UltimateL_WoodinGHMoveRud
@@ -6967,6 +6985,14 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_truth_reach_iff
 #print axioms UltimateL.Intro.RankMarker.gh_truth_signed_states
 
+-- Actual decoder inputs, retained witnesses and same-answer elementary echoes.
+#print axioms UltimateL.Intro.RankMarker.gh_truth_hold
+#print axioms UltimateL.Intro.RankMarker.gh_truth_anchor
+#print axioms UltimateL.Intro.RankMarker.gh_truth_echo_rows
+#print axioms UltimateL.Intro.RankMarker.gh_truth_echo
+#print axioms UltimateL.Intro.RankMarker.gh_truth_anchor_derivation
+#print axioms UltimateL.Intro.RankMarker.gh_truth_echo_derivation
+
 -- Audited erasure of countable ordinal parameters and the exact fixed-code profiles.
 #print axioms UltimateL.Intro.RankMarker.gh_thin_ord_cell
 #print axioms UltimateL.Intro.RankMarker.gh_thin_ord_erase
@@ -7323,3 +7349,87 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHSeedCompleteLaw.
 #print axioms UltimateL.Intro.RankMarker.gh_seed_complete_derivation
+
+-- One HC challenge bounds every earlier row and assignment on each genuine rival echo.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_rival_uniform
+#print axioms UltimateL.Intro.RankMarker.gh_hold_rival_uniform_competition
+
+-- Audited declarations in UltimateL_WoodinGHAnchoredEdgeCopy.
+#print axioms UltimateL.Intro.RankMarker.gh_edges_into_anchored_real_batch
+#print axioms UltimateL.Intro.RankMarker.gh_edge_anchor_map_not_hc
+#print axioms UltimateL.Intro.RankMarker.gh_edges_into_anchored_agree
+#print axioms UltimateL.Intro.RankMarker.gh_edges_into_anchored_copy
+
+-- Audited declarations in UltimateL_WoodinGHCountedOracleDecoder.
+#print axioms UltimateL.Intro.RankMarker.gh_oracle_list_of_bounded_hits
+#print axioms UltimateL.Intro.RankMarker.gh_counted_oracle_projective
+#print axioms UltimateL.Intro.RankMarker.gh_oracle_list_of_counted_search
+
+-- Audited declarations in UltimateL_WoodinGHHoldPivotJoin.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_pivot_join_live
+#print axioms UltimateL.Intro.RankMarker.gh_echo_pair_hull
+#print axioms UltimateL.Intro.RankMarker.gh_hold_pivot_join
+
+-- Audited declarations in UltimateL_WoodinGHHoldPivotOtherCoordinate.
+#print axioms UltimateL.Intro.RankMarker.gh_pivot_moved_factor
+#print axioms UltimateL.Intro.RankMarker.gh_hold_live_other_coordinate
+#print axioms UltimateL.Intro.RankMarker.gh_hold_pivot_other_coordinate
+
+-- Audited declarations in UltimateL_WoodinGHHoldPriorWrite.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_start_of_unwritten
+#print axioms UltimateL.Intro.RankMarker.gh_hold_fixed_before_first_write
+#print axioms UltimateL.Intro.RankMarker.gh_hold_tape_start
+#print axioms UltimateL.Intro.RankMarker.gh_hold_reach_write
+#print axioms UltimateL.Intro.RankMarker.gh_hold_unfixed_origin
+
+-- Audited declarations in UltimateL_WoodinGHHoldWriteRead.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_write_and_read
+#print axioms UltimateL.Intro.RankMarker.gh_hold_drop_without_crossing
+
+-- Audited declarations in UltimateL_WoodinGHLiteralTargetSections.
+#print axioms UltimateL.Intro.RankMarker.gh_literal_target_section_read
+#print axioms UltimateL.Intro.RankMarker.gh_literal_target_section_cases
+#print axioms UltimateL.Intro.RankMarker.gh_literal_target_section_both_signs
+
+-- Audited declarations in UltimateL_WoodinGHMartinDiagonal.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_triangle_stabilizes
+#print axioms UltimateL.Intro.RankMarker.gh_martin_triangle_thread
+#print axioms UltimateL.Intro.RankMarker.gh_martin_refine_tests
+#print axioms UltimateL.Intro.RankMarker.gh_martin_thread_of_adjacent_plays
+
+-- Audited declarations in UltimateL_WoodinGHNamedRowAlphabet.
+#print axioms UltimateL.Intro.RankMarker.gh_alphabet_below_of_named_row
+#print axioms UltimateL.Intro.RankMarker.gh_presented_of_named_table
+#print axioms UltimateL.Intro.RankMarker.gh_alphabet_below_of_second_coded_row
+#print axioms UltimateL.Intro.RankMarker.gh_presented_of_second_coded_row
+#print axioms UltimateL.Intro.RankMarker.gh_ranked_row_alphabet
+#print axioms UltimateL.Intro.RankMarker.gh_alphabet_below_of_hod_cut_row
+#print axioms UltimateL.Intro.RankMarker.gh_presented_of_one_hod_row
+#print axioms UltimateL.Intro.RankMarker.gh_alphabet_below_of_hod_row_test_names
+#print axioms UltimateL.Intro.RankMarker.gh_presented_of_one_row_test_names
+#print axioms UltimateL.Intro.RankMarker.gh_alphabet_below_of_row_test_names
+#print axioms UltimateL.Intro.RankMarker.gh_alphabet_below_iff_row_test_names
+
+-- Audited declarations in UltimateL_WoodinGHOracleListDecoder.
+#print axioms UltimateL.Intro.RankMarker.gh_trace_presentation_of_oracle_lists
+#print axioms UltimateL.Intro.RankMarker.gh_oracle_list_pointclass
+#print axioms UltimateL.Intro.RankMarker.gh_decoder_of_one_signed_oracle_list
+
+-- Audited declarations in UltimateL_WoodinGHPairedProjectionMeasure.
+#print axioms UltimateL.Intro.RankMarker.gh_dual_projection_obstruction
+#print axioms UltimateL.Intro.RankMarker.gh_paired_projection_measure
+
+-- Audited declarations in UltimateL_WoodinGHPinnedRealRows.
+#print axioms UltimateL.Intro.RankMarker.gh_old_anchor_selector
+#print axioms UltimateL.Intro.RankMarker.gh_unpresented_with_old_anchor_witnesses
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_old_anchor_witnesses
+#print axioms UltimateL.Intro.RankMarker.gh_real_row_iff_value
+#print axioms UltimateL.Intro.RankMarker.gh_trace_old_anchor_rows
+
+-- Audited declarations in UltimateL_WoodinGHPivotAtomicSupport.
+#print axioms UltimateL.Intro.RankMarker.gh_pivot_atomic_value
+#print axioms UltimateL.Intro.RankMarker.gh_pivot_atomic_support
+
+-- Audited declarations in UltimateL_WoodinGHSecondRowNames.
+#print axioms UltimateL.Intro.RankMarker.gh_true_row_tests_from_second_decoder
+#print axioms UltimateL.Intro.RankMarker.gh_true_measure_tests_from_second_row
