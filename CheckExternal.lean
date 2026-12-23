@@ -877,6 +877,8 @@ import UltimateL_WoodinGHWitnessDigitBound
 import UltimateL_WoodinGHWitnessDigitRead
 import UltimateL_WoodinGHWitnessDigitExit
 import UltimateL_WoodinGHWitnessVote
+import UltimateL_WoodinGHVaryingHits
+import UltimateL_WoodinGHWitnessVoteExit
 import UltimateL_WoodinGHUniformExitLimit
 import UltimateL_WoodinGHOriginalColumn
 import UltimateL_WoodinGHOriginalDiagonal
@@ -2837,6 +2839,16 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_witness_vote_real
 #check UltimateL.Intro.RankMarker.gh_witness_vote
 #print axioms UltimateL.Intro.RankMarker.gh_witness_vote
+#check UltimateL.Intro.RankMarker.gh_varying_hit_at_height
+#print axioms UltimateL.Intro.RankMarker.gh_varying_hit_at_height
+#check UltimateL.Intro.RankMarker.gh_varying_hits
+#print axioms UltimateL.Intro.RankMarker.gh_varying_hits
+#check UltimateL.Intro.RankMarker.gh_real_answer_relation
+#print axioms UltimateL.Intro.RankMarker.gh_real_answer_relation
+#check UltimateL.Intro.RankMarker.gh_gap_fixed_disagreement
+#print axioms UltimateL.Intro.RankMarker.gh_gap_fixed_disagreement
+#check UltimateL.Intro.RankMarker.gh_varying_hits_at_exit
+#print axioms UltimateL.Intro.RankMarker.gh_varying_hits_at_exit
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
