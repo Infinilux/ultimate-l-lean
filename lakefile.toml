@@ -881,6 +881,8 @@ globs = [
   "UltimateL_WoodinGHMartinScoreThread",
   "UltimateL_WoodinGHMartinScoreScale",
   "UltimateL_WoodinGHMartinMergeGood",
+  "UltimateL_WoodinGHMartinActualLanes",
+  "UltimateL_WoodinGHMartinWeaveGood",
   "UltimateL_WoodinGHMartinNormValues",
   "UltimateL_WoodinGHMartinSecondResponse",
   "UltimateL_WoodinGHMartinStrategyFeedback",
