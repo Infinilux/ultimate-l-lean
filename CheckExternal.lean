@@ -866,6 +866,7 @@ import UltimateL_WoodinGHExitSolutionLimit
 import UltimateL_WoodinGHExitRankCapture
 import UltimateL_WoodinGHExitPointInterval
 import UltimateL_WoodinGHPrincipalRankExclusion
+import UltimateL_WoodinGHRankFromCover
 import UltimateL_WoodinGHUniformExitLimit
 import UltimateL_WoodinGHOriginalColumn
 import UltimateL_WoodinGHOriginalDiagonal
@@ -2752,6 +2753,14 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_exit_bound_never_principal
 #check UltimateL.Intro.RankMarker.gh_principal_above_omitted_clears_bound
 #print axioms UltimateL.Intro.RankMarker.gh_principal_above_omitted_clears_bound
+#check UltimateL.Intro.RankMarker.gh_low_frame_of_covered_hit
+#print axioms UltimateL.Intro.RankMarker.gh_low_frame_of_covered_hit
+#check UltimateL.Intro.RankMarker.gh_rank_at_cut_iff_covered
+#print axioms UltimateL.Intro.RankMarker.gh_rank_at_cut_iff_covered
+#check UltimateL.Intro.RankMarker.gh_rank_from_cover
+#print axioms UltimateL.Intro.RankMarker.gh_rank_from_cover
+#check UltimateL.Intro.RankMarker.gh_rank_cover_step
+#print axioms UltimateL.Intro.RankMarker.gh_rank_cover_step
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
