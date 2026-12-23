@@ -62,6 +62,38 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHCutTransfer
+import UltimateL_WoodinGHCutSupport
+import UltimateL_WoodinGHCutDecodeRead
+import UltimateL_WoodinGHCutTapeStep
+import UltimateL_WoodinGHCutTapeSequence
+import UltimateL_WoodinGHCutTapeSyntax
+import UltimateL_WoodinGHCutFrame
+import UltimateL_WoodinGHCutFrameDescent
+import UltimateL_WoodinGHCutFrameRank
+import UltimateL_WoodinGHCutSource
+import UltimateL_WoodinGHCutTop
+import UltimateL_WoodinGHCutHistory
+import UltimateL_WoodinGHCutPower
+import UltimateL_WoodinGHCutRecover
+import UltimateL_WoodinGHCutRank
+import UltimateL_WoodinGHCutScan
+import UltimateL_WoodinGHCutMarking
+import UltimateL_WoodinGHCutOrder
+import UltimateL_WoodinGHCutExact
+import UltimateL_WoodinGHCutCollapse
+import UltimateL_WoodinGHCutGrid
+import UltimateL_WoodinGHCutPairOrder
+import UltimateL_WoodinGHCutPair
+import UltimateL_WoodinGHCutTruth
+import UltimateL_WoodinGHCutInstruction
+import UltimateL_WoodinGHCutEvaluate
+import UltimateL_WoodinGHCutLocal
+import UltimateL_WoodinGHCutDerivation
+import UltimateL_WoodinGHCutBounded
+import UltimateL_WoodinGHCutAssignments
+import UltimateL_WoodinGHCutSpaceDerivation
+import UltimateL_WoodinGHClubBridge
 import UltimateL_WoodinGHClubDerivation
 import UltimateL_WoodinGHClubReady
 import UltimateL_WoodinGHClubBasis
@@ -5656,3 +5688,143 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_internal_union_preimage
 #print axioms UltimateL.Intro.RankMarker.gh_internal_union_signed
 #print axioms UltimateL.Intro.RankMarker.gh_signed_union_or_strict
+
+-- Audited declarations in UltimateL_WoodinGHClubBridge.
+#print axioms UltimateL.Intro.RankMarker.gh_club_fixed_hit
+#print axioms UltimateL.Intro.RankMarker.gh_club_common_of_top
+#print axioms UltimateL.Intro.RankMarker.gh_club_decoder_at_exit
+
+-- Audited declarations in UltimateL_WoodinGHCutTop.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_ready
+#print axioms UltimateL.Intro.RankMarker.gh_cut_ordinal_bounded
+
+-- Audited declarations in UltimateL_WoodinGHCutHistory.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_history
+#print axioms UltimateL.Intro.RankMarker.gh_cut_steps
+#print axioms UltimateL.Intro.RankMarker.gh_cut_spreads
+
+-- Audited declarations in UltimateL_WoodinGHCutPower.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_power_test_delta
+#print axioms UltimateL.Intro.RankMarker.gh_cut_power_step_delta
+#print axioms UltimateL.Intro.RankMarker.gh_cut_power_read
+#print axioms UltimateL.Intro.RankMarker.gh_cut_power_unique
+#print axioms UltimateL.Intro.RankMarker.gh_cut_power_cert
+
+-- Audited declarations in UltimateL_WoodinGHCutRecover.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_agree
+#print axioms UltimateL.Intro.RankMarker.gh_cut_history_mem
+
+-- Audited declarations in UltimateL_WoodinGHCutRank.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_range
+#print axioms UltimateL.Intro.RankMarker.gh_cut_rank_step
+#print axioms UltimateL.Intro.RankMarker.gh_cut_rank_history
+#print axioms UltimateL.Intro.RankMarker.gh_cut_rank_down
+
+-- Audited declarations in UltimateL_WoodinGHCutScan.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_seen_delta
+#print axioms UltimateL.Intro.RankMarker.gh_cut_packet
+#print axioms UltimateL.Intro.RankMarker.gh_cut_seen
+#print axioms UltimateL.Intro.RankMarker.gh_cut_mark_delta
+#print axioms UltimateL.Intro.RankMarker.gh_cut_pick_delta
+#print axioms UltimateL.Intro.RankMarker.gh_cut_pick
+
+-- Audited declarations in UltimateL_WoodinGHCutMarking.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_scan_delta
+#print axioms UltimateL.Intro.RankMarker.gh_cut_scan_read
+#print axioms UltimateL.Intro.RankMarker.gh_cut_scan_unique
+#print axioms UltimateL.Intro.RankMarker.gh_cut_scan_cert
+
+-- Audited declarations in UltimateL_WoodinGHCutOrder.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_mark_iff
+#print axioms UltimateL.Intro.RankMarker.gh_cut_scan_prior
+
+-- Audited declarations in UltimateL_WoodinGHCutExact.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_scan_exact
+#print axioms UltimateL.Intro.RankMarker.gh_cut_fiber_delta
+#print axioms UltimateL.Intro.RankMarker.gh_cut_fiber
+
+-- Audited declarations in UltimateL_WoodinGHCutCollapse.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_collapse
+
+-- Audited declarations in UltimateL_WoodinGHCutGrid.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_grid_value
+#print axioms UltimateL.Intro.RankMarker.gh_cut_grid_row
+#print axioms UltimateL.Intro.RankMarker.gh_cut_grid_bounded
+#print axioms UltimateL.Intro.RankMarker.gh_cut_grid_range
+
+-- Audited declarations in UltimateL_WoodinGHCutPairOrder.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_grid_edge_delta
+#print axioms UltimateL.Intro.RankMarker.gh_cut_grid_edge
+#print axioms UltimateL.Intro.RankMarker.gh_cut_order_mem
+#print axioms UltimateL.Intro.RankMarker.gh_cut_pred_mem
+
+-- Audited declarations in UltimateL_WoodinGHCutPair.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_pair
+#print axioms UltimateL.Intro.RankMarker.gh_cut_pair_exists
+
+-- Audited declarations in UltimateL_WoodinGHCutTruth.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_argument
+#print axioms UltimateL.Intro.RankMarker.gh_cut_program
+
+-- Audited declarations in UltimateL_WoodinGHCutInstruction.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_instruction
+
+-- Audited declarations in UltimateL_WoodinGHCutEvaluate.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_eval
+
+-- Audited declarations in UltimateL_WoodinGHCutLocal.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_smem
+#print axioms UltimateL.Intro.RankMarker.gh_cut_local
+
+-- Audited declarations in UltimateL_WoodinGHCutDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_derivation
+
+-- Audited declarations in UltimateL_WoodinGHCutBounded.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_short
+#print axioms UltimateL.Intro.RankMarker.gh_cut_sequence_bound
+
+-- Audited declarations in UltimateL_WoodinGHCutAssignments.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_function_inside
+#print axioms UltimateL.Intro.RankMarker.gh_cut_assignments
+
+-- Audited declarations in UltimateL_WoodinGHCutSpaceDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_space_derivation
+
+-- Audited declarations in UltimateL_WoodinGHCutSource.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_source
+
+-- Audited declarations in UltimateL_WoodinGHCutTapeStep.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_sub_ordinal
+#print axioms UltimateL.Intro.RankMarker.gh_cut_keep_pair
+#print axioms UltimateL.Intro.RankMarker.gh_cut_keep_nested
+#print axioms UltimateL.Intro.RankMarker.gh_cut_step
+
+-- Audited declarations in UltimateL_WoodinGHCutTapeSequence.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_sequence
+
+-- Audited declarations in UltimateL_WoodinGHCutTapeSyntax.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_syntax
+
+-- Audited declarations in UltimateL_WoodinGHCutFrame.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_frames
+#print axioms UltimateL.Intro.RankMarker.gh_cut_local_down
+
+-- Audited declarations in UltimateL_WoodinGHCutFrameDescent.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_frame_down
+#print axioms UltimateL.Intro.RankMarker.gh_cut_frame_exit
+
+-- Audited declarations in UltimateL_WoodinGHCutFrameRank.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_frame_space
+#print axioms UltimateL.Intro.RankMarker.gh_cut_rank_hit
+#print axioms UltimateL.Intro.RankMarker.gh_cut_rank_exit
+
+-- Audited declarations in UltimateL_WoodinGHCutSupport.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_space_iff
+#print axioms UltimateL.Intro.RankMarker.gh_cut_transfer
+
+-- Audited declarations in UltimateL_WoodinGHCutDecodeRead.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_decodes
+#print axioms UltimateL.Intro.RankMarker.gh_cut_bound
+
+-- Audited declarations in UltimateL_WoodinGHCutTransfer.
+#print axioms UltimateL.Intro.RankMarker.gh_cut_transfer_derivation
