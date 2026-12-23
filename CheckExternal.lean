@@ -57,6 +57,7 @@ import UltimateL_WoodinGHUniformFirstWrite
 import UltimateL_WoodinGHCountablySupportedTerms
 import UltimateL_WoodinGHFixedWriteResponse
 import UltimateL_WoodinGHMartinLexAlphabet
+import UltimateL_WoodinGHMartinLexDual
 import UltimateL_WoodinGHMartinRealRouting
 import UltimateL_WoodinGHHoldLiveWriterPlay
 import UltimateL_WoodinGHHoldPivotGame
@@ -7880,3 +7881,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_presented_literal_carrier_column
 #print axioms UltimateL.Intro.RankMarker.gh_presented_marked_of_carrier_reflection
 #print axioms UltimateL.Intro.RankMarker.gh_separation_of_scs_carrier_martin
+
+-- The lexicographic dual chart transports each actual evaluation witness.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_lex_dual_chart
+#print axioms UltimateL.Intro.RankMarker.gh_martin_lex_dual_actual
