@@ -858,6 +858,7 @@ import UltimateL_WoodinGHPrincipalLimit
 import UltimateL_WoodinGHPrincipalTheta
 import UltimateL_WoodinGHOmissionTheta
 import UltimateL_WoodinGHDecoderWidth
+import UltimateL_WoodinGHOmissionClosure
 import UltimateL_WoodinGHOriginalColumn
 import UltimateL_WoodinGHOriginalDiagonal
 import UltimateL_WoodinGHSectionPrewellorder
@@ -2671,6 +2672,14 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_solution_outside_lower_seed
 #check UltimateL.Intro.RankMarker.gh_projection_below_relative_theta
 #print axioms UltimateL.Intro.RankMarker.gh_projection_below_relative_theta
+#check UltimateL.Intro.RankMarker.gh_equal_closed_iff_presented_below_point
+#print axioms UltimateL.Intro.RankMarker.gh_equal_closed_iff_presented_below_point
+#check UltimateL.Intro.RankMarker.gh_equal_closed_iff_principal_first
+#print axioms UltimateL.Intro.RankMarker.gh_equal_closed_iff_principal_first
+#check UltimateL.Intro.RankMarker.gh_principal_presented_iff_equal_open
+#print axioms UltimateL.Intro.RankMarker.gh_principal_presented_iff_equal_open
+#check UltimateL.Intro.RankMarker.gh_closed_iff_presented_theta_strict
+#print axioms UltimateL.Intro.RankMarker.gh_closed_iff_presented_theta_strict
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
