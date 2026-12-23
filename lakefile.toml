@@ -1625,6 +1625,7 @@ globs = [
   "UltimateL_WoodinGHOrdinalSuslinCode",
   "UltimateL_WoodinGHNativeNormRanks",
   "UltimateL_WoodinGHNativeSemiscale",
+  "UltimateL_WoodinGHTraceScaleJoin",
   "UltimateL_WoodinGHSelectedDelays",
   "UltimateL_WoodinGHSelectorRows",
   "UltimateL_WoodinNativePrefixComparison",

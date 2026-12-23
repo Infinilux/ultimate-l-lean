@@ -890,6 +890,7 @@ import UltimateL_WoodinGHRelativeDeterminacyBase
 import UltimateL_WoodinGHOrdinalSuslinCode
 import UltimateL_WoodinGHNativeNormRanks
 import UltimateL_WoodinGHNativeSemiscale
+import UltimateL_WoodinGHTraceScaleJoin
 import UltimateL_WoodinGHSelectedDelays
 import UltimateL_WoodinGHSelectorRows
 import UltimateL_WoodinSteelBoundedTwoStep
@@ -8016,3 +8017,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_martin_two_suslin
 #print axioms UltimateL.Intro.RankMarker.gh_martin_relative_scs
 #print axioms UltimateL.Intro.RankMarker.gh_separation_of_scs_carrier
+#print axioms UltimateL.Intro.RankMarker.gh_trace_join_ub_rows
+#print axioms UltimateL.Intro.RankMarker.gh_trace_suslin_of_ub_scale
+#print axioms UltimateL.Intro.RankMarker.gh_trace_common_ad_scale_cover

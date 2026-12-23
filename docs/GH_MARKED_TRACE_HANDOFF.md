@@ -50,6 +50,8 @@
 
 **第 3 项：从一份比较实数集到内层 Suslin 树。** [gh_native_suslin_of_joined_scale](../src/References/Woodin/UltimateL_WoodinGHNativeSemiscale.lean) 只要求内层有普通外部尺度全部非严格比较的一份联合实数集代码，即可在内层造出一棵真正的序数树，并对每个 x 双向验证投影恰好等于原集合。证明将非严格比较反向取补形成逐行严格序，再重建序数标签并运输极限律。这个方向不要求内外实数相同，也不要求尺度的序数序列属于内层；内层只用对实数的可数选择。实际 trace 应用仍需先证原始尺度有 UB 联合代码，再使用“within scales”的 AD⁺ 推论；不能据此宣布第 3 项已完成。
 
+**第 3 项：联合码和实际同实数 AD 外模型。** [gh_trace_common_ad_scale_cover](../src/References/Woodin/UltimateL_WoodinGHTraceScaleJoin.lean) 从每个外部 UB 集各有一条逐坐标 UB 的普通尺度，构造共同的 AD 内模型 D=L(Γ∞,ℝ)。对于每个目标 L(A,ℝ) 的实数集，D 内都存在逐点准确的 Suslin 树。联合码不再是前提：用原始 trace 恒等式、对实数集的外层可数并与有界绝对性，把外层单独的 UB 比较集拼回 D；D 不必含该外部序列。这里的尺度来源仍是 [Goldberg–Hathaway 定义 2.16、事实 2.17](https://arxiv.org/html/2505.01393v3#S2) 中归于 Steel 的部分。把共同 AD 模型中的表示转为较小 L(A,ℝ) 的 AD⁺，另须 [Larson 教程第 3.4、4、6 节](https://paulblarson.github.io/Tutorial_AD_plus.pdf) 的序数决定性与 ∞-Borel 向下论证。
+
 ## 文献怎样用
 
 - [Woodin，*In Search of Ultimate-L*，Theorem 2.4，PDF 第 29 页](https://imsarchives.nus.edu.sg/oldwww2/events/2019/logicss/files/woodin.pdf#page=29)：真类 Woodin 和 UB 的 `A` 给出 `L(A,ℝ) ⊨ AD⁺`；文献中的定理陈述不能当作仓库已有的 Lean 证明。外层 `V` 中 UB 不等于已经给出内层两棵普通树。
