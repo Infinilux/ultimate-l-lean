@@ -14,7 +14,7 @@ variable {M : Structure.{0}} (Z : M.Models ZF)
 local_alias "K" => ZF.modelsKP Z
 local_alias "J" => kp_pair_l K
 
-private theorem ms_choose_left {w δ Q H T x : M.Domain} (hw : M.IsOmega w) (ord : M.IsOrdinal δ)
+theorem gh_ms_choose_left_witness {w δ Q H T x : M.Domain} (hw : M.IsOmega w) (ord : M.IsOrdinal δ)
     (pair : M.IsCartesianProduct J Q w δ) (space : Fseq_space_d J w Q H)
     (hit : Tp_projection_d J w w Q H T x) :
     ∃ r, GhMSLeftWitness Z w δ Q H T x r ∧ GhPlayBranch (M:=M) w δ Q T x r := by
@@ -63,7 +63,7 @@ theorem gh_ms_actual_weave_bad
   have realf {a} (ar : M.mem a R) : Fn0_d w w a := fn0_of_function_l K ((real.2 a).mp ar)
   have yf := realf py.1
   have ng : ¬ GhMSGood (M:=M) w R e E y := fun q => bad ((good y).mpr ⟨py.1,q⟩)
-  obtain ⟨r,chosen,ry⟩ := ms_choose_left Z hw ord pair' space' ((dual y yf).mpr ng)
+  obtain ⟨r,chosen,ry⟩ := gh_ms_choose_left_witness Z hw ord pair' space' ((dual y yf).mpr ng)
   obtain ⟨q,f,hf,qf,ff,hfun,zip,rec⟩ := unpack r ry.2.1
   obtain ⟨d,df,yd⟩ := gh_martin_eval_exists Z hw idx enum.1.1 yf qf
   have dr : M.mem d R := (real.2 d).mpr (fn0_function_l K df)
@@ -87,7 +87,7 @@ theorem gh_ms_actual_weave_bad
     have scan := (branch s p d f h₀ r₀ sf pfun df ff h₀f rr₀ zh rec₀ (ea ▸ sa)).mpr raw
     have hit := gh_play_projects_real Z hw pair' space' scan
     have ns := (dual s sf).mp hit
-    obtain ⟨r',chosen',rs⟩ := ms_choose_left Z hw ord pair' space' hit
+    obtain ⟨r',chosen',rs⟩ := gh_ms_choose_left_witness Z hw ord pair' space' hit
     obtain ⟨u₀,v₀,c₀,cv,le,strict⟩ := gh_ms_route_packed_cuts Z real nw data chart pair pf gate digits
       pfun qf ff h₀f hfun rr₀ ry.2.1 zh zip rec₀ rec route
     obtain ⟨p',f',h',p'f,f'f,h'f,z',rc'⟩ := unpack r' rs.2.1
@@ -118,5 +118,6 @@ theorem gh_ms_actual_weave_bad
   · obtain ⟨ns,le,strict⟩ := one pb.1 data.right pq (data.right_route p q pq) right
     exact .inr ⟨ns,le,strict data.right_strict⟩
 
+#print axioms gh_ms_choose_left_witness
 #print axioms gh_ms_actual_weave_bad
 end UltimateL.Intro.RankMarker
