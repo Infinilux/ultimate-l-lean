@@ -1,3 +1,18 @@
+import UltimateL_WoodinGHHCOrdinalPair
+import UltimateL_WoodinGHMovingCofinalJoint
+import UltimateL_WoodinGHMovingMinimalCommonRow
+import UltimateL_WoodinGHMovingPackedTest
+import UltimateL_WoodinGHMovingSynchronizedDigit
+import UltimateL_WoodinGHMovingSynchronizedMinimum
+import UltimateL_WoodinGHNamedMinimum
+import UltimateL_WoodinGHNamedOldCut
+import UltimateL_WoodinGHNamedOrigin
+import UltimateL_WoodinGHNamedPinnedBad
+import UltimateL_WoodinGHNamedSquare
+import UltimateL_WoodinGHNamedSwallow
+import UltimateL_WoodinGHNamedSwallowRead
+import UltimateL_WoodinGHNamedUniform
+import UltimateL_WoodinGHNamedYWitness
 import UltimateL_WoodinGHMartinBinaryAmalgam
 import UltimateL_WoodinGHMartinChildShift
 import UltimateL_WoodinGHMartinChildTails
@@ -7743,3 +7758,58 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ms_actual_child_sections
 #print axioms UltimateL.Intro.RankMarker.gh_ms_star_compare_first_moves_actual
 #print axioms UltimateL.Intro.RankMarker.gh_ms_actual_moschovakis_rank_small
+
+-- Audited declarations in UltimateL_WoodinGHHCOrdinalPair.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_ordinal_pair
+
+-- Audited declarations in UltimateL_WoodinGHMovingCofinalJoint.
+#print axioms UltimateL.Intro.RankMarker.gh_moving_joint_cofinal
+#print axioms UltimateL.Intro.RankMarker.gh_moving_cofinal_joint_split
+
+-- Audited declarations in UltimateL_WoodinGHMovingMinimalCommonRow.
+#print axioms UltimateL.Intro.RankMarker.gh_moving_minimal_common_row
+
+-- Audited declarations in UltimateL_WoodinGHMovingPackedTest.
+#print axioms UltimateL.Intro.RankMarker.gh_moving_packed_read
+
+-- Audited declarations in UltimateL_WoodinGHMovingSynchronizedDigit.
+#print axioms UltimateL.Intro.RankMarker.gh_moving_synchronized_digit
+
+-- Audited declarations in UltimateL_WoodinGHMovingSynchronizedMinimum.
+#print axioms UltimateL.Intro.RankMarker.gh_moving_common_input_minimum
+#print axioms UltimateL.Intro.RankMarker.gh_moving_synchronized_minimum
+
+-- Audited declarations in UltimateL_WoodinGHNamedMinimum.
+#print axioms UltimateL.Intro.RankMarker.gh_named_positive_step
+#print axioms UltimateL.Intro.RankMarker.gh_named_minimum
+
+-- Audited declarations in UltimateL_WoodinGHNamedOldCut.
+#print axioms UltimateL.Intro.RankMarker.gh_old_name_cover
+#print axioms UltimateL.Intro.RankMarker.gh_old_hit_named
+#print axioms UltimateL.Intro.RankMarker.gh_named_child_below_old
+
+-- Audited declarations in UltimateL_WoodinGHNamedOrigin.
+#print axioms UltimateL.Intro.RankMarker.gh_named_origin_alternative
+#print axioms UltimateL.Intro.RankMarker.gh_named_unmatched_replies
+
+-- Audited declarations in UltimateL_WoodinGHNamedPinnedBad.
+#print axioms UltimateL.Intro.RankMarker.gh_named_parent_pinned
+#print axioms UltimateL.Intro.RankMarker.gh_named_y_old_bad
+
+-- Audited declarations in UltimateL_WoodinGHNamedSquare.
+#print axioms UltimateL.Intro.RankMarker.gh_named_root
+
+-- Audited declarations in UltimateL_WoodinGHNamedSwallow.
+#print axioms UltimateL.Intro.RankMarker.gh_named_slot_shift
+#print axioms UltimateL.Intro.RankMarker.gh_named_swallow_next
+
+-- Audited declarations in UltimateL_WoodinGHNamedSwallowRead.
+#print axioms UltimateL.Intro.RankMarker.gh_swallow_read
+
+-- Audited declarations in UltimateL_WoodinGHNamedUniform.
+#print axioms UltimateL.Intro.RankMarker.gh_named_uniform_replies
+#print axioms UltimateL.Intro.RankMarker.gh_named_uniform
+#print axioms UltimateL.Intro.RankMarker.gh_named_witness_outside
+
+-- Audited declarations in UltimateL_WoodinGHNamedYWitness.
+#print axioms UltimateL.Intro.RankMarker.gh_named_y_witness
