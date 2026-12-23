@@ -203,6 +203,7 @@ globs = [
   "UltimateL_WoodinGHCapturedCone",
   "UltimateL_WoodinGHLabelLimit",
   "UltimateL_WoodinGHLocalLimitBasis",
+  "UltimateL_WoodinGHLocalPiece",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",

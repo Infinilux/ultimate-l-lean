@@ -280,6 +280,7 @@ import UltimateL_WoodinGHCapturedProjection
 import UltimateL_WoodinGHCapturedCone
 import UltimateL_WoodinGHLabelLimit
 import UltimateL_WoodinGHLocalLimitBasis
+import UltimateL_WoodinGHLocalPiece
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1595,6 +1596,14 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_no_omission_of_local_limits
 #check UltimateL.Intro.RankMarker.gh_escaping_sequence
 #print axioms UltimateL.Intro.RankMarker.gh_escaping_sequence
+#check UltimateL.Intro.RankMarker.gh_local_limit_basis_iff
+#print axioms UltimateL.Intro.RankMarker.gh_local_limit_basis_iff
+#check UltimateL.Intro.RankMarker.gh_local_piece_iff
+#print axioms UltimateL.Intro.RankMarker.gh_local_piece_iff
+#check UltimateL.Intro.RankMarker.gh_singleton_word
+#print axioms UltimateL.Intro.RankMarker.gh_singleton_word
+#check UltimateL.Intro.RankMarker.gh_capture_of_local_piece
+#print axioms UltimateL.Intro.RankMarker.gh_capture_of_local_piece
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
