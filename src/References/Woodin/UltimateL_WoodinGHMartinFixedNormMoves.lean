@@ -284,5 +284,39 @@ theorem gh_ms_compare_first_moves {w R δ z A B S T : M.Domain}
 #print axioms gh_ms_first_move_response
 #print axioms gh_ms_norm_sections
 #print axioms gh_ms_compare_from_first_moves
+private set_predicate MSPrependReply / msPrependReply_m (R z a f x y) in M using I :=
+  ⟪∃ u ∈ R, cons_sat_l(z,a,x,u) ∧ rd_entry0_sat_l(u,y,f)⟫
+
+/- Prepending the actual stem digit turns a nonexpansive comparison
+response into one internal move of delay. The graph is an actual
+function on the Baire set, not an externally chosen infinite play. -/
+set_option maxHeartbeats 1000000 in
+theorem gh_ms_prepend_response {w R z a f : M.Domain}
+    (real : Baire_d I w R) (zero : ∀ c, ¬ M.mem c z)
+    (aw : M.mem a w) (lip : GhMSNonexpansive Z w R f) :
+    ∃ D, M.IsSetFunctionFromTo I D R R ∧
+      (∀ x y, Rd_entry_d x y D ↔ M.mem x R ∧
+        ∃ u, M.mem u R ∧ Cons_d I z a x u ∧ Rd_entry_d u y f) ∧
+      ∀ p q x x' y y', M.mem p w → M.SuccessorOf q p →
+        Rd_entry_d x y D → Rd_entry_d x' y' D → Initial (M:=M) p x x' → Initial (M:=M) q y y' := by
+  obtainₛ (point) D,df,read := ⟪x ∈ R ↦ y ∈ R | MSPrependReply(R,z,a,f,x,y)⟫ using I
+  case value =>
+    intro x xr
+    obtain ⟨u,uf,c⟩ := cons_omega_l I Z real.1 zero aw ((real.2 x).mp xr)
+    have ur := (real.2 u).mpr uf
+    obtain ⟨y,yr,uy⟩ := lip.1.2.2 u ur
+    refine ⟨y,yr,⟨u,ur,c,uy⟩,?_⟩
+    rintro b ⟨v,_,vc,vb⟩
+    have eq : u = v := cons_unique_l I Z.1 c vc
+    exact lip.1.1.2 _ _ _ uy (eq.symm ▸ vb)
+  refine ⟨D,df,read,?_⟩
+  intro p q x x' y y' pw pq xy xy' near
+  obtain ⟨q',pq',q'w⟩ := real.1.1.2 p pw
+  have qw := (pq'.eq Z.1 pq) ▸ q'w
+  obtain ⟨xr,u,ur,c,uy⟩ := (read x y).mp xy
+  obtain ⟨xr',v,vr,vc,vy'⟩ := (read x' y').mp xy'
+  exact lip.2 q qw u ur v vr y (df.output_mem_of_pairMember xy) y' (df.output_mem_of_pairMember xy') uy vy' (ms_cons_initial Z real.1 zero pw pq c vc near)
+
+#print axioms gh_ms_prepend_response
 #print axioms gh_ms_compare_first_moves
 end UltimateL.Intro.RankMarker

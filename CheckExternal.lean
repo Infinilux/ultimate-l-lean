@@ -11,6 +11,9 @@ import UltimateL_WoodinGHMartinCommonPayoffRank
 import UltimateL_WoodinGHMartinCommonScoreVectors
 import UltimateL_WoodinGHMartinSourceLex
 import UltimateL_WoodinGHMartinSourceLimit
+import UltimateL_WoodinGHMartinScoreApproximants
+import UltimateL_WoodinGHMartinScoreThread
+import UltimateL_WoodinGHMartinScoreScale
 import UltimateL_WoodinGHMartinNormValues
 import UltimateL_WoodinGHMartinSecondResponse
 import UltimateL_WoodinGHMartinStrategyFeedback
@@ -7654,6 +7657,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ms_norm_sections
 #print axioms UltimateL.Intro.RankMarker.gh_ms_compare_from_first_moves
 #print axioms UltimateL.Intro.RankMarker.gh_ms_compare_first_moves
+#print axioms UltimateL.Intro.RankMarker.gh_ms_prepend_response
 
 -- Audited declarations in UltimateL_WoodinGHCommonEntryTrace.
 #print axioms UltimateL.Intro.RankMarker.gh_common_entry_single_trace
@@ -7844,6 +7848,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHMartinSourceLimit.
 #print axioms UltimateL.Intro.RankMarker.gh_ms_source_limit_of_descending
+
+-- Audited declarations in the Martin score diagonal modules.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_score_approximants
+#print axioms UltimateL.Intro.RankMarker.gh_ms_common_score_thread
+#print axioms UltimateL.Intro.RankMarker.gh_ms_common_score_limit
+#print axioms UltimateL.Intro.RankMarker.gh_ms_actual_score_scale
 
 -- Positive digit columns and the exact bounded reflection capsule for the marked decoder.
 #print axioms UltimateL.Intro.RankMarker.gh_positive_digit_dual
