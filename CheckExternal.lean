@@ -7,6 +7,12 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHTrialTree
+import UltimateL_WoodinGHTrialActive
+import UltimateL_WoodinGHTrialRank
+import UltimateL_WoodinGHWilsonRanks
+import UltimateL_WoodinGHWilsonConverse
+import UltimateL_WoodinGHWilsonDerivation
 import UltimateL_WoodinGHCountableMeet
 import UltimateL_WoodinGHStableSequence
 import UltimateL_WoodinGHSampleThread
@@ -3630,3 +3636,27 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHSampleDerivation.
 #print axioms UltimateL.Intro.RankMarker.gh_test_chart
 #print axioms UltimateL.Intro.RankMarker.gh_sample_derivation
+
+-- Audited declarations in UltimateL_WoodinGHTrialTree.
+#print axioms UltimateL.Intro.RankMarker.gh_trial_tree
+#print axioms UltimateL.Intro.RankMarker.gh_active_section
+#print axioms UltimateL.Intro.RankMarker.gh_trial_branch
+
+-- Audited declarations in UltimateL_WoodinGHTrialActive.
+#print axioms UltimateL.Intro.RankMarker.gh_trial_at
+#print axioms UltimateL.Intro.RankMarker.gh_trial_active
+
+-- Audited declarations in UltimateL_WoodinGHTrialRank.
+#print axioms UltimateL.Intro.RankMarker.gh_empty_ranks
+
+-- Audited declarations in UltimateL_WoodinGHWilsonRanks.
+#print axioms UltimateL.Intro.RankMarker.gh_ranks_for_pool
+#print axioms UltimateL.Intro.RankMarker.gh_common_ranks
+
+-- Audited declarations in UltimateL_WoodinGHWilsonConverse.
+#print axioms UltimateL.Intro.RankMarker.gh_read_legal
+#print axioms UltimateL.Intro.RankMarker.gh_follow_rank
+#print axioms UltimateL.Intro.RankMarker.gh_ranked_pool_bad
+
+-- Audited declarations in UltimateL_WoodinGHWilsonDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_wilson_criterion_derivation
