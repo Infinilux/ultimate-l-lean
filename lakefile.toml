@@ -954,6 +954,8 @@ globs = [
   "UltimateL_WoodinGHTruthReach",
   "UltimateL_WoodinGHTruthExit",
   "UltimateL_WoodinGHTruthRows",
+  "UltimateL_WoodinGHTruthAnchor",
+  "UltimateL_WoodinGHTruthEcho",
   "UltimateL_WoodinGHMoveLocal",
   "UltimateL_WoodinGHMoveCommon",
   "UltimateL_WoodinGHMoveRud",

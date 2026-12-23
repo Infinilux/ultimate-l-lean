@@ -1040,6 +1040,8 @@ import UltimateL_WoodinGHAnchoredRankExit
 import UltimateL_WoodinGHTruthReach
 import UltimateL_WoodinGHTruthExit
 import UltimateL_WoodinGHTruthRows
+import UltimateL_WoodinGHTruthAnchor
+import UltimateL_WoodinGHTruthEcho
 import UltimateL_WoodinGHMoveLocal
 import UltimateL_WoodinGHMoveCommon
 import UltimateL_WoodinGHMoveRud

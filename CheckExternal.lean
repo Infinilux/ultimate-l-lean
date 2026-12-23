@@ -219,6 +219,8 @@ import UltimateL_WoodinGHAnchoredRankExit
 import UltimateL_WoodinGHTruthReach
 import UltimateL_WoodinGHTruthExit
 import UltimateL_WoodinGHTruthRows
+import UltimateL_WoodinGHTruthAnchor
+import UltimateL_WoodinGHTruthEcho
 import UltimateL_WoodinGHMoveLocal
 import UltimateL_WoodinGHMoveCommon
 import UltimateL_WoodinGHMoveRud
@@ -6935,6 +6937,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_truth_edge_iff
 #print axioms UltimateL.Intro.RankMarker.gh_truth_reach_iff
 #print axioms UltimateL.Intro.RankMarker.gh_truth_signed_states
+
+-- Actual decoder inputs, retained witnesses and same-answer elementary echoes.
+#print axioms UltimateL.Intro.RankMarker.gh_truth_hold
+#print axioms UltimateL.Intro.RankMarker.gh_truth_anchor
+#print axioms UltimateL.Intro.RankMarker.gh_truth_echo_rows
+#print axioms UltimateL.Intro.RankMarker.gh_truth_echo
 
 -- Audited erasure of countable ordinal parameters and the exact fixed-code profiles.
 #print axioms UltimateL.Intro.RankMarker.gh_thin_ord_cell
