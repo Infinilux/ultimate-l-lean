@@ -178,6 +178,12 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHUnionPrincipalRank
+import UltimateL_WoodinGHUnionWadgeTheta
+import UltimateL_WoodinGHUnionSubrank
+import UltimateL_WoodinGHUnionRankImage
+import UltimateL_WoodinGHUnionSeedRank
+import UltimateL_WoodinGHUnionSeedRankLaw
 import UltimateL_WoodinGHUnionWadgeLaw
 import UltimateL_WoodinGHUnionWadgeCut
 import UltimateL_WoodinGHUnionDegreeCut
@@ -8707,8 +8713,41 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_union_wadge_boundary
 #print axioms UltimateL.Intro.RankMarker.gh_union_indexed_wadge
 
+-- Audited declarations in UltimateL_WoodinGHJumpSeries.
+#print axioms UltimateL.Intro.RankMarker.gh_jump_strict_of_semilinear
+#print axioms UltimateL.Intro.RankMarker.gh_jump_strict
+
 -- Audited declarations in UltimateL_WoodinGHUnionWadgeLaw.
 #print axioms UltimateL.Intro.RankMarker.gh_union_wadge_derivation
+
+-- Audited declarations in UltimateL_WoodinGHUnionWadgeTheta.
+#print axioms UltimateL.Intro.RankMarker.gh_union_ranked_bound
+#print axioms UltimateL.Intro.RankMarker.gh_union_ranked_theta
+
+-- Audited declarations in UltimateL_WoodinGHUnionSubrank.
+#print axioms UltimateL.Intro.RankMarker.gh_union_subrank_agrees
+#print axioms UltimateL.Intro.RankMarker.gh_union_subrank_cut
+
+-- Audited declarations in UltimateL_WoodinGHUnionRankImage.
+#print axioms UltimateL.Intro.RankMarker.gh_union_semilinearity_down
+#print axioms UltimateL.Intro.RankMarker.gh_union_rank_image
+#print axioms UltimateL.Intro.RankMarker.gh_union_theta_image
+
+-- Audited declarations in UltimateL_WoodinGHUnionSeedRank.
+#print axioms UltimateL.Intro.RankMarker.gh_union_seed_ranking
+#print axioms UltimateL.Intro.RankMarker.gh_union_seed_rank_iff
+#print axioms UltimateL.Intro.RankMarker.gh_union_seed_ordinal_cut
+
+-- Audited declarations in UltimateL_WoodinGHUnionSeedRankLaw.
+#print axioms UltimateL.Intro.RankMarker.gh_union_seed_rank_onto
+#print axioms UltimateL.Intro.RankMarker.gh_union_seed_rank_derivation
+
+-- Audited declarations in UltimateL_WoodinGHUnionPrincipalRank.
+#print axioms UltimateL.Intro.RankMarker.gh_union_marked_rank_iff
+#print axioms UltimateL.Intro.RankMarker.gh_union_principal_inside
+#print axioms UltimateL.Intro.RankMarker.gh_union_principal_step
+#print axioms UltimateL.Intro.RankMarker.gh_union_below_principal
+#print axioms UltimateL.Intro.RankMarker.gh_union_principal_supremum
 
 -- Audited declarations in UltimateL_WoodinGHParameterSmall.
 #print axioms UltimateL.Intro.RankMarker.gh_parameter_finite
