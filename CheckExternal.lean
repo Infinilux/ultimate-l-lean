@@ -29,6 +29,7 @@ import UltimateL_WoodinGHMartinScoreMerge
 import UltimateL_WoodinGHMartinBallotMeasure
 import UltimateL_WoodinGHMartinRowComplete
 import UltimateL_WoodinGHMartinLiveTower
+import UltimateL_WoodinGHMartinZeroRow
 import UltimateL_WoodinGHMartinWordLanes
 import UltimateL_WoodinGHCommonEntryTrace
 import UltimateL_WoodinGHDepartureRivalBad
@@ -7894,3 +7895,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- The lexicographic dual chart transports each actual evaluation witness.
 #print axioms UltimateL.Intro.RankMarker.gh_martin_lex_dual_chart
 #print axioms UltimateL.Intro.RankMarker.gh_martin_lex_dual_actual
+#print axioms UltimateL.Intro.RankMarker.gh_martin_play_zip_iff
+#print axioms UltimateL.Intro.RankMarker.gh_martin_zero_ballot
+#print axioms UltimateL.Intro.RankMarker.gh_martin_zero_row
+#print axioms UltimateL.Intro.RankMarker.gh_martin_zero_projection
+#print axioms UltimateL.Intro.RankMarker.gh_martin_live_tower_nonzero
