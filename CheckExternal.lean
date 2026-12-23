@@ -11,6 +11,8 @@ import UltimateL_WoodinGHMartinProjectionBoundary
 import UltimateL_WoodinGHMartinProjectionInduction
 import UltimateL_WoodinGHMartinProjectionScores
 import UltimateL_WoodinGHMartinProjectionResponse
+import UltimateL_WoodinGHMartinProjectionBallot
+import UltimateL_WoodinGHMartinPositiveProjection
 import UltimateL_WoodinGHMartinNormDescent
 import UltimateL_WoodinGHMartinNormPreorder
 import UltimateL_WoodinGHMartinNormRank
@@ -8003,3 +8005,5 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ms_raw_of_completed_towers
 #print axioms UltimateL.Intro.RankMarker.gh_ms_completed_towers_of_projection
 #print axioms UltimateL.Intro.RankMarker.gh_ms_presented_of_positive_projection
+#print axioms UltimateL.Intro.RankMarker.gh_martin_project_ballot_win
+#print axioms UltimateL.Intro.RankMarker.gh_martin_positive_projection
