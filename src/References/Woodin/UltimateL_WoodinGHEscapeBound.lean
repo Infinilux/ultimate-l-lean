@@ -67,14 +67,18 @@ theorem gh_diagonal_avoids (diag : GhEscapeDiagonal Z w R N F B)
 set_predicate GhVoteCode / ghVoteCode_m (R L G B U c) in M :=
   ⟪∀ y ∈ R, ¬ GhVote(G,y,U) ↔ ∃ v ∈ R, GhRun(L,c,y,v) ∧ v ∈ B⟫
 
-include real ad resp ultra cc sub esc miss in
-theorem gh_vote_code (diag : GhEscapeDiagonal Z w R N F B) :
+/- The escape diagonal is only one possible upper bound. Any set
+that fails to reduce continuously to this vote gives a code. -/
+include real ad resp in
+theorem gh_vote_code_of_avoidance
+    (avoid : ∀ A, (∀ y, M.mem y A ↔ M.mem y R ∧ GhVote (M := M) G y U) →
+      ¬ Reduces (M := M) w R B A) (br : M.MemberSubset B R) :
     ∃ c, M.mem c R ∧ GhVoteCode (M := M) R L G B U c := by
   obtainₛ A,test := ⟪y ∈ R | GhVote(G,y,U)⟫
   obtainₛ C,cut := ⟪y ∈ R | y ∉ A⟫
   obtain ⟨f,map,reduce⟩ := (unary_wadge_semilinearity_of_ad Z real ad A B C
-    (fun y ya => ((test y).mp ya).1) (fun p pb => ((diag p).mp pb).1) cut).resolve_left
-    (gh_diagonal_avoids Z real resp ultra cc sub esc miss diag test)
+    (fun y ya => ((test y).mp ya).1) br cut).resolve_left
+    (avoid A test)
   obtain ⟨c,cr,code⟩ := resp f map
   refine ⟨c,cr,fun y yr => ?_⟩
   have eq := (cut y).trans ((and_iff_right yr).trans (not_congr ((test y).trans (and_iff_right yr))))
@@ -85,6 +89,14 @@ theorem gh_vote_code (diag : GhEscapeDiagonal Z w R N F B) :
   · rintro ⟨v,vr,run,vb⟩
     exact (reduce y yr v vr ((code y v yr vr).mp run)).mpr vb
 
+include real ad resp ultra cc sub esc miss in
+theorem gh_vote_code (diag : GhEscapeDiagonal Z w R N F B) :
+    ∃ c, M.mem c R ∧ GhVoteCode (M := M) R L G B U c :=
+  gh_vote_code_of_avoidance Z real ad resp
+    (fun _ test => gh_diagonal_avoids Z real resp ultra cc sub esc miss diag test)
+    (fun p pb => ((diag p).mp pb).1)
+
+#print axioms gh_vote_code_of_avoidance
 #print axioms gh_escape_diagonal
 #print axioms gh_diagonal_bit
 #print axioms gh_diagonal_avoids

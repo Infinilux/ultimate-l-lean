@@ -56,10 +56,12 @@ include Z space in
 theorem gh_words_inside (nw : M.mem n w) (xs : Rq_words_d n P X) : M.MemberSubset X D :=
   fun d dx => (space d).mpr ⟨n,nw,fn0_function_l K ((xs d).mp dx)⟩
 
-include real ad resp chart esc miss cover space in
+include real chart cover space in
 set_option maxHeartbeats 1800000 in
-theorem gh_measure_coding : GhMeasureCover Z w R P := by
-  obtain ⟨B,diag⟩ := gh_escape_diagonal Z w R N F
+theorem gh_measure_cover_of_vote_codes
+    (codes : ∀ n, M.mem n w → ∀ U, GhPoolEntry (M := M) w P n U →
+      ∃ c, M.mem c R ∧ GhVoteCode (M := M) R L G B U c) :
+    GhMeasureCover Z w R P := by
   obtainₛ Y,pow := ⟪𝒫(D)⟫
   obtainₛ T,pow' := ⟪𝒫(Y)⟫
   obtainₛ W,un := ⟪R ∪ T⟫
@@ -75,11 +77,20 @@ theorem gh_measure_coding : GhMeasureCover Z w R P := by
   · rintro n nw U ⟨X,xs,u,h⟩
     have sub := gh_words_inside Z space nw xs
     have ut := (pow' U).mpr fun A au => (pow A).mpr fun d da => sub d (u.1.1 A au d da)
-    obtain ⟨c,cr,code⟩ := gh_vote_code Z real ad resp u h sub esc miss diag
+    obtain ⟨c,cr,code⟩ := codes n nw U ⟨X,xs,u,h⟩
     obtain ⟨p,pr,key⟩ := gh_probe_key Z real cr nw
     exact ⟨p,pr,(read p U).mpr ⟨(un p).mpr (.inl pr),(un U).mpr (.inr ut),
       pr,c,cr,n,nw,key,⟨X,xs,u,h⟩,code⟩⟩
 
+include real ad resp chart esc miss cover space in
+set_option maxHeartbeats 1800000 in
+theorem gh_measure_coding : GhMeasureCover Z w R P := by
+  obtain ⟨B,diag⟩ := gh_escape_diagonal Z w R N F
+  apply gh_measure_cover_of_vote_codes Z real chart cover space (B := B) (L := L)
+  rintro n nw U ⟨X,xs,u,h⟩
+  exact gh_vote_code Z real ad resp u h (gh_words_inside Z space nw xs) esc miss diag
+
+#print axioms gh_measure_cover_of_vote_codes
 #print axioms gh_vote_read
 #print axioms gh_vote_unique
 #print axioms gh_words_inside
