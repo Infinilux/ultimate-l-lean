@@ -166,6 +166,10 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHParameterColumnLaw
+import UltimateL_WoodinGHParameterSigma
+import UltimateL_WoodinGHParameterColumn
+import UltimateL_WoodinGHParameterBridge
 import UltimateL_WoodinGHParameterUniverseLaw
 import UltimateL_WoodinGHParameterUniverse
 import UltimateL_WoodinGHParameterQuotient
@@ -8309,6 +8313,26 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_presented_marked_of_carrier_reflection
 #print axioms UltimateL.Intro.RankMarker.gh_separation_of_scs_carrier_martin
 
+-- Audited declarations in UltimateL_WoodinGHParameterBridge.
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_carrier_iff
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_union_iff
+
+-- Audited declarations in UltimateL_WoodinGHParameterColumn.
+#print axioms UltimateL.Intro.RankMarker.gh_scs_contains_presented
+#print axioms UltimateL.Intro.RankMarker.gh_scs_column
+#print axioms UltimateL.Intro.RankMarker.gh_scs_real_sets
+#print axioms UltimateL.Intro.RankMarker.gh_scs_failed_column
+
+-- Audited declarations in UltimateL_WoodinGHParameterSigma.
+#print axioms UltimateL.Intro.RankMarker.gh_scs_body_bounded
+#print axioms UltimateL.Intro.RankMarker.gh_scs_body_closed
+#print axioms UltimateL.Intro.RankMarker.gh_scs_ambient_truth
+#print axioms UltimateL.Intro.RankMarker.gh_scs_union_truth
+#print axioms UltimateL.Intro.RankMarker.gh_scs_sigma_obstruction
+
+-- Audited declarations in UltimateL_WoodinGHParameterColumnLaw.
+#print axioms UltimateL.Intro.RankMarker.gh_scs_column_derivation
+
 -- Audited declarations in UltimateL_WoodinGHParameterSmall.
 #print axioms UltimateL.Intro.RankMarker.gh_parameter_finite
 #print axioms UltimateL.Intro.RankMarker.gh_parameter_small
@@ -8419,3 +8443,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_martin_nested_fixed_word
 #print axioms UltimateL.Intro.RankMarker.gh_martin_nested_preimage
 #print axioms UltimateL.Intro.RankMarker.gh_martin_nested_partition
+
+-- Audited declarations in UltimateL_WoodinGHSCSCarrierSeparation.
+#print axioms UltimateL.Intro.RankMarker.gh_presented_supported_column

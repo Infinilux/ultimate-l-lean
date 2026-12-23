@@ -1,4 +1,5 @@
 import UltimateL_WoodinGHParameterMember
+import UltimateL_WoodinGHPairMap
 
 /-! Pull back membership along a surjection, preserving every representative. A code real is accepted exactly when its two literal values form an edge. -/
 
@@ -36,46 +37,18 @@ theorem gh_parameter_graph (tr : M.TransitiveSet T) (all : M.IsSetSurjectiveOnto
       M.MemberSubset B R ∧
       ∀ a b c u v, GhCodePair w f g a b c → Rd_entry_d a u F → Rd_entry_d b v F →
         (M.mem c B ↔ M.mem u v) := by
-  obtainₛ P,_rel,read := ⟪a,b ∈ R | ∃ u v, rd_entry0_sat_l(a,u,F) ∧
-    rd_entry0_sat_l(b,v,F) ∧ u ∈ v⟫ using J
-  obtainₛ B,code := ⟪c ∈ R | ∃ a b, GhCodePair(w,f,g,a,b,c) ∧ rd_entry0_sat_l(a,b,P)⟫
-  have rf d (dr : M.mem d R) := fn0_of_function_l K ((real.2 d).mp dr)
-  have edge a b u v (au : Rd_entry_d a u F) (bv : Rd_entry_d b v F) :
-      Rd_entry_d a b P ↔ M.mem u v := by
-    refine ⟨?_,fun uv => (read a b).mpr
-      ⟨fn.input_mem_of_pairMember au,fn.input_mem_of_pairMember bv,u,v,au,bv,uv⟩⟩
-    intro ab
-    obtain ⟨_,_,x,y,ax,by',xy⟩ := (read a b).mp ab
-    obtain rfl := fn.1.2 a u x au ax
-    obtain rfl := fn.1.2 b v y bv by'
-    exact xy
-  have exactCode a b c (ar : M.mem a R) (br : M.mem b R) (ab : GhCodePair w f g a b c) :
-      M.mem c B ↔ Rd_entry_d a b P := by
-    refine ⟨?_,fun h => (code c).mpr ⟨(real.2 c).mpr (fn0_function_l K ab.1),a,b,ab,h⟩⟩
-    intro cb
-    obtain ⟨_,x,y,xy,hit⟩ := (code c).mp cb
-    obtain ⟨xr,yr,_⟩ := (read x y).mp hit
-    obtain ⟨rfl,rfl⟩ := gh_codePair_inj Z idx (rf _ ar) (rf _ br) (rf _ xr) (rf _ yr) ab xy
-    exact hit
-  refine ⟨P,B,⟨tr,fn0_of_function_l K fn,all,?_⟩,edge,?_,fun c h => ((code c).mp h).1,?_⟩
-  · intro a _ v _ av u ut
-    constructor
-    · intro uv
-      obtain ⟨b,br,bu⟩ := all u ut
-      exact ⟨b,br,(edge b a u v bu av).mpr uv,bu⟩
-    rintro ⟨b,_,ba,bu⟩
-    exact (edge b a u v bu av).mp ba
-  · intro a b
-    constructor
-    · intro h
-      obtain ⟨ar,br,_⟩ := (read a b).mp h
-      obtain ⟨c,ab⟩ := gh_codePair_exists Z real.1 idx (rf _ ar) (rf _ br)
-      exact ⟨ar,br,c,ab,(exactCode a b c ar br ab).mpr h⟩
-    rintro ⟨ar,br,c,ab,cb⟩
-    exact (exactCode a b c ar br ab).mp cb
-  intro a b c u v ab au bv
-  exact (exactCode a b c (fn.input_mem_of_pairMember au) (fn.input_mem_of_pairMember bv) ab).trans
-    (edge a b u v au bv)
+  obtain ⟨B,P,sub,_,read,edge,wc⟩ := gh_forward_code Z real idx tr fn all
+  refine ⟨P,B,wc,edge,read,sub,?_⟩
+  intro a b c u v pair au bv
+  have ar := fn.input_mem_of_pairMember au
+  have br := fn.input_mem_of_pairMember bv
+  constructor
+  · intro cb
+    exact (edge a b u v au bv).mp ((read a b).mpr ⟨ar,br,c,pair,cb⟩)
+  intro uv
+  obtain ⟨_,_,d,pair',db⟩ := (read a b).mp ((edge a b u v au bv).mpr uv)
+  exact gh_pair_unique Z idx (fn0_of_function_l K ((real.2 a).mp ar))
+    (fn0_of_function_l K ((real.2 b).mp br)) pair' pair ▸ db
 
 #print axioms gh_parameter_graph
 end UltimateL.Intro.RankMarker
