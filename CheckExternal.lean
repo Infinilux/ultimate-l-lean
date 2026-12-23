@@ -118,6 +118,7 @@ import UltimateL_WoodinGHMoveDerivation
 import UltimateL_WoodinGHMoveFork
 import UltimateL_WoodinGHMoveTrace
 import UltimateL_WoodinGHMoveUnique
+import UltimateL_WoodinGHRankInstructionExit
 import UltimateL_WoodinGHMoveLocal
 import UltimateL_WoodinGHMoveCommon
 import UltimateL_WoodinGHMoveRud
@@ -6699,3 +6700,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHThinCofinal.
 #print axioms UltimateL.Intro.RankMarker.gh_thin_nonod
 #print axioms UltimateL.Intro.RankMarker.gh_thin_cofinal
+
+-- Audited actual rank-decoder instruction witnesses.
+#print axioms UltimateL.Intro.RankMarker.gh_rank_slice_all
+#print axioms UltimateL.Intro.RankMarker.gh_rank_exit_of_disagreement
+#print axioms UltimateL.Intro.RankMarker.gh_rank_decoder_exit_of_subset
