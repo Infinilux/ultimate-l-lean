@@ -275,6 +275,11 @@ import UltimateL_WoodinGHMovingInput
 import UltimateL_WoodinGHMovingRank
 import UltimateL_WoodinGHMovingRoot
 import UltimateL_WoodinGHMovingInitial
+import UltimateL_WoodinGHMovingTransport
+import UltimateL_WoodinGHMovingEdge
+import UltimateL_WoodinGHMovingPath
+import UltimateL_WoodinGHMovingReply
+import UltimateL_WoodinGHMovingAnchor
 import UltimateL_WoodinGHMoveLocal
 import UltimateL_WoodinGHMoveCommon
 import UltimateL_WoodinGHMoveRud
@@ -7029,6 +7034,23 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Initialization with the actual parameter sequence.
 #print axioms UltimateL.Intro.RankMarker.gh_moving_init_read
 #print axioms UltimateL.Intro.RankMarker.gh_moving_init_image
+
+-- Transport of the same signed path under independent moving-code echoes.
+#print axioms UltimateL.Intro.RankMarker.gh_moving_transport
+#print axioms UltimateL.Intro.RankMarker.gh_moving_init_unique
+#print axioms UltimateL.Intro.RankMarker.gh_moving_key_init
+#print axioms UltimateL.Intro.RankMarker.gh_moving_image
+#print axioms UltimateL.Intro.RankMarker.gh_moving_split_iff
+#print axioms UltimateL.Intro.RankMarker.gh_moving_edge_image
+#print axioms UltimateL.Intro.RankMarker.gh_moving_writes
+#print axioms UltimateL.Intro.RankMarker.gh_moving_start
+#print axioms UltimateL.Intro.RankMarker.gh_moving_follow
+#print axioms UltimateL.Intro.RankMarker.gh_moving_pull
+#print axioms UltimateL.Intro.RankMarker.gh_moving_path_image
+#print axioms UltimateL.Intro.RankMarker.gh_moving_reply
+#print axioms UltimateL.Intro.RankMarker.gh_moving_pair
+#print axioms UltimateL.Intro.RankMarker.gh_moving_anchor
+#print axioms UltimateL.Intro.RankMarker.gh_moving_descend
 
 -- Audited erasure of countable ordinal parameters and the exact fixed-code profiles.
 #print axioms UltimateL.Intro.RankMarker.gh_thin_ord_cell
