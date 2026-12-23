@@ -262,6 +262,12 @@ import UltimateL_WoodinGHMovingTest
 import UltimateL_WoodinGHMovingRead
 import UltimateL_WoodinGHMovingSource
 import UltimateL_WoodinGHMovingCompetition
+import UltimateL_WoodinGHMovingKey
+import UltimateL_WoodinGHMovingLevels
+import UltimateL_WoodinGHMovingInput
+import UltimateL_WoodinGHMovingRank
+import UltimateL_WoodinGHMovingRoot
+import UltimateL_WoodinGHMovingInitial
 import UltimateL_WoodinGHMoveLocal
 import UltimateL_WoodinGHMoveCommon
 import UltimateL_WoodinGHMoveRud
@@ -6997,6 +7003,25 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_moving_trial
 #print axioms UltimateL.Intro.RankMarker.gh_moving_common
 #print axioms UltimateL.Intro.RankMarker.gh_moving_competition
+
+-- Actual decoder inputs and row transport at distinct ordinal codes.
+#print axioms UltimateL.Intro.RankMarker.gh_moving_key_read
+#print axioms UltimateL.Intro.RankMarker.gh_moving_key_image
+#print axioms UltimateL.Intro.RankMarker.gh_moving_match
+#print axioms UltimateL.Intro.RankMarker.gh_moving_levels
+#print axioms UltimateL.Intro.RankMarker.gh_moving_rows
+#print axioms UltimateL.Intro.RankMarker.gh_moving_member
+#print axioms UltimateL.Intro.RankMarker.gh_moving_input
+#print axioms UltimateL.Intro.RankMarker.gh_moving_same_program
+#print axioms UltimateL.Intro.RankMarker.gh_moving_bound
+#print axioms UltimateL.Intro.RankMarker.gh_moving_rank_up
+#print axioms UltimateL.Intro.RankMarker.gh_moving_compare
+#print axioms UltimateL.Intro.RankMarker.gh_moving_frame
+#print axioms UltimateL.Intro.RankMarker.gh_moving_root
+
+-- Initialization with the actual parameter sequence.
+#print axioms UltimateL.Intro.RankMarker.gh_moving_init_read
+#print axioms UltimateL.Intro.RankMarker.gh_moving_init_image
 
 -- Audited erasure of countable ordinal parameters and the exact fixed-code profiles.
 #print axioms UltimateL.Intro.RankMarker.gh_thin_ord_cell
