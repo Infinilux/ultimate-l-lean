@@ -76,7 +76,7 @@ theorem gh_moving_descend
       GhMovingPath Z w X R' D' Y S' P' F m k g' h' i u' v' ∧
       GhMovingEdge Z w X R' D' Y S' P' F m i u' v' l b' c' ∧ M.mem l i ∧
       GhMovingPath Z w X R' D' Y S' P' F m k g' h' l b' c' := by
-  obtain ⟨_,_,_,_,_,_,_,_,one,two⟩ := pair
+  obtain ⟨_,_,_,_,_,_,_,_,_,one,two⟩ := pair
   obtain ⟨B',r',f,α',X,D',g',R',first⟩ := one d dh
   obtain ⟨C',s',t,β',Y,P',h',S',second⟩ := two e eh
   have left := first.2.2.2.2.2.2.2.2.2.2.2

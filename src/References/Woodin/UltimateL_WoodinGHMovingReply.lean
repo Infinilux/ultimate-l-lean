@@ -63,6 +63,8 @@ def GhMovingPair (w x y r a B C s α β U D W P m F k g h R S : M.Domain) : Prop
   GhCutFrame Z B w r x α U D ∧ GhCutFrame Z C w s y β W P ∧
   GhMovingInput Z B w r x α U D m F k g R ∧ GhMovingInput Z C w s x β W P m F k h S ∧
   GhMovingPath Z w U R D W S P F m k g h k g h ∧
+  (∃ b A f V E, GhMovingAt Z (ghRichOriginal φ) w y r b A ∧ GhCutFrame Z A w r y α V E ∧
+    GhEchoArrow Z false w y b A r B C s f ∧ Rd_closed_d C) ∧
   GhMovingReply Z φ w a B r x x α U D m F k g R ∧ GhMovingReply Z φ w B C s y x β W P m F k h S
 
 include hw cl in
@@ -70,8 +72,8 @@ set_option maxHeartbeats 4400000 in
 theorem gh_moving_pair (one : GhMovingAt Z (ghRichOriginal φ) w x r a B)
     (two : GhMovingAt Z (ghRichOriginal φ) w y r b A) (ne : y ≠ x) :
     ∃ C s α β U D W P m F k g h R S, GhMovingPair Z φ w x y r a B C s α β U D W P m F k g h R S := by
-  obtain ⟨C,s,_,α,β,U,D,_,_,W,P,m,F,k,g,h,R,S,ch,_,arr,rs,more,rc,test,
-    first,_,third,_,_,uw,left,right,split⟩ := gh_moving_root Z hw φ cl one two ne
+  obtain ⟨C,s,f,α,β,U,D,V,E,W,P,m,F,k,g,h,R,S,ch,_,arr,rs,more,rc,test,
+    first,second,third,_,_,uw,left,right,split⟩ := gh_moving_root Z hw φ cl one two ne
   obtain ⟨ta,ra,wa,tb,rb,ab,_⟩ := gh_moving_frame Z hw φ one
   have ok := ((gh_move_pair_read φ).mp
     ((gh_move_with_rud Z (.conj decode φ) tb).mp one.2.2.1.2.2.2.2.2).2).2
@@ -84,7 +86,8 @@ theorem gh_moving_pair (one : GhMovingAt Z (ghRichOriginal φ) w x r a B)
   have right' := gh_moving_reply Z hw φ cl tb rb (tb a ab w wa) ch arr.1 rc arr.2.2.1
     (.inr xb) test third right more
   exact ⟨C,s,α,β,U,D,W,P,m,F,k,g,h,R,S,rs,arr.2.2.1,uw,first,third,left,right,
-    gh_moving_start Z left.2.1 left.2.2.1 right.2.2.1 split,left',right'⟩
+    gh_moving_start Z left.2.1 left.2.2.1 right.2.2.1 split,
+    ⟨b,A,f,V,E,two,second,arr,rc⟩,left',right'⟩
 
 #print axioms gh_moving_reply
 #print axioms gh_moving_pair
