@@ -599,6 +599,9 @@ import UltimateL_WoodinGHDiagonalSupport
 import UltimateL_WoodinGHDiagonalTable
 import UltimateL_WoodinGHDiagonalUpper
 import UltimateL_WoodinGHDiagonalCofinal
+import UltimateL_WoodinGHSectionFamily
+import UltimateL_WoodinGHSectionIncidence
+import UltimateL_WoodinGHSectionCofinal
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -2170,6 +2173,32 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_separation_of_no_bounded_columns
 #check UltimateL.Intro.RankMarker.gh_bounded_columns
 #print axioms UltimateL.Intro.RankMarker.gh_bounded_columns
+#check UltimateL.Intro.RankMarker.gh_omission_bounds_sections
+#print axioms UltimateL.Intro.RankMarker.gh_omission_bounds_sections
+#check UltimateL.Intro.RankMarker.gh_section_size_bound
+#print axioms UltimateL.Intro.RankMarker.gh_section_size_bound
+#check UltimateL.Intro.RankMarker.gh_section_family
+#print axioms UltimateL.Intro.RankMarker.gh_section_family
+#check UltimateL.Intro.RankMarker.gh_letters_into_words
+#print axioms UltimateL.Intro.RankMarker.gh_letters_into_words
+#check UltimateL.Intro.RankMarker.gh_incidence_sections
+#print axioms UltimateL.Intro.RankMarker.gh_incidence_sections
+#check UltimateL.Intro.RankMarker.gh_distinct_nodes
+#print axioms UltimateL.Intro.RankMarker.gh_distinct_nodes
+#check UltimateL.Intro.RankMarker.gh_read_is_section
+#print axioms UltimateL.Intro.RankMarker.gh_read_is_section
+#check UltimateL.Intro.RankMarker.gh_separation_of_cofinal_matrices
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_cofinal_matrices
+#check UltimateL.Intro.RankMarker.gh_separation_of_cofinal_sections
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_cofinal_sections
+#check UltimateL.Intro.RankMarker.gh_omission_bounds_matrices
+#print axioms UltimateL.Intro.RankMarker.gh_omission_bounds_matrices
+#check UltimateL.Intro.RankMarker.gh_presented_of_cofinal_sections
+#print axioms UltimateL.Intro.RankMarker.gh_presented_of_cofinal_sections
+#check UltimateL.Intro.RankMarker.gh_sections_of_cofinal_matrices
+#print axioms UltimateL.Intro.RankMarker.gh_sections_of_cofinal_matrices
+#check UltimateL.Intro.RankMarker.gh_many_sections_of_matrix
+#print axioms UltimateL.Intro.RankMarker.gh_many_sections_of_matrix
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
