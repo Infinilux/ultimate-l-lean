@@ -62,6 +62,24 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHHcTruthCapture
+import UltimateL_WoodinGHHcTruthClosed
+import UltimateL_WoodinGHHcTruthActual
+import UltimateL_WoodinGHHcTruthModel
+import UltimateL_WoodinGHHcTruthSpace
+import UltimateL_WoodinGHHcTruthDerivation
+import UltimateL_WoodinGHHcTruthScheme
+import UltimateL_WoodinGHHcTruthLanguage
+import UltimateL_WoodinGHHcTruthClub
+import UltimateL_WoodinGHHcTruthDecoder
+import UltimateL_WoodinGHHcTruthRoot
+import UltimateL_WoodinGHHcTruthNative
+import UltimateL_WoodinGHHcTruthBase
+import UltimateL_WoodinGHHcTruthBuild
+import UltimateL_WoodinGHHcTruthRead
+import UltimateL_WoodinGHHcTruthCert
+import UltimateL_WoodinGHHcTruthPack
+import UltimateL_WoodinGHHcTruthIndex
 import UltimateL_WoodinGHMoveDecoder
 import UltimateL_WoodinGHMoveScheme
 import UltimateL_WoodinGHMoveSingle
@@ -6453,3 +6471,75 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHMoveDecoder.
 #print axioms UltimateL.Intro.RankMarker.gh_move_decoder
 #print axioms UltimateL.Intro.RankMarker.gh_move_not_single
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthIndex.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_index_delta
+#print axioms UltimateL.Intro.RankMarker.gh_hc_index_read
+#print axioms UltimateL.Intro.RankMarker.gh_hc_index_make
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthPack.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_square
+#print axioms UltimateL.Intro.RankMarker.gh_hc_family
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthCert.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_name_delta
+#print axioms UltimateL.Intro.RankMarker.gh_hc_name_read
+#print axioms UltimateL.Intro.RankMarker.gh_hc_cert_delta
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthRead.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_compiled
+#print axioms UltimateL.Intro.RankMarker.gh_hc_cert_read
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthBuild.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_one_name
+#print axioms UltimateL.Intro.RankMarker.gh_hc_cert_build
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthBase.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_base
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthNative.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_decode_closed
+#print axioms UltimateL.Intro.RankMarker.gh_hc_decode_read
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthRoot.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_truth_root
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthClub.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_truth_club
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthDecoder.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_truth_decoder
+#print axioms UltimateL.Intro.RankMarker.gh_gap_no_hc_truth
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthLanguage.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_language_read
+#print axioms UltimateL.Intro.RankMarker.ghHcLiteral_m_freeClosed
+#print axioms UltimateL.Intro.RankMarker.ghHcLiteral_sat_l
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthScheme.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_truth_scheme_derivation
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_source_read
+#print axioms UltimateL.Intro.RankMarker.gh_hc_truth_club_derivation
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthSpace.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_exists
+#print axioms UltimateL.Intro.RankMarker.gh_hc_space_transitive
+#print axioms UltimateL.Intro.RankMarker.gh_hc_space_ord
+#print axioms UltimateL.Intro.RankMarker.gh_hc_space_reals
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthModel.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_space_formula
+#print axioms UltimateL.Intro.RankMarker.gh_hc_space_defines
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthClosed.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_hull_rud
+#print axioms UltimateL.Intro.RankMarker.gh_hc_space_closed
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthActual.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_space_decoder
+#print axioms UltimateL.Intro.RankMarker.gh_gap_misses_hc
+
+-- Audited declarations in UltimateL_WoodinGHHcTruthCapture.
+#print axioms UltimateL.Intro.RankMarker.gh_hc_capture_derivation
