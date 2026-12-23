@@ -44,6 +44,8 @@
 
 **第 1 项的界线。** 对偶树已使用同一个字典序字母表：每条指定的坏评估分支在原树与新树之间双向对应，且新树投影正是 A* 的补。[零行定理](../src/References/Woodin/UltimateL_WoodinGHMartinZeroRow.lean) 已证明：在好的中心码处，零阶段的实际投票行就是空词上的主超滤子，任何后续真滤子行向它的投影自动成立。构造整塔只需非空阶段的节点，以及较早阶段非空时的投影。非空阶段的好码比较已接上，坏码的截断比较和非零投影仍须单独核验。
 
+**第 3 项的序数代码。** [投影树编码与内模型逐点求值](../src/References/Woodin/UltimateL_WoodinGHOrdinalSuslinCode.lean) 在 ZF 中从一棵已给定的序数投影树构造同一份有界序数子集代码 C；对每个实数 x，固定的一阶测试在实际 L(C,x) 中算出该点是否属于投影。字典、字母表与词空间来自普通 L，不要求树也在 L。对原始 UB 生成元，这在**外层** ZFC 无条件给出了这种代码。不能由此外层结论推断代码属于 L(A,ℝ)，或内层所有实数集均有代码，也没有推出序数决定性。另见 [完整 DC 的已有证明](../src/References/Woodin/UltimateL_WoodinGHRelativeDC.lean)。
+
 ## 文献怎样用
 
 - [Woodin，*In Search of Ultimate-L*，Theorem 2.4，PDF 第 29 页](https://imsarchives.nus.edu.sg/oldwww2/events/2019/logicss/files/woodin.pdf#page=29)：真类 Woodin 和 UB 的 `A` 给出 `L(A,ℝ) ⊨ AD⁺`；文献中的定理陈述不能当作仓库已有的 Lean 证明。外层 `V` 中 UB 不等于已经给出内层两棵普通树。
