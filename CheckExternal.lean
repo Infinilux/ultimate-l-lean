@@ -8,6 +8,11 @@ import UltimateL_WoodinGHMartinNestedRange
 import UltimateL_WoodinGHMartinNestedCode
 import UltimateL_WoodinGHMartinProfileShorten
 import UltimateL_WoodinGHMartinProjectionBoundary
+import UltimateL_WoodinGHMartinProjectionInduction
+import UltimateL_WoodinGHMartinProjectionScores
+import UltimateL_WoodinGHMartinProjectionResponse
+import UltimateL_WoodinGHMartinProjectionBallot
+import UltimateL_WoodinGHMartinPositiveProjection
 import UltimateL_WoodinGHMartinNormDescent
 import UltimateL_WoodinGHMartinNormPreorder
 import UltimateL_WoodinGHMartinNormRank
@@ -31,6 +36,9 @@ import UltimateL_WoodinGHMartinNestedBadCut
 import UltimateL_WoodinGHMartinNestedBadScore
 import UltimateL_WoodinGHMartinConstantPullback
 import UltimateL_WoodinGHMartinScoreTree
+import UltimateL_WoodinGHMartinScoreSection
+import UltimateL_WoodinGHMartinRawAssembly
+import UltimateL_WoodinGHMartinTwoSuslin
 import UltimateL_WoodinGHMartinNormValues
 import UltimateL_WoodinGHMartinSecondResponse
 import UltimateL_WoodinGHMartinStrategyFeedback
@@ -978,6 +986,7 @@ import UltimateL_WoodinGHOnePullbackBaire
 import UltimateL_WoodinGHRelativeDeterminacyBase
 import UltimateL_WoodinGHOrdinalSuslinCode
 import UltimateL_WoodinGHNativeNormRanks
+import UltimateL_WoodinGHNativeSemiscale
 import UltimateL_WoodinGHSelectedDelays
 import UltimateL_WoodinGHSelectorRows
 import UltimateL_WoodinSteelBoundedTwoStep
@@ -8465,3 +8474,27 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ms_constant_pullback
 #print axioms UltimateL.Intro.RankMarker.gh_ms_score_tree
 #print axioms UltimateL.Intro.RankMarker.gh_martin_tail_of_stem
+#print axioms UltimateL.Intro.RankMarker.gh_external_scale_table
+#print axioms UltimateL.Intro.RankMarker.gh_native_suslin_of_comparison
+#print axioms UltimateL.Intro.RankMarker.gh_native_suslin_of_joined_scale
+#print axioms UltimateL.Intro.RankMarker.gh_martin_reverse_old_profile
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_good_scores
+#print axioms UltimateL.Intro.RankMarker.gh_martin_full_splice_reply
+
+-- Exact section concentration and final raw Martin assembly.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_ballot_row_same_stem
+#print axioms UltimateL.Intro.RankMarker.gh_ms_ballot_section
+#print axioms UltimateL.Intro.RankMarker.gh_ms_full_table
+#print axioms UltimateL.Intro.RankMarker.gh_ms_raw_of_completed_towers
+#print axioms UltimateL.Intro.RankMarker.gh_ms_completed_towers_of_projection
+#print axioms UltimateL.Intro.RankMarker.gh_ms_presented_of_positive_projection
+#print axioms UltimateL.Intro.RankMarker.gh_martin_project_ballot_win
+#print axioms UltimateL.Intro.RankMarker.gh_martin_positive_projection
+
+-- Full native forward Martin--Steel theorem and its exact trace reduction.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_shared_ballot_inputs_of_dual
+#print axioms UltimateL.Intro.RankMarker.gh_martin_of_small_suslin_cosuslin
+#print axioms UltimateL.Intro.RankMarker.gh_martin_local_small
+#print axioms UltimateL.Intro.RankMarker.gh_martin_two_suslin
+#print axioms UltimateL.Intro.RankMarker.gh_martin_relative_scs
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_scs_carrier
