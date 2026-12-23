@@ -275,6 +275,8 @@ globs = [
   "UltimateL_WoodinGHDecoderTask",
   "UltimateL_WoodinGHVotePure",
   "UltimateL_WoodinGHSuslinNarrow",
+  "UltimateL_WoodinGHTraceDualScale",
+  "UltimateL_WoodinGHDecoderCarrier",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",
