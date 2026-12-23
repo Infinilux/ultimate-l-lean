@@ -891,6 +891,7 @@ import UltimateL_WoodinGHOrdinalSuslinCode
 import UltimateL_WoodinGHNativeNormRanks
 import UltimateL_WoodinGHNativeSemiscale
 import UltimateL_WoodinGHTraceScaleJoin
+import UltimateL_WoodinGHUBForcingCutoff
 import UltimateL_WoodinGHSelectedDelays
 import UltimateL_WoodinGHSelectorRows
 import UltimateL_WoodinSteelBoundedTwoStep
@@ -8020,3 +8021,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_trace_join_ub_rows
 #print axioms UltimateL.Intro.RankMarker.gh_trace_suslin_of_ub_scale
 #print axioms UltimateL.Intro.RankMarker.gh_trace_common_ad_scale_cover
+
+-- Actual forcing-size cutoff for universally Baire comparison sets.
+#print axioms UltimateL.Intro.RankMarker.gh_treeUBAt_of_subset
+#print axioms UltimateL.Intro.RankMarker.gh_treeUB_iff_all_bounds
+#print axioms UltimateL.Intro.RankMarker.gh_treeUB_stabilizes
+#print axioms UltimateL.Intro.RankMarker.gh_universal_baire_woodin_cutoff
