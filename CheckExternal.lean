@@ -281,6 +281,8 @@ import UltimateL_WoodinGHCapturedCone
 import UltimateL_WoodinGHLabelLimit
 import UltimateL_WoodinGHLocalLimitBasis
 import UltimateL_WoodinGHLocalPiece
+import UltimateL_WoodinGHAmbientTest
+import UltimateL_WoodinGHDisjointFailures
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1604,6 +1606,18 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_singleton_word
 #check UltimateL.Intro.RankMarker.gh_capture_of_local_piece
 #print axioms UltimateL.Intro.RankMarker.gh_capture_of_local_piece
+#check UltimateL.Intro.RankMarker.gh_ambient_omission
+#print axioms UltimateL.Intro.RankMarker.gh_ambient_omission
+#check UltimateL.Intro.RankMarker.gh_ambient_pass_iff
+#print axioms UltimateL.Intro.RankMarker.gh_ambient_pass_iff
+#check UltimateL.Intro.RankMarker.gh_capture_of_pass
+#print axioms UltimateL.Intro.RankMarker.gh_capture_of_pass
+#check UltimateL.Intro.RankMarker.gh_separation_of_overlapping_failures
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_overlapping_failures
+#check UltimateL.Intro.RankMarker.gh_disjoint_failures_of_trace
+#print axioms UltimateL.Intro.RankMarker.gh_disjoint_failures_of_trace
+#check UltimateL.Intro.RankMarker.gh_failure_set_unique
+#print axioms UltimateL.Intro.RankMarker.gh_failure_set_unique
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample

@@ -204,6 +204,8 @@ globs = [
   "UltimateL_WoodinGHLabelLimit",
   "UltimateL_WoodinGHLocalLimitBasis",
   "UltimateL_WoodinGHLocalPiece",
+  "UltimateL_WoodinGHAmbientTest",
+  "UltimateL_WoodinGHDisjointFailures",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",
