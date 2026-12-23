@@ -136,6 +136,26 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHAccordCompetition
+import UltimateL_WoodinGHAccordRun
+import UltimateL_WoodinGHAccordLinks
+import UltimateL_WoodinGHAccordLeg
+import UltimateL_WoodinGHAccordSync
+import UltimateL_WoodinGHAccordEdge
+import UltimateL_WoodinGHAccordReport
+import UltimateL_WoodinGHAccordSource
+import UltimateL_WoodinGHAccordArrow
+import UltimateL_WoodinGHAccordBound
+import UltimateL_WoodinGHAccordState
+import UltimateL_WoodinGHBallotCollision
+import UltimateL_WoodinGHBallotLaw
+import UltimateL_WoodinGHBallotRare
+import UltimateL_WoodinGHBallotRank
+import UltimateL_WoodinGHBallotAgree
+import UltimateL_WoodinGHBallotSmall
+import UltimateL_WoodinGHBallotFine
+import UltimateL_WoodinGHBallotCover
+import UltimateL_WoodinGHBallotNames
 import UltimateL_WoodinGHCriticalRun
 import UltimateL_WoodinGHCriticalGrowth
 import UltimateL_WoodinGHCriticalHeight
@@ -8014,3 +8034,76 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ms_actual_child_sections
 #print axioms UltimateL.Intro.RankMarker.gh_ms_star_compare_first_moves_actual
 #print axioms UltimateL.Intro.RankMarker.gh_ms_actual_moschovakis_rank_small
+
+-- Audited declarations in UltimateL_WoodinGHBallotNames.
+#print axioms UltimateL.Intro.RankMarker.gh_ballot_names
+
+-- Audited declarations in UltimateL_WoodinGHBallotCover.
+#print axioms UltimateL.Intro.RankMarker.gh_ballot_unique
+#print axioms UltimateL.Intro.RankMarker.gh_ballot_transitive
+#print axioms UltimateL.Intro.RankMarker.gh_ballot_cover
+
+-- Audited declarations in UltimateL_WoodinGHBallotFine.
+#print axioms UltimateL.Intro.RankMarker.gh_ballot_fine
+
+-- Audited declarations in UltimateL_WoodinGHBallotSmall.
+#print axioms UltimateL.Intro.RankMarker.gh_ballot_small
+
+-- Audited declarations in UltimateL_WoodinGHBallotRank.
+#print axioms UltimateL.Intro.RankMarker.gh_ballot_rank
+
+-- Audited declarations in UltimateL_WoodinGHBallotAgree.
+#print axioms UltimateL.Intro.RankMarker.gh_ballot_common
+#print axioms UltimateL.Intro.RankMarker.gh_ballot_agree
+
+-- Audited declarations in UltimateL_WoodinGHBallotRare.
+#print axioms UltimateL.Intro.RankMarker.gh_ballot_rare
+
+-- Audited declarations in UltimateL_WoodinGHBallotCollision.
+#print axioms UltimateL.Intro.RankMarker.gh_ballot_collision
+
+-- Audited declarations in UltimateL_WoodinGHBallotLaw.
+#print axioms UltimateL.Intro.RankMarker.gh_ballot_derivation
+
+-- Audited declarations in UltimateL_WoodinGHAccordBound.
+#print axioms UltimateL.Intro.RankMarker.gh_accord_bound
+
+-- Audited declarations in UltimateL_WoodinGHAccordState.
+#print axioms UltimateL.Intro.RankMarker.gh_accord_unique
+#print axioms UltimateL.Intro.RankMarker.gh_accord_pack
+#print axioms UltimateL.Intro.RankMarker.gh_accord_state
+
+-- Audited declarations in UltimateL_WoodinGHAccordArrow.
+#print axioms UltimateL.Intro.RankMarker.gh_accord_arrow
+#print axioms UltimateL.Intro.RankMarker.gh_accord_more
+#print axioms UltimateL.Intro.RankMarker.gh_accord_play
+
+-- Audited declarations in UltimateL_WoodinGHAccordSource.
+#print axioms UltimateL.Intro.RankMarker.gh_accord_source
+#print axioms UltimateL.Intro.RankMarker.gh_accord_labels
+
+-- Audited declarations in UltimateL_WoodinGHAccordEdge.
+#print axioms UltimateL.Intro.RankMarker.gh_accord_project
+
+-- Audited declarations in UltimateL_WoodinGHAccordReport.
+#print axioms UltimateL.Intro.RankMarker.gh_accord_report
+
+-- Audited declarations in UltimateL_WoodinGHAccordSync.
+#print axioms UltimateL.Intro.RankMarker.gh_accord_ready
+#print axioms UltimateL.Intro.RankMarker.gh_accord_sync
+#print axioms UltimateL.Intro.RankMarker.gh_accord_twice
+
+-- Audited declarations in UltimateL_WoodinGHAccordLeg.
+#print axioms UltimateL.Intro.RankMarker.gh_accord_leg
+
+-- Audited declarations in UltimateL_WoodinGHAccordLinks.
+#print axioms UltimateL.Intro.RankMarker.gh_accord_graph
+#print axioms UltimateL.Intro.RankMarker.gh_accord_encode
+#print axioms UltimateL.Intro.RankMarker.gh_accord_decode
+
+-- Audited declarations in UltimateL_WoodinGHAccordRun.
+#print axioms UltimateL.Intro.RankMarker.gh_accord_live
+#print axioms UltimateL.Intro.RankMarker.gh_accord_run
+
+-- Audited declarations in UltimateL_WoodinGHAccordCompetition.
+#print axioms UltimateL.Intro.RankMarker.gh_accord_competition
