@@ -1611,6 +1611,7 @@ globs = [
   "UltimateL_WoodinGHOnePullbackBaire",
   "UltimateL_WoodinGHRelativeDeterminacyBase",
   "UltimateL_WoodinGHOrdinalSuslinCode",
+  "UltimateL_WoodinGHNativeNormRanks",
   "UltimateL_WoodinGHSelectedDelays",
   "UltimateL_WoodinGHSelectorRows",
   "UltimateL_WoodinNativePrefixComparison",
