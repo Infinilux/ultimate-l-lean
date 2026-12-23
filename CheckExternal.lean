@@ -5,6 +5,7 @@ import UltimateL_WoodinGHMartinCountedPartition
 import UltimateL_WoodinGHMartinGameRow
 import UltimateL_WoodinGHMartinComparison
 import UltimateL_WoodinGHMartinComparisonRank
+import UltimateL_WoodinGHMartinFixedNormMoves
 import UltimateL_WoodinGHMartinScoredTower
 import UltimateL_WoodinGHUniformFirstWrite
 import UltimateL_WoodinGHCountablySupportedTerms
@@ -7548,3 +7549,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHMartinComparisonRank.
 #print axioms UltimateL.Intro.RankMarker.gh_ms_ordinal_of_preorder
 #print axioms UltimateL.Intro.RankMarker.gh_ms_comparison_rank
+
+-- Audited declarations in UltimateL_WoodinGHMartinFixedNormMoves.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_first_move_response
+#print axioms UltimateL.Intro.RankMarker.gh_ms_norm_sections
+#print axioms UltimateL.Intro.RankMarker.gh_ms_compare_from_first_moves
+#print axioms UltimateL.Intro.RankMarker.gh_ms_compare_first_moves
