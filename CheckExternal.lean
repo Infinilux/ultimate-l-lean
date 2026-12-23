@@ -752,6 +752,7 @@ import UltimateL_WoodinGHImageInterpreter
 import UltimateL_WoodinGHImageCoding
 import UltimateL_WoodinGHBoundedCoding
 import UltimateL_WoodinGHCodedTransfer
+import UltimateL_WoodinGHOrdinalGameLocalization
 import UltimateL_WoodinGHCodedDerivation
 import UltimateL_WoodinGHWordSlots
 import UltimateL_WoodinGHPackedLetters
@@ -8027,3 +8028,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_treeUB_iff_all_bounds
 #print axioms UltimateL.Intro.RankMarker.gh_treeUB_stabilizes
 #print axioms UltimateL.Intro.RankMarker.gh_universal_baire_woodin_cutoff
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_game_graphs
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_win_iff_native
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_strategy_absolute
