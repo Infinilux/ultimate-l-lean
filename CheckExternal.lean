@@ -558,6 +558,9 @@ import UltimateL_WoodinGHVoteRelation
 import UltimateL_WoodinGHVoteLocal
 import UltimateL_WoodinGHVoteQuantifier
 import UltimateL_WoodinGHVoteEscape
+import UltimateL_WoodinGHProjectionPoint
+import UltimateL_WoodinGHVotePointTrees
+import UltimateL_WoodinGHVoteTreeTable
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1997,6 +2000,24 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_escape_of_missed_solution
 #check UltimateL.Intro.RankMarker.gh_spurious_escape
 #print axioms UltimateL.Intro.RankMarker.gh_spurious_escape
+#check UltimateL.Intro.RankMarker.gh_projection_point_ob
+#print axioms UltimateL.Intro.RankMarker.gh_projection_point_ob
+#check UltimateL.Intro.RankMarker.gh_projection_point
+#print axioms UltimateL.Intro.RankMarker.gh_projection_point
+#check UltimateL.Intro.RankMarker.gh_projection_point_unique
+#print axioms UltimateL.Intro.RankMarker.gh_projection_point_unique
+#check UltimateL.Intro.RankMarker.gh_slice_choice_of_trees
+#print axioms UltimateL.Intro.RankMarker.gh_slice_choice_of_trees
+#check UltimateL.Intro.RankMarker.gh_point_tree_answer
+#print axioms UltimateL.Intro.RankMarker.gh_point_tree_answer
+#check UltimateL.Intro.RankMarker.gh_solution_of_slice_trees
+#print axioms UltimateL.Intro.RankMarker.gh_solution_of_slice_trees
+#check UltimateL.Intro.RankMarker.gh_slice_choice_of_table
+#print axioms UltimateL.Intro.RankMarker.gh_slice_choice_of_table
+#check UltimateL.Intro.RankMarker.gh_slice_trees_of_table
+#print axioms UltimateL.Intro.RankMarker.gh_slice_trees_of_table
+#check UltimateL.Intro.RankMarker.gh_table_entry_ob
+#print axioms UltimateL.Intro.RankMarker.gh_table_entry_ob
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
