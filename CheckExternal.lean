@@ -7,6 +7,16 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHLevelBoundaryDerivation
+import UltimateL_WoodinGHTreeLevelsDerivation
+import UltimateL_WoodinGHLevelBoundary
+import UltimateL_WoodinGHLevelPreimage
+import UltimateL_WoodinGHProjectionLevels
+import UltimateL_WoodinGHBranchCut
+import UltimateL_WoodinGHBranchBound
+import UltimateL_WoodinGHShortCover
+import UltimateL_WoodinGHBoundedRank
+import UltimateL_WoodinGHShortNorm
 import UltimateL_WoodinGHPrefixBase
 import UltimateL_WoodinGHMartinVoteDerivation
 import UltimateL_WoodinGHPrefixTruth
@@ -4732,3 +4742,48 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHPrefixBase.
 #print axioms UltimateL.Intro.RankMarker.gh_union_with_base
 #print axioms UltimateL.Intro.RankMarker.gh_martin_vote_with_base
+
+-- Audited declarations in UltimateL_WoodinGHBoundedRank.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_of_small_fibers
+#print axioms UltimateL.Intro.RankMarker.gh_pc_in_segment
+
+-- Audited declarations in UltimateL_WoodinGHShortNorm.
+#print axioms UltimateL.Intro.RankMarker.gh_retract_norm
+#print axioms UltimateL.Intro.RankMarker.gh_short_norm
+
+-- Audited declarations in UltimateL_WoodinGHShortCover.
+#print axioms UltimateL.Intro.RankMarker.gh_matrix_of_word_rank
+#print axioms UltimateL.Intro.RankMarker.gh_exit_short_matrix
+#print axioms UltimateL.Intro.RankMarker.gh_exit_short_cover
+
+-- Audited declarations in UltimateL_WoodinGHBranchCut.
+#print axioms UltimateL.Intro.RankMarker.gh_bounded_projection_iff
+#print axioms UltimateL.Intro.RankMarker.gh_alphabet_product
+#print axioms UltimateL.Intro.RankMarker.gh_bounded_projection_up
+#print axioms UltimateL.Intro.RankMarker.gh_bounded_projection_tree
+
+-- Audited declarations in UltimateL_WoodinGHBranchBound.
+#print axioms UltimateL.Intro.RankMarker.gh_branch_ordinal_coordinates
+#print axioms UltimateL.Intro.RankMarker.gh_branch_bound
+#print axioms UltimateL.Intro.RankMarker.gh_projection_bounded_iff
+
+-- Audited declarations in UltimateL_WoodinGHProjectionLevels.
+#print axioms UltimateL.Intro.RankMarker.gh_projection_levels
+#print axioms UltimateL.Intro.RankMarker.gh_level_union_of_projection
+#print axioms UltimateL.Intro.RankMarker.gh_projection_vote_with_base
+
+-- Audited declarations in UltimateL_WoodinGHLevelPreimage.
+#print axioms UltimateL.Intro.RankMarker.gh_level_preimage
+#print axioms UltimateL.Intro.RankMarker.gh_level_signed
+#print axioms UltimateL.Intro.RankMarker.gh_level_of_reduction
+
+-- Audited declarations in UltimateL_WoodinGHLevelBoundary.
+#print axioms UltimateL.Intro.RankMarker.gh_signed_switch_source
+#print axioms UltimateL.Intro.RankMarker.gh_first_omission_by_levels
+#print axioms UltimateL.Intro.RankMarker.gh_level_obstruction
+
+-- Audited declarations in UltimateL_WoodinGHTreeLevelsDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_tree_levels_derivation
+
+-- Audited declarations in UltimateL_WoodinGHLevelBoundaryDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_level_boundary_derivation
