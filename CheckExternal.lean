@@ -916,6 +916,14 @@ import UltimateL_WoodinGHWitnessPowerTest
 import UltimateL_WoodinGHLeastHitHeight
 import UltimateL_WoodinGHHighRankFootprint
 import UltimateL_WoodinGHRealHitHeight
+import UltimateL_WoodinGHWitnessDigitBound
+import UltimateL_WoodinGHWitnessDigitRead
+import UltimateL_WoodinGHWitnessDigitExit
+import UltimateL_WoodinGHWitnessVote
+import UltimateL_WoodinGHVaryingHits
+import UltimateL_WoodinGHWitnessVoteExit
+import UltimateL_WoodinGHJointSegment
+import UltimateL_WoodinGHJointHit
 import UltimateL_WoodinGHUniformExitLimit
 import UltimateL_WoodinGHOriginalColumn
 import UltimateL_WoodinGHOriginalDiagonal
@@ -2858,6 +2866,46 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_real_sets_above_omega_successor
 #check UltimateL.Intro.RankMarker.gh_real_rank_above_omega
 #print axioms UltimateL.Intro.RankMarker.gh_real_rank_above_omega
+#check UltimateL.Intro.RankMarker.gh_entry_cover_iff
+#print axioms UltimateL.Intro.RankMarker.gh_entry_cover_iff
+#check UltimateL.Intro.RankMarker.gh_entry_cover_bound
+#print axioms UltimateL.Intro.RankMarker.gh_entry_cover_bound
+#check UltimateL.Intro.RankMarker.gh_entry_native_root
+#print axioms UltimateL.Intro.RankMarker.gh_entry_native_root
+#check UltimateL.Intro.RankMarker.gh_entry_absolute
+#print axioms UltimateL.Intro.RankMarker.gh_entry_absolute
+#check UltimateL.Intro.RankMarker.gh_entry_decoder_closed
+#print axioms UltimateL.Intro.RankMarker.gh_entry_decoder_closed
+#check UltimateL.Intro.RankMarker.gh_entry_decoder_at_exit
+#print axioms UltimateL.Intro.RankMarker.gh_entry_decoder_at_exit
+#check UltimateL.Intro.RankMarker.gh_entry_ready_club
+#print axioms UltimateL.Intro.RankMarker.gh_entry_ready_club
+#check UltimateL.Intro.RankMarker.gh_witness_vote_real
+#print axioms UltimateL.Intro.RankMarker.gh_witness_vote_real
+#check UltimateL.Intro.RankMarker.gh_witness_vote
+#print axioms UltimateL.Intro.RankMarker.gh_witness_vote
+#check UltimateL.Intro.RankMarker.gh_varying_hit_at_height
+#print axioms UltimateL.Intro.RankMarker.gh_varying_hit_at_height
+#check UltimateL.Intro.RankMarker.gh_varying_hits
+#print axioms UltimateL.Intro.RankMarker.gh_varying_hits
+#check UltimateL.Intro.RankMarker.gh_real_answer_relation
+#print axioms UltimateL.Intro.RankMarker.gh_real_answer_relation
+#check UltimateL.Intro.RankMarker.gh_gap_fixed_disagreement
+#print axioms UltimateL.Intro.RankMarker.gh_gap_fixed_disagreement
+#check UltimateL.Intro.RankMarker.gh_varying_hits_at_exit
+#print axioms UltimateL.Intro.RankMarker.gh_varying_hits_at_exit
+#check UltimateL.Intro.RankMarker.gh_joint_seed_segment
+#print axioms UltimateL.Intro.RankMarker.gh_joint_seed_segment
+#check UltimateL.Intro.RankMarker.gh_segment_over_level
+#print axioms UltimateL.Intro.RankMarker.gh_segment_over_level
+#check UltimateL.Intro.RankMarker.gh_joint_segment
+#print axioms UltimateL.Intro.RankMarker.gh_joint_segment
+#check UltimateL.Intro.RankMarker.gh_joint_minimum_at_exit
+#print axioms UltimateL.Intro.RankMarker.gh_joint_minimum_at_exit
+#check UltimateL.Intro.RankMarker.gh_joint_hit_exists
+#print axioms UltimateL.Intro.RankMarker.gh_joint_hit_exists
+#check UltimateL.Intro.RankMarker.gh_set_outside_cut
+#print axioms UltimateL.Intro.RankMarker.gh_set_outside_cut
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
