@@ -70,6 +70,7 @@ import UltimateL_WoodinGHHoldLiveFactor
 import UltimateL_WoodinGHHoldPivotCopies
 import UltimateL_WoodinGHHoldPivotCompetition
 import UltimateL_WoodinGHHoldAtomicExclusion
+import UltimateL_WoodinGHHoldRivalRecurrence
 import UltimateL_WoodinGHHoldReturn
 import UltimateL_WoodinGHHoldPinnedChild
 import UltimateL_WoodinGHHoldCompetition
@@ -7173,3 +7174,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- A retained existential witness cannot first win on a positive atom.
 #print axioms UltimateL.Intro.RankMarker.gh_hold_atomic_excluded
+
+-- Internal minimum of actual rival disagreements: only an x-positive existential can persist.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_rival_minimum
+#print axioms UltimateL.Intro.RankMarker.gh_hold_rival_competition

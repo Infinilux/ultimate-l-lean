@@ -805,6 +805,7 @@ globs = [
   "UltimateL_WoodinGHHoldPivotCopies",
   "UltimateL_WoodinGHHoldPivotCompetition",
   "UltimateL_WoodinGHHoldAtomicExclusion",
+  "UltimateL_WoodinGHHoldRivalRecurrence",
   "UltimateL_WoodinGHHoldReturn",
   "UltimateL_WoodinGHHoldPinnedChild",
   "UltimateL_WoodinGHHoldCompetition",
