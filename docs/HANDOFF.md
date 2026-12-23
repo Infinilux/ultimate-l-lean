@@ -2,7 +2,7 @@
 
 [证明路线](PROOF_MAP.md) · [提交 PR](../CONTRIBUTING.md) · [早期记录](history)
 
-[§§3.8–3.9 标记迹交接：两个输入、六项分工及已排除的路线](GH_MARKED_TRACE_HANDOFF.md)
+[§§3.8–3.9 标记迹交接：两个输入、四项待办及已排除的路线](GH_MARKED_TRACE_HANDOFF.md)
 
 ## 分支
 
