@@ -68,6 +68,7 @@ import UltimateL_WoodinGHThinRich
 import UltimateL_WoodinGHThinOrdinalErase
 import UltimateL_WoodinGHThinOrdinalCover
 import UltimateL_WoodinGHThinOrdinalProfiles
+import UltimateL_WoodinGHOrdinalUnionBase
 import UltimateL_WoodinGHThinMap
 import UltimateL_WoodinGHThinCount
 import UltimateL_WoodinGHThinSyntax
@@ -6724,3 +6725,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_capped_rich_small_code
 #print axioms UltimateL.Intro.RankMarker.gh_capped_answers_small_code
 #print axioms UltimateL.Intro.RankMarker.gh_capped_nonod_small_code
+
+
+-- Audited declarations in UltimateL_WoodinGHOrdinalUnionBase.
+#print axioms UltimateL.Intro.RankMarker.gh_dc_countable_indexed_union
+#print axioms UltimateL.Intro.RankMarker.gh_dc_hartogs_initial_union
+#print axioms UltimateL.Intro.RankMarker.gh_dc_hartogs_union_rank

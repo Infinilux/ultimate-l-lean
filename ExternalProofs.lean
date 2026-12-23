@@ -889,6 +889,7 @@ import UltimateL_WoodinGHThinRich
 import UltimateL_WoodinGHThinOrdinalErase
 import UltimateL_WoodinGHThinOrdinalCover
 import UltimateL_WoodinGHThinOrdinalProfiles
+import UltimateL_WoodinGHOrdinalUnionBase
 import UltimateL_WoodinGHThinMap
 import UltimateL_WoodinGHThinCount
 import UltimateL_WoodinGHThinSyntax
