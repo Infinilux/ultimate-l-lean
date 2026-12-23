@@ -525,6 +525,8 @@ globs = [
   "UltimateL_WoodinGHPrincipalRankExclusion",
   "UltimateL_WoodinGHRankFromCover",
   "UltimateL_WoodinGHLowLimitRank",
+  "UltimateL_WoodinGHWitnessRankPrefixes",
+  "UltimateL_WoodinGHWitnessPowerTest",
   "UltimateL_WoodinGHUniformExitLimit",
   "UltimateL_WoodinGHOriginalColumn",
   "UltimateL_WoodinGHOriginalDiagonal",
