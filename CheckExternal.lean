@@ -8,6 +8,7 @@ import UltimateL_WoodinGHMartinNormPreorder
 import UltimateL_WoodinGHMartinNormRank
 import UltimateL_WoodinGHMartinActualChildNorm
 import UltimateL_WoodinGHMartinCommonPayoffRank
+import UltimateL_WoodinGHMartinCommonScoreVectors
 import UltimateL_WoodinGHMartinNormValues
 import UltimateL_WoodinGHMartinSecondResponse
 import UltimateL_WoodinGHMartinStrategyFeedback
@@ -7753,3 +7754,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Internally finite named slot cells have canonical counterpoints, without requiring the successful write in the echo.
 #print axioms UltimateL.Intro.RankMarker.gh_hold_rival_internal_slot_cell
 #print axioms UltimateL.Intro.RankMarker.gh_hold_rival_cofinal_slot_cells
+
+-- Audited declarations in UltimateL_WoodinGHMartinCommonScoreVectors.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_common_score_vectors

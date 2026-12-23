@@ -872,6 +872,7 @@ globs = [
   "UltimateL_WoodinGHMartinNormRank",
   "UltimateL_WoodinGHMartinActualChildNorm",
   "UltimateL_WoodinGHMartinCommonPayoffRank",
+  "UltimateL_WoodinGHMartinCommonScoreVectors",
   "UltimateL_WoodinGHMartinNormValues",
   "UltimateL_WoodinGHMartinSecondResponse",
   "UltimateL_WoodinGHMartinStrategyFeedback",
