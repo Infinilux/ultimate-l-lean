@@ -6934,6 +6934,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Agreement on old rows preserves every edge and the least closure.
 #print axioms UltimateL.Intro.RankMarker.gh_truth_edge_iff
 #print axioms UltimateL.Intro.RankMarker.gh_truth_reach_iff
+#print axioms UltimateL.Intro.RankMarker.gh_truth_signed_states
 
 -- Audited erasure of countable ordinal parameters and the exact fixed-code profiles.
 #print axioms UltimateL.Intro.RankMarker.gh_thin_ord_cell
