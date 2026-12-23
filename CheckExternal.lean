@@ -62,6 +62,18 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHHullCountableRoot
+import UltimateL_WoodinGHHullOmega
+import UltimateL_WoodinGHHullScheme
+import UltimateL_WoodinGHHullExit
+import UltimateL_WoodinGHHullReflect
+import UltimateL_WoodinGHHullDerivation
+import UltimateL_WoodinGHHullRead
+import UltimateL_WoodinGHHullCollapse
+import UltimateL_WoodinGHHullChain
+import UltimateL_WoodinGHHullAnswers
+import UltimateL_WoodinGHHullStep
+import UltimateL_WoodinGHHullCount
 import UltimateL_WoodinGHFoldCounted
 import UltimateL_WoodinGHFoldDerivation
 import UltimateL_WoodinGHFoldExtend
@@ -6306,3 +6318,55 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHFoldDerivation.
 #print axioms UltimateL.Intro.RankMarker.gh_hc_cut_derivation
+
+-- Audited declarations in UltimateL_WoodinGHHullCount.
+#print axioms UltimateL.Intro.RankMarker.gh_hull_number
+#print axioms UltimateL.Intro.RankMarker.gh_hull_range
+#print axioms UltimateL.Intro.RankMarker.gh_hull_labels
+#print axioms UltimateL.Intro.RankMarker.gh_hull_union_countable
+
+-- Audited declarations in UltimateL_WoodinGHHullAnswers.
+#print axioms UltimateL.Intro.RankMarker.gh_hull_answer
+#print axioms UltimateL.Intro.RankMarker.gh_hull_responses
+#print axioms UltimateL.Intro.RankMarker.gh_hull_response_read
+
+-- Audited declarations in UltimateL_WoodinGHHullStep.
+#print axioms UltimateL.Intro.RankMarker.gh_hull_step
+
+-- Audited declarations in UltimateL_WoodinGHHullChain.
+#print axioms UltimateL.Intro.RankMarker.gh_hull_chain
+#print axioms UltimateL.Intro.RankMarker.gh_countable_elementary
+
+-- Audited declarations in UltimateL_WoodinGHHullCollapse.
+#print axioms UltimateL.Intro.RankMarker.gh_hull_collapse
+#print axioms UltimateL.Intro.RankMarker.gh_hull_in_cut
+
+-- Audited declarations in UltimateL_WoodinGHHullDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_hull_in_cut_derivation
+
+-- Audited declarations in UltimateL_WoodinGHHullRead.
+#print axioms UltimateL.Intro.RankMarker.gh_hull_agree
+#print axioms UltimateL.Intro.RankMarker.gh_hull_entry
+
+-- Audited declarations in UltimateL_WoodinGHHullReflect.
+#print axioms UltimateL.Intro.RankMarker.gh_hull_support
+#print axioms UltimateL.Intro.RankMarker.gh_hull_reflect
+#print axioms UltimateL.Intro.RankMarker.gh_hull_cut_iff
+
+-- Audited declarations in UltimateL_WoodinGHHullScheme.
+#print axioms UltimateL.Intro.RankMarker.gh_hull_scheme_derivation
+
+-- Audited declarations in UltimateL_WoodinGHHullExit.
+#print axioms UltimateL.Intro.RankMarker.gh_hull_cover
+#print axioms UltimateL.Intro.RankMarker.gh_hull_entry_exit
+#print axioms UltimateL.Intro.RankMarker.gh_hull_graph_exit
+
+-- Audited declarations in UltimateL_WoodinGHHullOmega.
+#print axioms UltimateL.Intro.RankMarker.gh_hull_omega_lt
+#print axioms UltimateL.Intro.RankMarker.gh_hull_pad
+#print axioms UltimateL.Intro.RankMarker.gh_hull_omega_regular
+
+-- Audited declarations in UltimateL_WoodinGHHullCountableRoot.
+#print axioms UltimateL.Intro.RankMarker.gh_hull_roots
+#print axioms UltimateL.Intro.RankMarker.gh_hull_decoder
+#print axioms UltimateL.Intro.RankMarker.gh_gap_no_hc_graph
