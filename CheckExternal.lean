@@ -62,6 +62,35 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHPathErase
+import UltimateL_WoodinGHPathExit
+import UltimateL_WoodinGHPathCofinal
+import UltimateL_WoodinGHPathRich
+import UltimateL_WoodinGHPathWide
+import UltimateL_WoodinGHPathDerives
+import UltimateL_WoodinGHPathAggregate
+import UltimateL_WoodinGHPathCapture
+import UltimateL_WoodinGHPathPool
+import UltimateL_WoodinGHPathFilter
+import UltimateL_WoodinGHPathSections
+import UltimateL_WoodinGHPathTree
+import UltimateL_WoodinGHPathQuery
+import UltimateL_WoodinGHPathActual
+import UltimateL_WoodinGHPathOrdinal
+import UltimateL_WoodinGHPathBound
+import UltimateL_WoodinGHPathSeparate
+import UltimateL_WoodinGHPathLimit
+import UltimateL_WoodinGHPathBit
+import UltimateL_WoodinGHPathRelation
+import UltimateL_WoodinGHPathPair
+import UltimateL_WoodinGHPathDerivation
+import UltimateL_WoodinGHPathCount
+import UltimateL_WoodinGHPathUnion
+import UltimateL_WoodinGHPathSequence
+import UltimateL_WoodinGHPathAvoid
+import UltimateL_WoodinGHPathEscape
+import UltimateL_WoodinGHPathPrefix
+import UltimateL_WoodinGHPathLive
 import UltimateL_WoodinGHThinCofinal
 import UltimateL_WoodinGHThinIndexed
 import UltimateL_WoodinGHThinRich
@@ -6711,6 +6740,116 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_rank_exit_of_disagreement
 #print axioms UltimateL.Intro.RankMarker.gh_rank_decoder_exit_of_subset
 
+-- Audited declarations in UltimateL_WoodinGHPathLive.
+#print axioms UltimateL.Intro.RankMarker.gh_path_word
+#print axioms UltimateL.Intro.RankMarker.gh_path_split
+
+-- Audited declarations in UltimateL_WoodinGHPathPrefix.
+#print axioms UltimateL.Intro.RankMarker.gh_path_near
+#print axioms UltimateL.Intro.RankMarker.gh_path_below
+#print axioms UltimateL.Intro.RankMarker.gh_path_bound
+#print axioms UltimateL.Intro.RankMarker.gh_path_restrict
+
+-- Audited declarations in UltimateL_WoodinGHPathEscape.
+#print axioms UltimateL.Intro.RankMarker.gh_path_through_down
+#print axioms UltimateL.Intro.RankMarker.gh_path_lengthen
+#print axioms UltimateL.Intro.RankMarker.gh_path_escape
+
+-- Audited declarations in UltimateL_WoodinGHPathAvoid.
+#print axioms UltimateL.Intro.RankMarker.gh_path_avoid_down
+#print axioms UltimateL.Intro.RankMarker.gh_path_avoid
+
+-- Audited declarations in UltimateL_WoodinGHPathSequence.
+#print axioms UltimateL.Intro.RankMarker.gh_path_steps
+#print axioms UltimateL.Intro.RankMarker.gh_path_strict
+#print axioms UltimateL.Intro.RankMarker.gh_path_progress
+
+-- Audited declarations in UltimateL_WoodinGHPathUnion.
+#print axioms UltimateL.Intro.RankMarker.gh_path_stage
+#print axioms UltimateL.Intro.RankMarker.gh_path_common
+#print axioms UltimateL.Intro.RankMarker.gh_path_union
+
+-- Audited declarations in UltimateL_WoodinGHPathCount.
+#print axioms UltimateL.Intro.RankMarker.gh_path_limit
+#print axioms UltimateL.Intro.RankMarker.gh_path_missed
+#print axioms UltimateL.Intro.RankMarker.gh_path_count
+
+-- Audited declarations in UltimateL_WoodinGHPathDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_path_derivation
+
+-- Audited declarations in UltimateL_WoodinGHPathPair.
+#print axioms UltimateL.Intro.RankMarker.gh_path_product
+#print axioms UltimateL.Intro.RankMarker.gh_path_left
+#print axioms UltimateL.Intro.RankMarker.gh_path_right
+#print axioms UltimateL.Intro.RankMarker.gh_path_unpair
+#print axioms UltimateL.Intro.RankMarker.gh_path_left_eq
+
+-- Audited declarations in UltimateL_WoodinGHPathBit.
+#print axioms UltimateL.Intro.RankMarker.gh_path_bit
+#print axioms UltimateL.Intro.RankMarker.gh_path_edge
+#print axioms UltimateL.Intro.RankMarker.gh_path_rank_limit
+
+-- Audited declarations in UltimateL_WoodinGHPathRelation.
+#print axioms UltimateL.Intro.RankMarker.gh_ranked_path_graph
+
+-- Audited declarations in UltimateL_WoodinGHPathSeparate.
+#print axioms UltimateL.Intro.RankMarker.gh_ranked_path_read
+#print axioms UltimateL.Intro.RankMarker.gh_ranked_path_apart
+
+-- Audited declarations in UltimateL_WoodinGHPathLimit.
+#print axioms UltimateL.Intro.RankMarker.gh_path_branch_limit
+#print axioms UltimateL.Intro.RankMarker.gh_ranked_path_limit
+
+-- Audited declarations in UltimateL_WoodinGHPathBound.
+#print axioms UltimateL.Intro.RankMarker.gh_path_bound_count
+
+-- Audited declarations in UltimateL_WoodinGHPathOrdinal.
+#print axioms UltimateL.Intro.RankMarker.gh_path_ordinal_strict
+#print axioms UltimateL.Intro.RankMarker.gh_path_ordinal_bound
+#print axioms UltimateL.Intro.RankMarker.gh_path_ordinal_name
+
+-- Audited declarations in UltimateL_WoodinGHPathActual.
+#print axioms UltimateL.Intro.RankMarker.gh_path_oracle
+#print axioms UltimateL.Intro.RankMarker.gh_path_actual
+
+-- Audited declarations in UltimateL_WoodinGHPathQuery.
+#print axioms UltimateL.Intro.RankMarker.gh_path_query_read
+#print axioms UltimateL.Intro.RankMarker.gh_path_query
+
+-- Audited declarations in UltimateL_WoodinGHPathTree.
+#print axioms UltimateL.Intro.RankMarker.gh_path_indices
+#print axioms UltimateL.Intro.RankMarker.gh_path_tree
+
+-- Audited declarations in UltimateL_WoodinGHPathSections.
+#print axioms UltimateL.Intro.RankMarker.gh_path_sections
+
+-- Audited declarations in UltimateL_WoodinGHPathFilter.
+#print axioms UltimateL.Intro.RankMarker.gh_path_small
+#print axioms UltimateL.Intro.RankMarker.gh_path_filter
+
+-- Audited declarations in UltimateL_WoodinGHPathPool.
+#print axioms UltimateL.Intro.RankMarker.gh_path_pool
+
+-- Audited declarations in UltimateL_WoodinGHPathCapture.
+#print axioms UltimateL.Intro.RankMarker.gh_path_capture
+#print axioms UltimateL.Intro.RankMarker.gh_path_ordinal_capture
+
+-- Audited declarations in UltimateL_WoodinGHPathAggregate.
+#print axioms UltimateL.Intro.RankMarker.gh_path_aggregate
+#print axioms UltimateL.Intro.RankMarker.gh_path_combined
+#print axioms UltimateL.Intro.RankMarker.gh_path_joint_hod
+
+-- Audited declarations in UltimateL_WoodinGHPathDerives.
+#print axioms UltimateL.Intro.RankMarker.gh_path_family_derivation
+
+-- Audited declarations in UltimateL_WoodinGHPathWide.
+#print axioms UltimateL.Intro.RankMarker.gh_path_not_small
+#print axioms UltimateL.Intro.RankMarker.gh_path_wide
+
+-- Audited declarations in UltimateL_WoodinGHPathRich.
+#print axioms UltimateL.Intro.RankMarker.gh_path_rich
+#print axioms UltimateL.Intro.RankMarker.gh_path_answers
+
 -- Audited signed reachability from the actual decoder input.
 #print axioms UltimateL.Intro.RankMarker.gh_signed_rank_exit
 #print axioms UltimateL.Intro.RankMarker.gh_least_signed_states
@@ -6731,3 +6870,13 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_dc_countable_indexed_union
 #print axioms UltimateL.Intro.RankMarker.gh_dc_hartogs_initial_union
 #print axioms UltimateL.Intro.RankMarker.gh_dc_hartogs_union_rank
+
+-- Audited declarations in UltimateL_WoodinGHPathErase.
+#print axioms UltimateL.Intro.RankMarker.gh_thin_erased_small_of_ad
+#print axioms UltimateL.Intro.RankMarker.gh_thin_wide_no_ordinal_cap_of_ad
+
+-- Audited declarations in UltimateL_WoodinGHPathExit.
+#print axioms UltimateL.Intro.RankMarker.gh_path_next
+
+-- Audited declarations in UltimateL_WoodinGHPathCofinal.
+#print axioms UltimateL.Intro.RankMarker.gh_path_cofinal
