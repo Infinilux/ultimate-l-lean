@@ -152,6 +152,23 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHParameterUniverseLaw
+import UltimateL_WoodinGHParameterUniverse
+import UltimateL_WoodinGHParameterQuotient
+import UltimateL_WoodinGHParameterClasses
+import UltimateL_WoodinGHParameterEquality
+import UltimateL_WoodinGHParameterApart
+import UltimateL_WoodinGHParameterOpen
+import UltimateL_WoodinGHParameterPower
+import UltimateL_WoodinGHParameterLaw
+import UltimateL_WoodinGHParameterCarrier
+import UltimateL_WoodinGHParameterGraph
+import UltimateL_WoodinGHParameterMember
+import UltimateL_WoodinGHParameterPrefix
+import UltimateL_WoodinGHParameterTree
+import UltimateL_WoodinGHParameterMap
+import UltimateL_WoodinGHParameterName
+import UltimateL_WoodinGHParameterSmall
 import UltimateL_WoodinGHAccordCompetition
 import UltimateL_WoodinGHAccordRun
 import UltimateL_WoodinGHAccordLinks
@@ -8238,3 +8255,77 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_presented_literal_carrier_column
 #print axioms UltimateL.Intro.RankMarker.gh_presented_marked_of_carrier_reflection
 #print axioms UltimateL.Intro.RankMarker.gh_separation_of_scs_carrier_martin
+
+-- Audited declarations in UltimateL_WoodinGHParameterSmall.
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_finite
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_small
+
+-- Audited declarations in UltimateL_WoodinGHParameterName.
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_unique
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_total
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_tag
+
+-- Audited declarations in UltimateL_WoodinGHParameterMap.
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_onto
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_map
+
+-- Audited declarations in UltimateL_WoodinGHParameterTree.
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_tree
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_trees
+
+-- Audited declarations in UltimateL_WoodinGHParameterPrefix.
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_window
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_prefix
+
+-- Audited declarations in UltimateL_WoodinGHParameterMember.
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_test_digit
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_literal
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_member
+
+-- Audited declarations in UltimateL_WoodinGHParameterGraph.
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_graph
+
+-- Audited declarations in UltimateL_WoodinGHParameterCarrier.
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_clopen
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_carrier
+
+-- Audited declarations in UltimateL_WoodinGHParameterLaw.
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_derivation
+
+-- Audited declarations in UltimateL_WoodinGHParameterPower.
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_generated
+#print axioms UltimateL.Intro.RankMarker.gh_relative_power_generated
+#print axioms UltimateL.Intro.RankMarker.gh_power_generation_derivation
+
+-- Audited declarations in UltimateL_WoodinGHParameterTree.
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_closed_tree
+
+-- Audited declarations in UltimateL_WoodinGHParameterOpen.
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_length
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_open_tree
+
+-- Audited declarations in UltimateL_WoodinGHParameterApart.
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_initial
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_apart
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_unequal
+
+-- Audited declarations in UltimateL_WoodinGHParameterEquality.
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_equality
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_presentation
+
+-- Audited declarations in UltimateL_WoodinGHParameterClasses.
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_classes
+
+-- Audited declarations in UltimateL_WoodinGHParameterQuotient.
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_quotient_iff
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_quotient
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_unquotient
+
+-- Audited declarations in UltimateL_WoodinGHParameterUniverse.
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_restrict
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_universe
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_transitive
+#print axioms UltimateL.Intro.RankMarker.gh_parameter_members
+
+-- Audited declarations in UltimateL_WoodinGHParameterUniverseLaw.
+#print axioms UltimateL.Intro.RankMarker.gh_scs_union_derivation
