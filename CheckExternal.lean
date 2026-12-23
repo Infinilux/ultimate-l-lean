@@ -178,6 +178,23 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHUnionHereditaryLaw
+import UltimateL_WoodinGHUnionHartogs
+import UltimateL_WoodinGHUnionOrdinalSlice
+import UltimateL_WoodinGHUnionHereditary
+import UltimateL_WoodinGHUnionHereditaryMap
+import UltimateL_WoodinGHUnionHereditaryCode
+import UltimateL_WoodinGHUnionEdgeLaw
+import UltimateL_WoodinGHUnionEdge
+import UltimateL_WoodinGHUnionClean
+import UltimateL_WoodinGHUnionGood
+import UltimateL_WoodinGHUnionMatch
+import UltimateL_WoodinGHUnionCoordinates
+import UltimateL_WoodinGHUnionUniversal
+import UltimateL_WoodinGHUnionRelations
+import UltimateL_WoodinGHUnionPower
+import UltimateL_WoodinGHUnionAdjoin
+import UltimateL_WoodinGHUnionPowerNames
 import UltimateL_WoodinGHUnionHeightLaw
 import UltimateL_WoodinGHUnionTreeCut
 import UltimateL_WoodinGHUnionNormCut
@@ -8415,6 +8432,76 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHUnionHeightLaw.
 #print axioms UltimateL.Intro.RankMarker.gh_union_height_derivation
+
+-- Audited declarations in UltimateL_WoodinGHUnionAdjoin.
+#print axioms UltimateL.Intro.RankMarker.gh_union_adjoin
+#print axioms UltimateL.Intro.RankMarker.gh_union_carrier_member
+
+-- Audited declarations in UltimateL_WoodinGHUnionPowerNames.
+#print axioms UltimateL.Intro.RankMarker.gh_union_power_names
+
+-- Audited declarations in UltimateL_WoodinGHUnionPower.
+#print axioms UltimateL.Intro.RankMarker.gh_union_eval_iff
+#print axioms UltimateL.Intro.RankMarker.gh_union_less_iff
+#print axioms UltimateL.Intro.RankMarker.gh_union_power_quotient
+#print axioms UltimateL.Intro.RankMarker.gh_union_power
+
+-- Audited declarations in UltimateL_WoodinGHUnionRelations.
+#print axioms UltimateL.Intro.RankMarker.gh_union_rel_iff
+#print axioms UltimateL.Intro.RankMarker.gh_union_relation_names
+
+-- Audited declarations in UltimateL_WoodinGHUnionCoordinates.
+#print axioms UltimateL.Intro.RankMarker.gh_union_coordinate_tests
+
+-- Audited declarations in UltimateL_WoodinGHUnionUniversal.
+#print axioms UltimateL.Intro.RankMarker.gh_union_universal
+
+-- Audited declarations in UltimateL_WoodinGHUnionMatch.
+#print axioms UltimateL.Intro.RankMarker.gh_union_match_sound
+#print axioms UltimateL.Intro.RankMarker.gh_union_match_iff
+#print axioms UltimateL.Intro.RankMarker.gh_union_member_iff
+
+-- Audited declarations in UltimateL_WoodinGHUnionGood.
+#print axioms UltimateL.Intro.RankMarker.gh_union_good_pc
+#print axioms UltimateL.Intro.RankMarker.gh_union_good_iff
+
+-- Audited declarations in UltimateL_WoodinGHUnionClean.
+#print axioms UltimateL.Intro.RankMarker.gh_union_clean
+
+-- Audited declarations in UltimateL_WoodinGHUnionEdge.
+#print axioms UltimateL.Intro.RankMarker.gh_union_sim_pc
+#print axioms UltimateL.Intro.RankMarker.gh_union_edge_pc
+
+-- Audited declarations in UltimateL_WoodinGHUnionEdgeLaw.
+#print axioms UltimateL.Intro.RankMarker.gh_union_sim_iff
+#print axioms UltimateL.Intro.RankMarker.gh_union_edge_iff
+
+-- Audited declarations in UltimateL_WoodinGHUnionHereditaryCode.
+#print axioms UltimateL.Intro.RankMarker.gh_union_onto_of_le
+#print axioms UltimateL.Intro.RankMarker.gh_union_pull_collapse
+#print axioms UltimateL.Intro.RankMarker.gh_union_hereditary_iff
+
+-- Audited declarations in UltimateL_WoodinGHUnionHereditaryMap.
+#print axioms UltimateL.Intro.RankMarker.gh_union_hereditary_map
+
+-- Audited declarations in UltimateL_WoodinGHUnionHereditary.
+#print axioms UltimateL.Intro.RankMarker.gh_union_hereditary_quotient
+#print axioms UltimateL.Intro.RankMarker.gh_union_hereditary
+
+-- Audited declarations in UltimateL_WoodinGHUnionOrdinalSlice.
+#print axioms UltimateL.Intro.RankMarker.gh_union_trans_pc
+#print axioms UltimateL.Intro.RankMarker.gh_union_ord_pc
+#print axioms UltimateL.Intro.RankMarker.gh_union_trans_iff
+#print axioms UltimateL.Intro.RankMarker.gh_union_ord_iff
+#print axioms UltimateL.Intro.RankMarker.gh_union_ordinal_slice
+
+-- Audited declarations in UltimateL_WoodinGHUnionHartogs.
+#print axioms UltimateL.Intro.RankMarker.gh_union_hartogs_slice
+#print axioms UltimateL.Intro.RankMarker.gh_union_hartogs
+#print axioms UltimateL.Intro.RankMarker.gh_union_limit_cardinal
+
+-- Audited declarations in UltimateL_WoodinGHUnionHereditaryLaw.
+#print axioms UltimateL.Intro.RankMarker.gh_union_hereditary_derivation
 
 -- Audited declarations in UltimateL_WoodinGHParameterSmall.
 #print axioms UltimateL.Intro.RankMarker.gh_parameter_finite
