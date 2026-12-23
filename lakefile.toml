@@ -870,6 +870,7 @@ globs = [
   "UltimateL_WoodinGHMartinNormDescent",
   "UltimateL_WoodinGHMartinNormPreorder",
   "UltimateL_WoodinGHMartinNormRank",
+  "UltimateL_WoodinGHMartinActualChildNorm",
   "UltimateL_WoodinGHMartinNormValues",
   "UltimateL_WoodinGHMartinSecondResponse",
   "UltimateL_WoodinGHMartinStrategyFeedback",

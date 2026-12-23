@@ -6,6 +6,7 @@ import UltimateL_WoodinGHMartinNestedRealMap
 import UltimateL_WoodinGHMartinNormDescent
 import UltimateL_WoodinGHMartinNormPreorder
 import UltimateL_WoodinGHMartinNormRank
+import UltimateL_WoodinGHMartinActualChildNorm
 import UltimateL_WoodinGHMartinNormValues
 import UltimateL_WoodinGHMartinSecondResponse
 import UltimateL_WoodinGHMartinStrategyFeedback
@@ -7734,3 +7735,11 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_finite_probe_cell_absolute
 #print axioms UltimateL.Intro.RankMarker.gh_hold_rival_nonempty_probe_cell
 #print axioms UltimateL.Intro.RankMarker.gh_hold_rival_cofinal_probe_cells
+
+-- Audited declarations in UltimateL_WoodinGHMartinActualChildNorm.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_paste_same_stem
+#print axioms UltimateL.Intro.RankMarker.gh_ms_paste_cons_child
+#print axioms UltimateL.Intro.RankMarker.gh_ms_star_child_value
+#print axioms UltimateL.Intro.RankMarker.gh_ms_actual_child_sections
+#print axioms UltimateL.Intro.RankMarker.gh_ms_star_compare_first_moves_actual
+#print axioms UltimateL.Intro.RankMarker.gh_ms_actual_moschovakis_rank_small
