@@ -3,6 +3,7 @@ import UltimateL_WoodinGHFixedEchoChallenge
 import UltimateL_WoodinGHHoldRivalFixedReply
 import UltimateL_WoodinGHMartinCountedPartition
 import UltimateL_WoodinGHMartinGameRow
+import UltimateL_WoodinGHMartinComparison
 import UltimateL_WoodinGHMartinScoredTower
 import UltimateL_WoodinGHUniformFirstWrite
 import UltimateL_WoodinGHCountablySupportedTerms
@@ -7513,3 +7514,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHUniformFirstWrite.
 #print axioms UltimateL.Intro.RankMarker.gh_uniform_first_write_escape
+
+-- Audited declarations in UltimateL_WoodinGHMartinComparison.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_second_response
+#print axioms UltimateL.Intro.RankMarker.gh_ms_compare_determined
+#print axioms UltimateL.Intro.RankMarker.gh_ms_compare_reflexive
+#print axioms UltimateL.Intro.RankMarker.gh_ms_compare_trans
+#print axioms UltimateL.Intro.RankMarker.gh_ms_compare_total
+#print axioms UltimateL.Intro.RankMarker.gh_ms_compare_wellfounded
+#print axioms UltimateL.Intro.RankMarker.gh_ms_comparison_order
