@@ -178,6 +178,19 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHUnionCofinalityLaw
+import UltimateL_WoodinGHUnionCofinality
+import UltimateL_WoodinGHUnionDegreeLimit
+import UltimateL_WoodinGHUnionOrderSum
+import UltimateL_WoodinGHUnionOrderClean
+import UltimateL_WoodinGHUnionOrderSound
+import UltimateL_WoodinGHUnionOrderComplete
+import UltimateL_WoodinGHUnionOrderCompare
+import UltimateL_WoodinGHUnionOrderPairs
+import UltimateL_WoodinGHUnionOrderCover
+import UltimateL_WoodinGHUnionOrderStep
+import UltimateL_WoodinGHUnionOrderValid
+import UltimateL_WoodinGHUnionOrder
 import UltimateL_WoodinGHUnionCofinalLaw
 import UltimateL_WoodinGHUnionCofinal
 import UltimateL_WoodinGHUnionExitBound
@@ -8580,6 +8593,64 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHUnionCofinalLaw.
 #print axioms UltimateL.Intro.RankMarker.gh_union_cofinal_derivation
+
+-- Audited declarations in UltimateL_WoodinGHUnionOrder.
+#print axioms UltimateL.Intro.RankMarker.gh_union_order_test
+#print axioms UltimateL.Intro.RankMarker.gh_union_order_path_pc
+#print axioms UltimateL.Intro.RankMarker.gh_union_order_valid_pc
+
+-- Audited declarations in UltimateL_WoodinGHUnionOrderValid.
+#print axioms UltimateL.Intro.RankMarker.gh_union_order_read
+#print axioms UltimateL.Intro.RankMarker.gh_union_rank_valid
+#print axioms UltimateL.Intro.RankMarker.gh_union_valid_rank
+
+-- Audited declarations in UltimateL_WoodinGHUnionOrderStep.
+#print axioms UltimateL.Intro.RankMarker.gh_union_step_go
+#print axioms UltimateL.Intro.RankMarker.gh_union_step_test
+#print axioms UltimateL.Intro.RankMarker.gh_union_select_test
+
+-- Audited declarations in UltimateL_WoodinGHUnionOrderCover.
+#print axioms UltimateL.Intro.RankMarker.gh_union_order_covering
+
+-- Audited declarations in UltimateL_WoodinGHUnionOrderPairs.
+#print axioms UltimateL.Intro.RankMarker.gh_union_order_lift
+#print axioms UltimateL.Intro.RankMarker.gh_union_pair_cover
+
+-- Audited declarations in UltimateL_WoodinGHUnionOrderCompare.
+#print axioms UltimateL.Intro.RankMarker.gh_union_response_pc
+#print axioms UltimateL.Intro.RankMarker.gh_union_compare_pc
+
+-- Audited declarations in UltimateL_WoodinGHUnionOrderSound.
+#print axioms UltimateL.Intro.RankMarker.gh_union_raise
+#print axioms UltimateL.Intro.RankMarker.gh_union_response_excess
+#print axioms UltimateL.Intro.RankMarker.gh_union_compare_sound
+
+-- Audited declarations in UltimateL_WoodinGHUnionOrderComplete.
+#print axioms UltimateL.Intro.RankMarker.gh_union_compare_iff
+
+-- Audited declarations in UltimateL_WoodinGHUnionOrderClean.
+#print axioms UltimateL.Intro.RankMarker.gh_union_order_clean
+#print axioms UltimateL.Intro.RankMarker.gh_union_rank_length
+#print axioms UltimateL.Intro.RankMarker.gh_union_rank_unique
+
+-- Audited declarations in UltimateL_WoodinGHUnionOrderSum.
+#print axioms UltimateL.Intro.RankMarker.gh_union_order_sum
+#print axioms UltimateL.Intro.RankMarker.gh_union_uniform_bound
+
+-- Audited declarations in UltimateL_WoodinGHUnionDegreeLimit.
+#print axioms UltimateL.Intro.RankMarker.gh_union_length_mono
+#print axioms UltimateL.Intro.RankMarker.gh_union_degree_bound
+#print axioms UltimateL.Intro.RankMarker.gh_union_degree_high
+#print axioms UltimateL.Intro.RankMarker.gh_union_height_limit
+
+-- Audited declarations in UltimateL_WoodinGHUnionCofinality.
+#print axioms UltimateL.Intro.RankMarker.gh_union_cofinal_lower
+#print axioms UltimateL.Intro.RankMarker.gh_union_cofinal_upper
+#print axioms UltimateL.Intro.RankMarker.gh_union_exit_cofinality
+
+-- Audited declarations in UltimateL_WoodinGHUnionCofinalityLaw.
+#print axioms UltimateL.Intro.RankMarker.gh_union_closed_or_cut
+#print axioms UltimateL.Intro.RankMarker.gh_union_cofinality_derivation
 
 -- Audited declarations in UltimateL_WoodinGHParameterSmall.
 #print axioms UltimateL.Intro.RankMarker.gh_parameter_finite
