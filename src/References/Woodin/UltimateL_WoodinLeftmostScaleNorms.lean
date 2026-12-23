@@ -184,11 +184,12 @@ include Z in
 /-- The same canonical graph is a total function on the projection
 without any definability hypothesis on the ordinal tree. This exposes
 the native source for finite lexical norm ranks. -/
-theorem leftmost_norm_vector_function {w κ Q F T : M.Domain}
+theorem leftmost_norm_vector_function_with_read {w κ Q F T : M.Domain}
     (hw : M.IsOmega w) (oκ : M.IsOrdinal κ) (pair : M.IsCartesianProduct I Q w κ)
     (fs : Fseq_space_d I w Q F) :
     ∃ U G Y, M.IsFunctionSpace I Y w κ ∧ M.IsSetFunctionFromTo I G U Y ∧
-      (∀ x, M.mem x U ↔ Tp_projection_d I w w Q F T x) ∧ ScaleCoordinateLimit w κ U G := by
+      (∀ x, M.mem x U ↔ Tp_projection_d I w w Q F T x) ∧ ScaleCoordinateLimit w κ U G ∧
+      (∀ x h, Rd_entry_d x h G ↔ LeftNorm_d Z w κ Q F T x h) := by
   obtain ⟨U,G,rel,readU,readG,_⟩ := leftmost_norm_vector_graph Z hw oκ pair fs
   obtain ⟨Y,space⟩ := ZF.exists_functionSpace Z I w κ
   have total x (xu : M.mem x U) : ∃ h, Rd_entry_d x h G :=
@@ -199,7 +200,7 @@ theorem leftmost_norm_vector_function {w κ Q F T : M.Domain}
     obtain ⟨_,b,chosen,_⟩ := (readG x h).mp xh
     exact (readU x).mpr ⟨b,chosen.1⟩
   have out x h (xh : Rd_entry_d x h G) := (space h).mpr (fn0_function_l K ((readG x h).mp xh).1)
-  refine ⟨U,G,Y,space,⟨fn,fun x => ⟨total x,fun ⟨h,xh⟩ => only x h xh⟩,?_⟩,readU,?_⟩
+  refine ⟨U,G,Y,space,⟨fn,fun x => ⟨total x,fun ⟨h,xh⟩ => only x h xh⟩,?_⟩,readU,?_,readG⟩
   · intro x xu
     obtain ⟨h,xh⟩ := total x xu
     exact ⟨h,out x h xh,xh⟩
@@ -207,6 +208,16 @@ theorem leftmost_norm_vector_function {w κ Q F T : M.Domain}
       (fun x h g xh xg => fn.2 x h g xh xg) (fun x h xh => ((readG x h).mp xh).1)
       total (leftmost_norm_diagonal_law Z hw pair fs readU readG)
 
+include Z in
+theorem leftmost_norm_vector_function {w κ Q F T : M.Domain}
+    (hw : M.IsOmega w) (oκ : M.IsOrdinal κ) (pair : M.IsCartesianProduct I Q w κ)
+    (fs : Fseq_space_d I w Q F) :
+    ∃ U G Y, M.IsFunctionSpace I Y w κ ∧ M.IsSetFunctionFromTo I G U Y ∧
+      (∀ x, M.mem x U ↔ Tp_projection_d I w w Q F T x) ∧ ScaleCoordinateLimit w κ U G := by
+  obtain ⟨U,G,Y,ws,fn,read,scale,_⟩ := leftmost_norm_vector_function_with_read Z hw oκ pair fs
+  exact ⟨U,G,Y,ws,fn,read,scale⟩
+
+#print axioms leftmost_norm_vector_function_with_read
 #print axioms leftmost_norm_vector_function
 #print axioms leftmost_norm_vector_graph
 #print axioms leftmost_norm_diagonal_law
