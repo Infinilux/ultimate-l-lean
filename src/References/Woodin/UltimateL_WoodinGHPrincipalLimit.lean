@@ -22,13 +22,11 @@ variable {w R θ κ x f g I A S Y E D H B U β : M.Domain}
 variable {T C P F α δ : M.Domain}
 
 include real ad finite in
-theorem gh_seed_strict_jump_of_ready
-    (br : M.MemberSubset B R) (seed : Seed (M:=M) B R S)
-    (tr : M.TransitiveSet T) (st : M.mem S T) (ready : GhReadyAt (M:=M) S T st) :
-    ∃ C, M.MemberSubset C R ∧ La_d S C ∧ WadgeStrict w R B C := by
-  have bt : M.mem B T := by
-    obtain ⟨p,pr,tc⟩ := seed
-    exact tr S st B (tc.1 p tc.2.1 B ((pr B).mpr (.inl rfl)))
+theorem gh_ready_internal_strict_jump
+    (br : M.MemberSubset B R) (seed : Seed (M:=M) A R S)
+    (tr : M.TransitiveSet T) (st : M.mem S T) (ready : GhReadyAt (M:=M) S T st)
+    (bt : M.mem B T) :
+    ∃ C, M.MemberSubset C R ∧ M.mem C T ∧ WadgeStrict w R B C := by
   obtain ⟨P,_,_,pt,_,_,tab⟩ := gh_ready_signed_table Z real seed tr st ready bt
   obtain ⟨_,lim,lev,_,_⟩ := gh_ready_limit Z tr st ready
   obtain ⟨rt,_⟩ := gh_basis_in_actual_ready Z real seed tr st ready
@@ -39,8 +37,7 @@ theorem gh_seed_strict_jump_of_ready
   obtain ⟨D,dt,law⟩ := plain_jensen_limit_separation Z lim seed.transitive lev rt φ ρ (fun _ => pt)
   obtain ⟨C,ct,cm⟩ := (plain_jensen_limit_rud Z lim lev).exists_l K .diff rt dt rt
   have cr : M.MemberSubset C R := fun y h => ((cm y).mp h).1
-  refine ⟨C,cr,la_transitive_l S (ZF.models_kpi_l Z) seed.transitive
-    (la_layer_l S (ZF.models_kpi_l Z) lev) ct,?_⟩
+  refine ⟨C,cr,ct,?_⟩
   apply gh_wadge_strict_of_not_reverse Z real finite
     (unary_wadge_semilinearity_of_ad Z real ad) br cr
   intro le
@@ -50,6 +47,19 @@ theorem gh_seed_strict_jump_of_ready
     simp only [schema_read,φ,rd_entry0_sat_l Z.1]
     rfl
   exact iff_not_self ((read.trans (row c cR)).trans ((cm c).trans (and_iff_right cR)))
+
+include real ad finite in
+theorem gh_seed_strict_jump_of_ready
+    (br : M.MemberSubset B R) (seed : Seed (M:=M) B R S)
+    (tr : M.TransitiveSet T) (st : M.mem S T) (ready : GhReadyAt (M:=M) S T st) :
+    ∃ C, M.MemberSubset C R ∧ La_d S C ∧ WadgeStrict w R B C := by
+  have bt : M.mem B T := by
+    obtain ⟨p,pr,tc⟩ := seed
+    exact tr S st B (tc.1 p tc.2.1 B ((pr B).mpr (.inl rfl)))
+  obtain ⟨C,cr,ct,lt⟩ := gh_ready_internal_strict_jump Z real ad finite br seed tr st ready bt
+  obtain ⟨_,_,lev,_,_⟩ := gh_ready_limit Z tr st ready
+  exact ⟨C,cr,la_transitive_l S (ZF.models_kpi_l Z) seed.transitive
+    (la_layer_l S (ZF.models_kpi_l Z) lev) ct,lt⟩
 
 variable (gap : GhIndexedGap Z w R θ I x f g)
     (point : GhPrincipalPoint Z R θ I x A S)
@@ -93,6 +103,7 @@ theorem gh_principal_rank_zero_or_limit
     exact ⟨j,(cmp C cp A ap j ja δ da cj rank).mp ca,(cmp B bp C cp i ia j ja bi cj).mp bc⟩
   exact .inl (fun i h => ne ⟨i,h⟩)
 
+#print axioms gh_ready_internal_strict_jump
 #print axioms gh_seed_strict_jump_of_ready
 #print axioms gh_principal_lower_model
 #print axioms gh_principal_interpolate

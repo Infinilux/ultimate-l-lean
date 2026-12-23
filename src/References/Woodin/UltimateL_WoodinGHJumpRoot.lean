@@ -15,7 +15,7 @@ local_alias "K" => ZF.modelsKP Z
 local_alias "J" => kp_pair_l K
 
 set_option maxHeartbeats 2200000 in
-theorem gh_jump_union_inside {w R θ κ A B S T W E I : M.Domain}
+theorem gh_exit_universal_rows {w R θ κ A B S T I : M.Domain}
     (real : Baire_d J w R) (ad : AD_d J) (dc : Dc_d J w) (th : Theta J R θ)
     (finite : Fseq_space_d J w w I) (mn : GhDegreeMinimum Z R I)
     (ko : M.IsOrdinal κ) (earlier : ∀ i, M.mem i κ → GhUnionClosed Z w R θ i)
@@ -23,10 +23,11 @@ theorem gh_jump_union_inside {w R θ κ A B S T W E I : M.Domain}
     (br : M.MemberSubset B R) (seed : Seed (M:=M) A R S)
     (tr : M.TransitiveSet T) (st : M.mem S T) (ready : GhReadyAt (M:=M) S T st)
     (miss : ¬ GhPresented Z w R θ B)
-    (bt : M.mem B T)
-    (parts : ∀ i, M.mem i κ → ∀ A, GhIndexCell (M:=M) R W i A → GhPresented Z w R θ A)
-    (union : GhIndexUnion (M:=M) R W κ E) :
-    M.mem E T := by
+    (bt : M.mem B T) :
+    ∃ f g U V, Kc_index_d J w f g ∧ M.mem R T ∧ M.mem U T ∧ M.mem V T ∧
+      ∀ W E, (∀ i, M.mem i κ → ∀ A, GhIndexCell (M:=M) R W i A → GhPresented Z w R θ A) →
+        GhIndexUnion (M:=M) R W κ E →
+        ∃ s, M.mem s R ∧ ∀ x, M.mem x E ↔ M.mem x R ∧ GhReadyRead w R f g U V s x := by
   have semi := unary_wadge_semilinearity_of_ad Z real ad
   obtain ⟨card,_,norm,_,_⟩ := gh_exit_package Z real ad dc th ko earlier fail
   obtain ⟨z,_,zw⟩ := real.1.1.1
@@ -48,6 +49,8 @@ theorem gh_jump_union_inside {w R θ κ A B S T W E I : M.Domain}
   obtain ⟨_,lim,lev,_,_⟩ := gh_ready_limit Z tr st ready
   obtain ⟨L,lt,cmp'⟩ := gh_ready_pair_comparison Z real idx lim seed.transitive lev rt ct cmp get
   obtain ⟨V,vt,cover⟩ := gh_ready_program_cover Z real ad seed tr st ready ord gf go lt cmp'
+  refine ⟨f,g,U,V,idx,rt,ut,vt,?_⟩
+  intro W E parts union
   have codes j (jk : M.mem j κ) : ∃ b, M.mem b R ∧
       ∀ x, M.mem x R → (Rd_entry_d b x U ↔ Rd_entry_d j x W) := by
     obtainₛ D,d := ⟪x ∈ R | rd_entry0_sat_l(j,x,W)⟫
@@ -57,7 +60,25 @@ theorem gh_jump_union_inside {w R θ κ A B S T W E I : M.Domain}
       (fun red => miss (gh_presented_down Z real ad dc th finite pre red))
     obtain ⟨b,brr,h⟩ := tab.1 D dr (.inl less)
     exact ⟨b,brr,fun x xr => (h x xr).trans ((d x).trans (and_iff_right xr))⟩
-  obtain ⟨s,sr,read⟩ := gh_ready_union_program Z real idx ke ⟨a,ak⟩ ff fo get cover codes union
+  exact gh_ready_union_program Z real idx ke ⟨a,ak⟩ ff fo get cover codes union
+
+set_option maxHeartbeats 2200000 in
+theorem gh_jump_union_inside {w R θ κ A B S T W E I : M.Domain}
+    (real : Baire_d J w R) (ad : AD_d J) (dc : Dc_d J w) (th : Theta J R θ)
+    (finite : Fseq_space_d J w w I) (mn : GhDegreeMinimum Z R I)
+    (ko : M.IsOrdinal κ) (earlier : ∀ i, M.mem i κ → GhUnionClosed Z w R θ i)
+    (fail : ¬ GhUnionClosed Z w R θ κ)
+    (br : M.MemberSubset B R) (seed : Seed (M:=M) A R S)
+    (tr : M.TransitiveSet T) (st : M.mem S T) (ready : GhReadyAt (M:=M) S T st)
+    (miss : ¬ GhPresented Z w R θ B)
+    (bt : M.mem B T)
+    (parts : ∀ i, M.mem i κ → ∀ A, GhIndexCell (M:=M) R W i A → GhPresented Z w R θ A)
+    (union : GhIndexUnion (M:=M) R W κ E) :
+    M.mem E T := by
+  obtain ⟨_,_,_,_,idx,rt,ut,vt,rows⟩ :=
+    gh_exit_universal_rows Z real ad dc th finite mn ko earlier fail br seed tr st ready miss bt
+  obtain ⟨s,sr,read⟩ := rows W E parts union
+  obtain ⟨_,lim,lev,_,_⟩ := gh_ready_limit Z tr st ready
   exact gh_ready_union_separation Z real idx lim seed.transitive lev rt ut vt sr read
 
 variable {w R θ κ I W E f g x : M.Domain}
@@ -101,6 +122,7 @@ theorem gh_jump_named_root :
   exact ⟨B,S,br,bp,seed,(gh_named_root_iff_named_generator Z real th seed xr φ cl).mpr
     ⟨B,S,T,seed.contains_left Z,br,seed,tr,ready,root⟩⟩
 
+#print axioms gh_exit_universal_rows
 #print axioms gh_jump_union_inside
 #print axioms gh_jump_actual_level
 #print axioms gh_jump_named_root

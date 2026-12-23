@@ -855,10 +855,12 @@ import UltimateL_WoodinGHExitModelBarrier
 import UltimateL_WoodinGHPrincipalThreshold
 import UltimateL_WoodinGHPrincipalCoincidence
 import UltimateL_WoodinGHPrincipalLimit
+import UltimateL_WoodinGHJumpRoot
 import UltimateL_WoodinGHPrincipalTheta
 import UltimateL_WoodinGHOmissionTheta
 import UltimateL_WoodinGHDecoderWidth
 import UltimateL_WoodinGHOmissionClosure
+import UltimateL_WoodinGHExitRowDiagonal
 import UltimateL_WoodinGHOriginalColumn
 import UltimateL_WoodinGHOriginalDiagonal
 import UltimateL_WoodinGHSectionPrewellorder
@@ -2680,6 +2682,16 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_principal_presented_iff_equal_open
 #check UltimateL.Intro.RankMarker.gh_closed_iff_presented_theta_strict
 #print axioms UltimateL.Intro.RankMarker.gh_closed_iff_presented_theta_strict
+#check UltimateL.Intro.RankMarker.gh_exit_universal_rows
+#print axioms UltimateL.Intro.RankMarker.gh_exit_universal_rows
+#check UltimateL.Intro.RankMarker.gh_ready_internal_strict_jump
+#print axioms UltimateL.Intro.RankMarker.gh_ready_internal_strict_jump
+#check UltimateL.Intro.RankMarker.gh_exit_strict_bound_in_ready
+#print axioms UltimateL.Intro.RankMarker.gh_exit_strict_bound_in_ready
+#check UltimateL.Intro.RankMarker.gh_exit_union_below_nonlevel
+#print axioms UltimateL.Intro.RankMarker.gh_exit_union_below_nonlevel
+#check UltimateL.Intro.RankMarker.gh_exit_diagonal_in_ready
+#print axioms UltimateL.Intro.RankMarker.gh_exit_diagonal_in_ready
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
