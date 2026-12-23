@@ -180,6 +180,34 @@ theorem od_leftmost_norms_for_ordinal_tree {w κ Q F T : M.Domain}
     obtain ⟨fh,b,l,_⟩ := (readG x h).mp xh
     exact ⟨fn0_of_function_l K l.1.2.2.1,fh⟩
 
+include Z in
+/-- The same canonical graph is a total function on the projection
+without any definability hypothesis on the ordinal tree. This exposes
+the native source for finite lexical norm ranks. -/
+theorem leftmost_norm_vector_function {w κ Q F T : M.Domain}
+    (hw : M.IsOmega w) (oκ : M.IsOrdinal κ) (pair : M.IsCartesianProduct I Q w κ)
+    (fs : Fseq_space_d I w Q F) :
+    ∃ U G Y, M.IsFunctionSpace I Y w κ ∧ M.IsSetFunctionFromTo I G U Y ∧
+      (∀ x, M.mem x U ↔ Tp_projection_d I w w Q F T x) ∧ ScaleCoordinateLimit w κ U G := by
+  obtain ⟨U,G,rel,readU,readG,_⟩ := leftmost_norm_vector_graph Z hw oκ pair fs
+  obtain ⟨Y,space⟩ := ZF.exists_functionSpace Z I w κ
+  have total x (xu : M.mem x U) : ∃ h, Rd_entry_d x h G :=
+    (left_norm_value_exists Z hw oκ pair fs ((readU x).mp xu)).imp (fun h hh => (readG x h).mpr hh)
+  have fn : M.IsSetFunction I G := ⟨rel,fun x f g xf xg =>
+    left_norm_value_unique Z hw oκ pair ((readG x f).mp xf) ((readG x g).mp xg)⟩
+  have only x h (xh : Rd_entry_d x h G) : M.mem x U := by
+    obtain ⟨_,b,chosen,_⟩ := (readG x h).mp xh
+    exact (readU x).mpr ⟨b,chosen.1⟩
+  have out x h (xh : Rd_entry_d x h G) := (space h).mpr (fn0_function_l K ((readG x h).mp xh).1)
+  refine ⟨U,G,Y,space,⟨fn,fun x => ⟨total x,fun ⟨h,xh⟩ => only x h xh⟩,?_⟩,readU,?_⟩
+  · intro x xu
+    obtain ⟨h,xh⟩ := total x xu
+    exact ⟨h,out x h xh,xh⟩
+  · exact scale_coordinate_limit_of_diagonal Z hw (U:=U) (G:=G)
+      (fun x h g xh xg => fn.2 x h g xh xg) (fun x h xh => ((readG x h).mp xh).1)
+      total (leftmost_norm_diagonal_law Z hw pair fs readU readG)
+
+#print axioms leftmost_norm_vector_function
 #print axioms leftmost_norm_vector_graph
 #print axioms leftmost_norm_diagonal_law
 #print axioms od_leftmost_norms_for_ordinal_tree
