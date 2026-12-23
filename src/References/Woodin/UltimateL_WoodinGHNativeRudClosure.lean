@@ -1,0 +1,93 @@
+import UltimateL_WoodinGHStarJoinedCode
+import UltimateL_WoodinGHRudSaturation
+import UltimateL_WoodinGHStarOmegaAmalgamation
+import UltimateL_WoodinGHOmegaNameRoutes
+/-! A single exact homogeneous diagram for the actual library rudimentary closure, including all mixed-stage memberships and literal names for all reals. -/
+namespace UltimateL.Intro.RankMarker
+open YesMetaZFC.SetTheory YesMetaZFC.Model.Forcing.Internal
+open Definitional.Project InnerModel InnerModel.Relative Internal Descriptive LargeCardinal FilterZF Pmax
+open UltimateL.Sealing UltimateL.Sealing.Measure UltimateL.Sealing.Reduction
+open UltimateL.Intro.Remark44.Bounded UltimateL.Intro.WeakCollapse
+variable {M : Structure.{0}} (Z : M.Models ZF)
+local_alias "K" => ZF.modelsKP Z
+local_alias "J" => kp_pair_l K
+variable {w R θ f g e S T : M.Domain} (real : Baire_d J w R)
+    (ad : AD_d J) (dc : Dc_d J w) (th : Theta J R θ) (idx : Kc_index_d J w f g)
+
+include real ad dc th idx in
+set_option maxHeartbeats 2100000 in
+theorem gh_native_rud_closure (native : GhNativeCarrier Z w R θ f g T) :
+    ∃ C, Rd_closure_d T C ∧ GhNativeCarrier Z w R θ f g C := by
+  obtain ⟨e,ee,ew⟩ := real.1.1.1
+  have rpc (i) (iw : M.mem i w) : GhBinaryTest Z w R θ (GhOmegaRoute (M:=M) w R f g e i) :=
+    @gh_omega_route_pointclass _ Z w R θ f g e real ad dc th idx i iw
+  obtain ⟨E₀,P,F,pres,wf,rd₀,edge₀,mark₀⟩ := native
+  have root : GhNativeAt Z w R θ f g T F := by
+    refine ⟨E₀,P,pres,wf,?_,edge₀,fun x xr a xa => mark₀ x a xr xa⟩
+    intro a b
+    exact (rd₀ a b).trans (and_congr_right fun _ => and_congr_right fun _ => exists_congr fun _ => and_comm)
+  obtain ⟨S,st,_⟩ := wf.function.2.1 f ((real.2 f).mpr (fn0_function_l K idx.fst))
+  obtain ⟨U,closure⟩ := rd_closure_exists_l (ZF.models_kpi_l Z) T
+  obtain ⟨V,L,lf,vr,zero,stamp,step⟩ := gh_rud_dc_stages Z real ad dc th idx root st closure
+  have lifts := gh_rud_stage_lifts Z real ad dc th idx lf step
+  have mixed i j (iw : M.mem i w) (jw : M.mem j w) F G (ii : Rd_entry_d i F L) (jj : Rd_entry_d j G L) :
+      GhBinaryTest Z w R θ (GhMixedEdge (M:=M) F G) :=
+    @gh_all_mixed_stage_edges _ Z w R θ f g S F G real ad dc th V L lf stamp lifts i j iw jw ii jj
+  obtain ⟨B,bp,br⟩ := gh_actual_joined_omega_edge_code Z real ad dc th lf rpc mixed
+  obtain ⟨tr,ur⟩ := gh_rud_saturation_range Z real closure wf.onto lf vr zero stamp lifts step
+  have get a (ar : M.mem a R) : ∃ z, M.mem z U ∧ GhOmegaStampedValue (M:=M) w R f g e L a z := by
+    obtain ⟨i,iw,p,pr,r⟩ := gh_omega_route_total (f:=f) (g:=g) ew ar
+    obtain ⟨H,hv,ih⟩ := lf.2.2 i iw
+    obtain ⟨z,_,pz⟩ := (vr H hv).2.2 p pr
+    exact ⟨z,(ur z).mpr ⟨i,iw,H,ih,p,pr,pz⟩,i,iw,p,pr,r,H,ih,pz⟩
+  obtainₛ (point) N,nf,nread := ⟪a ∈ R ↦ z ∈ U | GhOmegaStampedValue(w,R,f,g,e,L,a,z)⟫ using J
+  case bound =>
+    rintro a z _ ⟨i,iw,p,pr,_,H,ih,pz⟩; exact (ur z).mpr ⟨i,iw,H,ih,p,pr,pz⟩
+  case unique =>
+    rintro a _ z y at' ⟨j,jw,q,qr,aq,G,jg,qy⟩
+    obtain ⟨i,iw,p,pr,ap,H,ih,pz⟩ := at'
+    obtain ⟨rfl,rfl⟩ := gh_omega_route_unique Z real idx pr qr ap aq
+    obtain rfl := lf.1.2 i H G ih jg
+    exact (vr H (lf.output_mem_of_pairMember ih)).1.2 p z y pz qy
+  have no : M.IsSetSurjectiveOnto J N R U := by
+    intro z uz
+    obtain ⟨i,iw,H,ih,p,pr,pz⟩ := (ur z).mp uz
+    obtain ⟨a,ar,ap⟩ := gh_omega_route_onto (e:=e) Z real idx iw pr
+    exact ⟨a,ar,(nread a z).mpr ⟨ar,i,iw,p,pr,ap,H,ih,pz⟩⟩
+  have mark x a (xr : M.mem x R) (xa : GhCodePair w f g x f a) : Rd_entry_d a x N := by
+    obtain ⟨_,_,_,_,_,_,_,_,anc⟩ := stamp e ew F (zero e ee)
+    have ar := (real.2 a).mpr (fn0_function_l K xa.1)
+    exact (nread a x).mpr ⟨ar,e,ew,a,ar,gh_omega_route_literal Z real idx xr xa,F,zero e ee,anc x xr a xa⟩
+  obtain ⟨E,Q,_,_,rd,actual,wc⟩ := gh_forward_code Z real idx tr nf no
+  have rf a (ar : M.mem a R) := fn0_of_function_l K ((real.2 a).mp ar)
+  have bridge {a b c z y} (cc : GhCodePair w f g a b c) (az : Rd_entry_d a z N) (by' : Rd_entry_d b y N) :
+      M.mem c B ↔ M.mem z y := by
+    obtain ⟨ar,i,iw,p,pr,ap,Fi,ii,pz⟩ := (nread a z).mp az
+    obtain ⟨br',j,jw,q,qr,bq,Fj,jj,qy⟩ := (nread b y).mp by'
+    constructor
+    · intro cb
+      obtain ⟨_,i',iw',j',jw',a',ar',b',br'',cc',p',pr',q',qr',ap',bq',G,H,ig,jh,x',y',px',qy',xy⟩ := (br c).mp cb
+      obtain ⟨rfl,rfl⟩ := gh_codePair_inj Z idx (rf a ar) (rf b br') (rf a' ar') (rf b' br'') cc cc'
+      obtain ⟨rfl,rfl⟩ := gh_omega_route_unique Z real idx pr pr' ap ap'
+      obtain ⟨rfl,rfl⟩ := gh_omega_route_unique Z real idx qr qr' bq bq'
+      obtain rfl := lf.1.2 i Fi G ii ig
+      obtain rfl := lf.1.2 j Fj H jj jh
+      obtain rfl := (vr Fi (lf.output_mem_of_pairMember ii)).1.2 p z x' pz px'
+      obtain rfl := (vr Fj (lf.output_mem_of_pairMember jj)).1.2 q y y' qy qy'
+      exact xy
+    · intro zy
+      exact (br c).mpr ⟨(real.2 c).mpr (fn0_function_l K cc.1),i,iw,j,jw,a,ar,b,br',cc,p,pr,q,qr,ap,bq,Fi,Fj,ii,jj,z,y,pz,qy,zy⟩
+  refine ⟨U,closure,B,Q,N,bp,wc,?_,actual,mark⟩
+  intro a b
+  constructor
+  · intro ab
+    obtain ⟨ar,br',c,cc,_⟩ := (rd a b).mp ab
+    obtain ⟨z,_,az⟩ := nf.2.2 a ar
+    obtain ⟨y,_,by'⟩ := nf.2.2 b br'
+    exact ⟨ar,br',c,cc,(bridge cc az by').mpr ((actual a b z y az by').mp ab)⟩
+  · rintro ⟨ar,br',c,cc,cb⟩
+    obtain ⟨z,_,az⟩ := nf.2.2 a ar
+    obtain ⟨y,_,by'⟩ := nf.2.2 b br'
+    exact (actual a b z y az by').mpr ((bridge cc az by').mp cb)
+#print axioms gh_native_rud_closure
+end UltimateL.Intro.RankMarker
