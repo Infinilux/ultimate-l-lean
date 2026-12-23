@@ -62,6 +62,17 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHStepLarge
+import UltimateL_WoodinGHStepCritical
+import UltimateL_WoodinGHStepSmall
+import UltimateL_WoodinGHStepDerivation
+import UltimateL_WoodinGHStepActual
+import UltimateL_WoodinGHStepChain
+import UltimateL_WoodinGHStepStart
+import UltimateL_WoodinGHStepLeg
+import UltimateL_WoodinGHStepFresh
+import UltimateL_WoodinGHStepLower
+import UltimateL_WoodinGHStepMinimum
 import UltimateL_WoodinGHHoldFrame
 import UltimateL_WoodinGHHoldExitDerivation
 import UltimateL_WoodinGHHoldReturn
@@ -7132,3 +7143,41 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- A literal OD-real pool fixed before both HC challenges.
 #print axioms UltimateL.Intro.RankMarker.gh_pool_echo_test_read
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_recurrent_od_pools
+
+-- Audited declarations in UltimateL_WoodinGHStepMinimum.
+#print axioms UltimateL.Intro.RankMarker.gh_step_minimum
+
+-- Audited declarations in UltimateL_WoodinGHStepLower.
+#print axioms UltimateL.Intro.RankMarker.gh_step_below
+#print axioms UltimateL.Intro.RankMarker.gh_step_lower
+
+-- Audited declarations in UltimateL_WoodinGHStepFresh.
+#print axioms UltimateL.Intro.RankMarker.gh_step_restrict
+#print axioms UltimateL.Intro.RankMarker.gh_step_fresh
+
+-- Audited declarations in UltimateL_WoodinGHStepStart.
+#print axioms UltimateL.Intro.RankMarker.gh_step_start
+
+-- Audited declarations in UltimateL_WoodinGHStepLeg.
+#print axioms UltimateL.Intro.RankMarker.gh_step_leg
+
+-- Audited declarations in UltimateL_WoodinGHStepChain.
+#print axioms UltimateL.Intro.RankMarker.gh_step_chain
+
+-- Audited declarations in UltimateL_WoodinGHStepDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_step_derivation
+
+-- Audited declarations in UltimateL_WoodinGHStepActual.
+#print axioms UltimateL.Intro.RankMarker.gh_step_actual
+
+-- Audited declarations in UltimateL_WoodinGHStepSmall.
+#print axioms UltimateL.Intro.RankMarker.gh_step_injection
+#print axioms UltimateL.Intro.RankMarker.gh_step_range
+#print axioms UltimateL.Intro.RankMarker.gh_step_onto
+
+-- Audited declarations in UltimateL_WoodinGHStepCritical.
+#print axioms UltimateL.Intro.RankMarker.gh_step_critical
+
+-- Audited declarations in UltimateL_WoodinGHStepLarge.
+#print axioms UltimateL.Intro.RankMarker.gh_step_large
+#print axioms UltimateL.Intro.RankMarker.gh_step_large_derivation
