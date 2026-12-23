@@ -151,6 +151,8 @@ import UltimateL_WoodinGHRichCofinalState
 import UltimateL_WoodinGHStateCompetitors
 import UltimateL_WoodinGHOrdinalRealPosition
 import UltimateL_WoodinGHOrdinalNestedDrift
+import UltimateL_WoodinGHFixedPoolTest
+import UltimateL_WoodinGHRecurrentOdPool
 import UltimateL_WoodinGHThinMap
 import UltimateL_WoodinGHThinCount
 import UltimateL_WoodinGHThinSyntax
@@ -7126,3 +7128,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHHoldExitDerivation.
 #print axioms UltimateL.Intro.RankMarker.gh_hold_transport_derivation
 #print axioms UltimateL.Intro.RankMarker.gh_hold_drop_derivation
+
+-- A literal OD-real pool fixed before both HC challenges.
+#print axioms UltimateL.Intro.RankMarker.gh_pool_echo_test_read
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_recurrent_od_pools
