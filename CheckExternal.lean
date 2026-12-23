@@ -872,6 +872,7 @@ import UltimateL_WoodinGHWitnessRankPrefixes
 import UltimateL_WoodinGHWitnessPowerTest
 import UltimateL_WoodinGHLeastHitHeight
 import UltimateL_WoodinGHHighRankFootprint
+import UltimateL_WoodinGHRealHitHeight
 import UltimateL_WoodinGHUniformExitLimit
 import UltimateL_WoodinGHOriginalColumn
 import UltimateL_WoodinGHOriginalDiagonal
@@ -2804,6 +2805,16 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_high_rank_no_new_real_sets
 #check UltimateL.Intro.RankMarker.gh_high_rank_contains_real_sets
 #print axioms UltimateL.Intro.RankMarker.gh_high_rank_contains_real_sets
+#check UltimateL.Intro.RankMarker.gh_presented_original_coincidence
+#print axioms UltimateL.Intro.RankMarker.gh_presented_original_coincidence
+#check UltimateL.Intro.RankMarker.gh_low_hit_without_coincidence
+#print axioms UltimateL.Intro.RankMarker.gh_low_hit_without_coincidence
+#check UltimateL.Intro.RankMarker.gh_low_hit_forces_omega_successor
+#print axioms UltimateL.Intro.RankMarker.gh_low_hit_forces_omega_successor
+#check UltimateL.Intro.RankMarker.gh_real_sets_above_omega_successor
+#print axioms UltimateL.Intro.RankMarker.gh_real_sets_above_omega_successor
+#check UltimateL.Intro.RankMarker.gh_real_rank_above_omega
+#print axioms UltimateL.Intro.RankMarker.gh_real_rank_above_omega
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample

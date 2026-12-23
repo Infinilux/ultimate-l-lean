@@ -529,6 +529,7 @@ globs = [
   "UltimateL_WoodinGHWitnessPowerTest",
   "UltimateL_WoodinGHLeastHitHeight",
   "UltimateL_WoodinGHHighRankFootprint",
+  "UltimateL_WoodinGHRealHitHeight",
   "UltimateL_WoodinGHUniformExitLimit",
   "UltimateL_WoodinGHOriginalColumn",
   "UltimateL_WoodinGHOriginalDiagonal",
