@@ -886,6 +886,8 @@ globs = [
   "UltimateL_WoodinGHStateCompetitors",
   "UltimateL_WoodinGHOrdinalRealPosition",
   "UltimateL_WoodinGHOrdinalNestedDrift",
+  "UltimateL_WoodinGHFixedPoolTest",
+  "UltimateL_WoodinGHRecurrentOdPool",
   "UltimateL_WoodinGHThinMap",
   "UltimateL_WoodinGHThinCount",
   "UltimateL_WoodinGHThinSyntax",
