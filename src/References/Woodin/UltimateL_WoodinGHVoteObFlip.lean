@@ -75,7 +75,7 @@ set_option maxHeartbeats 1600000 in
 theorem gh_ob_flip (th : Theta J R θ) (pt : M.mem P θ)
     (index : Fseq_space_d J w w I) (pres : GhPresentation (M := M) w P I F) (of' : Ob_d a F) :
     ∃ p A D B S, M.mem p θ ∧ GhPresentation (M := M) w p I A ∧ Ob_d a A ∧
-      M.IsCartesianProduct J D w p ∧ Fseq_space_d J w D B ∧ Tree_d B S ∧ Ob_d a S ∧
+      M.IsCartesianProduct J D w p ∧ Fseq_space_d J w D B ∧ Tree_d B S ∧ Ob_d a S ∧ GhSupported Z w p A ∧
       ∀ x, Fn0_d w w x →
         (GhAccept (M := M) w p A x ↔ ¬ GhAccept (M := M) w P F x) ∧
         (Tp_projection_d J w w D B S x ↔ GhAccept (M := M) w p A x) := by
@@ -92,9 +92,10 @@ theorem gh_ob_flip (th : Theta J R θ) (pt : M.mem P θ)
   obtain ⟨p,small,alpha⟩ := gh_small_alphabet Z real th pt wk kt index tab ad big
   obtain ⟨A,out⟩ := gh_local_flip Z hw dc wk reg weak (th.1.mem pt) pk index pair space pres alpha
   have oa := gh_ob_output Z hw (th.1.mem pt) ok (th.1.mem small) index pair space of' out
+  have sup := gh_supported_flip Z hw ok pres space out
   obtain ⟨pr,_,flip,D,B,S,prod,bs,tree,label,_,proj⟩ := out
   exact ⟨p,A,D,B,S,small,pr,oa,prod,bs,tree,
-    gh_ob_label Z hw (th.1.mem pt) ok (th.1.mem small) pair space prod bs of' label,
+    gh_ob_label Z hw (th.1.mem pt) ok (th.1.mem small) pair space prod bs of' label,sup,
     fun x xf => ⟨flip x xf,proj x xf⟩⟩
 
 include real ad dc in
@@ -103,8 +104,8 @@ theorem gh_ob_tree_of_presentation (th : Theta J R θ) (pt : M.mem P θ)
     ∃ p D B S, M.mem p θ ∧ M.IsCartesianProduct J D w p ∧
       Fseq_space_d J w D B ∧ Tree_d B S ∧ Ob_d a S ∧
       ∀ x, Fn0_d w w x → (Tp_projection_d J w w D B S x ↔ GhAccept (M := M) w P F x) := by
-  obtain ⟨_,_,_,_,_,small,pr,oa,_,_,_,_,neg⟩ := gh_ob_flip Z real ad dc th pt index pres of'
-  obtain ⟨p,_,D,B,S,lt,_,_,prod,bs,tree,os,pos⟩ := gh_ob_flip Z real ad dc th small index pr oa
+  obtain ⟨_,_,_,_,_,small,pr,oa,_,_,_,_,_,neg⟩ := gh_ob_flip Z real ad dc th pt index pres of'
+  obtain ⟨p,_,D,B,S,lt,_,_,prod,bs,tree,os,_,pos⟩ := gh_ob_flip Z real ad dc th small index pr oa
   exact ⟨p,D,B,S,lt,prod,bs,tree,os,fun x xf => (pos x xf).2.trans
     ((pos x xf).1.trans ((not_congr (neg x xf).1).trans Classical.not_not))⟩
 
