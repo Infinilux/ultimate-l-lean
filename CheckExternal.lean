@@ -24,6 +24,8 @@ import UltimateL_WoodinGHMartinBallotRuns
 import UltimateL_WoodinGHMartinCutOrder
 import UltimateL_WoodinGHMartinScoreMerge
 import UltimateL_WoodinGHMartinBallotMeasure
+import UltimateL_WoodinGHMartinRowComplete
+import UltimateL_WoodinGHMartinLiveTower
 import UltimateL_WoodinGHMartinWordLanes
 import UltimateL_WoodinGHCommonEntryTrace
 import UltimateL_WoodinGHDepartureRivalBad
@@ -7810,6 +7812,11 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_martin_ballot_meet
 #print axioms UltimateL.Intro.RankMarker.gh_martin_ballot_maximal
 #print axioms UltimateL.Intro.RankMarker.gh_martin_ballot_measure
+
+-- Internal reindexing of tests and countably complete rows of a live ballot tower.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_row_complete
+#print axioms UltimateL.Intro.RankMarker.gh_martin_ballot_table
+#print axioms UltimateL.Intro.RankMarker.gh_martin_live_tower
 
 -- Audited declarations in UltimateL_WoodinGHMartinWordLanes.
 #print axioms UltimateL.Intro.RankMarker.gh_martin_word_route_safe
