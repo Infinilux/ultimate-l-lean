@@ -9,6 +9,7 @@ import UltimateL_WoodinGHMartinNormRank
 import UltimateL_WoodinGHMartinActualChildNorm
 import UltimateL_WoodinGHMartinCommonPayoffRank
 import UltimateL_WoodinGHMartinCommonScoreVectors
+import UltimateL_WoodinGHMartinSourceLex
 import UltimateL_WoodinGHMartinNormValues
 import UltimateL_WoodinGHMartinSecondResponse
 import UltimateL_WoodinGHMartinStrategyFeedback
@@ -3886,6 +3887,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinLeftmostScaleNorms.
 #print axioms UltimateL.Intro.WeakCollapse.leftmost_norm_vector_graph
+#print axioms UltimateL.Intro.WeakCollapse.leftmost_norm_vector_function
 #print axioms UltimateL.Intro.WeakCollapse.leftmost_norm_diagonal_law
 #print axioms UltimateL.Intro.WeakCollapse.od_leftmost_norms_for_ordinal_tree
 
@@ -7797,3 +7799,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHMartinCommonScoreVectors.
 #print axioms UltimateL.Intro.RankMarker.gh_ms_common_score_vectors
+
+-- Audited declarations in UltimateL_WoodinGHMartinSourceLex.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_length_lex_wellorder
+#print axioms UltimateL.Intro.RankMarker.gh_ms_length_lex_rank
+#print axioms UltimateL.Intro.RankMarker.gh_ms_lex_shortens
+#print axioms UltimateL.Intro.RankMarker.gh_ms_source_norm_table
+#print axioms UltimateL.Intro.RankMarker.gh_ms_source_value_shortens
+#print axioms UltimateL.Intro.RankMarker.gh_ms_original_source_of_suslin
+#print axioms UltimateL.Intro.RankMarker.gh_ms_original_source_compare
