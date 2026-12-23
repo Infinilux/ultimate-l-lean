@@ -155,6 +155,11 @@ import UltimateL_WoodinGHSectionOld
 import UltimateL_WoodinGHSectionRival
 import UltimateL_WoodinGHSectionBits
 import UltimateL_WoodinGHSectionCounterpoint
+import UltimateL_WoodinGHSectionNamed
+import UltimateL_WoodinGHSectionGraph
+import UltimateL_WoodinGHSectionFilter
+import UltimateL_WoodinGHSectionColumn
+import UltimateL_WoodinGHSectionReply
 import UltimateL_WoodinGHHoldReturn
 import UltimateL_WoodinGHHoldPinnedChild
 import UltimateL_WoodinGHHoldCompetition
@@ -7592,6 +7597,24 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_section_bits_old
 #print axioms UltimateL.Intro.RankMarker.gh_section_finite_old
 #print axioms UltimateL.Intro.RankMarker.gh_section_finite_failure
+
+-- Truth on the original graph and failure of the named trace in the same reply.
+#print axioms UltimateL.Intro.RankMarker.gh_section_image_excluded
+#print axioms UltimateL.Intro.RankMarker.gh_section_image_failure
+#print axioms UltimateL.Intro.RankMarker.gh_section_canonical_failure
+#print axioms UltimateL.Intro.RankMarker.gh_section_no_single_reply
+#print axioms UltimateL.Intro.RankMarker.gh_section_graph
+#print axioms UltimateL.Intro.RankMarker.gh_section_graph_probes
+#print axioms UltimateL.Intro.RankMarker.gh_section_filter_delta
+#print axioms UltimateL.Intro.RankMarker.gh_section_filter_exact
+#print axioms UltimateL.Intro.RankMarker.gh_section_filter
+#print axioms UltimateL.Intro.RankMarker.gh_section_row
+#print axioms UltimateL.Intro.RankMarker.gh_section_column
+#print axioms UltimateL.Intro.RankMarker.gh_section_refined_cell
+#print axioms UltimateL.Intro.RankMarker.gh_section_separation
+
+-- One original child row at cofinally many actual replies.
+#print axioms UltimateL.Intro.RankMarker.gh_section_competition
 
 -- Audited declarations in UltimateL_WoodinGHMartinComparisonRank.
 #print axioms UltimateL.Intro.RankMarker.gh_ms_ordinal_of_preorder
