@@ -1594,6 +1594,7 @@ import UltimateL_WoodinGHOnePullbackBaire
 import UltimateL_WoodinGHRelativeDeterminacyBase
 import UltimateL_WoodinGHOrdinalSuslinCode
 import UltimateL_WoodinGHNativeNormRanks
+import UltimateL_WoodinGHNativeSemiscale
 import UltimateL_WoodinGHSelectedDelays
 import UltimateL_WoodinGHSelectorRows
 

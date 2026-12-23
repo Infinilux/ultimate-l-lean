@@ -881,6 +881,7 @@ import UltimateL_WoodinGHOnePullbackBaire
 import UltimateL_WoodinGHRelativeDeterminacyBase
 import UltimateL_WoodinGHOrdinalSuslinCode
 import UltimateL_WoodinGHNativeNormRanks
+import UltimateL_WoodinGHNativeSemiscale
 import UltimateL_WoodinGHSelectedDelays
 import UltimateL_WoodinGHSelectorRows
 import UltimateL_WoodinSteelBoundedTwoStep
@@ -7983,3 +7984,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ms_constant_pullback
 #print axioms UltimateL.Intro.RankMarker.gh_ms_score_tree
 #print axioms UltimateL.Intro.RankMarker.gh_martin_tail_of_stem
+#print axioms UltimateL.Intro.RankMarker.gh_external_scale_table
+#print axioms UltimateL.Intro.RankMarker.gh_native_suslin_of_comparison
+#print axioms UltimateL.Intro.RankMarker.gh_native_suslin_of_joined_scale
