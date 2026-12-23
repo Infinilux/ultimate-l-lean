@@ -533,6 +533,7 @@ globs = [
   "UltimateL_WoodinGHWitnessDigitBound",
   "UltimateL_WoodinGHWitnessDigitRead",
   "UltimateL_WoodinGHWitnessDigitExit",
+  "UltimateL_WoodinGHWitnessVote",
   "UltimateL_WoodinGHUniformExitLimit",
   "UltimateL_WoodinGHOriginalColumn",
   "UltimateL_WoodinGHOriginalDiagonal",
