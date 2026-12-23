@@ -756,6 +756,7 @@ import UltimateL_WoodinGHOrdinalGameLocalization
 import UltimateL_WoodinGHOrdinalGamePullback
 import UltimateL_WoodinGHOrdinalGameDC
 import UltimateL_WoodinGHOrdinalGameTrees
+import UltimateL_WoodinGHOrdinalTwoSmallTrees
 import UltimateL_WoodinGHCodedDerivation
 import UltimateL_WoodinGHWordSlots
 import UltimateL_WoodinGHPackedLetters
@@ -8084,3 +8085,5 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_large_pruned_branch_comparison
 #print axioms UltimateL.Intro.RankMarker.gh_packed_rank_reduction_closed
 #print axioms UltimateL.Intro.RankMarker.gh_large_pruned_continuous_pullback
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_small_pullback
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_two_small_trees
