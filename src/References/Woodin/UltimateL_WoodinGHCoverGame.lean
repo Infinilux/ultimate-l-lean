@@ -65,18 +65,20 @@ theorem gh_cover_game (ad : AD_d J) (θ F U A : M.Domain) :
 
 
 /-- Specifications for the finite-path decoder constructed below.
-The diagonal clause needs neither a uniformizer nor a recursion theorem. -/
+The diagonal call may filter replies according to the target real.
+It suffices to keep the reply at the target's own rank. -/
 structure GhCoverOps (ω R θ F U : M.Domain) : Prop where
   add : ∀ p x, M.mem p R → M.mem x R → ∃ q, M.mem q R ∧
     ∀ y, M.mem y R → (Rd_entry_d q y U ↔ y = x ∨ Rd_entry_d p y U)
   collect : ∀ f, Map (M := M) ω R f → ∃ s, M.mem s R ∧
     ∀ y, M.mem y R → (Rd_entry_d s y U ↔
       ∃ q, M.mem q R ∧ ∃ p, M.mem p R ∧ Rd_entry_d q p f ∧ Rd_entry_d p y U)
-  diagonal : ∀ f, Map (M := M) ω R f → ∃ B s, M.mem s R ∧
+  diagonal : ∀ f, Map (M := M) ω R f → ∃ keep : M.Domain → M.Domain → Prop,
+    (∀ y j, Rd_entry_d y j F → keep y j) ∧ ∃ B s, M.mem s R ∧
     (∀ i, M.mem i θ → ∃ p, M.mem p R ∧ Rd_entry_d i p B) ∧
     (∀ i p, M.mem i θ → M.mem p R → Rd_entry_d i p B →
       ∃ r, M.mem r R ∧ Rd_entry_d r p f ∧ ∀ y, M.mem y R → (Rd_entry_d r y U ↔
-        ∃ j, M.mem j i ∧ ∃ q, M.mem q R ∧ Rd_entry_d j q B ∧ Rd_entry_d q y U)) ∧
+        ∃ j, M.mem j i ∧ keep y j ∧ ∃ q, M.mem q R ∧ Rd_entry_d j q B ∧ Rd_entry_d q y U)) ∧
     ∀ y, M.mem y R → (Rd_entry_d s y U ↔
       ∃ i, M.mem i θ ∧ ∃ p, M.mem p R ∧ Rd_entry_d i p B ∧ Rd_entry_d p y U)
 
@@ -127,7 +129,7 @@ include Z ord ops in
 theorem gh_diagonal_cover {f} (map : Map (M := M) ω R f)
     (win : ∀ p, M.mem p R → ∀ q, M.mem q R → Rd_entry_d p q f →
       GhImproves (M := M) R θ F U A p q) : GhCoverGoal (M := M) R θ F U A := by
-  obtain ⟨B,s,sr,total,step,read⟩ := ops.diagonal f map
+  obtain ⟨_,kept,B,s,sr,total,step,read⟩ := ops.diagonal f map
   have all i (it : M.mem i θ) : GhStageOK (M := M) R F U A B i := by
     apply Classical.byContradiction
     intro no
@@ -141,13 +143,13 @@ theorem gh_diagonal_cover {f} (map : Map (M := M) ω R f)
     obtain ⟨r,rr,rp,eq⟩ := step j p jt pr jp
     have ok : GhSafe (M := M) R U A r := by
       intro y yr ry
-      obtain ⟨k,kj,q,qr,kq,qy⟩ := (eq y yr).mp ry
+      obtain ⟨k,kj,_,q,qr,kq,qy⟩ := (eq y yr).mp ry
       exact (ih k kj q qr kq).1 y yr qy
     have h := win r rr p pr rp ok
     refine ⟨h.1,h.2 j jt (fun k kj => ?_)⟩
     obtain ⟨q,qr,kq⟩ := total k (ord.transitive j jt k kj)
     obtain ⟨y,yr,qy,yk⟩ := (ih k kj q qr kq).2
-    exact ⟨y,yr,(eq y yr).mpr ⟨k,kj,q,qr,kq,qy⟩,yk⟩
+    exact ⟨y,yr,(eq y yr).mpr ⟨k,kj,kept y k yk,q,qr,kq,qy⟩,yk⟩
   refine ⟨s,sr,?_,?_⟩
   · intro y yr sy
     obtain ⟨i,it,p,pr,ip,py⟩ := (read y yr).mp sy
