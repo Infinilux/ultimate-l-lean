@@ -894,6 +894,8 @@ globs = [
   "UltimateL_WoodinGHMartinActualBallots",
   "UltimateL_WoodinGHMartinNestedBadCut",
   "UltimateL_WoodinGHMartinNestedBadScore",
+  "UltimateL_WoodinGHMartinConstantPullback",
+  "UltimateL_WoodinGHMartinScoreTree",
   "UltimateL_WoodinGHMartinNormValues",
   "UltimateL_WoodinGHMartinSecondResponse",
   "UltimateL_WoodinGHMartinStrategyFeedback",
