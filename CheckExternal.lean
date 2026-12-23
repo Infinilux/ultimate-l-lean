@@ -281,6 +281,9 @@ import UltimateL_WoodinGHMovingEdge
 import UltimateL_WoodinGHMovingPath
 import UltimateL_WoodinGHMovingReply
 import UltimateL_WoodinGHMovingAnchor
+import UltimateL_WoodinGHMovingAtomic
+import UltimateL_WoodinGHMovingDiagram
+import UltimateL_WoodinGHMovingExit
 import UltimateL_WoodinGHMoveLocal
 import UltimateL_WoodinGHMoveCommon
 import UltimateL_WoodinGHMoveRud
@@ -7052,6 +7055,16 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_moving_pair
 #print axioms UltimateL.Intro.RankMarker.gh_moving_anchor
 #print axioms UltimateL.Intro.RankMarker.gh_moving_descend
+
+-- A reachable quantifier with its own successful update and strict child.
+#print axioms UltimateL.Intro.RankMarker.gh_moving_real
+#print axioms UltimateL.Intro.RankMarker.gh_moving_coordinates
+#print axioms UltimateL.Intro.RankMarker.gh_moving_diagram
+#print axioms UltimateL.Intro.RankMarker.gh_moving_atom_read
+#print axioms UltimateL.Intro.RankMarker.gh_moving_same_atom
+#print axioms UltimateL.Intro.RankMarker.gh_moving_atomic
+#print axioms UltimateL.Intro.RankMarker.gh_moving_nor
+#print axioms UltimateL.Intro.RankMarker.gh_moving_exit
 
 -- Audited erasure of countable ordinal parameters and the exact fixed-code profiles.
 #print axioms UltimateL.Intro.RankMarker.gh_thin_ord_cell

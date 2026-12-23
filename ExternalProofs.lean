@@ -1059,6 +1059,9 @@ import UltimateL_WoodinGHMovingEdge
 import UltimateL_WoodinGHMovingPath
 import UltimateL_WoodinGHMovingReply
 import UltimateL_WoodinGHMovingAnchor
+import UltimateL_WoodinGHMovingAtomic
+import UltimateL_WoodinGHMovingDiagram
+import UltimateL_WoodinGHMovingExit
 import UltimateL_WoodinGHMoveLocal
 import UltimateL_WoodinGHMoveCommon
 import UltimateL_WoodinGHMoveRud
