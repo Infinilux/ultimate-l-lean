@@ -44,9 +44,9 @@ theorem gh_flat_tag_pc {test : M.Domain → M.Domain → Prop}
 
 include real ad dc th idx in
 set_option maxHeartbeats 2200000 in
-theorem gh_flat_step_pc
+theorem gh_flat_step_pc_of_match
     (chart : GhNativeAt Z w R θ f g U H)
-    (base : GhStageLift Z w R θ f g F H)
+    (base : GhBinaryTest Z w R θ (GhChartMatch (M:=M) F H))
     (leaf : GhBinaryTest Z w R θ (fun p q => ∃ X, GhJensenLeaf (M:=M) w z f g S B p X ∧ Rd_entry_d q X H))
     (sub : ∀ p x, Rd_entry_d p x D → M.mem x U)
     (pc : GhBinaryTest Z w R θ (GhChartMatch (M:=M) D H)) :
@@ -56,7 +56,7 @@ theorem gh_flat_step_pc
   let op k p q := ∃ y, GhFlatApply (M:=M) k w R f g D p y ∧ Rd_entry_d q y H
   let tag := GhFlatTagged (M:=M) w R z f g
   have lc : GhBinaryTest Z w R θ lit := by
-    intro a b an bn; exact gh_stage_chart_match Z real ad dc th chart base an bn
+    intro a b an bn; exact base an bn
   have p₀ : GhBinaryTest Z w R θ (tag 0 lit) := by
     apply gh_flat_tag_pc Z real ad dc th idx
     exact @lc
@@ -89,6 +89,20 @@ theorem gh_flat_step_pc
     · exact .inl ⟨i,iw,t,tr,rt,n,y,ty,qy⟩
     · exact .inr (.inl ⟨i,iw,t,tr,rt,n,y,ty,qy⟩)
     · exact .inr (.inr ⟨k,km,i,iw,t,tr,rt,n,y,ty,qy⟩)
+
+include real ad dc th idx in
+set_option maxHeartbeats 2200000 in
+theorem gh_flat_step_pc
+    (chart : GhNativeAt Z w R θ f g U H)
+    (base : GhStageLift Z w R θ f g F H)
+    (leaf : GhBinaryTest Z w R θ (fun p q => ∃ X, GhJensenLeaf (M:=M) w z f g S B p X ∧ Rd_entry_d q X H))
+    (sub : ∀ p x, Rd_entry_d p x D → M.mem x U)
+    (pc : GhBinaryTest Z w R θ (GhChartMatch (M:=M) D H)) :
+    GhBinaryTest Z w R θ (fun p q => ∃ y, GhFlatStep (M:=M) w R z f g S F B D p y ∧ Rd_entry_d q y H) := by
+  intro p q pn qn
+  have b : GhBinaryTest Z w R θ (GhChartMatch (M:=M) F H) := by
+    intro a t na nt; exact gh_stage_chart_match Z real ad dc th chart base na nt
+  exact gh_flat_step_pc_of_match Z real ad dc th idx chart @b @leaf sub @pc pn qn
 
 set_predicate GhFlatReadable / ghFlatReadable_m (w R θ f g D H) in M using Z :=
   ⟪∃ E, GhPresented(w,R,θ,E) ∧ ∀ p ∈ R, ∀ q ∈ R, GhLiftCell(w,f,g,E,p,q) ↔ GhChartMatch(D,H,p,q)⟫

@@ -39,10 +39,10 @@ is readable there, no simultaneous sequence of witnesses for readability
 is used. The construction uses full DC only on subsets of D. -/
 include real ad dc th idx in
 set_option maxHeartbeats 2800000 in
-theorem gh_flat_approximants (ez : ∀ v, ¬ M.mem v z)
+theorem gh_flat_approximants_of_match (ez : ∀ v, ¬ M.mem v z)
     (table : GhFlatTable (M:=M) w R z f g S F B C D)
     (chart : GhNativeAt Z w R θ f g U H) (uc : M.MemberSubset U C)
-    (base : GhStageLift Z w R θ f g F H)
+    (base : GhBinaryTest Z w R θ (GhChartMatch (M:=M) F H))
     (leaf : GhBinaryTest Z w R θ (fun p q => ∃ X, GhJensenLeaf (M:=M) w z f g S B p X ∧ Rd_entry_d q X H))
     (sub : ∀ p x, Rd_entry_d p x D → M.mem x U) :
     ∃ V L, M.IsSetFunctionFromTo J L w V ∧
@@ -94,7 +94,7 @@ theorem gh_flat_approximants (ez : ∀ v, ¬ M.mem v z)
         apply gh_flat_pack Z real ad dc th idx
         intro p q pn qn
         apply gh_pc_congr Z (gh_pc_or Z real ad dc th (old pn qn)
-          (gh_flat_step_pc Z real ad dc th idx chart base @leaf (fun a x ax => sub _ _ (gd a x ax)) @old pn qn))
+          (gh_flat_step_pc_of_match Z real ad dc th idx chart @base @leaf (fun a x ax => sub _ _ (gd a x ax)) @old pn qn))
         intro x xf
         constructor
         · rintro (⟨y,py,qy⟩|⟨y,st,qy⟩)
@@ -109,6 +109,23 @@ theorem gh_flat_approximants (ez : ∀ v, ¬ M.mem v z)
   obtain ⟨L,lf,_,step⟩ := dc V RelA z zv serial
   exact ⟨V,L,lf,fun G gv => ((vr G).mp gv).2,fun i j G A sj ig ja =>
     ((read G A).mp (step i j G A sj ig ja)).2.2⟩
+
+include real ad dc th idx in
+set_option maxHeartbeats 2800000 in
+theorem gh_flat_approximants (ez : ∀ v, ¬ M.mem v z)
+    (table : GhFlatTable (M:=M) w R z f g S F B C D)
+    (chart : GhNativeAt Z w R θ f g U H) (uc : M.MemberSubset U C)
+    (base : GhStageLift Z w R θ f g F H)
+    (leaf : GhBinaryTest Z w R θ (fun p q => ∃ X, GhJensenLeaf (M:=M) w z f g S B p X ∧ Rd_entry_d q X H))
+    (sub : ∀ p x, Rd_entry_d p x D → M.mem x U) :
+    ∃ V L, M.IsSetFunctionFromTo J L w V ∧
+      (∀ G, M.mem G V → GhFlatSub (M:=M) G D ∧ GhFlatReadable Z w R θ f g G H) ∧
+      ∀ i j G G', M.SuccessorOf j i → Rd_entry_d i G L → Rd_entry_d j G' L →
+        ∀ p x, Rd_entry_d p x G' ↔ Rd_entry_d p x G ∨
+          (M.mem p R ∧ M.mem x C ∧ GhFlatStep (M:=M) w R z f g S F B G p x) := by
+  have b : GhBinaryTest Z w R θ (GhChartMatch (M:=M) F H) := by
+    intro a t na nt; exact gh_stage_chart_match Z real ad dc th chart base na nt
+  exact gh_flat_approximants_of_match Z real ad dc th idx ez table chart uc @b @leaf sub
 
 #print axioms gh_flat_local_range
 #print axioms gh_flat_approximants
