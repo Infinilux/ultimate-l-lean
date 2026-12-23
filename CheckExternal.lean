@@ -863,6 +863,7 @@ import UltimateL_WoodinGHOmissionClosure
 import UltimateL_WoodinGHExitRowDiagonal
 import UltimateL_WoodinGHLeastExitBound
 import UltimateL_WoodinGHExitSolutionLimit
+import UltimateL_WoodinGHUniformExitLimit
 import UltimateL_WoodinGHOriginalColumn
 import UltimateL_WoodinGHOriginalDiagonal
 import UltimateL_WoodinGHSectionPrewellorder
@@ -2714,6 +2715,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_solution_above_interpolated_degree
 #check UltimateL.Intro.RankMarker.gh_first_outside_ready
 #print axioms UltimateL.Intro.RankMarker.gh_first_outside_ready
+#check UltimateL.Intro.RankMarker.gh_coincidence_or_uniform_exit_limit
+#print axioms UltimateL.Intro.RankMarker.gh_coincidence_or_uniform_exit_limit
+#check UltimateL.Intro.RankMarker.gh_uniform_limit_of_no_coincidence
+#print axioms UltimateL.Intro.RankMarker.gh_uniform_limit_of_no_coincidence
+#check UltimateL.Intro.RankMarker.gh_first_limit_in_segment
+#print axioms UltimateL.Intro.RankMarker.gh_first_limit_in_segment
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
