@@ -888,6 +888,8 @@ globs = [
   "UltimateL_WoodinGHMartinCutOrder",
   "UltimateL_WoodinGHMartinScoreMerge",
   "UltimateL_WoodinGHMartinBallotMeasure",
+  "UltimateL_WoodinGHMartinRowComplete",
+  "UltimateL_WoodinGHMartinLiveTower",
   "UltimateL_WoodinGHMartinWordLanes",
   "UltimateL_WoodinGHHoldLiveFactor",
   "UltimateL_WoodinGHHoldPivotCopies",
