@@ -862,6 +862,8 @@ globs = [
   "UltimateL_WoodinGHExitAtState",
   "UltimateL_WoodinGHRichCofinalState",
   "UltimateL_WoodinGHStateCompetitors",
+  "UltimateL_WoodinGHOrdinalRealPosition",
+  "UltimateL_WoodinGHOrdinalNestedDrift",
   "UltimateL_WoodinGHThinMap",
   "UltimateL_WoodinGHThinCount",
   "UltimateL_WoodinGHThinSyntax",
