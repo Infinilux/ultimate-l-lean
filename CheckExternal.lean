@@ -836,6 +836,7 @@ import UltimateL_WoodinGHPositiveCarrierDigits
 import UltimateL_WoodinGHMarkedCarrierReflection
 import UltimateL_WoodinGHSCSCarrierSeparation
 import UltimateL_WoodinGHSteelTrangParameterCarrier
+import UltimateL_WoodinGHSteelTrangInnerPowerset
 import UltimateL_WoodinGHPositiveDescent
 import UltimateL_WoodinGHKleeneBrouwer
 import UltimateL_WoodinGHLeastWords
@@ -7925,3 +7926,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_two_suslin_of_presented
 #print axioms UltimateL.Intro.RankMarker.gh_steel_trang_carrier_of_native
 #print axioms UltimateL.Intro.RankMarker.gh_steel_trang_real_parameter_carrier
+
+-- Steel-Trang uses the relative universe's *own* powerset.
+#print axioms UltimateL.Intro.RankMarker.gh_steel_trang_seed_inclusion
+#print axioms UltimateL.Intro.RankMarker.gh_steel_trang_inner_powerset_exhausts
+#print axioms UltimateL.Intro.RankMarker.gh_steel_trang_relative_inner_powerset
