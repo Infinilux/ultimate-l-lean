@@ -4,6 +4,7 @@ import UltimateL_WoodinGHHoldRivalFixedReply
 import UltimateL_WoodinGHMartinCountedPartition
 import UltimateL_WoodinGHMartinGameRow
 import UltimateL_WoodinGHMartinComparison
+import UltimateL_WoodinGHMartinComparisonRank
 import UltimateL_WoodinGHMartinScoredTower
 import UltimateL_WoodinGHUniformFirstWrite
 import UltimateL_WoodinGHCountablySupportedTerms
@@ -7543,3 +7544,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_echo_new_member_not_named
 #print axioms UltimateL.Intro.RankMarker.gh_echo_named_lookup
 #print axioms UltimateL.Intro.RankMarker.gh_hold_rival_new_names_competition
+
+-- Audited declarations in UltimateL_WoodinGHMartinComparisonRank.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_ordinal_of_preorder
+#print axioms UltimateL.Intro.RankMarker.gh_ms_comparison_rank
