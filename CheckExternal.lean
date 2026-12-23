@@ -178,6 +178,19 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHUnionCountReduction
+import UltimateL_WoodinGHUnionOmegaOneBound
+import UltimateL_WoodinGHUnionOmegaOneGap
+import UltimateL_WoodinGHUnionCountOrdinal
+import UltimateL_WoodinGHUnionSeedSample
+import UltimateL_WoodinGHUnionManyOrigin
+import UltimateL_WoodinGHUnionHodPass
+import UltimateL_WoodinGHUnionCountPass
+import UltimateL_WoodinGHUnionCountLaw
+import UltimateL_WoodinGHUnionTopSample
+import UltimateL_WoodinGHUnionFullMartin
+import UltimateL_WoodinGHUnionRealVote
+import UltimateL_WoodinGHUnionFullSample
 import UltimateL_WoodinGHUnionGeneratingTheta
 import UltimateL_WoodinGHUnionNestedClass
 import UltimateL_WoodinGHUnionMoveGap
@@ -8832,6 +8845,56 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_union_theta_top
 #print axioms UltimateL.Intro.RankMarker.gh_union_generating_top
 #print axioms UltimateL.Intro.RankMarker.gh_union_proper_supremum
+
+-- Audited declarations in UltimateL_WoodinGHUnionFullMartin.
+#print axioms UltimateL.Intro.RankMarker.gh_union_martin_complete
+#print axioms UltimateL.Intro.RankMarker.gh_union_fine_martin
+
+-- Audited declarations in UltimateL_WoodinGHUnionRealVote.
+#print axioms UltimateL.Intro.RankMarker.gh_union_large_digit
+#print axioms UltimateL.Intro.RankMarker.gh_union_real_vote
+
+-- Audited declarations in UltimateL_WoodinGHUnionFullSample.
+#print axioms UltimateL.Intro.RankMarker.gh_union_od_sample
+
+-- Audited declarations in UltimateL_WoodinGHUnionTopSample.
+#print axioms UltimateL.Intro.RankMarker.gh_union_capture_sample
+#print axioms UltimateL.Intro.RankMarker.gh_union_pass_sample
+
+-- Audited declarations in UltimateL_WoodinGHUnionCountPass.
+#print axioms UltimateL.Intro.RankMarker.gh_union_count_pass
+#print axioms UltimateL.Intro.RankMarker.gh_union_count_pass_of_trace
+
+-- Audited declarations in UltimateL_WoodinGHUnionCountLaw.
+#print axioms UltimateL.Intro.RankMarker.gh_union_read_capture
+#print axioms UltimateL.Intro.RankMarker.gh_union_count_derivation
+
+-- Audited declarations in UltimateL_WoodinGHUnionHodPass.
+#print axioms UltimateL.Intro.RankMarker.gh_union_read_real
+#print axioms UltimateL.Intro.RankMarker.gh_union_rank_failure_small
+
+-- Audited declarations in UltimateL_WoodinGHUnionManyOrigin.
+#print axioms UltimateL.Intro.RankMarker.gh_union_many_origin
+#print axioms UltimateL.Intro.RankMarker.gh_union_separation_of_no_many_gaps
+
+-- Audited declarations in UltimateL_WoodinGHUnionSeedSample.
+#print axioms UltimateL.Intro.RankMarker.gh_union_point_excludes_small_seed
+#print axioms UltimateL.Intro.RankMarker.gh_union_count_seed_ods
+#print axioms UltimateL.Intro.RankMarker.gh_union_sample_inner_reals
+
+-- Audited declarations in UltimateL_WoodinGHUnionCountOrdinal.
+#print axioms UltimateL.Intro.RankMarker.gh_union_count_omits
+#print axioms UltimateL.Intro.RankMarker.gh_union_ordinal_name_up
+
+-- Audited declarations in UltimateL_WoodinGHUnionOmegaOneBound.
+#print axioms UltimateL.Intro.RankMarker.gh_union_omega_one_bound
+
+-- Audited declarations in UltimateL_WoodinGHUnionOmegaOneGap.
+#print axioms UltimateL.Intro.RankMarker.gh_union_omega_one_gap
+
+-- Audited declarations in UltimateL_WoodinGHUnionCountReduction.
+#print axioms UltimateL.Intro.RankMarker.gh_union_omega_cofinal_excludes
+#print axioms UltimateL.Intro.RankMarker.gh_union_separation_of_omega_cofinal
 
 -- Audited declarations in UltimateL_WoodinGHParameterSmall.
 #print axioms UltimateL.Intro.RankMarker.gh_parameter_finite
