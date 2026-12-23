@@ -7,6 +7,14 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHProjectionVote
+import UltimateL_WoodinGHProjectionTargetDerivation
+import UltimateL_WoodinGHProjectionTarget
+import UltimateL_WoodinGHPullChoice
+import UltimateL_WoodinGHPullFiber
+import UltimateL_WoodinGHPullPick
+import UltimateL_WoodinGHPatternLevels
+import UltimateL_WoodinGHPatternColumn
 import UltimateL_WoodinGHProjectionExitDerivation
 import UltimateL_WoodinGHProjectionExit
 import UltimateL_WoodinGHSectionCeiling
@@ -4839,3 +4847,31 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHProjectionExitDerivation.
 #print axioms UltimateL.Intro.RankMarker.gh_projection_exit_derivation
+
+-- Audited declarations in UltimateL_WoodinGHPatternColumn.
+#print axioms UltimateL.Intro.RankMarker.gh_pattern_column
+
+-- Audited declarations in UltimateL_WoodinGHPatternLevels.
+#print axioms UltimateL.Intro.RankMarker.gh_forbidden_pattern_levels
+
+-- Audited declarations in UltimateL_WoodinGHPullFiber.
+#print axioms UltimateL.Intro.RankMarker.gh_pull_closed
+
+-- Audited declarations in UltimateL_WoodinGHPullPick.
+#print axioms UltimateL.Intro.RankMarker.gh_pull_unique
+#print axioms UltimateL.Intro.RankMarker.gh_pull_pick
+
+-- Audited declarations in UltimateL_WoodinGHPullChoice.
+#print axioms UltimateL.Intro.RankMarker.gh_choice_of_reduced_tree
+
+-- Audited declarations in UltimateL_WoodinGHProjectionTarget.
+#print axioms UltimateL.Intro.RankMarker.gh_common_projection_target
+#print axioms UltimateL.Intro.RankMarker.gh_projection_target_at_exit
+#print axioms UltimateL.Intro.RankMarker.gh_levels_of_any_projection
+
+-- Audited declarations in UltimateL_WoodinGHProjectionVote.
+#print axioms UltimateL.Intro.RankMarker.gh_any_projection_vote_with_base
+#print axioms UltimateL.Intro.RankMarker.gh_projection_cover_or_vote
+
+-- Audited declarations in UltimateL_WoodinGHProjectionTargetDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_projection_target_derivation
