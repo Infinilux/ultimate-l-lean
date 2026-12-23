@@ -48,6 +48,8 @@
 
 **第 3 项：内模型重建整套序数秩。** [gh_native_norm_ranks](../src/References/Woodin/UltimateL_WoodinGHNativeNormRanks.lean) 从内模型里的一张按行比较的严格关系，构造一张内模型序数秩表，逐行保持并反射外部原始秩的等值与严格序。全程不要求外层旧秩、秩图或可数选择函数属于内层。对真实 trace 路线，这一步用于把外部 UB 半尺度的比较信息变为内层秩；接下来仍须安置联合比较码、运输极限律，并兑现 Steel 的 within-scales 论证。这不是全体相对模型的 AD⁺ 证明。
 
+**第 3 项：从一份比较实数集到内层 Suslin 树。** [gh_native_suslin_of_joined_scale](../src/References/Woodin/UltimateL_WoodinGHNativeSemiscale.lean) 只要求内层有普通外部尺度全部非严格比较的一份联合实数集代码，即可在内层造出一棵真正的序数树，并对每个 x 双向验证投影恰好等于原集合。证明将非严格比较反向取补形成逐行严格序，再重建序数标签并运输极限律。这个方向不要求内外实数相同，也不要求尺度的序数序列属于内层；内层只用对实数的可数选择。实际 trace 应用仍需先证原始尺度有 UB 联合代码，再使用“within scales”的 AD⁺ 推论；不能据此宣布第 3 项已完成。
+
 ## 文献怎样用
 
 - [Woodin，*In Search of Ultimate-L*，Theorem 2.4，PDF 第 29 页](https://imsarchives.nus.edu.sg/oldwww2/events/2019/logicss/files/woodin.pdf#page=29)：真类 Woodin 和 UB 的 `A` 给出 `L(A,ℝ) ⊨ AD⁺`；文献中的定理陈述不能当作仓库已有的 Lean 证明。外层 `V` 中 UB 不等于已经给出内层两棵普通树。
