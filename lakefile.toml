@@ -903,6 +903,7 @@ globs = [
   "UltimateL_WoodinGHMartinScoreTree",
   "UltimateL_WoodinGHMartinScoreSection",
   "UltimateL_WoodinGHMartinRawAssembly",
+  "UltimateL_WoodinGHMartinTwoSuslin",
   "UltimateL_WoodinGHMartinNormValues",
   "UltimateL_WoodinGHMartinSecondResponse",
   "UltimateL_WoodinGHMartinStrategyFeedback",

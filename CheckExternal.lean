@@ -38,6 +38,7 @@ import UltimateL_WoodinGHMartinConstantPullback
 import UltimateL_WoodinGHMartinScoreTree
 import UltimateL_WoodinGHMartinScoreSection
 import UltimateL_WoodinGHMartinRawAssembly
+import UltimateL_WoodinGHMartinTwoSuslin
 import UltimateL_WoodinGHMartinNormValues
 import UltimateL_WoodinGHMartinSecondResponse
 import UltimateL_WoodinGHMartinStrategyFeedback
@@ -8007,3 +8008,11 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ms_presented_of_positive_projection
 #print axioms UltimateL.Intro.RankMarker.gh_martin_project_ballot_win
 #print axioms UltimateL.Intro.RankMarker.gh_martin_positive_projection
+
+-- Full native forward Martin--Steel theorem and its exact trace reduction.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_shared_ballot_inputs_of_dual
+#print axioms UltimateL.Intro.RankMarker.gh_martin_of_small_suslin_cosuslin
+#print axioms UltimateL.Intro.RankMarker.gh_martin_local_small
+#print axioms UltimateL.Intro.RankMarker.gh_martin_two_suslin
+#print axioms UltimateL.Intro.RankMarker.gh_martin_relative_scs
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_scs_carrier
