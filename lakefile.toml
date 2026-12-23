@@ -129,6 +129,15 @@ globs = [
 name = "ReferencesWoodin"
 srcDir = "src/References/Woodin"
 globs = [
+  "UltimateL_WoodinGHBoundedNativeImage",
+  "UltimateL_WoodinGHSeedDCWithoutChoice",
+  "UltimateL_WoodinGHNamedOriginalRoot",
+  "UltimateL_WoodinGHActualTreeRoot",
+  "UltimateL_WoodinGHAlternativeOriginalGraph",
+  "UltimateL_WoodinGHOriginalRootFromSeedPoint",
+  "UltimateL_WoodinGHOmegaOneSeedNorm",
+  "UltimateL_WoodinGHTreeBelowSeedTheta",
+  "UltimateL_WoodinGHOmegaOneTreeRoot",
   "UltimateL_WoodinGHRootBoundedTransfer",
   "UltimateL_WoodinGHPresentedLayerInSource",
   "UltimateL_WoodinGHAnchorBase",
