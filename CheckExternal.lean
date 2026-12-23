@@ -890,6 +890,7 @@ import UltimateL_WoodinGHNegativeLiftSystems
 import UltimateL_WoodinGHOnePullbackBaire
 import UltimateL_WoodinGHRelativeDeterminacyBase
 import UltimateL_WoodinGHOrdinalSuslinCode
+import UltimateL_WoodinGHPureTreeCode
 import UltimateL_WoodinGHNativeNormRanks
 import UltimateL_WoodinGHNativeSemiscale
 import UltimateL_WoodinGHTraceScaleJoin
@@ -8035,3 +8036,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_game_graphs
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_win_iff_native
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_strategy_absolute
+#print axioms UltimateL.Intro.RankMarker.gh_pure_ordinal_tree_code
+#print axioms UltimateL.Intro.RankMarker.gh_pure_ub_generator_code
+#print axioms UltimateL.Intro.RankMarker.gh_trace_pure_code_of_ub_scale
