@@ -14,6 +14,12 @@ import UltimateL_WoodinGHMartinSourceLimit
 import UltimateL_WoodinGHMartinNormValues
 import UltimateL_WoodinGHMartinSecondResponse
 import UltimateL_WoodinGHMartinStrategyFeedback
+import UltimateL_WoodinGHMartinWeave
+import UltimateL_WoodinGHMartinBallotLoops
+import UltimateL_WoodinGHMartinBallotRuns
+import UltimateL_WoodinGHMartinCutOrder
+import UltimateL_WoodinGHMartinScoreMerge
+import UltimateL_WoodinGHMartinBallotMeasure
 import UltimateL_WoodinGHMartinWordLanes
 import UltimateL_WoodinGHCommonEntryTrace
 import UltimateL_WoodinGHDepartureRivalBad
@@ -7773,6 +7779,29 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHMartinStrategyFeedback.
 #print axioms UltimateL.Intro.RankMarker.gh_martin_amalgamate_first_strategy
+
+-- Ballot ultrafilters from the two safe lanes at a live node.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_delayed_fixed
+#print axioms UltimateL.Intro.RankMarker.gh_martin_weave
+#print axioms UltimateL.Intro.RankMarker.gh_martin_weave_unique
+#print axioms UltimateL.Intro.RankMarker.gh_martin_weave_step
+#print axioms UltimateL.Intro.RankMarker.gh_martin_weave_delay
+#print axioms UltimateL.Intro.RankMarker.gh_martin_delay_reply
+#print axioms UltimateL.Intro.RankMarker.gh_martin_decision_loop
+#print axioms UltimateL.Intro.RankMarker.gh_martin_meet_loop
+#print axioms UltimateL.Intro.RankMarker.gh_martin_attack
+#print axioms UltimateL.Intro.RankMarker.gh_martin_defense
+#print axioms UltimateL.Intro.RankMarker.gh_martin_play_at
+#print axioms UltimateL.Intro.RankMarker.gh_martin_cut_unique
+#print axioms UltimateL.Intro.RankMarker.gh_martin_cut_trans
+#print axioms UltimateL.Intro.RankMarker.gh_martin_bad_trans
+#print axioms UltimateL.Intro.RankMarker.gh_martin_score_decision
+#print axioms UltimateL.Intro.RankMarker.gh_martin_score_cycle
+#print axioms UltimateL.Intro.RankMarker.gh_martin_score_meet
+#print axioms UltimateL.Intro.RankMarker.gh_martin_ballot_decides
+#print axioms UltimateL.Intro.RankMarker.gh_martin_ballot_meet
+#print axioms UltimateL.Intro.RankMarker.gh_martin_ballot_maximal
+#print axioms UltimateL.Intro.RankMarker.gh_martin_ballot_measure
 
 -- Audited declarations in UltimateL_WoodinGHMartinWordLanes.
 #print axioms UltimateL.Intro.RankMarker.gh_martin_word_route_safe
