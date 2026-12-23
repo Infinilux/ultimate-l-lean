@@ -855,6 +855,7 @@ import UltimateL_WoodinGHSCSCarrierSeparation
 import UltimateL_WoodinGHSteelTrangParameterCarrier
 import UltimateL_WoodinGHSteelTrangInnerPowerset
 import UltimateL_WoodinGHSteelTrangRealHull
+import UltimateL_WoodinGHSteelTrangOldCoincidence
 import UltimateL_WoodinGHPositiveDescent
 import UltimateL_WoodinGHKleeneBrouwer
 import UltimateL_WoodinGHLeastWords
@@ -7969,6 +7970,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_steel_trang_reflection_of_all_scs
 #print axioms UltimateL.Intro.RankMarker.gh_marked_scs_basis_of_all
 #print axioms UltimateL.Intro.RankMarker.gh_separation_of_marked_scs_martin
+#print axioms UltimateL.Intro.RankMarker.gh_old_scs_pointclass
+#print axioms UltimateL.Intro.RankMarker.gh_old_scs_witness_of_coincidence
+#print axioms UltimateL.Intro.RankMarker.gh_indexed_old_scs_alternative
 #print axioms UltimateL.Intro.RankMarker.gh_constructible_word_dictionary
 #print axioms UltimateL.Intro.RankMarker.gh_tree_index_set
 #print axioms UltimateL.Intro.RankMarker.gh_suslin_code_reads_in_relative
