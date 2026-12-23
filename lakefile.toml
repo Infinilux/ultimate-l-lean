@@ -789,6 +789,8 @@ globs = [
   "UltimateL_WoodinGHLeastODCandidate",
   "UltimateL_WoodinGHLeftmostOD",
   "UltimateL_WoodinGHMarkedLiftSystems",
+  "UltimateL_WoodinGHFoldGraph",
+  "UltimateL_WoodinGHFoldExact",
   "UltimateL_WoodinGHHfCriterion",
   "UltimateL_WoodinGHPackDerivation",
   "UltimateL_WoodinGHPackStore",
