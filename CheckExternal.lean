@@ -565,6 +565,9 @@ import UltimateL_WoodinGHVoteObFlip
 import UltimateL_WoodinGHVoteObFiber
 import UltimateL_WoodinGHVoteTupleCode
 import UltimateL_WoodinGHVoteObQuery
+import UltimateL_WoodinGHVoteObProjection
+import UltimateL_WoodinGHVoteObColumns
+import UltimateL_WoodinGHVoteColumnCover
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -2044,6 +2047,26 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ob_query_hit
 #check UltimateL.Intro.RankMarker.gh_ob_query_in_family
 #print axioms UltimateL.Intro.RankMarker.gh_ob_query_in_family
+#check UltimateL.Intro.RankMarker.gh_ob_negative
+#print axioms UltimateL.Intro.RankMarker.gh_ob_negative
+#check UltimateL.Intro.RankMarker.gh_project_output_ob
+#print axioms UltimateL.Intro.RankMarker.gh_project_output_ob
+#check UltimateL.Intro.RankMarker.gh_join_ob
+#print axioms UltimateL.Intro.RankMarker.gh_join_ob
+#check UltimateL.Intro.RankMarker.gh_slice_choice_of_columns
+#print axioms UltimateL.Intro.RankMarker.gh_slice_choice_of_columns
+#check UltimateL.Intro.RankMarker.gh_ob_slice
+#print axioms UltimateL.Intro.RankMarker.gh_ob_slice
+#check UltimateL.Intro.RankMarker.gh_separation_of_no_column_barrier
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_no_column_barrier
+#check UltimateL.Intro.RankMarker.gh_column_barrier
+#print axioms UltimateL.Intro.RankMarker.gh_column_barrier
+#check UltimateL.Intro.RankMarker.gh_cover_of_definable_columns
+#print axioms UltimateL.Intro.RankMarker.gh_cover_of_definable_columns
+#check UltimateL.Intro.RankMarker.gh_chart_tests_of_definable_columns
+#print axioms UltimateL.Intro.RankMarker.gh_chart_tests_of_definable_columns
+#check UltimateL.Intro.RankMarker.gh_definable_columns_of_table
+#print axioms UltimateL.Intro.RankMarker.gh_definable_columns_of_table
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
