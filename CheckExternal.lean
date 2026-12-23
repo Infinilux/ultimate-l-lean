@@ -146,6 +146,10 @@ import UltimateL_WoodinGHHoldAtomicExclusion
 import UltimateL_WoodinGHHoldRivalRecurrence
 import UltimateL_WoodinGHHoldRivalUniform
 import UltimateL_WoodinGHHoldRivalNewMember
+import UltimateL_WoodinGHSectionOld
+import UltimateL_WoodinGHSectionRival
+import UltimateL_WoodinGHSectionBits
+import UltimateL_WoodinGHSectionCounterpoint
 import UltimateL_WoodinGHHoldReturn
 import UltimateL_WoodinGHHoldPinnedChild
 import UltimateL_WoodinGHHoldCompetition
@@ -7573,6 +7577,16 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_echo_new_member_not_named
 #print axioms UltimateL.Intro.RankMarker.gh_echo_named_lookup
 #print axioms UltimateL.Intro.RankMarker.gh_hold_rival_new_names_competition
+
+-- Old-parameter sections at a successful rival response.
+#print axioms UltimateL.Intro.RankMarker.gh_section_representative
+#print axioms UltimateL.Intro.RankMarker.gh_section_failure
+#print axioms UltimateL.Intro.RankMarker.gh_section_rival_failure
+#print axioms UltimateL.Intro.RankMarker.gh_section_not_sound
+#print axioms UltimateL.Intro.RankMarker.gh_section_masks
+#print axioms UltimateL.Intro.RankMarker.gh_section_bits_old
+#print axioms UltimateL.Intro.RankMarker.gh_section_finite_old
+#print axioms UltimateL.Intro.RankMarker.gh_section_finite_failure
 
 -- Audited declarations in UltimateL_WoodinGHMartinComparisonRank.
 #print axioms UltimateL.Intro.RankMarker.gh_ms_ordinal_of_preorder
