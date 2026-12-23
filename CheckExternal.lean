@@ -1,3 +1,12 @@
+import UltimateL_WoodinGHHoldLiveWriterPlay
+import UltimateL_WoodinGHHoldPivotGame
+import UltimateL_WoodinGHHoldPivotSync
+import UltimateL_WoodinGHJensenGeneratorEdges
+import UltimateL_WoodinGHMartinRoutingTable
+import UltimateL_WoodinGHMartinStarComplement
+import UltimateL_WoodinGHRealBasisHits
+import UltimateL_WoodinGHTruthFirstDeparture
+import UltimateL_WoodinGHTruthPivotDeparture
 import UltimateL_WoodinGHCardinalQuotientNorm
 import UltimateL_WoodinGHMartinFirstExit
 import UltimateL_WoodinGHMartinSafeChildren
@@ -7346,3 +7355,46 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHTruthLastWrite.
 #print axioms UltimateL.Intro.RankMarker.gh_truth_last_write
 #print axioms UltimateL.Intro.RankMarker.gh_truth_last_write_of_outside
+
+-- Audited declarations in UltimateL_WoodinGHHoldLiveWriterPlay.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_live_writer_play
+
+-- Audited declarations in UltimateL_WoodinGHHoldPivotGame.
+#print axioms UltimateL.Intro.RankMarker.gh_pivot_game_terminal
+#print axioms UltimateL.Intro.RankMarker.gh_pivot_game_descent
+
+-- Audited declarations in UltimateL_WoodinGHHoldPivotSync.
+#print axioms UltimateL.Intro.RankMarker.gh_pivot_sync_atomic
+
+-- Audited declarations in UltimateL_WoodinGHJensenGeneratorEdges.
+#print axioms UltimateL.Intro.RankMarker.gh_jensen_generator_from_presented_norm
+#print axioms UltimateL.Intro.RankMarker.gh_actual_generator_below_omega_two
+#print axioms UltimateL.Intro.RankMarker.gh_jensen_generator_edges
+
+-- Audited declarations in UltimateL_WoodinGHMartinRoutingTable.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_split_code
+#print axioms UltimateL.Intro.RankMarker.gh_martin_routing_table
+
+-- Audited declarations in UltimateL_WoodinGHMartinStarComplement.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_eval_nonexpansive
+#print axioms UltimateL.Intro.RankMarker.gh_martin_build_star_from_dual
+#print axioms UltimateL.Intro.RankMarker.gh_martin_eval_exists
+#print axioms UltimateL.Intro.RankMarker.gh_martin_eval_finite_read
+#print axioms UltimateL.Intro.RankMarker.gh_martin_star_complement_tree
+#print axioms UltimateL.Intro.RankMarker.gh_martin_star_projects
+#print axioms UltimateL.Intro.RankMarker.gh_martin_star_actual_cosuslin
+
+-- Audited declarations in UltimateL_WoodinGHRealBasisHits.
+#print axioms UltimateL.Intro.RankMarker.gh_low_finite_hits_of_ordinary_basis
+#print axioms UltimateL.Intro.RankMarker.gh_hits_of_ordinary_sigma_rows
+#print axioms UltimateL.Intro.RankMarker.gh_old_hit_of_ordinary_basis
+#print axioms UltimateL.Intro.RankMarker.gh_real_singleton_of_ordinary_basis
+
+-- Audited declarations in UltimateL_WoodinGHTruthFirstDeparture.
+#print axioms UltimateL.Intro.RankMarker.gh_truth_first_departure
+#print axioms UltimateL.Intro.RankMarker.gh_truth_fixed_departure
+
+-- Audited declarations in UltimateL_WoodinGHTruthPivotDeparture.
+#print axioms UltimateL.Intro.RankMarker.gh_exit_tape_align
+#print axioms UltimateL.Intro.RankMarker.gh_truth_pivot_departure
+#print axioms UltimateL.Intro.RankMarker.gh_truth_drop_or_departure
