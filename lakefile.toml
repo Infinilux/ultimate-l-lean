@@ -802,6 +802,7 @@ globs = [
   "UltimateL_WoodinGHHoldLiveChild",
   "UltimateL_WoodinGHHoldLiveCompetition",
   "UltimateL_WoodinGHHoldReturn",
+  "UltimateL_WoodinGHHoldPinnedChild",
   "UltimateL_WoodinGHHoldCompetition",
   "UltimateL_WoodinGHHoldDrop",
   "UltimateL_WoodinGHHoldShift",

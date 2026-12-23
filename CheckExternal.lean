@@ -67,6 +67,7 @@ import UltimateL_WoodinGHHoldExitDerivation
 import UltimateL_WoodinGHHoldLiveChild
 import UltimateL_WoodinGHHoldLiveCompetition
 import UltimateL_WoodinGHHoldReturn
+import UltimateL_WoodinGHHoldPinnedChild
 import UltimateL_WoodinGHHoldCompetition
 import UltimateL_WoodinGHHoldDrop
 import UltimateL_WoodinGHHoldShift
@@ -7140,3 +7141,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_hold_live_derivation
 #print axioms UltimateL.Intro.RankMarker.gh_hold_live_return
 #print axioms UltimateL.Intro.RankMarker.gh_hold_live_competition
+
+-- Audited declarations in UltimateL_WoodinGHHoldPinnedChild.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_pinned_child
+#print axioms UltimateL.Intro.RankMarker.gh_hold_pinned_no_atom
