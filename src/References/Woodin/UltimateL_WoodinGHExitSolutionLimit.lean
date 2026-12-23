@@ -94,15 +94,13 @@ theorem gh_exit_bound_below_every_solution
       (either_reduces_trans Z gap.real ((gh_signed_iff_either_reduces Z gap.real gap.finite dr).mp de)
         ((gh_signed_iff_either_reduces Z gap.real gap.finite er).mp ec)))
 
-include gap point np ok small bad cut in
-theorem gh_solution_rank_clears_limit {P α F ρ ε : M.Domain}
-    (rw : RankedWadge (D:=M) w R P α F) (rc : Rd_entry_d C ρ F)
-    (er : M.MemberSubset E R) (re : Rd_entry_d E ε F)
-    (φ : Formula 1 2) (cl : φ.FreeClosed)
-    (yes : Rt_truth_d E R (ghTraceReal φ cl) (fun i => [x,f,g].get i)) :
+include real finite in
+theorem gh_limit_rank_of_interpolation {P α F ρ ε : M.Domain}
+    (rw : RankedWadge (D:=M) w R P α F) (rc : Rd_entry_d C ρ F) (re : Rd_entry_d E ε F)
+    (dr : M.MemberSubset D R) (cd : WadgeStrict w R C D) (de : GhSignedReducible Z R I D E)
+    (interp : ∀ H, M.MemberSubset H R → WadgeStrict w R H D →
+      ∃ U, M.MemberSubset U R ∧ WadgeStrict w R H U ∧ WadgeStrict w R U D) :
     ∃ δ, M.IsLimitOrdinal δ ∧ M.mem ρ δ ∧ M.MemberSubset δ ε := by
-  obtain ⟨D,dr,cd,de,interp⟩ :=
-    gh_solution_above_interpolated_degree Z ok small bad gap point np cut er φ cl yes
   obtain ⟨pow,oa,fn,onto,cmp⟩ := rw
   obtain ⟨cp,ra⟩ := fn.bound_l rc
   obtain ⟨ep,ea⟩ := fn.bound_l re
@@ -121,11 +119,23 @@ theorem gh_solution_rank_clears_limit {P α F ρ ε : M.Domain}
   rcases KP.ordinal_trichotomy_l K (oa.mem da) (oa.mem ea) with eq|le|gt
   · exact eq ▸ fun _ => id
   · exact (oa.mem ea).transitive.memberSubset le
-  exact (gh_not_reverse_of_wadge_strict Z gap.real gap.finite dr
+  exact (gh_not_reverse_of_wadge_strict Z real finite dr
     ((cmp E ep D dp ε ea δ da re rd).mpr gt) de).elim
+
+include gap point np ok small bad cut in
+theorem gh_solution_rank_clears_limit {P α F ρ ε : M.Domain}
+    (rw : RankedWadge (D:=M) w R P α F) (rc : Rd_entry_d C ρ F)
+    (er : M.MemberSubset E R) (re : Rd_entry_d E ε F)
+    (φ : Formula 1 2) (cl : φ.FreeClosed)
+    (yes : Rt_truth_d E R (ghTraceReal φ cl) (fun i => [x,f,g].get i)) :
+    ∃ δ, M.IsLimitOrdinal δ ∧ M.mem ρ δ ∧ M.MemberSubset δ ε := by
+  obtain ⟨D,dr,cd,de,interp⟩ :=
+    gh_solution_above_interpolated_degree Z ok small bad gap point np cut er φ cl yes
+  exact gh_limit_rank_of_interpolation Z gap.real gap.finite rw rc re dr cd de interp
 
 #print axioms gh_first_outside_ready
 #print axioms gh_solution_above_interpolated_degree
 #print axioms gh_exit_bound_below_every_solution
+#print axioms gh_limit_rank_of_interpolation
 #print axioms gh_solution_rank_clears_limit
 end UltimateL.Intro.RankMarker
