@@ -1,3 +1,8 @@
+import UltimateL_WoodinGHFlatStepTranslation
+import UltimateL_WoodinGHReadyUniformRoots
+import UltimateL_WoodinGHReadyStageWidths
+import UltimateL_WoodinGHReadyODConcentration
+import UltimateL_WoodinGHConeSeedClosure
 import UltimateL_WoodinGHCountableRootDecoder
 import UltimateL_WoodinGHNativeJensenFromSeed
 import UltimateL_WoodinGHLocalCutRead
@@ -4852,3 +4857,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #print axioms UltimateL.Intro.RankMarker.gh_countable_original_root_decoder
 #print axioms UltimateL.Intro.RankMarker.gh_original_decoder_or_uncountable_least_root
+
+#print axioms UltimateL.Intro.RankMarker.gh_flat_step_pc
+#print axioms UltimateL.Intro.RankMarker.gh_uniform_root_trace_graph
+#print axioms UltimateL.Intro.RankMarker.gh_od_reals_countable
+#print axioms UltimateL.Intro.RankMarker.gh_cone_seed_norm
+#print axioms UltimateL.Intro.RankMarker.gh_exit_roots_or_seed_closed
