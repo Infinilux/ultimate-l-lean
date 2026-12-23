@@ -16,6 +16,8 @@ import UltimateL_WoodinGHMartinScoreApproximants
 import UltimateL_WoodinGHMartinScoreThread
 import UltimateL_WoodinGHMartinScoreScale
 import UltimateL_WoodinGHMartinMergeGood
+import UltimateL_WoodinGHMartinActualLanes
+import UltimateL_WoodinGHMartinWeaveGood
 import UltimateL_WoodinGHMartinNormValues
 import UltimateL_WoodinGHMartinSecondResponse
 import UltimateL_WoodinGHMartinStrategyFeedback
@@ -7872,6 +7874,13 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHMartinMergeGood.
 #print axioms UltimateL.Intro.RankMarker.gh_ms_good_from_embedding
 #print axioms UltimateL.Intro.RankMarker.gh_ms_common_scores_embed
+
+-- Audited declarations of the actual Martin routing and positive merge.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_numeric_lanes
+#print axioms UltimateL.Intro.RankMarker.gh_ms_actual_routing
+#print axioms UltimateL.Intro.RankMarker.gh_ms_weave_amalgam
+#print axioms UltimateL.Intro.RankMarker.gh_ms_actual_weave_eval
+#print axioms UltimateL.Intro.RankMarker.gh_ms_actual_weave_good
 
 -- Positive digit columns and the exact bounded reflection capsule for the marked decoder.
 #print axioms UltimateL.Intro.RankMarker.gh_positive_digit_dual
