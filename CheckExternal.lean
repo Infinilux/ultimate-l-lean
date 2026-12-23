@@ -865,6 +865,7 @@ import UltimateL_WoodinGHLeastExitBound
 import UltimateL_WoodinGHExitSolutionLimit
 import UltimateL_WoodinGHExitRankCapture
 import UltimateL_WoodinGHExitPointInterval
+import UltimateL_WoodinGHPrincipalRankExclusion
 import UltimateL_WoodinGHUniformExitLimit
 import UltimateL_WoodinGHOriginalColumn
 import UltimateL_WoodinGHOriginalDiagonal
@@ -2743,6 +2744,14 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_equal_theta_iff_below_exit_bound
 #check UltimateL.Intro.RankMarker.gh_first_degree_omitted
 #print axioms UltimateL.Intro.RankMarker.gh_first_degree_omitted
+#check UltimateL.Intro.RankMarker.gh_principal_below_limit_iff
+#print axioms UltimateL.Intro.RankMarker.gh_principal_below_limit_iff
+#check UltimateL.Intro.RankMarker.gh_principal_above_omitted_clears_limit
+#print axioms UltimateL.Intro.RankMarker.gh_principal_above_omitted_clears_limit
+#check UltimateL.Intro.RankMarker.gh_exit_bound_never_principal
+#print axioms UltimateL.Intro.RankMarker.gh_exit_bound_never_principal
+#check UltimateL.Intro.RankMarker.gh_principal_above_omitted_clears_bound
+#print axioms UltimateL.Intro.RankMarker.gh_principal_above_omitted_clears_bound
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
