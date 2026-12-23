@@ -561,6 +561,10 @@ import UltimateL_WoodinGHVoteEscape
 import UltimateL_WoodinGHProjectionPoint
 import UltimateL_WoodinGHVotePointTrees
 import UltimateL_WoodinGHVoteTreeTable
+import UltimateL_WoodinGHVoteObFlip
+import UltimateL_WoodinGHVoteObFiber
+import UltimateL_WoodinGHVoteTupleCode
+import UltimateL_WoodinGHVoteObQuery
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -2018,6 +2022,28 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_slice_trees_of_table
 #check UltimateL.Intro.RankMarker.gh_table_entry_ob
 #print axioms UltimateL.Intro.RankMarker.gh_table_entry_ob
+#check UltimateL.Intro.RankMarker.gh_ob_tree_of_presentation
+#print axioms UltimateL.Intro.RankMarker.gh_ob_tree_of_presentation
+#check UltimateL.Intro.RankMarker.gh_ob_flip
+#print axioms UltimateL.Intro.RankMarker.gh_ob_flip
+#check UltimateL.Intro.RankMarker.gh_ob_label
+#print axioms UltimateL.Intro.RankMarker.gh_ob_label
+#check UltimateL.Intro.RankMarker.gh_ob_output
+#print axioms UltimateL.Intro.RankMarker.gh_ob_output
+#check UltimateL.Intro.RankMarker.gh_ob_fiber
+#print axioms UltimateL.Intro.RankMarker.gh_ob_fiber
+#check UltimateL.Intro.RankMarker.gh_name_ob
+#print axioms UltimateL.Intro.RankMarker.gh_name_ob
+#check UltimateL.Intro.RankMarker.gh_ob_entry
+#print axioms UltimateL.Intro.RankMarker.gh_ob_entry
+#check UltimateL.Intro.RankMarker.gh_query_code
+#print axioms UltimateL.Intro.RankMarker.gh_query_code
+#check UltimateL.Intro.RankMarker.gh_tuple_code
+#print axioms UltimateL.Intro.RankMarker.gh_tuple_code
+#check UltimateL.Intro.RankMarker.gh_ob_query_hit
+#print axioms UltimateL.Intro.RankMarker.gh_ob_query_hit
+#check UltimateL.Intro.RankMarker.gh_ob_query_in_family
+#print axioms UltimateL.Intro.RankMarker.gh_ob_query_in_family
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
