@@ -296,6 +296,7 @@ globs = [
   "UltimateL_WoodinGHDecoderBelowOmegaTwo",
   "UltimateL_WoodinGHAnchorBase",
   "UltimateL_WoodinGHAnchorProtected",
+  "UltimateL_WoodinGHVoteLowRetract",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",
