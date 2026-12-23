@@ -874,6 +874,8 @@ import UltimateL_WoodinGHLeastHitHeight
 import UltimateL_WoodinGHHighRankFootprint
 import UltimateL_WoodinGHRealHitHeight
 import UltimateL_WoodinGHWitnessDigitBound
+import UltimateL_WoodinGHWitnessDigitRead
+import UltimateL_WoodinGHWitnessDigitExit
 import UltimateL_WoodinGHUniformExitLimit
 import UltimateL_WoodinGHOriginalColumn
 import UltimateL_WoodinGHOriginalDiagonal
@@ -2820,6 +2822,16 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_entry_cover_iff
 #check UltimateL.Intro.RankMarker.gh_entry_cover_bound
 #print axioms UltimateL.Intro.RankMarker.gh_entry_cover_bound
+#check UltimateL.Intro.RankMarker.gh_entry_native_root
+#print axioms UltimateL.Intro.RankMarker.gh_entry_native_root
+#check UltimateL.Intro.RankMarker.gh_entry_absolute
+#print axioms UltimateL.Intro.RankMarker.gh_entry_absolute
+#check UltimateL.Intro.RankMarker.gh_entry_decoder_closed
+#print axioms UltimateL.Intro.RankMarker.gh_entry_decoder_closed
+#check UltimateL.Intro.RankMarker.gh_entry_decoder_at_exit
+#print axioms UltimateL.Intro.RankMarker.gh_entry_decoder_at_exit
+#check UltimateL.Intro.RankMarker.gh_entry_ready_club
+#print axioms UltimateL.Intro.RankMarker.gh_entry_ready_club
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
