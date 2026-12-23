@@ -591,6 +591,10 @@ import UltimateL_WoodinGHDiagonalLimit
 import UltimateL_WoodinGHDiagonalSound
 import UltimateL_WoodinGHDiagonalRows
 import UltimateL_WoodinGHDiagonalComplete
+import UltimateL_WoodinGHDiagonalOrdinal
+import UltimateL_WoodinGHDiagonalBound
+import UltimateL_WoodinGHDiagonalExtend
+import UltimateL_WoodinGHDiagonalNodeChart
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -2120,6 +2124,28 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_diagonal_projection
 #check UltimateL.Intro.RankMarker.gh_diagonal_complete
 #print axioms UltimateL.Intro.RankMarker.gh_diagonal_complete
+#check UltimateL.Intro.RankMarker.gh_diagonal_omission
+#print axioms UltimateL.Intro.RankMarker.gh_diagonal_omission
+#check UltimateL.Intro.RankMarker.gh_diagonal_ordinal
+#print axioms UltimateL.Intro.RankMarker.gh_diagonal_ordinal
+#check UltimateL.Intro.RankMarker.gh_common_projection_bound
+#print axioms UltimateL.Intro.RankMarker.gh_common_projection_bound
+#check UltimateL.Intro.RankMarker.gh_cover_rank_bound
+#print axioms UltimateL.Intro.RankMarker.gh_cover_rank_bound
+#check UltimateL.Intro.RankMarker.gh_rank_default
+#print axioms UltimateL.Intro.RankMarker.gh_rank_default
+#check UltimateL.Intro.RankMarker.gh_extend_tree_code
+#print axioms UltimateL.Intro.RankMarker.gh_extend_tree_code
+#check UltimateL.Intro.RankMarker.gh_extend_projection
+#print axioms UltimateL.Intro.RankMarker.gh_extend_projection
+#check UltimateL.Intro.RankMarker.gh_extend_tree
+#print axioms UltimateL.Intro.RankMarker.gh_extend_tree
+#check UltimateL.Intro.RankMarker.gh_subword_range
+#print axioms UltimateL.Intro.RankMarker.gh_subword_range
+#check UltimateL.Intro.RankMarker.gh_node_chart
+#print axioms UltimateL.Intro.RankMarker.gh_node_chart
+#check UltimateL.Intro.RankMarker.gh_word_embedding
+#print axioms UltimateL.Intro.RankMarker.gh_word_embedding
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
