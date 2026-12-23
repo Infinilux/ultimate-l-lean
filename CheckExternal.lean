@@ -7,6 +7,16 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHPlayReal
+import UltimateL_WoodinGHPlayWord
+import UltimateL_WoodinGHPlayRound
+import UltimateL_WoodinGHPlayDescent
+import UltimateL_WoodinGHPlaySample
+import UltimateL_WoodinGHPlayBase
+import UltimateL_WoodinGHPlayRoot
+import UltimateL_WoodinGHPlayStart
+import UltimateL_WoodinGHWilsonPool
+import UltimateL_WoodinGHWilsonTree
 import UltimateL_WoodinGHRankCost
 import UltimateL_WoodinGHLegalStep
 import UltimateL_WoodinGHPlayPosition
@@ -3717,3 +3727,44 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHPlayPush.
 #print axioms UltimateL.Intro.RankMarker.gh_play_projects
 #print axioms UltimateL.Intro.RankMarker.gh_play_active
+
+-- Audited declarations in UltimateL_WoodinGHPlayReal.
+#print axioms UltimateL.Intro.RankMarker.gh_append_inside
+#print axioms UltimateL.Intro.RankMarker.gh_play_real
+
+-- Audited declarations in UltimateL_WoodinGHPlayWord.
+#print axioms UltimateL.Intro.RankMarker.gh_play_word
+
+-- Audited declarations in UltimateL_WoodinGHPlayRound.
+#print axioms UltimateL.Intro.RankMarker.gh_local_choice
+#print axioms UltimateL.Intro.RankMarker.gh_local_next
+
+-- Audited declarations in UltimateL_WoodinGHPlayDescent.
+#print axioms UltimateL.Intro.RankMarker.gh_round_step
+#print axioms UltimateL.Intro.RankMarker.gh_no_round
+
+-- Audited declarations in UltimateL_WoodinGHPlaySample.
+#print axioms UltimateL.Intro.RankMarker.gh_sample_image
+#print axioms UltimateL.Intro.RankMarker.gh_image_counted
+#print axioms UltimateL.Intro.RankMarker.gh_base_rows
+
+-- Audited declarations in UltimateL_WoodinGHPlayBase.
+#print axioms UltimateL.Intro.RankMarker.gh_push_row
+#print axioms UltimateL.Intro.RankMarker.gh_plenty_base
+#print axioms UltimateL.Intro.RankMarker.gh_play_branch
+
+-- Audited declarations in UltimateL_WoodinGHPlayRoot.
+#print axioms UltimateL.Intro.RankMarker.gh_zero_sub
+#print axioms UltimateL.Intro.RankMarker.gh_legal_root
+#print axioms UltimateL.Intro.RankMarker.gh_position_root
+
+-- Audited declarations in UltimateL_WoodinGHPlayStart.
+#print axioms UltimateL.Intro.RankMarker.gh_start_round
+#print axioms UltimateL.Intro.RankMarker.gh_bad_pools_impossible
+
+-- Audited declarations in UltimateL_WoodinGHWilsonPool.
+#print axioms UltimateL.Intro.RankMarker.gh_wilson_pool
+
+-- Audited declarations in UltimateL_WoodinGHWilsonTree.
+#print axioms UltimateL.Intro.RankMarker.gh_wilson_tree
+#print axioms UltimateL.Intro.RankMarker.gh_wilson_tree_derivation
