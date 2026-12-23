@@ -4,6 +4,8 @@ import UltimateL_WoodinGHMartinChildTails
 import UltimateL_WoodinGHMartinMonotoneNumbering
 import UltimateL_WoodinGHMartinNestedExit
 import UltimateL_WoodinGHMartinNestedRealMap
+import UltimateL_WoodinGHMartinNestedRange
+import UltimateL_WoodinGHMartinNestedCode
 import UltimateL_WoodinGHMartinNormDescent
 import UltimateL_WoodinGHMartinNormPreorder
 import UltimateL_WoodinGHMartinNormRank
@@ -15,6 +17,16 @@ import UltimateL_WoodinGHMartinSourceLimit
 import UltimateL_WoodinGHMartinScoreApproximants
 import UltimateL_WoodinGHMartinScoreThread
 import UltimateL_WoodinGHMartinScoreScale
+import UltimateL_WoodinGHMartinMergeGood
+import UltimateL_WoodinGHMartinActualLanes
+import UltimateL_WoodinGHMartinWeaveGood
+import UltimateL_WoodinGHMartinCutMinimum
+import UltimateL_WoodinGHMartinRoutedCut
+import UltimateL_WoodinGHMartinWeaveBad
+import UltimateL_WoodinGHMartinActualNode
+import UltimateL_WoodinGHMartinActualBallots
+import UltimateL_WoodinGHMartinNestedBadCut
+import UltimateL_WoodinGHMartinNestedBadScore
 import UltimateL_WoodinGHMartinNormValues
 import UltimateL_WoodinGHMartinSecondResponse
 import UltimateL_WoodinGHMartinStrategyFeedback
@@ -26,6 +38,7 @@ import UltimateL_WoodinGHMartinScoreMerge
 import UltimateL_WoodinGHMartinBallotMeasure
 import UltimateL_WoodinGHMartinRowComplete
 import UltimateL_WoodinGHMartinLiveTower
+import UltimateL_WoodinGHMartinZeroRow
 import UltimateL_WoodinGHMartinWordLanes
 import UltimateL_WoodinGHCommonEntryTrace
 import UltimateL_WoodinGHDepartureRivalBad
@@ -56,6 +69,7 @@ import UltimateL_WoodinGHUniformFirstWrite
 import UltimateL_WoodinGHCountablySupportedTerms
 import UltimateL_WoodinGHFixedWriteResponse
 import UltimateL_WoodinGHMartinLexAlphabet
+import UltimateL_WoodinGHMartinLexDual
 import UltimateL_WoodinGHMartinRealRouting
 import UltimateL_WoodinGHHoldLiveWriterPlay
 import UltimateL_WoodinGHHoldPivotGame
@@ -918,6 +932,9 @@ import UltimateL_WoodinGHRootDiffuse
 import UltimateL_WoodinGHPositiveCarrierDigits
 import UltimateL_WoodinGHMarkedCarrierReflection
 import UltimateL_WoodinGHSCSCarrierSeparation
+import UltimateL_WoodinGHSteelTrangParameterCarrier
+import UltimateL_WoodinGHSteelTrangInnerPowerset
+import UltimateL_WoodinGHSteelTrangRealHull
 import UltimateL_WoodinGHPositiveDescent
 import UltimateL_WoodinGHKleeneBrouwer
 import UltimateL_WoodinGHLeastWords
@@ -951,6 +968,7 @@ import UltimateL_WoodinGHNativeBitFlip
 import UltimateL_WoodinGHNegativeLiftSystems
 import UltimateL_WoodinGHOnePullbackBaire
 import UltimateL_WoodinGHRelativeDeterminacyBase
+import UltimateL_WoodinGHOrdinalSuslinCode
 import UltimateL_WoodinGHSelectedDelays
 import UltimateL_WoodinGHSelectorRows
 import UltimateL_WoodinSteelBoundedTwoStep
@@ -8243,9 +8261,44 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in the Martin score diagonal modules.
 #print axioms UltimateL.Intro.RankMarker.gh_ms_score_approximants
+#print axioms UltimateL.Intro.RankMarker.gh_ms_common_score_align
 #print axioms UltimateL.Intro.RankMarker.gh_ms_common_score_thread
 #print axioms UltimateL.Intro.RankMarker.gh_ms_common_score_limit
 #print axioms UltimateL.Intro.RankMarker.gh_ms_actual_score_scale
+
+-- Audited declarations in UltimateL_WoodinGHMartinMergeGood.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_good_from_embedding
+#print axioms UltimateL.Intro.RankMarker.gh_ms_common_scores_embed
+
+-- Audited declarations of the actual Martin routing and positive merge.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_numeric_lanes
+#print axioms UltimateL.Intro.RankMarker.gh_ms_actual_routing
+#print axioms UltimateL.Intro.RankMarker.gh_ms_weave_amalgam
+#print axioms UltimateL.Intro.RankMarker.gh_ms_actual_weave_eval
+#print axioms UltimateL.Intro.RankMarker.gh_ms_actual_weave_good
+
+-- Audited declarations for the negative weave and actual ballot node.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_leftmost_cut_le
+#print axioms UltimateL.Intro.RankMarker.gh_ms_cut_strict_no_reverse
+#print axioms UltimateL.Intro.RankMarker.gh_ms_packed_input
+#print axioms UltimateL.Intro.RankMarker.gh_ms_cut_from_exit
+#print axioms UltimateL.Intro.RankMarker.gh_ms_packed_cut_exists
+#print axioms UltimateL.Intro.RankMarker.gh_ms_route_packed_cuts
+#print axioms UltimateL.Intro.RankMarker.gh_ms_actual_weave_bad
+#print axioms UltimateL.Intro.RankMarker.gh_ms_node_from_actual_charts
+
+-- Actual common chart selection and its positive ballot measures.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_ballot_inputs_of_dual
+#print axioms UltimateL.Intro.RankMarker.gh_ms_actual_positive_ballot_measure
+
+-- Claim 3: actual nested negative payoff.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_cut_from_numbered_exit
+#print axioms UltimateL.Intro.RankMarker.gh_ms_compare_changed_prefixes
+#print axioms UltimateL.Intro.RankMarker.gh_ms_choose_left_witness
+#print axioms UltimateL.Intro.RankMarker.gh_ms_lift_left_cut
+#print axioms UltimateL.Intro.RankMarker.gh_ms_nested_source_cut
+#print axioms UltimateL.Intro.RankMarker.gh_ms_nested_packed_cuts
+#print axioms UltimateL.Intro.RankMarker.gh_ms_nested_bad_score
 
 -- Positive digit columns and the exact bounded reflection capsule for the marked decoder.
 #print axioms UltimateL.Intro.RankMarker.gh_positive_digit_dual
@@ -8329,3 +8382,40 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHParameterUniverseLaw.
 #print axioms UltimateL.Intro.RankMarker.gh_scs_union_derivation
+
+-- The lexicographic dual chart transports each actual evaluation witness.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_lex_dual_chart
+#print axioms UltimateL.Intro.RankMarker.gh_martin_lex_dual_actual
+#print axioms UltimateL.Intro.RankMarker.gh_martin_play_zip_iff
+#print axioms UltimateL.Intro.RankMarker.gh_martin_zero_ballot
+#print axioms UltimateL.Intro.RankMarker.gh_martin_zero_row
+#print axioms UltimateL.Intro.RankMarker.gh_martin_zero_projection
+#print axioms UltimateL.Intro.RankMarker.gh_martin_live_tower_nonzero
+
+-- A genuine common SCS-quotient carrier for the four reflection parameters.
+#print axioms UltimateL.Intro.RankMarker.gh_two_suslin_of_presented
+#print axioms UltimateL.Intro.RankMarker.gh_steel_trang_carrier_of_native
+#print axioms UltimateL.Intro.RankMarker.gh_steel_trang_real_parameter_carrier
+
+-- Steel-Trang uses the relative universe's *own* powerset.
+#print axioms UltimateL.Intro.RankMarker.gh_steel_trang_seed_inclusion
+#print axioms UltimateL.Intro.RankMarker.gh_steel_trang_inner_powerset_exhausts
+#print axioms UltimateL.Intro.RankMarker.gh_steel_trang_relative_inner_powerset
+
+-- Exact real-sized hull and the narrow fixed-test source.
+#print axioms UltimateL.Intro.RankMarker.gh_steel_trang_real_hull
+#print axioms UltimateL.Intro.RankMarker.gh_steel_trang_reflection_of_all_scs
+#print axioms UltimateL.Intro.RankMarker.gh_marked_scs_basis_of_all
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_marked_scs_martin
+#print axioms UltimateL.Intro.RankMarker.gh_constructible_word_dictionary
+#print axioms UltimateL.Intro.RankMarker.gh_tree_index_set
+#print axioms UltimateL.Intro.RankMarker.gh_suslin_code_reads_in_relative
+#print axioms UltimateL.Intro.RankMarker.gh_ub_generator_ordinal_code
+#print axioms UltimateL.Intro.RankMarker.gh_martin_eval_from_word_labels
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_word_injective
+#print axioms UltimateL.Intro.RankMarker.gh_martin_splice_causal
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_splice
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_inverse_lipschitz
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_fixed_word
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_preimage
+#print axioms UltimateL.Intro.RankMarker.gh_martin_nested_partition

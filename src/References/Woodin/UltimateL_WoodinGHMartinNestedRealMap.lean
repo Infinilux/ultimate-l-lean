@@ -210,6 +210,49 @@ theorem gh_martin_nested_image_parent {x y k t s c a : M.Domain} (yf : Fn0_d w w
   obtain ⟨_,_,eq,_,_⟩ := ms_cut_unique Z hw yf (gh_martin_cut_code.mp ey) new
   exact eq ▸ (gh_martin_cut_code.mp old).previous_fixed
 
+include Z hw table row in
+/-- On its actual image the nested real embedding also reflects finite
+prefix agreement. No arbitrary extension of an inverse to all reals is meant. -/
+theorem gh_martin_nested_inverse_lipschitz {n x x' y y' : M.Domain} (nw : M.mem n w)
+    (xf : Fn0_d w w x) (x'f : Fn0_d w w x') (yf : Fn0_d w w y) (y'f : Fn0_d w w y')
+    (same : GhMartinAgree (M:=M) n y y') (p : GhMSNestedPlay (M:=M) w D D' F x y)
+    (q : GhMSNestedPlay (M:=M) w D D' F x' y') : GhMartinAgree (M:=M) n x x' := by
+  obtain ⟨k,t,s,c,a,h,d,v,old,sh,ad,g,new⟩ := p
+  obtain ⟨k',t',s',c',a',h',d',v',old',sh',ad',g',new'⟩ := q
+  have p1 := gh_martin_cut_code.mp new
+  have p2 := gh_martin_cut_code.mp new'
+  have pre1 := gh_martin_cut_code.mp old
+  have pre2 := gh_martin_cut_code.mp old'
+  have transfer {i b k d x y} (hi : M.mem i n) (chg : GhMartinChange (M:=M) w k d x y)
+      (ne : i≠k) : Rd_entry_d i b x ↔ Rd_entry_d i b y :=
+    ⟨fun ib => (chg i b).mpr ⟨hw.transitive K n nw i hi,.inr ⟨ne,ib⟩⟩,
+      fun ib => ((((chg i b).mp ib).2).resolve_left (fun h => ne h.1)).2⟩
+  by_cases kn : M.mem k n
+  · have cut := ms_nest_move_cut Z hw nw kn yf y'f same p1
+    obtain ⟨rfl,rfl,rfl,rfl,rfl⟩ := ms_cut_unique Z hw y'f cut p2
+    obtain rfl := (fn0_function_l K table).1.2 _ _ _ sh sh'
+    obtain ⟨_,_,_,_,shift⟩ := ms_node Z row p1.previous p1.successor sh
+    obtain rfl := shift.bijection.1.2 _ _ _ ad ad'
+    intro i hi b
+    by_cases e : i=k
+    · subst i
+      obtain ⟨v₁,v₁p,vc⟩ := pre1.digit
+      obtain ⟨v₂,v₂p,vc'⟩ := pre2.digit
+      have ix : Rd_entry_d k a x := ⟨v₁,v₁p,pre1.child_prefix v₁ vc⟩
+      have ix' : Rd_entry_d k a x' := ⟨v₂,v₂p,pre2.child_prefix v₂ vc'⟩
+      exact ⟨fun ib => (fn0_function_l K xf).1.2 _ _ _ ix ib ▸ ix',
+        fun ib => (fn0_function_l K x'f).1.2 _ _ _ ix' ib ▸ ix⟩
+    · exact (transfer hi g e).trans ((same i hi b).trans (transfer hi g' e).symm)
+  · have k'n : ¬ M.mem k' n := by
+      intro hn
+      have cut := ms_nest_move_cut Z hw nw hn y'f yf (fun i hi b => (same i hi b).symm) p2
+      exact kn ((ms_cut_unique Z hw yf cut p1).1 ▸ hn)
+    intro i hi b
+    exact (transfer hi g (fun e => kn (e ▸ hi))).trans
+      ((same i hi b).trans (transfer hi g' (fun e => k'n (e ▸ hi))).symm)
+
+#print axioms gh_martin_nested_inverse_lipschitz
+
 #print axioms gh_martin_nested_lipschitz
 #print axioms gh_martin_nested_image_parent
 #print axioms gh_martin_nested_table
