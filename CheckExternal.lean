@@ -29,6 +29,8 @@ import UltimateL_WoodinGHMartinActualNode
 import UltimateL_WoodinGHMartinActualBallots
 import UltimateL_WoodinGHMartinNestedBadCut
 import UltimateL_WoodinGHMartinNestedBadScore
+import UltimateL_WoodinGHMartinConstantPullback
+import UltimateL_WoodinGHMartinScoreTree
 import UltimateL_WoodinGHMartinNormValues
 import UltimateL_WoodinGHMartinSecondResponse
 import UltimateL_WoodinGHMartinStrategyFeedback
@@ -7973,3 +7975,11 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_martin_old_word_subcomparison
 #print axioms UltimateL.Intro.RankMarker.gh_martin_outgoing_child_payoff
 #print axioms UltimateL.Intro.RankMarker.gh_martin_fresh_child_payoff
+
+-- Actual Martin--Steel score tree and closed constant-code pullback.
+#print axioms UltimateL.Intro.RankMarker.gh_ms_constant_code
+#print axioms UltimateL.Intro.RankMarker.gh_ms_constant_eval
+#print axioms UltimateL.Intro.RankMarker.gh_ms_constant_closed_graph
+#print axioms UltimateL.Intro.RankMarker.gh_ms_constant_pullback
+#print axioms UltimateL.Intro.RankMarker.gh_ms_score_tree
+#print axioms UltimateL.Intro.RankMarker.gh_martin_tail_of_stem
