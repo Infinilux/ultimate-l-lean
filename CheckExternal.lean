@@ -1,3 +1,19 @@
+import UltimateL_WoodinGHCommonEntryTrace
+import UltimateL_WoodinGHDepartureRivalBad
+import UltimateL_WoodinGHFixedEchoMinimum
+import UltimateL_WoodinGHFixedMinimumTransfer
+import UltimateL_WoodinGHFixedTruthMinimum
+import UltimateL_WoodinGHGapConstructibleCut
+import UltimateL_WoodinGHMartinBallotTower
+import UltimateL_WoodinGHMartinDomainGate
+import UltimateL_WoodinGHMartinResponseStrategy
+import UltimateL_WoodinGHMartinStemTransport
+import UltimateL_WoodinGHMartinStrategyArray
+import UltimateL_WoodinGHMartinStrategyThread
+import UltimateL_WoodinGHMovingPinnedTest
+import UltimateL_WoodinGHMovingSourceDigit
+import UltimateL_WoodinGHSameTableEntryClub
+import UltimateL_WoodinGHSteelFiniteAttempt
 import UltimateL_WoodinGHCountableFlatTrace
 import UltimateL_WoodinGHFixedEchoChallenge
 import UltimateL_WoodinGHHoldRivalFixedReply
@@ -7536,3 +7552,83 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ms_compare_total
 #print axioms UltimateL.Intro.RankMarker.gh_ms_compare_wellfounded
 #print axioms UltimateL.Intro.RankMarker.gh_ms_comparison_order
+
+-- Audited declarations in UltimateL_WoodinGHCommonEntryTrace.
+#print axioms UltimateL.Intro.RankMarker.gh_common_entry_single_trace
+#print axioms UltimateL.Intro.RankMarker.gh_traced_hod_common_entries
+#print axioms UltimateL.Intro.RankMarker.gh_common_entry_support
+#print axioms UltimateL.Intro.RankMarker.gh_common_entry_ready_club
+
+-- Audited declarations in UltimateL_WoodinGHDepartureRivalBad.
+#print axioms UltimateL.Intro.RankMarker.gh_rival_offer_counted
+#print axioms UltimateL.Intro.RankMarker.gh_rival_bad_fixed_iff
+#print axioms UltimateL.Intro.RankMarker.gh_departure_rival_bad
+
+-- Audited declarations in UltimateL_WoodinGHFixedEchoMinimum.
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_echo_minimum
+#print axioms UltimateL.Intro.RankMarker.gh_cofinal_echo_minimum
+
+-- Audited declarations in UltimateL_WoodinGHFixedMinimumTransfer.
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_edge_transfer
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_state_transfer
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_minimum_transfer
+
+-- Audited declarations in UltimateL_WoodinGHFixedTruthMinimum.
+#print axioms UltimateL.Intro.RankMarker.gh_prefix_full_or_exit
+#print axioms UltimateL.Intro.RankMarker.gh_prefix_minimum_exists
+#print axioms UltimateL.Intro.RankMarker.gh_prefix_minimum_write
+#print axioms UltimateL.Intro.RankMarker.gh_prefix_minimum_decreases
+
+-- Audited declarations in UltimateL_WoodinGHGapConstructibleCut.
+#print axioms UltimateL.Intro.RankMarker.gh_hod_constructible_iff
+#print axioms UltimateL.Intro.RankMarker.gh_missed_cut_real_nonconstructible
+#print axioms UltimateL.Intro.RankMarker.gh_countable_ordinal_in_cut
+#print axioms UltimateL.Intro.RankMarker.gh_constructible_counted_height
+#print axioms UltimateL.Intro.RankMarker.gh_cut_constructible_real_iff
+
+-- Audited declarations in UltimateL_WoodinGHMartinBallotTower.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_ballot_strategies
+#print axioms UltimateL.Intro.RankMarker.gh_martin_ballot_tower_complete
+
+-- Audited declarations in UltimateL_WoodinGHMartinDomainGate.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_cut_exact
+#print axioms UltimateL.Intro.RankMarker.gh_martin_input_digit
+#print axioms UltimateL.Intro.RankMarker.gh_martin_domain_gate
+#print axioms UltimateL.Intro.RankMarker.gh_martin_domain_number
+
+-- Audited declarations in UltimateL_WoodinGHMartinResponseStrategy.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_real_response_strategy
+#print axioms UltimateL.Intro.RankMarker.gh_martin_ballot_of_lipschitz
+
+-- Audited declarations in UltimateL_WoodinGHMartinStemTransport.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_norm_relation
+#print axioms UltimateL.Intro.RankMarker.gh_martin_embedding_wins_norm
+#print axioms UltimateL.Intro.RankMarker.gh_martin_cylinder_response
+#print axioms UltimateL.Intro.RankMarker.gh_martin_paste_digit
+#print axioms UltimateL.Intro.RankMarker.gh_martin_strip_unique
+
+-- Audited declarations in UltimateL_WoodinGHMartinStrategyArray.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_simultaneous_strategies
+
+-- Audited declarations in UltimateL_WoodinGHMartinStrategyThread.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_paste_shift
+#print axioms UltimateL.Intro.RankMarker.gh_martin_winning_strategies_thread
+
+-- Audited declarations in UltimateL_WoodinGHMovingPinnedTest.
+#print axioms UltimateL.Intro.RankMarker.gh_moving_pinned_read
+
+-- Audited declarations in UltimateL_WoodinGHMovingSourceDigit.
+#print axioms UltimateL.Intro.RankMarker.gh_moving_digit_arrow
+#print axioms UltimateL.Intro.RankMarker.gh_moving_two_source_digit
+
+-- Audited declarations in UltimateL_WoodinGHSameTableEntryClub.
+#print axioms UltimateL.Intro.RankMarker.gh_support_chart_keep_same_table
+#print axioms UltimateL.Intro.RankMarker.gh_same_omega_one_table_common_entry_club
+
+-- Audited declarations in UltimateL_WoodinGHSteelFiniteAttempt.
+#print axioms UltimateL.Intro.RankMarker.gh_steel_attempt_branch_reflect
+#print axioms UltimateL.Intro.RankMarker.gh_steel_finite_attempt_encode
+#print axioms UltimateL.Intro.RankMarker.gh_steel_attempt_for_matrix
+#print axioms UltimateL.Intro.RankMarker.gh_steel_finite_attempt_tree_od
+#print axioms UltimateL.Intro.RankMarker.gh_steel_finite_attempt_tree
+#print axioms UltimateL.Intro.RankMarker.gh_steel_finite_attempt_decode
