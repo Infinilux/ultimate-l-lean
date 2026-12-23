@@ -91,6 +91,10 @@ import UltimateL_WoodinGHPathLive
 import UltimateL_WoodinGHThinCofinal
 import UltimateL_WoodinGHThinIndexed
 import UltimateL_WoodinGHThinRich
+import UltimateL_WoodinGHThinOrdinalErase
+import UltimateL_WoodinGHThinOrdinalCover
+import UltimateL_WoodinGHThinOrdinalProfiles
+import UltimateL_WoodinGHOrdinalUnionBase
 import UltimateL_WoodinGHThinMap
 import UltimateL_WoodinGHThinCount
 import UltimateL_WoodinGHThinSyntax
@@ -145,6 +149,7 @@ import UltimateL_WoodinGHMoveFork
 import UltimateL_WoodinGHMoveTrace
 import UltimateL_WoodinGHMoveUnique
 import UltimateL_WoodinGHRankInstructionExit
+import UltimateL_WoodinGHAnchoredRankExit
 import UltimateL_WoodinGHMoveLocal
 import UltimateL_WoodinGHMoveCommon
 import UltimateL_WoodinGHMoveRud
@@ -6841,3 +6846,24 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHPathRich.
 #print axioms UltimateL.Intro.RankMarker.gh_path_rich
 #print axioms UltimateL.Intro.RankMarker.gh_path_answers
+
+-- Audited signed reachability from the actual decoder input.
+#print axioms UltimateL.Intro.RankMarker.gh_signed_rank_exit
+#print axioms UltimateL.Intro.RankMarker.gh_least_signed_states
+#print axioms UltimateL.Intro.RankMarker.gh_anchored_rank_exit_of_subset
+#print axioms UltimateL.Intro.RankMarker.gh_rich_anchored_rank_exit
+
+-- Audited erasure of countable ordinal parameters and the exact fixed-code profiles.
+#print axioms UltimateL.Intro.RankMarker.gh_thin_ord_cell
+#print axioms UltimateL.Intro.RankMarker.gh_thin_ord_erase
+#print axioms UltimateL.Intro.RankMarker.gh_thin_erased_small
+#print axioms UltimateL.Intro.RankMarker.gh_thin_wide_no_ordinal_cap
+#print axioms UltimateL.Intro.RankMarker.gh_capped_rich_small_code
+#print axioms UltimateL.Intro.RankMarker.gh_capped_answers_small_code
+#print axioms UltimateL.Intro.RankMarker.gh_capped_nonod_small_code
+
+
+-- Audited declarations in UltimateL_WoodinGHOrdinalUnionBase.
+#print axioms UltimateL.Intro.RankMarker.gh_dc_countable_indexed_union
+#print axioms UltimateL.Intro.RankMarker.gh_dc_hartogs_initial_union
+#print axioms UltimateL.Intro.RankMarker.gh_dc_hartogs_union_rank
