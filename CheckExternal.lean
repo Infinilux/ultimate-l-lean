@@ -554,6 +554,10 @@ import UltimateL_WoodinGHVoteChoice
 import UltimateL_WoodinGHVoteTruth
 import UltimateL_WoodinGHVoteSolution
 import UltimateL_WoodinGHVoteBarrier
+import UltimateL_WoodinGHVoteRelation
+import UltimateL_WoodinGHVoteLocal
+import UltimateL_WoodinGHVoteQuantifier
+import UltimateL_WoodinGHVoteEscape
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1973,6 +1977,26 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_failed_slice_query
 #check UltimateL.Intro.RankMarker.gh_separation_of_no_vote_barrier
 #print axioms UltimateL.Intro.RankMarker.gh_separation_of_no_vote_barrier
+#check UltimateL.Intro.RankMarker.gh_slice_pick_of_selector
+#print axioms UltimateL.Intro.RankMarker.gh_slice_pick_of_selector
+#check UltimateL.Intro.RankMarker.gh_slice_relation
+#print axioms UltimateL.Intro.RankMarker.gh_slice_relation
+#check UltimateL.Intro.RankMarker.gh_escape_local
+#print axioms UltimateL.Intro.RankMarker.gh_escape_local
+#check UltimateL.Intro.RankMarker.gh_partial_selector_iff
+#print axioms UltimateL.Intro.RankMarker.gh_partial_selector_iff
+#check UltimateL.Intro.RankMarker.gh_select_local
+#print axioms UltimateL.Intro.RankMarker.gh_select_local
+#check UltimateL.Intro.RankMarker.gh_local_code
+#print axioms UltimateL.Intro.RankMarker.gh_local_code
+#check UltimateL.Intro.RankMarker.gh_vote_without_spurious
+#print axioms UltimateL.Intro.RankMarker.gh_vote_without_spurious
+#check UltimateL.Intro.RankMarker.gh_spurious_mono
+#print axioms UltimateL.Intro.RankMarker.gh_spurious_mono
+#check UltimateL.Intro.RankMarker.gh_escape_of_missed_solution
+#print axioms UltimateL.Intro.RankMarker.gh_escape_of_missed_solution
+#check UltimateL.Intro.RankMarker.gh_spurious_escape
+#print axioms UltimateL.Intro.RankMarker.gh_spurious_escape
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
