@@ -1,3 +1,7 @@
+import UltimateL_WoodinGHCountablySupportedTerms
+import UltimateL_WoodinGHFixedWriteResponse
+import UltimateL_WoodinGHMartinLexAlphabet
+import UltimateL_WoodinGHMartinRealRouting
 import UltimateL_WoodinGHHoldLiveWriterPlay
 import UltimateL_WoodinGHHoldPivotGame
 import UltimateL_WoodinGHHoldPivotSync
@@ -7398,3 +7402,22 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_exit_tape_align
 #print axioms UltimateL.Intro.RankMarker.gh_truth_pivot_departure
 #print axioms UltimateL.Intro.RankMarker.gh_truth_drop_or_departure
+
+-- Audited declarations in UltimateL_WoodinGHCountablySupportedTerms.
+#print axioms UltimateL.Intro.RankMarker.gh_countably_indexed_presented_union
+#print axioms UltimateL.Intro.RankMarker.gh_flat_terms_on_countable_support
+
+-- Audited declarations in UltimateL_WoodinGHFixedWriteResponse.
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_write_response
+
+-- Audited declarations in UltimateL_WoodinGHMartinLexAlphabet.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_input_first_alphabet
+#print axioms UltimateL.Intro.RankMarker.gh_martin_packed_prefix_agree
+#print axioms UltimateL.Intro.RankMarker.gh_martin_exact_word_comparison
+
+-- Audited declarations in UltimateL_WoodinGHMartinRealRouting.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_route_lipschitz
+#print axioms UltimateL.Intro.RankMarker.gh_martin_route_safe
+#print axioms UltimateL.Intro.RankMarker.gh_martin_fixes_neighbourhood
+#print axioms UltimateL.Intro.RankMarker.gh_martin_real_partition
+#print axioms UltimateL.Intro.RankMarker.gh_martin_real_route
