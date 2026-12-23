@@ -517,6 +517,7 @@ globs = [
   "UltimateL_WoodinGHOmissionTheta",
   "UltimateL_WoodinGHDecoderWidth",
   "UltimateL_WoodinGHOmissionClosure",
+  "UltimateL_WoodinGHExitRowDiagonal",
   "UltimateL_WoodinGHOriginalColumn",
   "UltimateL_WoodinGHOriginalDiagonal",
   "UltimateL_WoodinGHSectionPrewellorder",
