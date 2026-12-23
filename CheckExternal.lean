@@ -1,3 +1,58 @@
+import UltimateL_WoodinGHReadyUniformTail
+import UltimateL_WoodinGHIndexedTheta
+import UltimateL_WoodinGHLeastTraceDegree
+import UltimateL_WoodinGHActualUnionRoot
+import UltimateL_WoodinGHNormObstruction
+import UltimateL_WoodinGHReadySignedTable
+import UltimateL_WoodinGHJensenBelowExit
+import UltimateL_WoodinGHOmegaOneJensen
+import UltimateL_WoodinGHReadyLeastGraph
+import UltimateL_WoodinGHReadyPersistentFailure
+import UltimateL_WoodinGHClosedGenerator
+import UltimateL_WoodinGHFlatStepTranslation
+import UltimateL_WoodinGHReadyUniformRoots
+import UltimateL_WoodinGHReadyStageWidths
+import UltimateL_WoodinGHReadyODConcentration
+import UltimateL_WoodinGHConeSeedClosure
+import UltimateL_WoodinGHCountableRootDecoder
+import UltimateL_WoodinGHNativeJensenFromSeed
+import UltimateL_WoodinGHLocalCutRead
+import UltimateL_WoodinGHSeedFromLocalNorm
+import UltimateL_WoodinGHShortExitRoot
+import UltimateL_WoodinGHShortCutMatrix
+import UltimateL_WoodinGHShortCutFamily
+import UltimateL_WoodinGHSeedUnionReflection
+import UltimateL_WoodinGHLimitCutRecover
+import UltimateL_WoodinGHBadUnionSlotNorm
+import UltimateL_WoodinGHExitMasterDichotomy
+import UltimateL_WoodinGHHartogsCharts
+import UltimateL_WoodinGHHartogsRead
+import UltimateL_WoodinGHSuccessorSeedNorm
+import UltimateL_WoodinGHSuccessorExitRoot
+import UltimateL_WoodinGHExitInaccessibleOrRoots
+import UltimateL_WoodinGHGenuineJensenOmega
+import UltimateL_WoodinGHNativeJensenStep
+import UltimateL_WoodinGHRootColumnFromProtectedLayer
+import UltimateL_WoodinGHBinaryOmegaMartin
+import UltimateL_WoodinGHBoundedNativeImage
+import UltimateL_WoodinGHSeedDCWithoutChoice
+import UltimateL_WoodinGHNamedOriginalRoot
+import UltimateL_WoodinGHActualTreeRoot
+import UltimateL_WoodinGHAlternativeOriginalGraph
+import UltimateL_WoodinGHOriginalRootFromSeedPoint
+import UltimateL_WoodinGHOmegaOneSeedNorm
+import UltimateL_WoodinGHTreeBelowSeedTheta
+import UltimateL_WoodinGHOmegaOneTreeRoot
+import UltimateL_WoodinGHWellorderedTree
+import UltimateL_WoodinGHOrdinalTreeTrace
+import UltimateL_WoodinGHProjectiveSeed
+import UltimateL_WoodinGHCountableOrdinalNorm
+import UltimateL_WoodinGHSigmaRankSeed
+import UltimateL_WoodinGHProjectivePositive
+import UltimateL_WoodinGHNamedTreePositive
+import UltimateL_WoodinGHCountableTreePositive
+import UltimateL_WoodinGHTraceStageTree
+import UltimateL_WoodinGHCountableTraceStage
 import UltimateL_WoodinGHDelayedStrategy
 import UltimateL_WoodinGHDescentColor
 import UltimateL_WoodinGHExactClock
@@ -744,6 +799,34 @@ import UltimateL_WoodinGHVoteAttachSlices
 import UltimateL_WoodinGHVoteEdgeColumns
 import UltimateL_WoodinGHVoteEdgeObstruction
 import UltimateL_WoodinGHDecoderTask
+import UltimateL_WoodinGHActiveImagePool
+import UltimateL_WoodinGHColumnLevels
+import UltimateL_WoodinGHCountablePool
+import UltimateL_WoodinGHCountableUnionCover
+import UltimateL_WoodinGHDecoderBelowOmegaTwo
+import UltimateL_WoodinGHDecoderCarrier
+import UltimateL_WoodinGHLocalCover
+import UltimateL_WoodinGHMarkedDiagonal
+import UltimateL_WoodinGHMartinGenerators
+import UltimateL_WoodinGHOmegaOneCover
+import UltimateL_WoodinGHOrdinalEvaluation
+import UltimateL_WoodinGHOriginalBoundary
+import UltimateL_WoodinGHOriginalColumn
+import UltimateL_WoodinGHOriginalDiagonal
+import UltimateL_WoodinGHSectionPrewellorder
+import UltimateL_WoodinGHSeedObstruction
+import UltimateL_WoodinGHSuslinCatalogBound
+import UltimateL_WoodinGHSuslinNarrow
+import UltimateL_WoodinGHTraceDualScale
+import UltimateL_WoodinGHUnionProtectedBase
+import UltimateL_WoodinGHVoteChain
+import UltimateL_WoodinGHVoteChartAtoms
+import UltimateL_WoodinGHVoteClosedRoot
+import UltimateL_WoodinGHVoteExhaust
+import UltimateL_WoodinGHVoteOrdinaryTree
+import UltimateL_WoodinGHVotePure
+import UltimateL_WoodinGHVoteSubgraph
+import UltimateL_WoodinGHWadgeUnionPullback
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -4802,6 +4885,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_union_with_base
 #print axioms UltimateL.Intro.RankMarker.gh_martin_vote_with_base
 
+
 -- Audited declarations in UltimateL_WoodinGHBoundedRank.
 #print axioms UltimateL.Intro.RankMarker.gh_norm_of_small_fibers
 #print axioms UltimateL.Intro.RankMarker.gh_pc_in_segment
@@ -5139,3 +5223,301 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHClubDerivation.
 #print axioms UltimateL.Intro.RankMarker.gh_club_test
 #print axioms UltimateL.Intro.RankMarker.gh_club_ready_derivation
+
+#print axioms UltimateL.Intro.RankMarker.gh_wellordered_tree_rank
+
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_tree_projection_absolute
+
+#print axioms UltimateL.Intro.RankMarker.gh_projective_positive_fixed
+
+#print axioms UltimateL.Intro.RankMarker.gh_named_ordinal_tree_fixed
+
+#print axioms UltimateL.Intro.RankMarker.gh_countable_signed_tree_fixed
+
+#print axioms UltimateL.Intro.RankMarker.gh_trace_stage_tree_fixed
+
+#print axioms UltimateL.Intro.RankMarker.gh_trace_countable_stage_union
+
+#print axioms UltimateL.Intro.RankMarker.gh_trace_countable_stage_fixed
+
+#print axioms UltimateL.Intro.RankMarker.gh_exact_native_root_full_image
+
+#print axioms UltimateL.Intro.RankMarker.gh_relative_dc_of_dc
+
+#print axioms UltimateL.Intro.RankMarker.gh_actual_named_original_root
+
+#print axioms UltimateL.Intro.RankMarker.gh_actual_named_tree_original_root
+
+#print axioms UltimateL.Intro.RankMarker.gh_named_original_root_iff_alternative_graph
+
+#print axioms UltimateL.Intro.RankMarker.gh_alternative_original_graph_in_trace
+
+#print axioms UltimateL.Intro.RankMarker.gh_named_original_root_of_seed_point
+
+#print axioms UltimateL.Intro.RankMarker.gh_all_tree_codes_below_seed_norm
+
+#print axioms UltimateL.Intro.RankMarker.gh_actual_tree_below_seed_norm_original_root
+
+#print axioms UltimateL.Intro.RankMarker.gh_all_omega_one_tree_codes_in_every_seed
+
+#print axioms UltimateL.Intro.RankMarker.gh_omega_one_suslin_actual_original_root
+
+#print axioms UltimateL.Intro.RankMarker.gh_martin_decoder_of_protected_layer
+
+#print axioms UltimateL.Intro.RankMarker.gh_presented_martin_entire_pair_slice
+
+#print axioms UltimateL.Intro.RankMarker.gh_native_relative_jensen_step
+
+#print axioms UltimateL.Intro.RankMarker.gh_presented_jensen_omega
+
+#print axioms UltimateL.Intro.RankMarker.gh_initial_cut_collapse
+
+#print axioms UltimateL.Intro.RankMarker.gh_seed_from_local_norm
+
+#print axioms UltimateL.Intro.RankMarker.gh_short_exit_all_original_roots
+
+#print axioms UltimateL.Intro.RankMarker.gh_one_named_cut_matrix
+
+#print axioms UltimateL.Intro.RankMarker.gh_local_norm_coherent_seed_family
+
+#print axioms UltimateL.Intro.RankMarker.gh_exists_bounded_original_root_from_seed_union
+
+#print axioms UltimateL.Intro.RankMarker.gh_named_limit_compare_surjects
+
+#print axioms UltimateL.Intro.RankMarker.gh_bad_union_full_slot_norm
+
+#print axioms UltimateL.Intro.RankMarker.gh_canonical_exit_master
+
+#print axioms UltimateL.Intro.RankMarker.gh_bad_union_has_nonpresented_cut_master
+
+#print axioms UltimateL.Intro.RankMarker.gh_ambient_subset_chart_in_full_model
+
+#print axioms UltimateL.Intro.RankMarker.gh_bounded_hartogs_reader
+
+#print axioms UltimateL.Intro.RankMarker.gh_hartogs_norm_in_same_seed
+
+#print axioms UltimateL.Intro.RankMarker.gh_successor_exit_all_original_roots
+
+#print axioms UltimateL.Intro.RankMarker.gh_regular_nonlimit_hartogs
+
+#print axioms UltimateL.Intro.RankMarker.gh_exit_inaccessible_or_all_original_roots
+
+#print axioms UltimateL.Intro.RankMarker.gh_countable_original_root_decoder
+#print axioms UltimateL.Intro.RankMarker.gh_original_decoder_or_uncountable_least_root
+
+#print axioms UltimateL.Intro.RankMarker.gh_flat_step_pc
+#print axioms UltimateL.Intro.RankMarker.gh_uniform_root_trace_graph
+#print axioms UltimateL.Intro.RankMarker.gh_od_reals_countable
+#print axioms UltimateL.Intro.RankMarker.gh_cone_seed_norm
+#print axioms UltimateL.Intro.RankMarker.gh_exit_roots_or_seed_closed
+
+#print axioms UltimateL.Intro.RankMarker.gh_presented_jensen_omega_one
+#print axioms UltimateL.Intro.RankMarker.gh_omega_one_original_root_decoder
+#print axioms UltimateL.Intro.RankMarker.gh_graph_at_common_root
+#print axioms UltimateL.Intro.RankMarker.gh_presented_decoder_iff_presented_generator
+
+#print axioms UltimateL.Intro.RankMarker.gh_presented_jensen_below_first_exit
+#print axioms UltimateL.Intro.RankMarker.gh_original_decoder_below_first_exit
+#print axioms UltimateL.Intro.RankMarker.gh_original_decoder_or_least_root_above_exit
+
+#print axioms UltimateL.Intro.RankMarker.gh_actual_exit_tree_and_union
+#print axioms UltimateL.Intro.RankMarker.gh_actual_union_exit
+#print axioms UltimateL.Intro.RankMarker.gh_ready_signed_table
+#print axioms UltimateL.Intro.RankMarker.gh_bad_norm_no_edge_gluing
+#print axioms UltimateL.Intro.RankMarker.gh_original_decoder_of_root_edges
+
+#print axioms UltimateL.Intro.RankMarker.gh_native_root_support
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_hit_support
+#print axioms UltimateL.Intro.RankMarker.gh_common_below_of_top
+#print axioms UltimateL.Intro.RankMarker.gh_jump_named_root
+#print axioms UltimateL.Intro.RankMarker.gh_indexed_union_theta_above
+#print axioms UltimateL.Intro.RankMarker.gh_first_omission_signed_union
+
+-- Original decoder, columns and marked diagonal.
+#check UltimateL.Intro.RankMarker.gh_original_column
+#check UltimateL.Intro.RankMarker.gh_original_strict
+#check UltimateL.Intro.RankMarker.gh_levels_of_catalogue
+#check UltimateL.Intro.RankMarker.gh_levels_modulo_small
+#check UltimateL.Intro.RankMarker.gh_original_levels
+#check UltimateL.Intro.RankMarker.gh_original_of_diagonal_catalogue
+#check UltimateL.Intro.RankMarker.gh_original_seed_of_levels
+#check UltimateL.Intro.RankMarker.gh_original_presented_below_first
+#check UltimateL.Intro.RankMarker.gh_least_original
+#check UltimateL.Intro.RankMarker.gh_original_cases
+#check UltimateL.Intro.RankMarker.gh_original_barrier_of_tests
+#check UltimateL.Intro.RankMarker.gh_separation_of_no_original_barrier
+
+-- Audited declarations in UltimateL_WoodinGHActiveImagePool.
+#print axioms UltimateL.Intro.RankMarker.gh_tree_pool_of_active_images
+#print axioms UltimateL.Intro.RankMarker.gh_tree_presented_of_active_images
+
+-- Audited declarations in UltimateL_WoodinGHColumnLevels.
+#print axioms UltimateL.Intro.RankMarker.gh_levels_of_catalogue
+#print axioms UltimateL.Intro.RankMarker.gh_large_remainder
+#print axioms UltimateL.Intro.RankMarker.gh_levels_of_local_cover
+#print axioms UltimateL.Intro.RankMarker.gh_levels_modulo_small
+
+-- Audited declarations in UltimateL_WoodinGHCountablePool.
+#print axioms UltimateL.Intro.RankMarker.gh_principal_of_injected_domain
+#print axioms UltimateL.Intro.RankMarker.gh_measure_cover_countable
+#print axioms UltimateL.Intro.RankMarker.gh_countable_tree_presented
+
+-- Audited declarations in UltimateL_WoodinGHCountableUnionCover.
+#print axioms UltimateL.Intro.RankMarker.gh_measure_concentrates_on_stage
+#print axioms UltimateL.Intro.RankMarker.gh_measure_cover_countable_union
+
+-- Audited declarations in UltimateL_WoodinGHDecoderBelowOmegaTwo.
+#print axioms UltimateL.Intro.RankMarker.gh_projection_alphabet_injection
+#print axioms UltimateL.Intro.RankMarker.gh_present_one_sign_below_omega_two
+#print axioms UltimateL.Intro.RankMarker.gh_decoder_omission_above_omega_one
+
+-- Audited declarations in UltimateL_WoodinGHDecoderCarrier.
+#print axioms UltimateL.Intro.RankMarker.gh_marked_carrier_bound
+#print axioms UltimateL.Intro.RankMarker.gh_presented_carrier_bound
+
+-- Audited declarations in UltimateL_WoodinGHDecoderTask.
+#print axioms UltimateL.Intro.RankMarker.gh_wf_of_no_real_chain_dc
+#print axioms UltimateL.Intro.RankMarker.gh_code_of_graph_test_dc
+#print axioms UltimateL.Intro.RankMarker.gh_decoder_witness_code
+#print axioms UltimateL.Intro.RankMarker.gh_indexed_decoder_of_task
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_indexed_decoder
+#print axioms UltimateL.Intro.RankMarker.gh_decoder_witness_graph
+
+-- Audited declarations in UltimateL_WoodinGHFixedTest.
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_internal_dc
+
+-- Audited declarations in UltimateL_WoodinGHLocalCover.
+#print axioms UltimateL.Intro.RankMarker.LocalCover.compress
+#print axioms UltimateL.Intro.RankMarker.LocalCover.iff_local
+#print axioms UltimateL.Intro.RankMarker.LocalCover.shorten
+#print axioms UltimateL.Intro.RankMarker.LocalCover.local_iff_tests
+#print axioms UltimateL.Intro.RankMarker.LocalCover.modulo_small
+#print axioms UltimateL.Intro.RankMarker.LocalCover.obstruction
+#print axioms UltimateL.Intro.RankMarker.LocalCover.cardinal_index
+
+-- Audited declarations in UltimateL_WoodinGHMarkedDiagonal.
+#print axioms UltimateL.Intro.RankMarker.gh_first_degree_code_carrier
+#print axioms UltimateL.Intro.RankMarker.gh_native_marked_strict_parameter
+#print axioms UltimateL.Intro.RankMarker.gh_marked_strict_above_level
+#print axioms UltimateL.Intro.RankMarker.gh_marked_code_not_in_limit
+
+-- Audited declarations in UltimateL_WoodinGHMartinGenerators.
+#print axioms UltimateL.Intro.RankMarker.gh_martin_generators_large
+#print axioms UltimateL.Intro.RankMarker.gh_martin_avoids_generator
+#print axioms UltimateL.Intro.RankMarker.gh_martin_no_generator_selector
+
+-- Audited declarations in UltimateL_WoodinGHOmegaOneCover.
+#print axioms UltimateL.Intro.RankMarker.gh_omega_one_tree
+#print axioms UltimateL.Intro.RankMarker.gh_omega_one_presented_norm
+#print axioms UltimateL.Intro.RankMarker.gh_omega_one_measure_cover
+
+-- Audited declarations in UltimateL_WoodinGHOrdinalEvaluation.
+#print axioms UltimateL.Intro.RankMarker.gh_bad_union_of_ordinal_evaluation
+#print axioms UltimateL.Intro.RankMarker.gh_first_exit_of_ordinal_evaluation
+
+-- Audited declarations in UltimateL_WoodinGHOriginalBoundary.
+#print axioms UltimateL.Intro.RankMarker.gh_original_levels_of_escape
+#print axioms UltimateL.Intro.RankMarker.gh_original_levels_of_signed
+#print axioms UltimateL.Intro.RankMarker.gh_original_levels_of_either
+#print axioms UltimateL.Intro.RankMarker.gh_original_levels
+#print axioms UltimateL.Intro.RankMarker.gh_original_of_diagonal_catalogue
+#print axioms UltimateL.Intro.RankMarker.gh_original_presented_below_first
+#print axioms UltimateL.Intro.RankMarker.gh_original_seed_of_levels
+#print axioms UltimateL.Intro.RankMarker.gh_least_real_solution
+#print axioms UltimateL.Intro.RankMarker.gh_least_original
+#print axioms UltimateL.Intro.RankMarker.gh_original_cases
+#print axioms UltimateL.Intro.RankMarker.gh_original_barrier_of_tests
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_no_original_barrier
+
+-- Audited declarations in UltimateL_WoodinGHOriginalColumn.
+#print axioms UltimateL.Intro.RankMarker.gh_original_columns
+#print axioms UltimateL.Intro.RankMarker.gh_no_real_chain_dc
+#print axioms UltimateL.Intro.RankMarker.gh_column_map_exists
+#print axioms UltimateL.Intro.RankMarker.gh_original_column
+
+-- Audited declarations in UltimateL_WoodinGHOriginalDiagonal.
+#print axioms UltimateL.Intro.RankMarker.gh_original_closed
+#print axioms UltimateL.Intro.RankMarker.gh_original_below_omitted
+#print axioms UltimateL.Intro.RankMarker.gh_marked_diagonal_exists
+#print axioms UltimateL.Intro.RankMarker.gh_diagonal_outside
+#print axioms UltimateL.Intro.RankMarker.gh_original_strict
+
+-- Audited declarations in UltimateL_WoodinGHRowReal.
+#print axioms UltimateL.Intro.RankMarker.gh_four_real_by_recovery
+#print axioms UltimateL.Intro.RankMarker.gh_four_real_truth_dc
+
+-- Audited declarations in UltimateL_WoodinGHSectionPrewellorder.
+#print axioms UltimateL.Intro.RankMarker.gh_cofinal_sections_of_presented_prewellorders
+#print axioms UltimateL.Intro.RankMarker.gh_sections_of_presented_prewellorder
+
+-- Audited declarations in UltimateL_WoodinGHSeedObstruction.
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_seed_graph_exists
+#print axioms UltimateL.Intro.RankMarker.gh_indexed_unpresented_positive
+
+-- Audited declarations in UltimateL_WoodinGHSuslinCatalogBound.
+#print axioms UltimateL.Intro.RankMarker.gh_omitted_of_suslin_catalog
+#print axioms UltimateL.Intro.RankMarker.gh_sections_bounded_of_suslin_catalog
+
+-- Audited declarations in UltimateL_WoodinGHSuslinNarrow.
+#print axioms UltimateL.Intro.RankMarker.gh_used_suslin_letters
+#print axioms UltimateL.Intro.RankMarker.gh_small_suslin_projection
+
+-- Audited declarations in UltimateL_WoodinGHTraceDualScale.
+#print axioms UltimateL.Intro.RankMarker.gh_trace_separation_of_low_scales_martin
+#print axioms UltimateL.Intro.RankMarker.gh_semiscale_to_small_tree
+#print axioms UltimateL.Intro.RankMarker.gh_small_dual_trees_of_low
+#print axioms UltimateL.Intro.RankMarker.gh_traced_low_of_real_basis
+#print axioms UltimateL.Intro.RankMarker.gh_trace_presentation_of_low_scales_martin
+
+-- Audited declarations in UltimateL_WoodinGHTraceReal.
+#print axioms UltimateL.Intro.RankMarker.gh_trace_real_truth_dc
+
+-- Audited declarations in UltimateL_WoodinGHUnionProtectedBase.
+#print axioms UltimateL.Intro.RankMarker.gh_presented_union_insert_base
+
+-- Audited declarations in UltimateL_WoodinGHVoteChain.
+#print axioms UltimateL.Intro.RankMarker.gh_no_chain_iff_no_packed
+#print axioms UltimateL.Intro.RankMarker.gh_no_fixed_descent_vote
+#print axioms UltimateL.Intro.RankMarker.gh_no_chain_vote_of_selector
+
+-- Audited declarations in UltimateL_WoodinGHVoteChartAtoms.
+#print axioms UltimateL.Intro.RankMarker.gh_vote_chart_of_exhaust
+#print axioms UltimateL.Intro.RankMarker.gh_vote_counted_diagram
+#print axioms UltimateL.Intro.RankMarker.gh_enumerate_chart_atoms
+#print axioms UltimateL.Intro.RankMarker.gh_vote_chart_atoms
+
+-- Audited declarations in UltimateL_WoodinGHVoteClosedRoot.
+#print axioms UltimateL.Intro.RankMarker.gh_closed_answer_stability
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_answer_of_closed_fibres
+#print axioms UltimateL.Intro.RankMarker.gh_closed_rows_stable
+#print axioms UltimateL.Intro.RankMarker.gh_no_leak_iff_predclosed
+#print axioms UltimateL.Intro.RankMarker.gh_predclosed_vote_of_closed_leaks
+
+-- Audited declarations in UltimateL_WoodinGHVoteExhaust.
+#print axioms UltimateL.Intro.RankMarker.gh_vote_real_row
+#print axioms UltimateL.Intro.RankMarker.gh_vote_cover_of_three_tests
+#print axioms UltimateL.Intro.RankMarker.gh_voted_arc_agrees
+#print axioms UltimateL.Intro.RankMarker.gh_vote_exhaust_of_two_tests
+
+-- Audited declarations in UltimateL_WoodinGHVoteOrdinaryTree.
+#print axioms UltimateL.Intro.RankMarker.gh_vote_tests_of_ordinary_trees
+
+-- Audited declarations in UltimateL_WoodinGHVotePure.
+#print axioms UltimateL.Intro.RankMarker.gh_named_decoder_core
+#print axioms UltimateL.Intro.RankMarker.gh_guard_codes_unread
+#print axioms UltimateL.Intro.RankMarker.gh_ready_unread
+#print axioms UltimateL.Intro.RankMarker.gh_decoder_of_trimmed_vote
+
+-- Audited declarations in UltimateL_WoodinGHVoteSubgraph.
+#print axioms UltimateL.Intro.RankMarker.gh_no_chain_of_subgraph
+#print axioms UltimateL.Intro.RankMarker.gh_no_chain_of_subcolumn
+#print axioms UltimateL.Intro.RankMarker.gh_real_no_chain_of_subcolumn
+#print axioms UltimateL.Intro.RankMarker.gh_vote_no_chain_of_subcolumns
+
+-- Audited declarations in UltimateL_WoodinGHWadgeUnionPullback.
+#print axioms UltimateL.Intro.RankMarker.gh_accepted_union_gap
+#print axioms UltimateL.Intro.RankMarker.gh_first_omission_as_union
+#print axioms UltimateL.Intro.RankMarker.gh_minimum_accepted_solution
+#print axioms UltimateL.Intro.RankMarker.gh_internal_union_preimage
+#print axioms UltimateL.Intro.RankMarker.gh_internal_union_signed
+#print axioms UltimateL.Intro.RankMarker.gh_signed_union_or_strict

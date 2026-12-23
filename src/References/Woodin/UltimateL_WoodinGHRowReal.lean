@@ -77,9 +77,12 @@ noncomputable def ghFourReal (ψ : Kh_form_m 5) : Rt_form_m 4 :=
 
 set_option maxHeartbeats 1500000 in
 set_option backward.isDefEq.respectTransparency false in
-include Z C in
-theorem gh_four_real_truth (e : FullMap M V) {ω R f g E a x : M.Domain} (real : Baire_d J ω R)
-    (full : Baire_d (pairs C) (e.map ω) (e.map R)) (idx : Kc_index_d J ω f g)
+include Z in
+theorem gh_four_real_by_recovery {ω R f g E a x : M.Domain} (real : Baire_d J ω R)
+    (recover : ∀ {z f g b}, (∀ a, ¬ M.mem a z) → M.mem z ω →
+      Kc_index_d J ω f g → M.mem b R → Rt_truth_d E R kc_valid_t (fun i => [f,g,b].get i) →
+      ∃ y, Kh_counted_d ω y ∧ Kh_name_d ω z f g b y)
+    (idx : Kc_index_d J ω f g)
     (sub : M.MemberSubset E R) (ar : M.mem a R) (xr : M.mem x R)
     (ψ : Kh_form_m 5) :
     Rt_truth_d E R (ghFourReal ψ) (fun j => [a,x,f,g].get j) ↔ Kh_truth_d E (Kh_counted_d ω) ψ (fun j => [a,x,ω,f,g].get j) := by
@@ -95,7 +98,7 @@ theorem gh_four_real_truth (e : FullMap M V) {ω R f g E a x : M.Domain} (real :
       Rt_truth_d E R (kc_hc_compile_m (ghBindOmegaHC ψ) 6 7 t) (vs ba bx bf bg) ↔
         Kh_truth_d E (Kh_counted_d ω) ψ (fun j => [a,x,ω,f,g].get j) :=
     (gh_hc_compile_by_actual_names Z real.1 hz zw re
-      (fun i br v => gh_valid_name_full_reals Z C e real full i hz zw br v) sub
+      (fun i br v => recover hz zw i br v) sub
       (ghBindOmegaHC ψ) 6 7 t (vs ba bx bf bg) v idx pass).trans (gh_bind_omega_truth Z real idx ar xr ψ)
   have pin (u : Fin 8 → M.Domain) (i j : Fin 8) (uf : u 6 = f) (ug : u 7 = g)
       (br : M.mem (u i) R) (yr : M.mem (u j) R) :
@@ -110,7 +113,7 @@ theorem gh_four_real_truth (e : FullMap M V) {ω R f g E a x : M.Domain} (real :
     rw [e₄] at r₄
     refine (and_congr r₃ r₄).trans ⟨?_,?_⟩
     · rintro ⟨va,pn⟩
-      obtain ⟨y,_,ny⟩ := gh_valid_name_full_reals Z C e real full idx hz zw br va
+      obtain ⟨y,_,ny⟩ := recover hz zw idx br va
       exact ((gh_real_hc_root_truth Z real idx hz zw yr ny).mp pn) ▸ ny
     · intro name
       have pn := (gh_real_hc_root_truth (E := E) Z real idx hz zw yr name).mpr rfl
@@ -146,6 +149,26 @@ theorem gh_four_real_truth (e : FullMap M V) {ω R f g E a x : M.Domain} (real :
       (pin u 2 5 rfl rfl bxr xr).mpr nx,(pin u 1 6 rfl rfl bfr fr).mpr nf,
       (pin u 0 7 rfl rfl bgr gr).mpr ng,(truth ba bx bf bg names).mpr h⟩
 
+include Z C in
+theorem gh_four_real_truth (e : FullMap M V) {ω R f g E a x : M.Domain} (real : Baire_d J ω R)
+    (full : Baire_d (pairs C) (e.map ω) (e.map R)) (idx : Kc_index_d J ω f g)
+    (sub : M.MemberSubset E R) (ar : M.mem a R) (xr : M.mem x R)
+    (ψ : Kh_form_m 5) :
+    Rt_truth_d E R (ghFourReal ψ) (fun j => [a,x,f,g].get j) ↔ Kh_truth_d E (Kh_counted_d ω) ψ (fun j => [a,x,ω,f,g].get j) :=
+  gh_four_real_by_recovery Z real
+    (fun {_ _ _ _} hz zw i br v => gh_valid_name_full_reals Z C e real full i hz zw br v) idx sub ar xr ψ
+
+/-- Internal DC suffices to recover every valid HC name. No outer ZFC model is required. -/
+theorem gh_four_real_truth_dc {ω R f g E a x : M.Domain} (real : Baire_d J ω R)
+    (dc : Dc_d J ω) (idx : Kc_index_d J ω f g)
+    (sub : M.MemberSubset E R) (ar : M.mem a R) (xr : M.mem x R)
+    (ψ : Kh_form_m 5) :
+    Rt_truth_d E R (ghFourReal ψ) (fun j => [a,x,f,g].get j) ↔ Kh_truth_d E (Kh_counted_d ω) ψ (fun j => [a,x,ω,f,g].get j) :=
+  gh_four_real_by_recovery Z real
+    (fun {_ _ _ _} hz zw i br v => kc_valid_name_l Z real.1 dc hz zw
+      (fun b => (real.2 b).trans ⟨fn0_of_function_l (ZF.modelsKP Z),
+        fn0_function_l (ZF.modelsKP Z)⟩) i br v) idx sub ar xr ψ
+
 noncomputable def gh_row_real_t : Rt_form_m 4 := ghFourReal gh_row_hc_t
 
 include Z C in
@@ -158,6 +181,8 @@ theorem gh_row_real_truth (e : FullMap M V) {ω R f g E P a x : M.Domain} (real 
   (gh_four_real_truth Z C e real full idx sub ar xr gh_row_hc_t).trans
     (gh_row_hc_truth Z real idx ar xr read)
 
+#print axioms gh_four_real_by_recovery
 #print axioms gh_four_real_truth
+#print axioms gh_four_real_truth_dc
 #print axioms gh_row_real_truth
 end UltimateL.Intro.RankMarker
