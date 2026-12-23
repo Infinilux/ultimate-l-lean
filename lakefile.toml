@@ -273,6 +273,8 @@ globs = [
   "UltimateL_WoodinGHVoteEdgeColumns",
   "UltimateL_WoodinGHVoteEdgeObstruction",
   "UltimateL_WoodinGHDecoderTask",
+  "UltimateL_WoodinGHVotePure",
+  "UltimateL_WoodinGHSuslinNarrow",
   "UltimateL_WoodinRemark44CountableBasis",
   "UltimateL_WoodinHCJensenDecode",
   "UltimateL_WoodinHCJensenInterpret",
