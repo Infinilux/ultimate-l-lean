@@ -799,6 +799,8 @@ globs = [
   "UltimateL_WoodinGHMarkedLiftSystems",
   "UltimateL_WoodinGHHoldFrame",
   "UltimateL_WoodinGHHoldExitDerivation",
+  "UltimateL_WoodinGHHoldLiveChild",
+  "UltimateL_WoodinGHHoldLiveCompetition",
   "UltimateL_WoodinGHHoldReturn",
   "UltimateL_WoodinGHHoldCompetition",
   "UltimateL_WoodinGHHoldDrop",

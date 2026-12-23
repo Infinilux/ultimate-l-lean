@@ -64,6 +64,8 @@ import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
 import UltimateL_WoodinGHHoldFrame
 import UltimateL_WoodinGHHoldExitDerivation
+import UltimateL_WoodinGHHoldLiveChild
+import UltimateL_WoodinGHHoldLiveCompetition
 import UltimateL_WoodinGHHoldReturn
 import UltimateL_WoodinGHHoldCompetition
 import UltimateL_WoodinGHHoldDrop
@@ -7132,3 +7134,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- A literal OD-real pool fixed before both HC challenges.
 #print axioms UltimateL.Intro.RankMarker.gh_pool_echo_test_read
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_recurrent_od_pools
+
+-- Strict descent on a retained rival witness at a moving assignment.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_live_child
+#print axioms UltimateL.Intro.RankMarker.gh_hold_live_derivation
+#print axioms UltimateL.Intro.RankMarker.gh_hold_live_return
+#print axioms UltimateL.Intro.RankMarker.gh_hold_live_competition
