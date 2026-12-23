@@ -869,6 +869,8 @@ globs = [
   "UltimateL_WoodinGHMartinMonotoneNumbering",
   "UltimateL_WoodinGHMartinNestedExit",
   "UltimateL_WoodinGHMartinNestedRealMap",
+  "UltimateL_WoodinGHMartinNestedRange",
+  "UltimateL_WoodinGHMartinNestedCode",
   "UltimateL_WoodinGHMartinNormDescent",
   "UltimateL_WoodinGHMartinNormPreorder",
   "UltimateL_WoodinGHMartinNormRank",
