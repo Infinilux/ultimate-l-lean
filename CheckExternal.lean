@@ -860,6 +860,7 @@ import UltimateL_WoodinGHImageCoding
 import UltimateL_WoodinGHBoundedCoding
 import UltimateL_WoodinGHCodedTransfer
 import UltimateL_WoodinGHOrdinalGameLocalization
+import UltimateL_WoodinGHOrdinalGamePullback
 import UltimateL_WoodinGHCodedDerivation
 import UltimateL_WoodinGHWordSlots
 import UltimateL_WoodinGHPackedLetters
@@ -962,6 +963,7 @@ import UltimateL_WoodinGHSCSCarrierSeparation
 import UltimateL_WoodinGHSteelTrangParameterCarrier
 import UltimateL_WoodinGHSteelTrangInnerPowerset
 import UltimateL_WoodinGHSteelTrangRealHull
+import UltimateL_WoodinGHSteelTrangOldCoincidence
 import UltimateL_WoodinGHPositiveDescent
 import UltimateL_WoodinGHKleeneBrouwer
 import UltimateL_WoodinGHLeastWords
@@ -996,10 +998,14 @@ import UltimateL_WoodinGHNegativeLiftSystems
 import UltimateL_WoodinGHOnePullbackBaire
 import UltimateL_WoodinGHRelativeDeterminacyBase
 import UltimateL_WoodinGHOrdinalSuslinCode
+import UltimateL_WoodinGHPureTreeCode
+import UltimateL_WoodinGHPresentedLengthBound
 import UltimateL_WoodinGHNativeNormRanks
 import UltimateL_WoodinGHNativeSemiscale
 import UltimateL_WoodinGHTraceScaleJoin
 import UltimateL_WoodinGHUBForcingCutoff
+import UltimateL_WoodinGHUBLeftmostAbsolute
+import UltimateL_WoodinGHUBLeftScaleSource
 import UltimateL_WoodinGHSelectedDelays
 import UltimateL_WoodinGHSelectorRows
 import UltimateL_WoodinSteelBoundedTwoStep
@@ -8508,6 +8514,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_steel_trang_reflection_of_all_scs
 #print axioms UltimateL.Intro.RankMarker.gh_marked_scs_basis_of_all
 #print axioms UltimateL.Intro.RankMarker.gh_separation_of_marked_scs_martin
+#print axioms UltimateL.Intro.RankMarker.gh_old_scs_pointclass
+#print axioms UltimateL.Intro.RankMarker.gh_old_scs_witness_of_coincidence
+#print axioms UltimateL.Intro.RankMarker.gh_indexed_old_scs_alternative
 #print axioms UltimateL.Intro.RankMarker.gh_constructible_word_dictionary
 #print axioms UltimateL.Intro.RankMarker.gh_tree_index_set
 #print axioms UltimateL.Intro.RankMarker.gh_suslin_code_reads_in_relative
@@ -8570,3 +8579,22 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_game_graphs
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_win_iff_native
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_strategy_absolute
+#print axioms UltimateL.Intro.RankMarker.gh_pure_ordinal_tree_code
+#print axioms UltimateL.Intro.RankMarker.gh_pure_ub_generator_code
+#print axioms UltimateL.Intro.RankMarker.gh_trace_pure_code_of_ub_scale
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_theta_bound
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_pullback_strategy
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_determinacy_of_outer_scs
+
+-- Fixed-tree generic absoluteness and assembling the actual source scale.
+#print axioms UltimateL.Intro.RankMarker.gh_ub_anchored_branch_reflect
+#print axioms UltimateL.Intro.RankMarker.gh_ub_leftmost_branch_image
+#print axioms UltimateL.Intro.RankMarker.gh_ub_left_digit_image
+#print axioms UltimateL.Intro.RankMarker.gh_ub_left_comparison_absolute
+#print axioms UltimateL.Intro.WeakCollapse.leftmost_norm_vector_function_with_read
+#print axioms UltimateL.Intro.RankMarker.gh_individuallyUBScale_of_leftmost_rows
+#print axioms UltimateL.Intro.RankMarker.gh_individuallyUBScale_of_source_tree_production
+#print axioms UltimateL.Intro.RankMarker.gh_uniform_preorder_bound
+#print axioms UltimateL.Intro.RankMarker.gh_local_delta_bound
+#print axioms UltimateL.Intro.RankMarker.gh_local_prewellorder_bound
+#print axioms UltimateL.Intro.RankMarker.gh_local_prewellorder_code_carrier

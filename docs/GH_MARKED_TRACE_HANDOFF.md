@@ -61,6 +61,10 @@
 
 **第 3 项：联合码和实际同实数 AD 外模型。** [gh_trace_common_ad_scale_cover](../src/References/Woodin/UltimateL_WoodinGHTraceScaleJoin.lean) 从每个外部 UB 集各有一条逐坐标 UB 的普通尺度，构造共同的 AD 内模型 D=L(Γ∞,ℝ)。对于每个目标 L(A,ℝ) 的实数集，D 内都存在逐点准确的 Suslin 树。联合码不再是前提：用原始 trace 恒等式、对实数集的外层可数并与有界绝对性，把外层单独的 UB 比较集拼回 D；D 不必含该外部序列。这里的尺度来源仍是 [Goldberg–Hathaway 定义 2.16、事实 2.17](https://arxiv.org/html/2505.01393v3#S2) 中归于 Steel 的部分。把共同 AD 模型中的表示转为较小 L(A,ℝ) 的 AD⁺，另须 [Larson 教程第 3.4、4、6 节](https://paulblarson.github.io/Tutorial_AD_plus.pdf) 的序数决定性与 ∞-Borel 向下论证。
 
+**第 3 项：真正的双参数 ∞-Borel 读码。** [gh_pure_ordinal_tree_code](../src/References/Woodin/UltimateL_WoodinGHPureTreeCode.lean) 对 ZF 中任意序数树构造一个序数子集 C，使一条固定公式只用 C、x 就能在 L(C,x) 中判读投影。用两个内部有限序列的规范序数码表示节点，以不同标签区分节点与字母表，不再给出额外的构造字典。实际拓扑 UB 生成元在外部 ZFC 中无条件有此码；有逐坐标 UB 尺度的实际 trace 支付集在 D 中有此码。尚未证明任意这样的码都能压到 Θ 的内界以下或下降到较小 L(A,ℝ)。参见 [Larson §3.4、§6.2](https://paulblarson.github.io/Tutorial_AD_plus.pdf)。
+
+**第 3 项：局部 ∞-Borel 码的共同大小界。** [gh_local_prewellorder_code_carrier](../src/References/Woodin/UltimateL_WoodinGHPresentedLengthBound.lean) 在两个同实数模型间，给出同一个小模型序数 μ<Θ，使外模型中所有可由闭图归约至 B 或其补集的全域预良序长度都≤μ；外模型的整个 P(μ) 也在小模型内。常规非严格关系与严格关系都覆盖。证明重建小模型秩，逐值校准对外部满射，再把归约码与求秩的实数打包为一个实数，用对角论证给出统一界，不需从各个满射中同时作选择。这是 [Larson §6.2 定理 6.7](https://paulblarson.github.io/Tutorial_AD_plus.pdf#page=14) 的大小部分。仍未把现有 ∞-Borel 码剪枝为该界以内的码。
+
 ## 文献怎样用
 
 - [Woodin，*In Search of Ultimate-L*，Theorem 2.4，PDF 第 29 页](https://imsarchives.nus.edu.sg/oldwww2/events/2019/logicss/files/woodin.pdf#page=29)：真类 Woodin 和 UB 的 `A` 给出 `L(A,ℝ) ⊨ AD⁺`；文献中的定理陈述不能当作仓库已有的 Lean 证明。外层 `V` 中 UB 不等于已经给出内层两棵普通树。
