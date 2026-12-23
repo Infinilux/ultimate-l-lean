@@ -1,5 +1,5 @@
 import UltimateL_WoodinGHStrict
-import UltimateL_WoodinGHShortCutFamily
+import UltimateL_WoodinGHSteelTrangInnerPowerset
 
 /-! The power set used to generate the relative universe is the one computed by that universe. The argument works for any transitive seed containing all its subsets of the reals. -/
 
@@ -13,7 +13,7 @@ local_alias "K" => ZF.modelsKP Z
 local_alias "J" => kp_pair_l K
 
 
-open UltimateL.Sealing.Reduction UltimateL.Intro.Wadge UltimateL.Intro.WeakCollapse
+open UltimateL.Intro.WeakCollapse
 open UltimateL.Intro.Remark44.Bounded InnerModel.Relative Pmax
 variable {w R X Y T L V A B C D E F G H P Q S a b c d e f g h i j k l m n o p q r s t u v x y z
   a' b' c' x' y' u' v' z' : M.Domain}
@@ -29,14 +29,9 @@ theorem gh_parameter_generated (sub : M.MemberSubset A R) (s : Seed (M:=M) A R S
   intro P T pow tr pt x
   have rt := pt R ((pow R).mpr (fun _ => id))
   have at' := pt A ((pow A).mpr sub)
-  let N := relativeModel Z T
-  let W := la_model_zf_l T Z tr
-  have inj := la_inner_l Z tr
   have inside y (yt : M.mem y T) : La_d T y :=
     la_transitive_l T (ZF.models_kpi_l Z) tr (la_seed_l T (ZF.models_kpi_l Z)) yt
-  obtain ⟨S',s'⟩ := seed_exists W (⟨A,inside A at'⟩ : N.Domain) (⟨R,inside R rt⟩ : N.Domain)
-  have eq : S'.val = S := (s'.image Z W inj).unique Z s
-  exact la_seed_mono_l Z tr (eq ▸ S'.property) (all x)
+  exact gh_steel_trang_seed_inclusion Z s tr (inside A at') (inside R rt) x (all x)
 
 theorem gh_relative_power_generated : GhForRelative fun {L} _ R => GhPowerGenerated (M:=L) R := by
   intro V C _ _ w R A S _ sub _ t
