@@ -595,6 +595,10 @@ import UltimateL_WoodinGHDiagonalOrdinal
 import UltimateL_WoodinGHDiagonalBound
 import UltimateL_WoodinGHDiagonalExtend
 import UltimateL_WoodinGHDiagonalNodeChart
+import UltimateL_WoodinGHDiagonalSupport
+import UltimateL_WoodinGHDiagonalTable
+import UltimateL_WoodinGHDiagonalUpper
+import UltimateL_WoodinGHDiagonalCofinal
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -2146,6 +2150,26 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_node_chart
 #check UltimateL.Intro.RankMarker.gh_word_embedding
 #print axioms UltimateL.Intro.RankMarker.gh_word_embedding
+#check UltimateL.Intro.RankMarker.gh_node_support_bound
+#print axioms UltimateL.Intro.RankMarker.gh_node_support_bound
+#check UltimateL.Intro.RankMarker.gh_node_pool
+#print axioms UltimateL.Intro.RankMarker.gh_node_pool
+#check UltimateL.Intro.RankMarker.gh_node_table_reads
+#print axioms UltimateL.Intro.RankMarker.gh_node_table_reads
+#check UltimateL.Intro.RankMarker.gh_diagonal_table
+#print axioms UltimateL.Intro.RankMarker.gh_diagonal_table
+#check UltimateL.Intro.RankMarker.gh_high_chart_diagonal
+#print axioms UltimateL.Intro.RankMarker.gh_high_chart_diagonal
+#check UltimateL.Intro.RankMarker.gh_no_larger_cover
+#print axioms UltimateL.Intro.RankMarker.gh_no_larger_cover
+#check UltimateL.Intro.RankMarker.gh_diagonal_of_nodes
+#print axioms UltimateL.Intro.RankMarker.gh_diagonal_of_nodes
+#check UltimateL.Intro.RankMarker.gh_separation_of_cofinal_columns
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_cofinal_columns
+#check UltimateL.Intro.RankMarker.gh_separation_of_no_bounded_columns
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_no_bounded_columns
+#check UltimateL.Intro.RankMarker.gh_bounded_columns
+#print axioms UltimateL.Intro.RankMarker.gh_bounded_columns
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
