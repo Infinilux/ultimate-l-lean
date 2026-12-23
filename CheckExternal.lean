@@ -62,6 +62,13 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHStepCompetition
+import UltimateL_WoodinGHStepCopies
+import UltimateL_WoodinGHStepSelectionLaw
+import UltimateL_WoodinGHStepSelection
+import UltimateL_WoodinGHStepSeed
+import UltimateL_WoodinGHStepSeedFactor
+import UltimateL_WoodinGHStepSeedGrowth
 import UltimateL_WoodinGHStepLiveDerivation
 import UltimateL_WoodinGHStepLive
 import UltimateL_WoodinGHStepAway
@@ -7217,3 +7224,26 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_hold_live_factor
 #print axioms UltimateL.Intro.RankMarker.gh_hold_pivot_copies
 #print axioms UltimateL.Intro.RankMarker.gh_hold_pivot_competition
+
+-- Audited declarations in UltimateL_WoodinGHStepSeedGrowth.
+#print axioms UltimateL.Intro.RankMarker.gh_step_seed_growth
+
+-- Audited declarations in UltimateL_WoodinGHStepSeed.
+#print axioms UltimateL.Intro.RankMarker.gh_step_seed
+
+-- Audited declarations in UltimateL_WoodinGHStepSeedFactor.
+#print axioms UltimateL.Intro.RankMarker.gh_step_seed_read
+#print axioms UltimateL.Intro.RankMarker.gh_step_seed_factor
+
+-- Audited declarations in UltimateL_WoodinGHStepSelection.
+#print axioms UltimateL.Intro.RankMarker.gh_step_selection
+#print axioms UltimateL.Intro.RankMarker.gh_step_selection_factor
+
+-- Audited declarations in UltimateL_WoodinGHStepSelectionLaw.
+#print axioms UltimateL.Intro.RankMarker.gh_step_selection_derivation
+
+-- Audited declarations in UltimateL_WoodinGHStepCopies.
+#print axioms UltimateL.Intro.RankMarker.gh_step_copies
+
+-- Audited declarations in UltimateL_WoodinGHStepCompetition.
+#print axioms UltimateL.Intro.RankMarker.gh_step_competition
