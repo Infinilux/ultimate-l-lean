@@ -270,6 +270,9 @@ import UltimateL_WoodinGHFiniteBasis
 import UltimateL_WoodinGHFiniteStrict
 import UltimateL_WoodinGHTraceStrict
 import UltimateL_WoodinGHSharedPair
+import UltimateL_WoodinGHFixedTest
+import UltimateL_WoodinGHWitnessReflection
+import UltimateL_WoodinGHFixedComparison
 import UltimateL_WoodinRemark44CountableBasis
 import UltimateL_WoodinHCJensenDecode
 import UltimateL_WoodinHCJensenInterpret
@@ -1535,6 +1538,26 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ub_of_shared_pairs
 #check UltimateL.Intro.RankMarker.gh_finite_trace_ready
 #print axioms UltimateL.Intro.RankMarker.gh_finite_trace_ready
+#check UltimateL.Intro.Remark44.Bounded.gh_select_od_limit_test
+#print axioms UltimateL.Intro.Remark44.Bounded.gh_select_od_limit_test
+#check UltimateL.Intro.Remark44.Bounded.downward_definition_real_surj_at_real
+#print axioms UltimateL.Intro.Remark44.Bounded.downward_definition_real_surj_at_real
+#check UltimateL.Intro.RankMarker.gh_fixed_relative
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_relative
+#check UltimateL.Intro.RankMarker.gh_fixed_marked_graph_exists
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_marked_graph_exists
+#check UltimateL.Intro.RankMarker.gh_decode_at_od
+#print axioms UltimateL.Intro.RankMarker.gh_decode_at_od
+#check UltimateL.Intro.RankMarker.gh_separation_of_fixed_agreement
+#print axioms UltimateL.Intro.RankMarker.gh_separation_of_fixed_agreement
+#check UltimateL.Intro.RankMarker.gh_fixed_disagreement_of_trace
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_disagreement_of_trace
+#check UltimateL.Intro.RankMarker.gh_fixed_cut_descent
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_cut_descent
+#check UltimateL.Intro.RankMarker.gh_strict_of_fixed_agreement
+#print axioms UltimateL.Intro.RankMarker.gh_strict_of_fixed_agreement
+#check UltimateL.Intro.RankMarker.gh_fixed_agreement_of_basis_and_covers
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_agreement_of_basis_and_covers
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample

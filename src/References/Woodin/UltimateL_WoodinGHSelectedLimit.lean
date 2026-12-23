@@ -33,14 +33,18 @@ set_option maxHeartbeats 1400000 in
 /-- In the full relative universe, select a nonzero limit below Θ with an
 internal surjection and the native tests required for cross-seed comparison.
 Both the actual seed and the real survive the hull collapse. -/
-theorem gh_select_od_limit {ω R A S x θ : M.Domain}
+theorem gh_select_od_limit_test {ω R A S x θ : M.Domain}
     (real : Baire_d I ω R) (theta : Theta I R θ) (sub : M.MemberSubset A R)
     (seed : Seed (M := M) A R S) (all : ∀ y, La_d S y)
-    (xR : M.mem x R) (od : Od_d (M := M) x) :
+    (xR : M.mem x R) (od : Od_d (M := M) x)
+    (ψ : Formula 1 1) (cl : ψ.FreeClosed) :
     ∃ β Y F, M.mem β θ ∧ M.IsLimitOrdinal β ∧ Ja_d (M := M) S β Y ∧
       M.IsSetFunctionFromTo I F R Y ∧ M.IsSetSurjectiveOnto I F R Y ∧
       DefinedOn (M := M) Y x ∧ LimitCrossValues_d β Y ∧
-      ∃ sY : M.mem S Y, GhReadyAt (M := M) S Y sY := by
+      (∃ sY : M.mem S Y, GhReadyAt (M := M) S Y sY) ∧
+      ∃ hx : M.mem x Y,
+        (Formula.satisfies (⟨fun _ => ⟨x,hx⟩,fun _ => ⟨x,hx⟩⟩ : Env (rt_model_l Y ⟨⟨x,hx⟩⟩) 1) ψ ↔
+          Formula.satisfies (⟨fun _ => x,fun _ => x⟩ : Env M 1) ψ) := by
   obtain ⟨f,fn,onto⟩ := seed_surjected_by_reals Z real sub seed
   have trS := seed.transitive
   have xS : M.mem x S := by
@@ -50,14 +54,15 @@ theorem gh_select_od_limit {ω R A S x θ : M.Domain}
   obtain ⟨D,hD⟩ := KP.exists_pair (ZF.modelsKP Z) S q
   let code : Lr_formula := ⟨2,decode,decode_closed⟩
   let test : Lr_formula := ⟨1,ghReady_m .newest,ghReady_m_freeClosed _ rfl⟩
-  obtain ⟨α,U,v,_,du,ref⟩ := ZF.lr_finite_l I Z [code,test] D
+  let tag : Lr_formula := ⟨1,ψ,cl⟩
+  obtain ⟨α,U,v,_,du,ref⟩ := ZF.lr_finite_l I Z [code,test,tag] D
   have trU := v_transitive_l I v
   have sU := trU D du S ((hD S).mpr (.inl rfl))
   have qU := trU D du q ((hD q).mpr (.inr rfl))
   have qα := ZF.v_ordinal_height_l Z v (od_eval_ordinal_l I Z qx) qU
   have df := definedOn_of_uniform_witness Z v (ref code (List.mem_cons_self ..))
     (trU S sU x xS) qα qx
-  obtain ⟨Y,F,trY,sY,gF,gO,dfY,transfer⟩ := downward_definition_real_surj Z real trS
+  obtain ⟨Y,F,trY,sY,gF,gO,dfY,transfer,xY,xU,move⟩ := downward_definition_real_surj_at_real Z real trS
     fn onto trU sU xS (fun y _ => all y) df
   let ρ : Env M 1 := ⟨fun _ => S,fun _ => S⟩
   let η : Env (rt_model_l U ⟨⟨S,sU⟩⟩) 1 := ⟨fun _ => ⟨S,sU⟩,fun _ => ⟨S,sU⟩⟩
@@ -74,7 +79,27 @@ theorem gh_select_od_limit {ω R A S x θ : M.Domain}
     (ghReady_sat_l (rt_model_ext_l Z.1 trY _) ν .newest).mp localY
   obtain ⟨β,lim,lev,_,cross⟩ := gh_ready_limit Z trY sY good
   have cover := partialRealCode_of_surjection Z (fun _ => id) gF gO
-  exact ⟨β,Y,F,partial_level_below_theta Z theta trS lev cover,lim,lev,gF,gO,dfY,cross,sY,good⟩
+  have rrX : Lr_reflect_d (M := M) ψ U := ref tag (.tail _ (.tail _ (.head _)))
+  let ρx : Env M 1 := ⟨fun _ => x,fun _ => x⟩
+  let ηx : Env (rt_model_l U ⟨⟨x,xU⟩⟩) 1 := ⟨fun _ => ⟨x,xU⟩,fun _ => ⟨x,xU⟩⟩
+  have sx := sc_relative_sat_l trU _ ψ cl ηx (ρx.push U) .newest (fun i => .bound i.succ)
+    rfl (fun i => Fin.cases rfl (fun j => j.elim0) i)
+  exact ⟨β,Y,F,partial_level_below_theta Z theta trS lev cover,lim,lev,gF,gO,dfY,cross,⟨sY,good⟩,
+    xY,(move ψ cl).trans (sx.symm.trans (rrX ρx (fun _ => xU)).symm)⟩
+
+theorem gh_select_od_limit {ω R A S x θ : M.Domain}
+    (real : Baire_d I ω R) (theta : Theta I R θ) (sub : M.MemberSubset A R)
+    (seed : Seed (M := M) A R S) (all : ∀ y, La_d S y)
+    (xR : M.mem x R) (od : Od_d (M := M) x) :
+    ∃ β Y F, M.mem β θ ∧ M.IsLimitOrdinal β ∧ Ja_d (M := M) S β Y ∧
+      M.IsSetFunctionFromTo I F R Y ∧ M.IsSetSurjectiveOnto I F R Y ∧
+      DefinedOn (M := M) Y x ∧ LimitCrossValues_d β Y ∧
+      ∃ sY : M.mem S Y, GhReadyAt (M := M) S Y sY := by
+  obtain ⟨β,Y,F,lt,lim,lev,fn,onto,df,cross,ready,_⟩ := gh_select_od_limit_test Z
+    real theta sub seed all xR od (ghReady_m .newest) (ghReady_m_freeClosed _ rfl)
+  exact ⟨β,Y,F,lt,lim,lev,fn,onto,df,cross,ready⟩
+
+#print axioms gh_select_od_limit_test
 
 #print axioms gh_ready_limit
 #print axioms gh_select_od_limit

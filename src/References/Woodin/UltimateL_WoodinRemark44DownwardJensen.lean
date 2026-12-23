@@ -118,7 +118,7 @@ private theorem real_cover_insert {ω R A f a : M.Domain}
 transitive seed, its elements, and the defined real, while the ordinal
 parameter may change. The witness is transitive and real-surjected;
 this theorem does not identify it with an actual Jensen level. -/
-theorem downward_definition_real_surj {ω R S F U x : M.Domain}
+theorem downward_definition_real_surj_at_real {ω R S F U x : M.Domain}
     (real : Baire_d I ω R) (trS : M.TransitiveSet S)
     (fF : M.IsSetFunctionFromTo I F R S) (fO : M.IsSetSurjectiveOnto I F R S)
     (trU : M.TransitiveSet U) (seedU : M.mem S U) (xS : M.mem x S)
@@ -126,9 +126,12 @@ theorem downward_definition_real_surj {ω R S F U x : M.Domain}
     (defn : DefinedOn (M := M) U x) :
     ∃ B G, ∃ (_ : M.TransitiveSet B) (sB : M.mem S B),
       M.IsSetFunctionFromTo I G R B ∧ M.IsSetSurjectiveOnto I G R B ∧ DefinedOn (M := M) B x ∧
-      ∀ (ψ : Formula 1 1), ψ.FreeClosed →
+      (∀ (ψ : Formula 1 1), ψ.FreeClosed →
         (Formula.satisfies (⟨fun _ => ⟨S,sB⟩,fun _ => ⟨S,sB⟩⟩ : Env (rt_model_l B ⟨⟨S,sB⟩⟩) 1) ψ ↔
-          Formula.satisfies (⟨fun _ => ⟨S,seedU⟩,fun _ => ⟨S,seedU⟩⟩ : Env (rt_model_l U ⟨⟨S,seedU⟩⟩) 1) ψ) := by
+          Formula.satisfies (⟨fun _ => ⟨S,seedU⟩,fun _ => ⟨S,seedU⟩⟩ : Env (rt_model_l U ⟨⟨S,seedU⟩⟩) 1) ψ)) ∧
+      ∃ (xB : M.mem x B) (xU : M.mem x U), ∀ (ψ : Formula 1 1), ψ.FreeClosed →
+        (Formula.satisfies (⟨fun _ => ⟨x,xB⟩,fun _ => ⟨x,xB⟩⟩ : Env (rt_model_l B ⟨⟨S,sB⟩⟩) 1) ψ ↔
+          Formula.satisfies (⟨fun _ => ⟨x,xU⟩,fun _ => ⟨x,xU⟩⟩ : Env (rt_model_l U ⟨⟨S,seedU⟩⟩) 1) ψ) := by
   obtain ⟨xU,q,oq,qU,φ,cl,law⟩ := defn
   have core := trU S seedU
   obtain ⟨A₁,memA₁,g₁,g₁F,g₁O⟩ := real_cover_insert Z (a := S) real fF fO
@@ -165,7 +168,7 @@ theorem downward_definition_real_surj {ω R S F U x : M.Domain}
     (fun y hy => hy) ((lawP S s).mp ss).2
   subst s
   obtainₛ G,GF,read := ⟪P ∘ h⟫ via gHF,pB.1.1
-  refine ⟨B,G,tB,sB,GF,?_,definedOn_elementary_preimage Z real.1 trU tB native memB jF aq xx oq φ cl law,?_⟩
+  refine ⟨B,G,tB,sB,GF,?_,definedOn_elementary_preimage Z real.1 trU tB native memB jF aq xx oq φ cl law,?_,?_⟩
   · intro y hy
     obtain ⟨v,vH,vy⟩ := pB.2 y hy
     obtain ⟨r,rR,rv⟩ := gHO v vH
@@ -176,6 +179,29 @@ theorem downward_definition_real_surj {ω R S F U x : M.Domain}
     exact (smem_formula_l I memB _ ψ ρ).trans
       ((smap_source_l I Z real.1 memB.1 native.1 jF ψ cl ⟨ρ.bound,ρ.free⟩ ⟨η.bound,η.free⟩
         (fun _ => (inv S S).mpr ss)).trans (smem_formula_l I native _ ψ η).symm)
+  · have xB := jF.1.1.input_mem_of_pairMember xx
+    refine ⟨xB,xU,?_⟩
+    intro ψ cl
+    let ρ : Env (rt_model_l B ⟨⟨S,sB⟩⟩) 1 := ⟨fun _ => ⟨x,xB⟩,fun _ => ⟨x,xB⟩⟩
+    let η : Env (rt_model_l U ⟨⟨S,seedU⟩⟩) 1 := ⟨fun _ => ⟨x,xU⟩,fun _ => ⟨x,xU⟩⟩
+    exact (smem_formula_l I memB _ ψ ρ).trans
+      ((smap_source_l I Z real.1 memB.1 native.1 jF ψ cl ⟨ρ.bound,ρ.free⟩ ⟨η.bound,η.free⟩
+        (fun _ => xx)).trans (smem_formula_l I native _ ψ η).symm)
+
+theorem downward_definition_real_surj {ω R S F U x : M.Domain}
+    (real : Baire_d I ω R) (trS : M.TransitiveSet S)
+    (fF : M.IsSetFunctionFromTo I F R S) (fO : M.IsSetSurjectiveOnto I F R S)
+    (trU : M.TransitiveSet U) (seedU : M.mem S U) (xS : M.mem x S)
+    (uL : ∀ y, M.mem y U → La_d S y)
+    (defn : DefinedOn (M := M) U x) :
+    ∃ B G, ∃ (_ : M.TransitiveSet B) (sB : M.mem S B),
+      M.IsSetFunctionFromTo I G R B ∧ M.IsSetSurjectiveOnto I G R B ∧ DefinedOn (M := M) B x ∧
+      ∀ (ψ : Formula 1 1), ψ.FreeClosed →
+        (Formula.satisfies (⟨fun _ => ⟨S,sB⟩,fun _ => ⟨S,sB⟩⟩ : Env (rt_model_l B ⟨⟨S,sB⟩⟩) 1) ψ ↔
+          Formula.satisfies (⟨fun _ => ⟨S,seedU⟩,fun _ => ⟨S,seedU⟩⟩ : Env (rt_model_l U ⟨⟨S,seedU⟩⟩) 1) ψ) := by
+  obtain ⟨B,G,tr,sB,fn,onto,df,seed,_⟩ := downward_definition_real_surj_at_real Z real trS fF fO
+    trU seedU xS uL defn
+  exact ⟨B,G,tr,sB,fn,onto,df,seed⟩
 
 set_predicate JensenReady_d / jensenReady_m (S) in M :=
   ⟪(∃ e, ∀ y ∈ e, ⊥) ∧
@@ -319,4 +345,3 @@ theorem od_real_downward_jensen_below_theta {ω R S F x θ : M.Domain}
 
 
 end UltimateL.Intro.Remark44.Bounded
-
