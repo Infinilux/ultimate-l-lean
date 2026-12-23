@@ -98,6 +98,10 @@ import UltimateL_WoodinGHThinOrdinalErase
 import UltimateL_WoodinGHThinOrdinalCover
 import UltimateL_WoodinGHThinOrdinalProfiles
 import UltimateL_WoodinGHOrdinalUnionBase
+import UltimateL_WoodinGHCofinalStateCover
+import UltimateL_WoodinGHExitAtState
+import UltimateL_WoodinGHRichCofinalState
+import UltimateL_WoodinGHStateCompetitors
 import UltimateL_WoodinGHThinMap
 import UltimateL_WoodinGHThinCount
 import UltimateL_WoodinGHThinSyntax
@@ -6880,3 +6884,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Audited declarations in UltimateL_WoodinGHPathCofinal.
 #print axioms UltimateL.Intro.RankMarker.gh_path_cofinal
+
+-- One cofinal signed state for uncountably many actual competitors.
+#print axioms UltimateL.Intro.RankMarker.gh_cofinal_hc_label
+#print axioms UltimateL.Intro.RankMarker.gh_exit_state_of_anchor
+#print axioms UltimateL.Intro.RankMarker.gh_rich_cofinal_exit_state
+#print axioms UltimateL.Intro.RankMarker.gh_path_uncountable_exit_state
