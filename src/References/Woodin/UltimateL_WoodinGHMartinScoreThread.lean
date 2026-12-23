@@ -26,7 +26,7 @@ private set_predicate MSScoreReply / msScoreReply_m (w R e z x C N n D) in M usi
     GhMSWeak(f,P,Q) ∧ ∀ t y, rd_entry0_sat_l(t,y,D) →
       ∃ r ∈ R, cons_sat_l(z,d,t,r) ∧ rd_entry0_sat_l(r,y,f)⟫
 
-private theorem ms_score_align {w R I e N X F σ i a n u x V : M.Domain}
+theorem gh_ms_common_score_align {w R I e N X F σ i a n u x V : M.Domain}
     (real : Baire_d J w R) (enum : M.IsSetBijectionFromTo J e I w)
     (nv : ∀ d U U', Rd_entry_d d U N → Rd_entry_d d U' N → U = U')
     (col : GhMSCommonCoordinate Z w R I e N X F σ i a)
@@ -96,9 +96,9 @@ theorem gh_ms_common_score_thread {w R I e N X F B η Y s h A x : M.Domain}
     obtain ⟨a,_,ia⟩ := hf.2.1 i iw
     obtain ⟨V,nV⟩ := norms n nw
     obtain ⟨d,dw,nd⟩ := xf.2.1 n nw
-    obtain ⟨P,pa,pread⟩ := ms_score_align Z real enum unique
+    obtain ⟨P,pa,pread⟩ := gh_ms_common_score_align Z real enum unique
       (coord lw lt (ll n i (.inl nm.predecessor_mem) ni) ia) ui fu rc nV
-    obtain ⟨Q,qa,qread⟩ := ms_score_align Z real enum unique
+    obtain ⟨Q,qa,qread⟩ := gh_ms_common_score_align Z real enum unique
       (coord kw ks (kl n i (.inr rfl) ni) ia) ui fu rc nV
     obtain ⟨f,lip,weak⟩ := (rank P Q a a pa qa).mpr (.inl rfl)
     obtain ⟨D,df,read,delay⟩ := gh_ms_prepend_response Z real zero dw lip
@@ -151,5 +151,6 @@ theorem gh_ms_common_score_thread {w R I e N X F B η Y s h A x : M.Domain}
     exact weak r y b a fy ((pa r b).mpr ⟨rr,u⟩)
       ((qa y a).mpr ⟨lf.output_mem_of_pairMember nl,v⟩)
 
+#print axioms gh_ms_common_score_align
 #print axioms gh_ms_common_score_thread
 end UltimateL.Intro.RankMarker
