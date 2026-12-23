@@ -146,6 +146,7 @@ import UltimateL_WoodinGHHoldAtomicExclusion
 import UltimateL_WoodinGHHoldRivalRecurrence
 import UltimateL_WoodinGHHoldRivalUniform
 import UltimateL_WoodinGHHoldRivalNewMember
+import UltimateL_WoodinGHHoldRivalFiniteProbes
 import UltimateL_WoodinGHSectionOld
 import UltimateL_WoodinGHSectionRival
 import UltimateL_WoodinGHSectionBits
@@ -7727,3 +7728,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_martin_word_route_safe
 #print axioms UltimateL.Intro.RankMarker.gh_martin_word_route_on_run
 #print axioms UltimateL.Intro.RankMarker.gh_martin_finite_word_lanes
+
+-- Each finite named incidence cell of a true write has an old canonical representative.
+#print axioms UltimateL.Intro.RankMarker.gh_echo_finite_probe_trace
+#print axioms UltimateL.Intro.RankMarker.gh_finite_probe_cell_absolute
+#print axioms UltimateL.Intro.RankMarker.gh_hold_rival_nonempty_probe_cell
+#print axioms UltimateL.Intro.RankMarker.gh_hold_rival_cofinal_probe_cells
