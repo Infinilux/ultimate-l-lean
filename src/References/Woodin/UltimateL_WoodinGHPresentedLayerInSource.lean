@@ -19,10 +19,20 @@ set_predicate GhProtectedRoute / ghProtectedRoute_m (w R f g t a p) in M :=
 structure GhLayerProtection (w R θ f g U V E D : M.Domain) : Prop where
   presented : GhPresented Z w R θ D
   included : M.MemberSubset D E
+  valueIncluded : M.MemberSubset U V
   source : ∃ Q F, Wc_map_d R Q V F ∧
     (∀ a b, Rd_entry_d a b Q ↔ M.mem a R ∧ M.mem b R ∧
       ∃ c, GhCodePair w f g a b c ∧ M.mem c E) ∧
     (∀ a b x y, Rd_entry_d a x F → Rd_entry_d b y F → (Rd_entry_d a b Q ↔ M.mem x y))
+  protectedBlock : ∃ L P F, Wc_map_d R P V F ∧ M.MemberSubset L R ∧
+    (∀ a x, Rd_entry_d a x F → (M.mem a L ↔ M.mem x U)) ∧
+    (∀ a b, Rd_entry_d a b P ↔ M.mem a R ∧ M.mem b R ∧
+      ∃ c, GhCodePair w f g a b c ∧ M.mem c E) ∧
+    (∀ a b x y, Rd_entry_d a x F → Rd_entry_d b y F → (Rd_entry_d a b P ↔ M.mem x y)) ∧
+    (∀ a b, M.mem a R → M.mem b L → Rd_entry_d a b P → M.mem a L) ∧
+    (∀ a b, M.mem a L → M.mem b L → Rd_entry_d a b P →
+      ∃ c, GhCodePair w f g a b c ∧ M.mem c D) ∧
+    GhLiteralAnchors (M := M) w R f g F
   slices : ∀ Y, M.MemberSubset D Y → M.MemberSubset Y E → ∃ Q W H, Wc_map_d R Q W H ∧
     (∀ a b, Rd_entry_d a b Q ↔ M.mem a R ∧ M.mem b R ∧
       ∃ c, GhCodePair w f g a b c ∧ M.mem c Y) ∧
@@ -146,7 +156,8 @@ theorem gh_protect_presented_layer_in_source {w R θ f g U V G d : M.Domain}
       ∃ c, GhCodePair w f g a b c ∧ M.mem c D := by
     obtain ⟨ar,br,c,pair,_⟩ := (rd a b).mp ab
     exact ⟨c,pair,(dcodes c pair.1).mpr ⟨a,ar,b,br,pair,(on a b al bl).mpr ab⟩⟩
-  refine ⟨E,D,dp,de,⟨Q,F,source,rd,re⟩,?_⟩
+  refine ⟨E,D,dp,de,uv,⟨Q,F,source,rd,re⟩,
+    ⟨L,Q,F,source,lr,exactL,rd,re,lc,retained,lit'⟩,?_⟩
   intro Y dy ye
   obtain ⟨Q',W,H'',wc,rd',same⟩ := gh_collapse_of_mono_slice Z source rd lr lc retained dy ye
   refine ⟨Q',W,H'',wc,rd',?_,?_⟩
