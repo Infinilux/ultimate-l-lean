@@ -62,6 +62,13 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHTinyDerivation
+import UltimateL_WoodinGHTinyJoint
+import UltimateL_WoodinGHTinyBase
+import UltimateL_WoodinGHTinyTest
+import UltimateL_WoodinGHTinyName
+import UltimateL_WoodinGHTinyHit
+import UltimateL_WoodinGHTinyWord
 import UltimateL_WoodinGHFoldGraph
 import UltimateL_WoodinGHFoldExact
 import UltimateL_WoodinGHHfCriterion
@@ -6240,3 +6247,35 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHFoldExact.
 #print axioms UltimateL.Intro.RankMarker.gh_fold_exact
 #print axioms UltimateL.Intro.RankMarker.gh_fold_next
+
+-- Audited declarations in UltimateL_WoodinGHTinyWord.
+#print axioms UltimateL.Intro.RankMarker.gh_tiny_digit
+#print axioms UltimateL.Intro.RankMarker.gh_tiny_digit_inj
+#print axioms UltimateL.Intro.RankMarker.gh_tiny_word
+#print axioms UltimateL.Intro.RankMarker.gh_tiny_word_inj
+
+-- Audited declarations in UltimateL_WoodinGHTinyName.
+#print axioms UltimateL.Intro.RankMarker.gh_tiny_name_unique
+#print axioms UltimateL.Intro.RankMarker.gh_tiny_name
+
+-- Audited declarations in UltimateL_WoodinGHTinyHit.
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_hit_unique
+#print axioms UltimateL.Intro.RankMarker.gh_tiny_hit
+
+-- Audited declarations in UltimateL_WoodinGHTinyTest.
+#print axioms UltimateL.Intro.RankMarker.gh_tiny_real_exists
+#print axioms UltimateL.Intro.RankMarker.gh_tiny_real_unique
+#print axioms UltimateL.Intro.RankMarker.gh_tiny_miss
+
+-- Audited declarations in UltimateL_WoodinGHTinyBase.
+#print axioms UltimateL.Intro.RankMarker.gh_tiny_od
+#print axioms UltimateL.Intro.RankMarker.gh_tiny_subcut
+#print axioms UltimateL.Intro.RankMarker.gh_tiny_obstruction
+
+-- Audited declarations in UltimateL_WoodinGHTinyDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_tiny_obstruction_derivation
+
+-- Audited declarations in UltimateL_WoodinGHTinyJoint.
+#print axioms UltimateL.Intro.RankMarker.gh_tiny_above
+#print axioms UltimateL.Intro.RankMarker.gh_tiny_joint_miss
+#print axioms UltimateL.Intro.RankMarker.gh_tiny_joint_exists
