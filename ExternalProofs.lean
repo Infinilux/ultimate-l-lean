@@ -1044,6 +1044,10 @@ import UltimateL_WoodinGHTruthRows
 import UltimateL_WoodinGHTruthAnchor
 import UltimateL_WoodinGHTruthEcho
 import UltimateL_WoodinGHTruthDerivation
+import UltimateL_WoodinGHMovingTest
+import UltimateL_WoodinGHMovingRead
+import UltimateL_WoodinGHMovingSource
+import UltimateL_WoodinGHMovingCompetition
 import UltimateL_WoodinGHMoveLocal
 import UltimateL_WoodinGHMoveCommon
 import UltimateL_WoodinGHMoveRud

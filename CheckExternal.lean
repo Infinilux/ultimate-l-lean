@@ -245,6 +245,10 @@ import UltimateL_WoodinGHTruthRows
 import UltimateL_WoodinGHTruthAnchor
 import UltimateL_WoodinGHTruthEcho
 import UltimateL_WoodinGHTruthDerivation
+import UltimateL_WoodinGHMovingTest
+import UltimateL_WoodinGHMovingRead
+import UltimateL_WoodinGHMovingSource
+import UltimateL_WoodinGHMovingCompetition
 import UltimateL_WoodinGHMoveLocal
 import UltimateL_WoodinGHMoveCommon
 import UltimateL_WoodinGHMoveRud
@@ -6969,6 +6973,17 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_truth_echo
 #print axioms UltimateL.Intro.RankMarker.gh_truth_anchor_derivation
 #print axioms UltimateL.Intro.RankMarker.gh_truth_echo_derivation
+
+-- Common first code for moving replies and two successive HC challenges.
+#print axioms UltimateL.Intro.RankMarker.gh_moving_test_closed
+#print axioms UltimateL.Intro.RankMarker.gh_moving_tail_read
+#print axioms UltimateL.Intro.RankMarker.gh_moving_test_read
+#print axioms UltimateL.Intro.RankMarker.gh_moving_read_hc
+#print axioms UltimateL.Intro.RankMarker.gh_moving_extend
+#print axioms UltimateL.Intro.RankMarker.gh_moving_source
+#print axioms UltimateL.Intro.RankMarker.gh_moving_trial
+#print axioms UltimateL.Intro.RankMarker.gh_moving_common
+#print axioms UltimateL.Intro.RankMarker.gh_moving_competition
 
 -- Audited erasure of countable ordinal parameters and the exact fixed-code profiles.
 #print axioms UltimateL.Intro.RankMarker.gh_thin_ord_cell
