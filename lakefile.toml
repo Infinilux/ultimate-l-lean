@@ -854,6 +854,7 @@ globs = [
   "UltimateL_WoodinGHMoveTrace",
   "UltimateL_WoodinGHMoveUnique",
   "UltimateL_WoodinGHRankInstructionExit",
+  "UltimateL_WoodinGHAnchoredRankExit",
   "UltimateL_WoodinGHMoveLocal",
   "UltimateL_WoodinGHMoveCommon",
   "UltimateL_WoodinGHMoveRud",

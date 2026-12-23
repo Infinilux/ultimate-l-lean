@@ -119,6 +119,7 @@ import UltimateL_WoodinGHMoveFork
 import UltimateL_WoodinGHMoveTrace
 import UltimateL_WoodinGHMoveUnique
 import UltimateL_WoodinGHRankInstructionExit
+import UltimateL_WoodinGHAnchoredRankExit
 import UltimateL_WoodinGHMoveLocal
 import UltimateL_WoodinGHMoveCommon
 import UltimateL_WoodinGHMoveRud
@@ -6705,3 +6706,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_rank_slice_all
 #print axioms UltimateL.Intro.RankMarker.gh_rank_exit_of_disagreement
 #print axioms UltimateL.Intro.RankMarker.gh_rank_decoder_exit_of_subset
+
+-- Audited signed reachability from the actual decoder input.
+#print axioms UltimateL.Intro.RankMarker.gh_signed_rank_exit
+#print axioms UltimateL.Intro.RankMarker.gh_least_signed_states
+#print axioms UltimateL.Intro.RankMarker.gh_anchored_rank_exit_of_subset
+#print axioms UltimateL.Intro.RankMarker.gh_rich_anchored_rank_exit
