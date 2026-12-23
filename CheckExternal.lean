@@ -880,6 +880,7 @@ import UltimateL_WoodinGHWitnessVote
 import UltimateL_WoodinGHVaryingHits
 import UltimateL_WoodinGHWitnessVoteExit
 import UltimateL_WoodinGHJointSegment
+import UltimateL_WoodinGHJointHit
 import UltimateL_WoodinGHUniformExitLimit
 import UltimateL_WoodinGHOriginalColumn
 import UltimateL_WoodinGHOriginalDiagonal
@@ -2856,6 +2857,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_segment_over_level
 #check UltimateL.Intro.RankMarker.gh_joint_segment
 #print axioms UltimateL.Intro.RankMarker.gh_joint_segment
+#check UltimateL.Intro.RankMarker.gh_joint_minimum_at_exit
+#print axioms UltimateL.Intro.RankMarker.gh_joint_minimum_at_exit
+#check UltimateL.Intro.RankMarker.gh_joint_hit_exists
+#print axioms UltimateL.Intro.RankMarker.gh_joint_hit_exists
+#check UltimateL.Intro.RankMarker.gh_set_outside_cut
+#print axioms UltimateL.Intro.RankMarker.gh_set_outside_cut
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
