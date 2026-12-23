@@ -62,6 +62,28 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHHoldFrame
+import UltimateL_WoodinGHHoldExitDerivation
+import UltimateL_WoodinGHHoldReturn
+import UltimateL_WoodinGHHoldCompetition
+import UltimateL_WoodinGHHoldDrop
+import UltimateL_WoodinGHHoldShift
+import UltimateL_WoodinGHHoldSearchTruth
+import UltimateL_WoodinGHHoldDerivation
+import UltimateL_WoodinGHHoldSearch
+import UltimateL_WoodinGHHoldSearchMap
+import UltimateL_WoodinGHHoldFixed
+import UltimateL_WoodinGHHoldRepeat
+import UltimateL_WoodinGHHoldNested
+import UltimateL_WoodinGHHoldPersistence
+import UltimateL_WoodinGHHoldImage
+import UltimateL_WoodinGHHoldAt
+import UltimateL_WoodinGHHoldTransfer
+import UltimateL_WoodinGHHoldTable
+import UltimateL_WoodinGHHoldRows
+import UltimateL_WoodinGHHoldRank
+import UltimateL_WoodinGHHoldUpdate
+import UltimateL_WoodinGHHoldProbe
 import UltimateL_WoodinGHEchoDecoder
 import UltimateL_WoodinGHEchoDichotomy
 import UltimateL_WoodinGHEchoCofinal
@@ -7027,6 +7049,85 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Same fixed countable ordinal and one standard formula on nested HC carriers.
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_real_position
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_nested_drift
+
+-- Audited declarations in UltimateL_WoodinGHHoldRank.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_rank_read
+#print axioms UltimateL.Intro.RankMarker.gh_hold_rank
+
+-- Audited declarations in UltimateL_WoodinGHHoldUpdate.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_update
+
+-- Audited declarations in UltimateL_WoodinGHHoldProbe.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_probe
+
+-- Audited declarations in UltimateL_WoodinGHHoldTable.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_table
+#print axioms UltimateL.Intro.RankMarker.gh_hold_contents
+
+-- Audited declarations in UltimateL_WoodinGHHoldRows.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_from_probe
+#print axioms UltimateL.Intro.RankMarker.gh_hold_row
+
+-- Audited declarations in UltimateL_WoodinGHHoldTransfer.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_transfer
+#print axioms UltimateL.Intro.RankMarker.gh_hold_pullback
+#print axioms UltimateL.Intro.RankMarker.gh_hold_sat_mem
+
+-- Audited declarations in UltimateL_WoodinGHHoldImage.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_witness
+#print axioms UltimateL.Intro.RankMarker.gh_hold_displace
+
+-- Audited declarations in UltimateL_WoodinGHHoldAt.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_pick
+#print axioms UltimateL.Intro.RankMarker.gh_hold_exit
+
+-- Audited declarations in UltimateL_WoodinGHHoldNested.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_domain
+#print axioms UltimateL.Intro.RankMarker.gh_hold_nested
+#print axioms UltimateL.Intro.RankMarker.gh_hold_levels
+
+-- Audited declarations in UltimateL_WoodinGHHoldPersistence.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_persistence
+
+-- Audited declarations in UltimateL_WoodinGHHoldRepeat.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_repeat
+
+-- Audited declarations in UltimateL_WoodinGHHoldFixed.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_fixed
+#print axioms UltimateL.Intro.RankMarker.gh_hold_identical
+
+-- Audited declarations in UltimateL_WoodinGHHoldSearch.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_search_read
+
+-- Audited declarations in UltimateL_WoodinGHHoldSearchMap.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_search
+
+-- Audited declarations in UltimateL_WoodinGHHoldSearchTruth.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_search_truth
+#print axioms UltimateL.Intro.RankMarker.gh_hold_common
+
+-- Audited declarations in UltimateL_WoodinGHHoldDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_derivation
+
+-- Audited declarations in UltimateL_WoodinGHHoldShift.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_shift
+
+-- Audited declarations in UltimateL_WoodinGHHoldDrop.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_drop
+
+-- Audited declarations in UltimateL_WoodinGHHoldReturn.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_return
+
+-- Audited declarations in UltimateL_WoodinGHHoldCompetition.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_competition
+
+-- Audited declarations in UltimateL_WoodinGHHoldFrame.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_assignments_unique
+#print axioms UltimateL.Intro.RankMarker.gh_hold_frame
+
+-- Audited declarations in UltimateL_WoodinGHHoldExitDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_hold_transport_derivation
+#print axioms UltimateL.Intro.RankMarker.gh_hold_drop_derivation
 
 -- A literal OD-real pool fixed before both HC challenges.
 #print axioms UltimateL.Intro.RankMarker.gh_pool_echo_test_read
