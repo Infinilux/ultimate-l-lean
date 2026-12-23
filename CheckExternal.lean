@@ -864,6 +864,7 @@ import UltimateL_WoodinGHExitRowDiagonal
 import UltimateL_WoodinGHLeastExitBound
 import UltimateL_WoodinGHExitSolutionLimit
 import UltimateL_WoodinGHExitRankCapture
+import UltimateL_WoodinGHExitPointInterval
 import UltimateL_WoodinGHUniformExitLimit
 import UltimateL_WoodinGHOriginalColumn
 import UltimateL_WoodinGHOriginalDiagonal
@@ -2732,6 +2733,16 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_exit_rank_segment_in_one_stage
 #check UltimateL.Intro.RankMarker.gh_ready_captures_before_limit
 #print axioms UltimateL.Intro.RankMarker.gh_ready_captures_before_limit
+#check UltimateL.Intro.RankMarker.gh_point_on_exit_interval_without_coincidence
+#print axioms UltimateL.Intro.RankMarker.gh_point_on_exit_interval_without_coincidence
+#check UltimateL.Intro.RankMarker.gh_point_on_exit_interval
+#print axioms UltimateL.Intro.RankMarker.gh_point_on_exit_interval
+#check UltimateL.Intro.RankMarker.gh_strict_theta_iff_above_exit_bound
+#print axioms UltimateL.Intro.RankMarker.gh_strict_theta_iff_above_exit_bound
+#check UltimateL.Intro.RankMarker.gh_equal_theta_iff_below_exit_bound
+#print axioms UltimateL.Intro.RankMarker.gh_equal_theta_iff_below_exit_bound
+#check UltimateL.Intro.RankMarker.gh_first_degree_omitted
+#print axioms UltimateL.Intro.RankMarker.gh_first_degree_omitted
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
