@@ -883,6 +883,9 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHPathErase
+import UltimateL_WoodinGHPathExit
+import UltimateL_WoodinGHPathCofinal
 import UltimateL_WoodinGHPathRich
 import UltimateL_WoodinGHPathWide
 import UltimateL_WoodinGHPathDerives

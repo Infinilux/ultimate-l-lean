@@ -62,6 +62,9 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHPathErase
+import UltimateL_WoodinGHPathExit
+import UltimateL_WoodinGHPathCofinal
 import UltimateL_WoodinGHPathRich
 import UltimateL_WoodinGHPathWide
 import UltimateL_WoodinGHPathDerives
@@ -6867,3 +6870,13 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_dc_countable_indexed_union
 #print axioms UltimateL.Intro.RankMarker.gh_dc_hartogs_initial_union
 #print axioms UltimateL.Intro.RankMarker.gh_dc_hartogs_union_rank
+
+-- Audited declarations in UltimateL_WoodinGHPathErase.
+#print axioms UltimateL.Intro.RankMarker.gh_thin_erased_small_of_ad
+#print axioms UltimateL.Intro.RankMarker.gh_thin_wide_no_ordinal_cap_of_ad
+
+-- Audited declarations in UltimateL_WoodinGHPathExit.
+#print axioms UltimateL.Intro.RankMarker.gh_path_next
+
+-- Audited declarations in UltimateL_WoodinGHPathCofinal.
+#print axioms UltimateL.Intro.RankMarker.gh_path_cofinal

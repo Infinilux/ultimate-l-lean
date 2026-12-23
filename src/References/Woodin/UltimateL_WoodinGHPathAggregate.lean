@@ -1,6 +1,7 @@
 import UltimateL_WoodinGHPathCapture
 import UltimateL_WoodinGHReadyODConcentration
 import UltimateL_WoodinGHThinCover
+import UltimateL_WoodinGHThinOrdinalErase
 
 /-! Combine all countable sections of a fixed formula at once.
 The union is countable, even though the index set of countable
@@ -27,29 +28,32 @@ variable {l d : M.Domain → M.Domain} (co : GhCoordinates (M:=M) w l d)
 variable (ez : ∀ t, ¬ M.mem t z) (zw : M.mem z w) (idx : Kc_index_d J w f g)
 variable (ψ : Kh_form_m 2)
 
-noncomputable def ghPathAggregate : Kh_form_m 2 :=
-  .existsE (kh_rename_m (ghPathFilter ψ) (fun i => [1,0].get i))
-
+include real in
+set_option maxHeartbeats 1600000 in
 theorem gh_path_aggregate :
-    GhThinRead (M:=M) (ghPathAggregate ψ) w R z w x ↔
+    GhThinRead (M:=M) (ghThinOrdErase ψ) w R z w x ↔
       M.mem x R ∧ ∃ c, Kh_counted_d w c ∧
         Kh_truth_d z (Kh_counted_d w) (ghPathFilter ψ) (fun i => [x,c].get i) := by
-  refine and_congr Iff.rfl (exists_congr fun c => and_congr Iff.rfl ?_)
-  let v : Fin 3 → M.Domain := Fin.cases c (fun i => [x,w].get i)
-  let τ : Fin 2 → Fin 3 := fun i => [1,0].get i
-  have same : v ∘ τ = fun i => [x,c].get i :=
-    funext (Fin.cases rfl (Fin.cases rfl (fun i => i.elim0)))
-  exact (kh_rename_truth_l (ghPathFilter ψ) τ v).trans
-    (Iff.of_eq (congrArg (Kh_truth_d z (Kh_counted_d w) (ghPathFilter ψ)) same))
+  refine and_congr_right fun xr => ?_
+  have xh := (gh_counted_omega_reals Z real.1).2 x (fn0_of_function_l K ((real.2 x).mp xr))
+  refine (gh_thin_ord_erase Z real ψ xh).trans ?_
+  constructor
+  · rintro ⟨q,oq,qh,D,dh,xd,read⟩
+    exact ⟨q,qh,(gh_path_filter Z real ψ xr qh).mpr
+      ⟨((read x).mp xd).2,oq,D,gh_thin_small Z real.1 dh,read⟩⟩
+  rintro ⟨q,qh,hit⟩
+  obtain ⟨test,oq,D,small,read⟩ := (gh_path_filter Z real ψ xr qh).mp hit
+  have dh := gh_thin_count Z real (D:=D) (fun y h => ((read y).mp h).1) small
+  exact ⟨q,oq,qh,D,dh,(read x).mpr ⟨xr,test⟩,read⟩
 
 include real ad dc ez zw in
 theorem gh_path_combined :
     ∃ D, M.CardinalLessOrEqual J D w ∧
-      (∀ y, M.mem y D ↔ GhThinRead (M:=M) (ghPathAggregate ψ) w R z w y) ∧
+      (∀ y, M.mem y D ↔ GhThinRead (M:=M) (ghThinOrdErase ψ) w R z w y) ∧
       ∀ y, M.mem y D → Od_d y := by
-  obtain ⟨D,read⟩ := gh_thin_set Z (ghPathAggregate ψ) (w:=w) (r:=R) (e:=z) (c:=w)
+  obtain ⟨D,read⟩ := gh_thin_set Z (ghThinOrdErase ψ) (w:=w) (r:=R) (e:=z) (c:=w)
   have od (y) (yd : M.mem y D) : Od_d y := by
-    obtain ⟨yr,c,ch,h⟩ := (gh_path_aggregate ψ).mp ((read y).mp yd)
+    obtain ⟨yr,c,ch,h⟩ := (gh_path_aggregate Z real ψ).mp ((read y).mp yd)
     obtain ⟨test,ord,small⟩ := (gh_path_filter Z real ψ yr ch).mp h
     exact gh_path_capture Z real ad dc ez zw ψ yr ord ch test small
   exact ⟨D,gh_od_reals_countable Z real ad dc (fun y h => ((read y).mp h).1) od,read,od⟩
@@ -58,7 +62,7 @@ include real ad dc ez in
 set_option maxHeartbeats 1800000 in
 theorem gh_path_joint_hod :
     ∃ D, Hod_d D ∧ (∃ U h, Hod_d U ∧ Hod_d h ∧ Kc_cover_d w U h D) ∧
-      (∀ y, M.mem y D ↔ GhThinRead (M:=M) (ghPathAggregate ψ) w R z w y) ∧
+      (∀ y, M.mem y D ↔ GhThinRead (M:=M) (ghThinOrdErase ψ) w R z w y) ∧
       ∀ y, M.mem y D → Hod_d y := by
   obtain ⟨o,empty,ow⟩ := real.1.1.1
   have eq : z = o := Z.1.eq_of_same_members _ _ fun a =>
@@ -72,7 +76,7 @@ theorem gh_path_joint_hod :
   subst w
   obtain ⟨T,g,ht,hg,cover⟩ := gh_thin_hod_counted Z (gh_counted_omega_reals Y hv).1
   obtain ⟨hd,cert,all⟩ :=
-    gh_thin_hod_cover Z real ad dc (ghPathAggregate ψ) ez v.property ht hg cover read small
+    gh_thin_hod_cover Z real ad dc (ghThinOrdErase ψ) ez v.property ht hg cover read small
   exact ⟨D,hd,cert,read,all⟩
 
 #print axioms gh_path_aggregate

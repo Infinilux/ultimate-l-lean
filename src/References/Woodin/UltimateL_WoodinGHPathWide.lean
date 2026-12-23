@@ -38,7 +38,7 @@ theorem gh_path_not_small (ok : Kh_truth_d z (Kh_counted_d w) ψ (fun i => [x,q]
     ⟨fun h => (ez _ h).elim,fun h => (empty _ h).elim⟩
   subst o
   obtain ⟨D,size,read,_⟩ := gh_path_combined Z real ad dc ez ow ψ
-  have yes := (gh_path_aggregate (x:=x) (w:=w) (z:=z) ψ).mpr
+  have yes := (gh_path_aggregate Z real (x:=x) (z:=z) ψ).mpr
     ⟨xr,q,qh,(gh_path_filter Z real ψ xr qh).mpr ⟨ok,oq,small⟩⟩
   obtain ⟨y,hit,out⟩ := wide _ z ez yes D size
   exact out ((read y).mpr hit)

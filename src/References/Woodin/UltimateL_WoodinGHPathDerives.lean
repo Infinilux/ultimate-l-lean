@@ -55,7 +55,7 @@ theorem gh_path_family_derivation : Derives ZFAD (ghPathFamilySentence ψ) := by
   have small := gh_thin_small Y re.1 (D:=D) ⟨U,h,cover⟩
   refine ⟨D,hd,small,⟨U,h,hu,hh,cover⟩,all,?_⟩
   intro x
-  refine ((read x).trans (gh_path_aggregate ψ)).trans (and_congr_right fun xr => ?_)
+  refine ((read x).trans (gh_path_aggregate Y re ψ)).trans (and_congr_right fun xr => ?_)
   constructor
   · rintro ⟨q,qh,hit⟩
     obtain ⟨test,ord,narrow⟩ := (gh_path_filter Y re ψ xr qh).mp hit
