@@ -868,6 +868,8 @@ import UltimateL_WoodinGHExitPointInterval
 import UltimateL_WoodinGHPrincipalRankExclusion
 import UltimateL_WoodinGHRankFromCover
 import UltimateL_WoodinGHLowLimitRank
+import UltimateL_WoodinGHWitnessRankPrefixes
+import UltimateL_WoodinGHWitnessPowerTest
 import UltimateL_WoodinGHUniformExitLimit
 import UltimateL_WoodinGHOriginalColumn
 import UltimateL_WoodinGHOriginalDiagonal
@@ -2770,6 +2772,18 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_limit_rank_at_cut
 #check UltimateL.Intro.RankMarker.gh_short_history_bound
 #print axioms UltimateL.Intro.RankMarker.gh_short_history_bound
+#check UltimateL.Intro.RankMarker.gh_rank_from_earlier_values
+#print axioms UltimateL.Intro.RankMarker.gh_rank_from_earlier_values
+#check UltimateL.Intro.RankMarker.gh_rank_history_value
+#print axioms UltimateL.Intro.RankMarker.gh_rank_history_value
+#check UltimateL.Intro.RankMarker.gh_frame_rank_from_power_test
+#print axioms UltimateL.Intro.RankMarker.gh_frame_rank_from_power_test
+#check UltimateL.Intro.RankMarker.gh_missing_rank_has_unbounded_power
+#print axioms UltimateL.Intro.RankMarker.gh_missing_rank_has_unbounded_power
+#check UltimateL.Intro.RankMarker.gh_rank_iff_power_test
+#print axioms UltimateL.Intro.RankMarker.gh_rank_iff_power_test
+#check UltimateL.Intro.RankMarker.gh_rank_from_power_test
+#print axioms UltimateL.Intro.RankMarker.gh_rank_from_power_test
 
 #check UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
 #print axioms UltimateL.Intro.RankMarker.gh_shared_congr_counterexample
