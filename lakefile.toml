@@ -884,6 +884,7 @@ globs = [
   "UltimateL_WoodinGHHoldRivalUniform",
   "UltimateL_WoodinGHHoldRivalNewMember",
   "UltimateL_WoodinGHHoldRivalFiniteProbes",
+  "UltimateL_WoodinGHHoldRivalSlotCell",
   "UltimateL_WoodinGHSectionOld",
   "UltimateL_WoodinGHSectionRival",
   "UltimateL_WoodinGHSectionBits",
