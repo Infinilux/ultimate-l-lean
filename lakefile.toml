@@ -843,6 +843,7 @@ globs = [
   "UltimateL_WoodinGHMartinGameRow",
   "UltimateL_WoodinGHMartinComparison",
   "UltimateL_WoodinGHMartinComparisonRank",
+  "UltimateL_WoodinGHMartinFixedNormMoves",
   "UltimateL_WoodinGHMartinScoredTower",
   "UltimateL_WoodinGHUniformFirstWrite",
   "UltimateL_WoodinGHHoldLiveFactor",
