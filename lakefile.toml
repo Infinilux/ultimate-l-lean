@@ -850,6 +850,7 @@ globs = [
   "UltimateL_WoodinGHHoldAtomicExclusion",
   "UltimateL_WoodinGHHoldRivalRecurrence",
   "UltimateL_WoodinGHHoldRivalUniform",
+  "UltimateL_WoodinGHHoldRivalNewMember",
   "UltimateL_WoodinGHHoldReturn",
   "UltimateL_WoodinGHHoldPinnedChild",
   "UltimateL_WoodinGHHoldCompetition",
