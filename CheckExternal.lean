@@ -62,6 +62,9 @@ import UltimateL_WoodinGHInvariantChoice
 import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
+import UltimateL_WoodinGHStepLiveDerivation
+import UltimateL_WoodinGHStepLive
+import UltimateL_WoodinGHStepAway
 import UltimateL_WoodinGHStepLarge
 import UltimateL_WoodinGHStepCritical
 import UltimateL_WoodinGHStepSmall
@@ -7194,3 +7197,15 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHHoldPinnedChild.
 #print axioms UltimateL.Intro.RankMarker.gh_hold_pinned_child
 #print axioms UltimateL.Intro.RankMarker.gh_hold_pinned_no_atom
+
+-- Audited declarations in UltimateL_WoodinGHStepAway.
+#print axioms UltimateL.Intro.RankMarker.gh_step_away
+
+-- Audited declarations in UltimateL_WoodinGHStepLive.
+#print axioms UltimateL.Intro.RankMarker.gh_step_live
+
+-- Audited declarations in UltimateL_WoodinGHStepLiveDerivation.
+#print axioms UltimateL.Intro.RankMarker.gh_step_live_derivation
+
+-- Audited declarations in UltimateL_WoodinGHStepLive.
+#print axioms UltimateL.Intro.RankMarker.gh_step_focus
