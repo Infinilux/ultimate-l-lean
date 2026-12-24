@@ -9211,3 +9211,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHNormCertificateRead.
 #print axioms UltimateL.Intro.RankMarker.gh_norm_diagram_chi_exact
 #print axioms UltimateL.Intro.RankMarker.gh_norm_canonical_diagram_read_agree
+
+-- Fixed rank comparison, 4-1-1(iii).
+#print axioms UltimateL.Intro.RankMarker.gh_positive_omega_union

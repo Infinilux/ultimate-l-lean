@@ -129,6 +129,7 @@ globs = [
 name = "ReferencesWoodin"
 srcDir = "src/References/Woodin"
 globs = [
+  "UltimateL_WoodinGHPositiveOmegaUnion",
   "UltimateL_WoodinGHNormLabels",
   "UltimateL_WoodinGHNormEvaluation",
   "UltimateL_WoodinGHNormLocalChart",
