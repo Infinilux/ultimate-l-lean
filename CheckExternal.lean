@@ -10379,3 +10379,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_norm_anchored_passing_minimum
 #print axioms UltimateL.Intro.RankMarker.gh_norm_new_real_names_family
 #print axioms UltimateL.Intro.RankMarker.gh_norm_native_real_jump
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_anchored_critical_minimum
+#print axioms UltimateL.Intro.RankMarker.gh_norm_anchored_hard_cut
+#print axioms UltimateL.Intro.RankMarker.gh_norm_row_continuous
+#print axioms UltimateL.Intro.RankMarker.gh_norm_real_jump_family
