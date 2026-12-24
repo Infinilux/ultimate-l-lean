@@ -3,6 +3,7 @@ import UltimateL_WoodinGHSlidingPresentedLengths
 import UltimateL_WoodinGHBooleanPacketBound
 import UltimateL_WoodinGHBoundedGeneratorCode
 import UltimateL_WoodinGHBoundedGeneratorPowerset
+import UltimateL_WoodinGHSteelJointMatrix
 import UltimateL_WoodinGHNormHardPackedPass
 import UltimateL_WoodinGHNormIntrinsicPacket
 import UltimateL_WoodinGHNormIntrinsicWitness
@@ -9571,3 +9572,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_traced_bounded_infinity_borel_checked
 #print axioms UltimateL.Intro.RankMarker.gh_bounded_generator_powerset
 #print axioms UltimateL.Intro.RankMarker.gh_traced_bounded_native_powerset_checked
+
+-- Steel DMT §7.8 with genuine ordered real inputs.
+#print axioms UltimateL.Intro.RankMarker.gh_joint_names
+#print axioms UltimateL.Intro.RankMarker.gh_family_matrix
+#print axioms UltimateL.Intro.RankMarker.gh_joint_matrix_of_scs
+#print axioms UltimateL.Intro.RankMarker.gh_traced_joint_four_matrix
