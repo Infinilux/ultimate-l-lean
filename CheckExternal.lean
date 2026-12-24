@@ -38,6 +38,9 @@ import UltimateL_WoodinGHNormVirtualPack
 import UltimateL_WoodinGHNormCompareSets
 import UltimateL_WoodinGHNormPullbackChart
 import UltimateL_WoodinGHNormPassingRow
+import UltimateL_WoodinGHNormFinalLanes
+import UltimateL_WoodinGHNormSelectedBasis
+import UltimateL_WoodinGHNormIdentity
 import UBScaleSourceFinal
 import UBScaleGhTraceComplete
 import RouteAUltimate
@@ -9421,3 +9424,15 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_sliding_hard_above_omega_two
 #check UltimateL.Intro.RankMarker.gh_sliding_hard_scs_height_bound
 #print axioms UltimateL.Intro.RankMarker.gh_sliding_hard_scs_height_bound
+
+#check UltimateL.Intro.RankMarker.gh_norm_three_lanes_exact
+#print axioms UltimateL.Intro.RankMarker.gh_norm_three_lanes_exact
+
+#check UltimateL.Intro.RankMarker.gh_norm_packed_passing_iff
+#print axioms UltimateL.Intro.RankMarker.gh_norm_packed_passing_iff
+
+#check UltimateL.Intro.RankMarker.gh_norm_selected_basis_transfer
+#print axioms UltimateL.Intro.RankMarker.gh_norm_selected_basis_transfer
+
+#check UltimateL.Intro.RankMarker.gh_norm_identity_at_exact
+#print axioms UltimateL.Intro.RankMarker.gh_norm_identity_at_exact
