@@ -176,6 +176,7 @@ globs = [
   "UltimateL_WoodinGHSteelNewStageSection",
   "UltimateL_WoodinGHSteelJointRealUnion",
   "UltimateL_WoodinGHSteelGenericRealCode",
+  "UltimateL_WoodinGHSteelNativeGroundDefinability",
   "UltimateL_WoodinGHSteelSelectedHC",
   "UltimateL_WoodinGHSteelSelectedFirstRead",
   "UltimateL_WoodinGHSteelCase1SymmetricQuery",

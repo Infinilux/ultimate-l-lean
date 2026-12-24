@@ -9812,6 +9812,11 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_mask_formula_iff
 #print axioms UltimateL.Intro.RankMarker.gh_generic_mask_read_unique
 #print axioms UltimateL.Intro.RankMarker.gh_small_generic_symmetric_real_code
+#print axioms UltimateL.Intro.RankMarker.gh_native_name_read_unique
+#print axioms UltimateL.Intro.RankMarker.gh_native_support_value_graph
+#print axioms UltimateL.Intro.RankMarker.gh_native_name_read_from_generic
+#print axioms UltimateL.Intro.RankMarker.gh_fresh_ground_value_unique
+#print axioms UltimateL.Intro.RankMarker.gh_fresh_ground_parameters_real_definable
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_ct_real_name_cover
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_weak_pair_of_any_tower_cover
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_weak_neg_exists_at
