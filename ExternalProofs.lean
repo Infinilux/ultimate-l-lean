@@ -812,6 +812,7 @@ import UltimateL_WoodinGHRealDC
 import UltimateL_WoodinGHRealFormulaEdges
 import UltimateL_WoodinGHRealHCRoot
 import UltimateL_WoodinGHRealRawTruth
+import UltimateL_WoodinGHNormCertificateDiagram
 import UltimateL_WoodinSteelClassification
 import UltimateL_WoodinSteelOrdinalCut
 import UltimateL_WoodinSteelRankedCut

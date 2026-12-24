@@ -1,3 +1,4 @@
+import UltimateL_WoodinGHNormCertificateDiagram
 import UBScaleSourceFinal
 import UBScaleGhTraceComplete
 import RouteAUltimate
@@ -9191,3 +9192,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.RouteA.fixed_gap_first_unpresented_strict_below_first_omitted
 #check UltimateL.RouteA.marked_minimum_exact_first_omitted_selfdual
 #print axioms UltimateL.RouteA.marked_minimum_exact_first_omitted_selfdual
+
+-- Real-only certificate graph for a genuinely real-named transitive carrier.
+#check UltimateL.Intro.RankMarker.gh_norm_certificate_diagram
+#print axioms UltimateL.Intro.RankMarker.gh_norm_certificate_diagram
