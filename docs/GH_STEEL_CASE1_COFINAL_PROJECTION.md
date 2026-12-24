@@ -108,3 +108,22 @@ These outputs concern one actual matched product and cofinal tower.
 They do not yet compare the same first-witness statement after every
 possible small continuation. All three exported endpoints pass
 strict Lean 4.36.0 and use only the standard axiom trio.
+
+
+## Symmetric-name decision for the literal Case 1 formula
+
+`ghSteelCase1SymmetricQuery_m` computes both predicate sets by
+projection of the original checked ground tree triples onto R*.
+This is essential: the lifted real sets are not treated as
+checked ground parameters. It constructs the actual relative seed
+and runs the HC* first-stage query. The displayed matrix can read
+both lifted predicates and the original checked parameters.
+
+`gh_steel_case1_query_same_symmetric_product` applies the
+top-condition theorem of the canonical bounded-prefix name to this
+exact query. It proves equality of answers for any two generics
+for the **same ground product**, with their actual canonical real
+sets. This directly verifies the symmetric-name decision step. The
+additional transport between products based on different ground
+models (after small continuation) is not asserted. Strict Lean
+4.36.0 with the standard axiom trio.
