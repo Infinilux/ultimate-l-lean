@@ -193,6 +193,8 @@ globs = [
   "UltimateL_WoodinGHSteelMatchedFirstRead",
   "UltimateL_WoodinGHSteelFreshQueryTransport",
   "UltimateL_WoodinGHSteelDenseQueryTransport",
+  "UltimateL_WoodinGHSteelMatchedChosenWitness",
+  "UltimateL_WoodinGHSteelCase1WoodinTail",
   "UltimateL_WoodinGHJoinedEscape",
   "UltimateL_WoodinGHLocalChartExtend",
   "UltimateL_WoodinGHNormActualGeneratorSeed",

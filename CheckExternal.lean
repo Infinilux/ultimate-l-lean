@@ -40,6 +40,8 @@ import UltimateL_WoodinGHSteelCase1SymmetricQuery
 import UltimateL_WoodinGHSteelMatchedFirstRead
 import UltimateL_WoodinGHSteelFreshQueryTransport
 import UltimateL_WoodinGHSteelDenseQueryTransport
+import UltimateL_WoodinGHSteelMatchedChosenWitness
+import UltimateL_WoodinGHSteelCase1WoodinTail
 import UBScaleSteelPairProbe
 import UltimateL_WoodinGHNormHardPackedPass
 import UltimateL_WoodinGHNormIntrinsicPacket
@@ -9810,6 +9812,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.HODSeat.UBScaleSource.steel_native_pair_probe_with_quotient_l
 #print axioms UltimateL.Intro.RankMarker.gh_steel_checked_top_shell
 #print axioms UltimateL.Intro.RankMarker.gh_steel_case1_symmetric_chosen_sat
+#print axioms UltimateL.Intro.RankMarker.gh_steel_matched_extract_chosen
+#print axioms UltimateL.Intro.RankMarker.gh_steel_checked_high_tail
 #print axioms UltimateL.Intro.RankMarker.gh_steel_case1_transport_literal_env
 
 #print axioms UltimateL.Intro.RankMarker.gh_packet_la_read_exact

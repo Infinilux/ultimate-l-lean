@@ -179,6 +179,12 @@ def ghSteelSelectedReadAt {M : Structure} {n : Nat} (ψ : Formula 1 n) (ρ : Env
     (α D : M.Domain) : Prop :=
   Formula.satisfies ((ρ.push α).push D) (lr_rel_m ψ .newest selectedReadSlots)
 
+theorem gh_steel_selected_read_at_eval {n : Nat} (ψ : Formula 1 n) (ρ : Env M (n+7))
+    (β D : M.Domain) :
+    ghSteelSelectedReadAt ψ ρ β D ↔
+      Lr_env_d D ρ.free ψ (fun i => ρ.bound ⟨i.val+7,by omega⟩) := by
+  exact lr_rel_open_sat_l ψ ((ρ.push β).push D) selectedReadSlots .newest
+
 theorem gh_steel_selected_first_read_sat {n : Nat} (Z : M.Models ZF)
     (φ : HcTwoFormula 0) (ψ : Formula 1 n) (ρ : Env M (n+7)) :
     Formula.satisfies ρ (ghSteelSelectedFirstRead_m φ ψ) ↔
@@ -260,7 +266,7 @@ theorem gh_steel_selected_saved_stage_sat {d : Nat} (Z : M.Models ZF)
 
 #print axioms gh_steel_selected_saved_stage_sat
 
-private theorem gh_steel_selected_read_saved {n : Nat} (Z : M.Models ZF)
+theorem gh_steel_selected_read_saved {n : Nat} (Z : M.Models ZF)
     (φ : HcTwoFormula 0) (ψ : Formula 1 n) (ρ : Env M (n+7)) {α D : M.Domain}
     (lev : Relative.Ja_value_d (ρ.bound 3) α D)
     (first : GhSteelSelectedFirstStage φ ρ α) :

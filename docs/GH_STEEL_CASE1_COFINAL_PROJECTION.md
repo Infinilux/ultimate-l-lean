@@ -209,3 +209,19 @@ Case 1 one must still transfer the section to the ordinary ground
 test through its raw cofinal tower, use that test in both signed-tree
 premises, and lower the resulting witness into the required Hom
 pointclass.
+
+
+### Exact witness in the native rank cut and literal high tail
+
+`gh_steel_matched_extract_chosen` transfers the successful section itself
+from the matched symmetric collapse into the actual native rank cut,
+once the two finite rows, including the saved height, align. It gives
+both the original two-predicate HC truth and membership of exactly that
+set by the ordinary first-read formula, for every real of the cut.
+
+`gh_steel_checked_high_tail` preserves the literal checked high Woodin
+sequence through an actual small generic, coordinate by coordinate.
+The small Woodin proof needs standard natural numbers, not external
+accessibility of every Woodin height. Both continuations can therefore
+use the checked images of the same high ground sequence rather than
+unrelated newly arranged sequences.
