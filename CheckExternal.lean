@@ -9696,3 +9696,4 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_wide_btree_up
 #print axioms UltimateL.Intro.RankMarker.gh_wide_code_absolute
 #print axioms UltimateL.Intro.RankMarker.gh_wide_read_absolute
+#print axioms UltimateL.Intro.RankMarker.gh_new_stage_section

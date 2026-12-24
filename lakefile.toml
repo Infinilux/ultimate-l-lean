@@ -161,6 +161,7 @@ globs = [
   "UltimateL_WoodinGHSteelCountableAbsorption",
   "UltimateL_WoodinGHSteelCofinalProjection",
   "UltimateL_WoodinGHSteelAlignedSymmetric",
+  "UltimateL_WoodinGHSteelNewStageSection",
   "UltimateL_WoodinGHSteelSelectedHC",
   "UltimateL_WoodinGHSteelSelectedFirstRead",
   "UltimateL_WoodinGHJoinedEscape",
