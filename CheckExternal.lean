@@ -9758,4 +9758,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_new_stage_section_name
 #print axioms UltimateL.Intro.RankMarker.gh_new_stage_name_graph
 #print axioms UltimateL.Intro.RankMarker.gh_new_stage_name_graph_image
+#print axioms UltimateL.Intro.RankMarker.gh_joint_symmetric_reals
+#print axioms UltimateL.Intro.RankMarker.gh_fresh_absorbed_symmetric_reals
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_ct_real_name_cover

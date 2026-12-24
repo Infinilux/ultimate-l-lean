@@ -28,7 +28,7 @@ or new=old premise is used.
 
 The strengthened construction now gives **one fixed stage name**
 independent of the full generic. Its graph is determined in the ground by
-the explicit forcing formula and the stage-real name. 
+the explicit forcing formula and the stage-real name.
 `gh_new_stage_name_graph_image` transports this entire defining equation
 under elementary embeddings, for all target names and conditions, not only old
 ones. `gh_new_stage_section_read_graph` then evaluates the transported graph
