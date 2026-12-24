@@ -322,6 +322,44 @@ theorem gh_steel_selected_first_read_image {n : Nat} (φ : HcTwoFormula 0) (ψ :
       (Relative.ja_value_image_l e.map e.inj e.full lev) stage)).symm)
 end Image
 
+set_option maxHeartbeats 4500000 in
+/-- The native Case 1 query and the selected query are exactly the
+same when the selected set is all reals. This comparison uses the
+same least level and the same defining matrix. -/
+theorem gh_steel_selected_first_read_when_all {n : Nat} (Z : M.Models ZF)
+    (φ : HcTwoFormula 0) (ψ : Formula 1 n)
+    (ρ : Env M (n+4)) (σ : Env M (n+7))
+    (eqA : σ.bound 0 = ρ.bound 0) (eqR : σ.bound 1 = ρ.bound 1)
+    (eqw : σ.bound 2 = ρ.bound 2) (eqS : σ.bound 3 = ρ.bound 3)
+    (rows : ∀ i : Fin n, ρ.bound ⟨i.val+4,by omega⟩ = σ.bound ⟨i.val+7,by omega⟩)
+    (free : ρ.free = σ.free)
+    (baire : Baire_d (kp_pair_l (ZF.modelsKP Z)) (ρ.bound 2) (ρ.bound 1))
+    (ow : M.mem (σ.bound 4) (ρ.bound 2))
+    (idx : Kc_index_d (kp_pair_l (ZF.modelsKP Z)) (ρ.bound 2) (σ.bound 5) (σ.bound 6)) :
+    Formula.satisfies ρ (hcFirstRead_m φ ψ) ↔
+      Formula.satisfies σ (ghSteelSelectedFirstRead_m φ ψ) := by
+  have all : GhSteelSelectedHC (ρ.bound 2) (σ.bound 4) (σ.bound 5) (σ.bound 6) (ρ.bound 1) =
+      Kh_counted_d (ρ.bound 2) := funext fun x => propext (gh_steel_selected_hc_all Z baire ow idx x)
+  have test α B :
+      HcWitnessAt (ρ.bound 3) (ρ.bound 2) (ρ.bound 1) (ρ.bound 0) α B φ Fin.elim0 ↔
+        GhSteelSelectedWitnessAt (σ.bound 3) (σ.bound 2) (σ.bound 4) (σ.bound 5) (σ.bound 6)
+          (σ.bound 1) (σ.bound 0) α B φ Fin.elim0 := by
+    rw [eqA,eqR,eqw,eqS]
+    simp only [GhSteelSelectedWitnessAt,HcWitnessAt,HcWitnessIn,all]
+  have sameRead α D : hcReadAt ψ ρ α D ↔ ghSteelSelectedReadAt ψ σ α D := by
+    unfold hcReadAt ghSteelSelectedReadAt
+    rw [lr_rel_open_sat_l,lr_rel_open_sat_l]
+    change Lr_env_d D ρ.free ψ (fun i => ρ.bound ⟨i.val+4,by omega⟩) ↔
+      Lr_env_d D σ.free ψ (fun i => σ.bound ⟨i.val+7,by omega⟩)
+    rw [free,funext rows]
+  refine (hcFirstRead_sat Z φ ψ ρ).trans ?_
+  refine Iff.trans ?_ (gh_steel_selected_first_read_sat Z φ ψ σ).symm
+  refine exists_congr fun α => exists_congr fun D => and_congr Iff.rfl ?_
+  exact and_congr (eqS.symm ▸ Iff.rfl) (and_congr (exists_congr (test α))
+    (and_congr (forall_congr' fun β => forall_congr' fun _ =>
+      forall_congr' fun B => not_congr (test β B)) (sameRead α D)))
+
+#print axioms gh_steel_selected_first_read_when_all
 #print axioms gh_steel_selected_first_stage_image
 #print axioms gh_steel_selected_first_read_image
 #print axioms gh_steel_selected_hc_closed
