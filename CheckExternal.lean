@@ -1221,6 +1221,9 @@ import UltimateL_WoodinSteelNamedSharpMeasure
 import UltimateL_WoodinSteelNamedSharpNormalize
 import UltimateL_WoodinSteelNamedSharpPadded
 import UltimateL_WoodinSteelNamedSharpDegree
+import UltimateL_WoodinSteelSharpRankFiber
+import UltimateL_WoodinSteelSharpRankLabels
+import UltimateL_WoodinSteelSharpRelativeMeasure
 import UltimateL_WoodinGHSteelTrangOldCoincidence
 import UltimateL_WoodinGHSteelTrangOldThreshold
 import UltimateL_WoodinGHPositiveDescent
@@ -9197,6 +9200,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.named_normalize_table
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.named_padded_rows
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measured_named_sharp_real_code
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.wellordered_wadge_slice
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.ranked_slice_labels
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.relative_ranked_constant
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.real_complete_over_wadge_model
 #print axioms UltimateL.Intro.RankMarker.gh_steel_trang_reflection_of_all_scs
 #print axioms UltimateL.Intro.RankMarker.gh_marked_scs_basis_of_all
 #print axioms UltimateL.Intro.RankMarker.gh_separation_of_marked_scs_martin
