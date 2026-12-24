@@ -1,3 +1,8 @@
+import RouteAUltimate
+import RouteBFixedCut
+import RouteCExact
+import RouteBGraphAssembly
+import RouteBSignedTagged
 import UltimateL_WoodinGHMartinBinaryAmalgam
 import UltimateL_WoodinGHMartinChildShift
 import UltimateL_WoodinGHMartinChildTails
@@ -9164,3 +9169,15 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_large_pruned_continuous_pullback
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_small_pullback
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_two_small_trees
+
+-- Fixed marked witness: Route A and exact first omitted Wadge cut.
+#check UltimateL.RouteA.local_marked_payload
+#print axioms UltimateL.RouteA.local_marked_payload
+#check UltimateL.RouteA.marked_minimum_excludes_uncountable_wadge_cut
+#print axioms UltimateL.RouteA.marked_minimum_excludes_uncountable_wadge_cut
+#check UltimateL.RouteA.marked_minimum_first_omitted_has_cofinality_omega
+#print axioms UltimateL.RouteA.marked_minimum_first_omitted_has_cofinality_omega
+#check UltimateL.RouteA.fixed_gap_first_unpresented_strict_below_first_omitted
+#print axioms UltimateL.RouteA.fixed_gap_first_unpresented_strict_below_first_omitted
+#check UltimateL.RouteA.marked_minimum_exact_first_omitted_selfdual
+#print axioms UltimateL.RouteA.marked_minimum_exact_first_omitted_selfdual
