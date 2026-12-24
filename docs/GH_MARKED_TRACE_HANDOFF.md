@@ -1,15 +1,17 @@
 # §§3.8–3.9：标记迹的证明交接
 
+**按原编号查进度**可先读[第 2 至第 5 项的证明与剩余接口](GH_MARTIN_SCS_PROGRESS.md)。第 2、3 项已接通。第 5 项有一个更窄的充分条件，可在同一可数序数的所有 HOD 真名中选择一个，给出该名字自己的 SCS 成功图。此条件仍待证明。
+
 **目标。** 在 `references` 补足 Poveda §§3.8–3.9 所需的严格分离，不重证 `main` 的原文推理。这里走的是比完整 Woodin 注 4.4 选择结论弱的路线：出口是 `Derives ultimateZFC (negative traceSentence)`，不是全体点态捕获、完整的 `WoodinChoice`，也不是 Ultimate-L 猜想本身。
 
-**先读哪段代码？** [固定测试的较短接线](../src/References/Woodin/UltimateL_WoodinGHSteelTrangRealHull.lean)（`c025210`）只需要在实际 trace 情形为同一测试找到一个 Suslin 且 co-Suslin（下称 SCS）的成功实数集，再用 Martin 齐次化。较强的[有界载体反射接线](../src/References/Woodin/UltimateL_WoodinGHSCSCarrierSeparation.lean#L122)（`affee09`）同样可用。在 [`c5b1bc4` 的最终 Martin 接线](../src/References/Woodin/UltimateL_WoodinGHMartinTwoSuslin.lean) 后，较强出口只剩载体反射一个输入；走固定测试时同样无需再证明齐次化。这仍不是最终无条件证明。
+**先读哪段代码？** [固定测试的较短接线](../src/References/Woodin/UltimateL_WoodinGHSteelTrangRealHull.lean)（`c025210`）只需要在实际 trace 情形为同一测试找到一个 Suslin 且 co-Suslin（下称 SCS）的成功实数集，再用 Martin 齐次化。较强的[有界载体反射接线](../src/References/Woodin/UltimateL_WoodinGHSCSCarrierSeparation.lean#L139)（`affee09`）同样可用。在 [`c5b1bc4` 的最终 Martin 接线](../src/References/Woodin/UltimateL_WoodinGHMartinTwoSuslin.lean) 后，较强出口只剩载体反射一个输入；走固定测试时同样无需再证明齐次化。这仍不是最终无条件证明。
 
 ## 两个顶层接口：Martin 已完成，反射仍缺
 
 原来的两个较强接口都使用 [`GhForRelative`](../src/References/Woodin/UltimateL_WoodinGHStrict.lean)：从可数 ZFC 模型、真类多个 Woodin 基数、其全体实数和一个普遍贝尔集（UB）`A`，进入实际 `L(A,ℝ)`。固定测试的较短接线只要求其见证部分对 [`GhTraced`](../src/References/Woodin/UltimateL_WoodinGHTraceHeight.lean) 成立，即可额外使用实际反例的 trace 假设。均不能把输入限成外部良基模型。
 
-1. **载体反射。** 给定 `Baire(w,R)`、`x ∈ R` 和实际配对索引 `Kc_index(w,f,g)`，给出 [`GhSCSCarrierReflection Z w R x f g`](../src/References/Woodin/UltimateL_WoodinGHSCSCarrierSeparation.lean#L85)。对参数恰为 `R,x,f,g` 的自由闭合有界矩阵 `p`，若有 `H` 使 `p(H)` 成立，则可选这样的 `H ∈ T`。要求 `T` 传递，实数名满射到 `T`，名字之间的边**双向精确**表示值的 ∈，且边的实数编码 `B` 与它在 `R` 中的补集各有一个普通序数树投影。允许重名；不要求塌缩映射连续、OD 或 Suslin。
-2. **Martin 齐次化（已证）。** [最终实现](../src/References/Woodin/UltimateL_WoodinGHMartinTwoSuslin.lean)中的 `gh_martin_relative_scs` 已消去这项外部前提；其 `gh_separation_of_scs_carrier` **只剩载体反射一个输入**。接口的内容是在同一相对模型中，给定实际 `Baire`、`AD_d`、`Dc_d` 和 `Theta`，证明每个 [`GhTwoSuslin Z w R B`](../src/References/Woodin/UltimateL_WoodinGHSCSCarrierSeparation.lean#L78) 都有 `GhPresented Z w R θ B`。前者是 `B` 和补集各有一个普通投影；后者是小于 Θ 的字母表、相干测度表示及正确的接受集合。不要求最初的两棵树本身齐次，也不能把一棵普通树当作测度表。
+1. **载体反射。** 给定 `Baire(w,R)`、`x ∈ R` 和实际配对索引 `Kc_index(w,f,g)`，给出 [`GhSCSCarrierReflection Z w R x f g`](../src/References/Woodin/UltimateL_WoodinGHSCSCarrierSeparation.lean#L102)。对参数恰为 `R,x,f,g` 的自由闭合有界矩阵 `p`，若有 `H` 使 `p(H)` 成立，则可选这样的 `H ∈ T`。要求 `T` 传递，实数名满射到 `T`，名字之间的边**双向精确**表示值的 ∈，且边的实数编码 `B` 与它在 `R` 中的补集各有一个普通序数树投影。允许重名；不要求塌缩映射连续、OD 或 Suslin。
+2. **Martin 齐次化（已证）。** [最终实现](../src/References/Woodin/UltimateL_WoodinGHMartinTwoSuslin.lean)中的 `gh_martin_relative_scs` 已消去这项外部前提；其 `gh_separation_of_scs_carrier` **只剩载体反射一个输入**。接口的内容是在同一相对模型中，给定实际 `Baire`、`AD_d`、`Dc_d` 和 `Theta`，证明每个 [`GhTwoSuslin Z w R B`](../src/References/Woodin/UltimateL_WoodinGHSCSCarrierSeparation.lean#L95) 都有 `GhPresented Z w R θ B`。前者是 `B` 和补集各有一个普通投影；后者是小于 Θ 的字母表、相干测度表示及正确的接受集合。不要求最初的两棵树本身齐次，也不能把一棵普通树当作测度表。
 
 这“两项”是顶层接口数，不是剩余小引理数。**下表保留原来四项的编号；已完成者不再派重活。** 原第 1 项比分标度已完成：[实际比分标度 `gh_ms_actual_score_scale`](../src/References/Woodin/UltimateL_WoodinGHMartinScoreScale.lean) 在 [`c75022b`](https://github.com/Infinilux/ultimate-l-lean/commit/c75022ba29e967b25a9cbee08e23751387184a23) 给出 Θ 下的比分序数、实际赢集到比分序列的映射、对角及逐坐标极限结论；[历史的单调编号](../src/References/Woodin/UltimateL_WoodinGHMartinMonotoneNumbering.lean) 也已接入。这些不自动给出测度。原第 6 项是已经验证的条件解码接线，见下一节。
 

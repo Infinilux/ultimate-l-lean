@@ -179,6 +179,7 @@ import UltimateL_WoodinGHLeastODCandidate
 import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
 import UltimateL_WoodinGHUnionCountReduction
+import UltimateL_WoodinGHUnionOrdinalFiber
 import UltimateL_WoodinGHUnionOmegaOneBound
 import UltimateL_WoodinGHUnionOmegaOneGap
 import UltimateL_WoodinGHUnionCountOrdinal
@@ -8895,6 +8896,11 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHUnionCountReduction.
 #print axioms UltimateL.Intro.RankMarker.gh_union_omega_cofinal_excludes
 #print axioms UltimateL.Intro.RankMarker.gh_union_separation_of_omega_cofinal
+
+-- The same ordinal bounds small-seed HOD omega-ones and has a full fiber of failed names.
+#print axioms UltimateL.Intro.RankMarker.gh_union_omitted_name_fiber
+#print axioms UltimateL.Intro.RankMarker.gh_union_failed_fiber_bound
+#print axioms UltimateL.Intro.RankMarker.gh_union_separation_of_ordinal_basis
 
 -- Audited declarations in UltimateL_WoodinGHParameterSmall.
 #print axioms UltimateL.Intro.RankMarker.gh_parameter_finite
