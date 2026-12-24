@@ -5,6 +5,7 @@ import UltimateL_WoodinGHBoundedGeneratorCode
 import UltimateL_WoodinGHBoundedGeneratorPowerset
 import UltimateL_WoodinGHODCodingCharts
 import UltimateL_WoodinGHODFinePowerset
+import UltimateL_WoodinGHWoodinLocalCodeBound
 import UltimateL_WoodinGHSteelJointMatrix
 import UltimateL_WoodinGHSteelUniformAttempt
 import UltimateL_WoodinGHSteelODTreeRecode
@@ -9623,3 +9624,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.WeakCollapse.tree_from_unbounded_pointwise_same_model_od_trees
 #print axioms UltimateL.Intro.WeakCollapse.norm_vectors_from_unbounded_pointwise_same_model_od_trees
 #print axioms UltimateL.Intro.RankMarker.gh_woodin_native_scale_of_scs_reflection
+
+#print axioms UltimateL.Intro.RankMarker.gh_relative_od_ordinal_index
+#print axioms UltimateL.Intro.RankMarker.gh_woodin_local_packet_quotient
+#print axioms UltimateL.Intro.RankMarker.gh_woodin_local_hod_power_countable
+#print axioms UltimateL.Intro.RankMarker.gh_woodin_relative_hod_collapse_generic

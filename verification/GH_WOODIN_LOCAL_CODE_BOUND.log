@@ -1,0 +1,9 @@
+Lean 4.36.0, -DwarningAsError=true, targeted module and genuine imports; no full Lake build.
+'UltimateL.Intro.RankMarker.gh_relative_od_ordinal_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_woodin_local_packet_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_woodin_local_hod_power_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_woodin_relative_hod_collapse_generic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
