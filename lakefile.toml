@@ -129,6 +129,8 @@ globs = [
 name = "ReferencesWoodin"
 srcDir = "src/References/Woodin"
 globs = [
+  "UltimateL_WoodinGHActualCutSections",
+  "UltimateL_WoodinGHPackedRankCutUnion",
   "CheckGHLarsonOrdinalProjection",
   "CheckGHLarsonOriginalPayoff",
   "UltimateL_WoodinGHClosedGameCanonical",
