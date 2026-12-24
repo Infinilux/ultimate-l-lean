@@ -10396,3 +10396,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Woodin 1.63: source-exact local Boolean and product proof stages.
 #print axioms UltimateL.Intro.RankMarker.gh_kw_arithmetic_in_trace
 #print axioms UltimateL.Intro.RankMarker.gh_kw_join_below
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_kw_dichotomy
+#print axioms UltimateL.Intro.RankMarker.gh_kw_cone_exists
