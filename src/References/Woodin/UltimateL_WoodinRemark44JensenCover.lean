@@ -637,6 +637,68 @@ theorem ja_below_theta_surjected_by_reals {ω R A S α Y θ : M.Domain}
   · have eq : Y = S := Relative.ja_zero_l S K (fun β h => pos ⟨β,h⟩) level.2
     exact eq.symm ▸ ⟨f,fF,fO⟩
 
+/-- A real-sized family of sets of reals need not itself be a set of reals.
+Its Jensen seed still has an actual real enumeration. In particular this
+applies to an entire signed principal pointclass, not just its generator. -/
+theorem family_seed_surjected_by_reals {w R P S G : M.Domain}
+    (real : Baire_d I w R) (pr : ∀ Y, M.mem Y P → M.MemberSubset Y R)
+    (pn : ∃ y, M.mem y P) (fn : M.IsSetFunction I G)
+    (cover : ∀ Y, M.mem Y P → ∃ r, M.mem r R ∧ Rd_entry_d r Y G)
+    (sd : Seed (M:=M) P R S) :
+    ∃ F, M.IsSetFunctionFromTo I F R S ∧ M.IsSetSurjectiveOnto I F R S := by
+  obtain ⟨b,bp⟩ := pn
+  obtainₛ (point) g,fg,gr := ⟪x ∈ R ↦ y ∈ P |
+    (y ∈ P ∧ rd_entry0_sat_l(x,y,G)) ∨ (y=b ∧ ¬(∃ u ∈ P, rd_entry0_sat_l(x,u,G)))⟫ using I
+  case value =>
+    intro x _
+    by_cases inP : ∃ y, M.mem y P ∧ Rd_entry_d x y G
+    · obtain ⟨y,yp,xy⟩ := inP
+      exact ⟨y,yp,.inl ⟨yp,xy⟩,fun z h => h.elim (fun xz => fn.2 _ _ _ xy xz.2)
+        (fun t => (t.2 ⟨y,yp,xy⟩).elim)⟩
+    · exact ⟨b,bp,.inr ⟨rfl,inP⟩,fun z h => h.elim
+        (fun xz => (inP ⟨z,xz⟩).elim)
+        (fun eq => eq.1.symm)⟩
+  have pcov : RealCover Z R P := ⟨g,fg,fun Y yp => by
+    obtain ⟨r,rr,ry⟩ := cover Y yp
+    exact ⟨r,rr,(gr r Y).mpr ⟨rr,Or.inl ⟨yp,ry⟩⟩⟩⟩
+  obtain ⟨Q,base⟩ := seed_exists Z R R
+  have rcov := seed_surjected_by_reals Z real (fun _ => id) base
+  obtain ⟨p,pair,tc⟩ := sd
+  obtain ⟨PS,ps,pcs⟩ := cover_single (x:=P) Z real
+  obtain ⟨pS,rs,rcs⟩ := cover_single (x:=p) Z real
+  obtain ⟨X,ux,xc⟩ := extend_real_covers Z real rcov pcov
+  obtain ⟨Y,uy,yc⟩ := extend_real_covers Z real pcs rcs
+  obtain ⟨T,ut,ft,tf,to⟩ := extend_real_covers Z real xc yc
+  have law u : M.mem u T ↔ (M.mem u Q ∨ M.mem u P) ∨ (u=P ∨ u=p) := by
+    rw [ut,ux,uy,ps,rs]
+  have rq : M.mem R Q := by
+    obtain ⟨p₀,pair₀,tc₀⟩ := base
+    exact tc₀.1 p₀ tc₀.2.1 R ((pair₀ R).mpr (.inr rfl))
+  have qr : M.MemberSubset R Q := fun z rz => base.transitive R rq z rz
+  have trans : M.TransitiveSet T := by
+    intro y yt z zy
+    apply (law _).mpr
+    rcases (law _).mp yt with (yq|yp) | (rfl|rfl)
+    · exact .inl (.inl (base.transitive y yq z zy))
+    · exact .inl (.inl (qr z (pr y yp z zy)))
+    · exact .inl (.inr zy)
+    · exact ((pair _).mp zy).elim (fun e => .inr (.inl e)) (fun e => .inl (.inl (e.symm ▸ rq)))
+  have st := tc.2.2 T trans ((law p).mpr (.inr (.inr rfl)))
+  obtainₛ (point) F,hF,read := ⟪x ∈ R ↦ y ∈ S |
+    (y ∈ S ∧ rd_entry0_sat_l(x,y,ft)) ∨ (y=p ∧ ¬(∃ v ∈ S, rd_entry0_sat_l(x,v,ft)))⟫ using I
+  case value =>
+    intro x _
+    by_cases h : ∃ v, M.mem v S ∧ Rd_entry_d x v ft
+    · obtain ⟨v,vs,xv⟩ := h
+      exact ⟨v,vs,.inl ⟨vs,xv⟩,fun z t => t.elim (fun j => tf.1.2 _ _ _ xv j.2)
+        (fun j => (j.2 ⟨v,vs,xv⟩).elim)⟩
+    · exact ⟨p,tc.2.1,.inr ⟨rfl,h⟩,fun z t => t.elim
+        (fun j => (h ⟨z,j⟩).elim) (fun j => j.1.symm)⟩
+  refine ⟨F,hF,?_⟩
+  intro z zs
+  obtain ⟨x,xr,xz⟩ := to z (st z zs)
+  exact ⟨x,xr,(read x z).mpr ⟨xr,.inl ⟨zs,xz⟩⟩⟩
+
 end RealImages
 
 end UltimateL.Intro.Remark44.Bounded
