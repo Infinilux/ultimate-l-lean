@@ -8,6 +8,9 @@ import UltimateL_WoodinGHNormIntrinsicSelected
 import UltimateL_WoodinGHNormIntrinsicChartTest
 import UltimateL_WoodinGHNormRankCheck
 import UltimateL_WoodinGHNormConcreteRank
+import UltimateL_WoodinGHNormArithmeticBasis
+import UltimateL_WoodinGHNormCompetingB
+import UltimateL_WoodinGHNormEarlierAt
 import UltimateL_WoodinGHNormRankComparison
 import UltimateL_WoodinGHNormRankDiagram
 import UltimateL_WoodinGHNormFlatFamilySeed
@@ -9267,9 +9270,11 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHNormMainCheck.
 #print axioms UltimateL.Intro.RankMarker.gh_norm_signed_cell_subset
 #print axioms UltimateL.Intro.RankMarker.gh_norm_main_check_exact
+#print axioms UltimateL.Intro.RankMarker.gh_norm_back_real_iff
 
 -- Audited declarations in UltimateL_WoodinGHNormArithmeticDiagram.
 #print axioms UltimateL.Intro.RankMarker.gh_norm_arithmetic_diagram_exists
+#print axioms UltimateL.Intro.RankMarker.gh_norm_arithmetic_carrier_exists
 #print axioms UltimateL.Intro.RankMarker.gh_norm_arithmetic_good_map_exact
 #print axioms UltimateL.Intro.RankMarker.gh_norm_arithmetic_read_map_exact
 
@@ -9401,6 +9406,21 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_norm_concrete_j_lane
 #check UltimateL.Intro.RankMarker.gh_norm_concrete_j_compare
 #print axioms UltimateL.Intro.RankMarker.gh_norm_concrete_j_compare
+
+-- Audited declarations in UltimateL_WoodinGHNormArithmeticBasis.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_arithmetic_basis_semantics
+#print axioms UltimateL.Intro.RankMarker.gh_norm_certificate_of_base
+#print axioms UltimateL.Intro.RankMarker.gh_norm_arithmetic_names_exact
+#print axioms UltimateL.Intro.RankMarker.gh_norm_arithmetic_named_helper_exists
+#print axioms UltimateL.Intro.RankMarker.gh_norm_arithmetic_checked_exists
+
+-- Audited declarations in UltimateL_WoodinGHNormCompetingB.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_competitor_bit_exact
+#print axioms UltimateL.Intro.RankMarker.gh_norm_competing_b_exact
+#print axioms UltimateL.Intro.RankMarker.gh_norm_earlier_slots_exact
+
+-- Audited declarations in UltimateL_WoodinGHNormEarlierAt.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_earlier_at_exact
 #check UltimateL.Intro.RankMarker.gh_norm_rank_recursor_correct
 #print axioms UltimateL.Intro.RankMarker.gh_norm_rank_recursor_correct
 #check UltimateL.Intro.RankMarker.gh_norm_j_rank_graph
