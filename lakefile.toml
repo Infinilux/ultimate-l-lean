@@ -159,6 +159,7 @@ globs = [
   "UltimateL_WoodinGHSteelHomWitnessPullback",
   "UltimateL_WoodinGHSteelCountableAbsorption",
   "UltimateL_WoodinGHSteelCofinalProjection",
+  "UltimateL_WoodinGHSteelAlignedSymmetric",
   "UltimateL_WoodinGHJoinedEscape",
   "UltimateL_WoodinGHLocalChartExtend",
   "UltimateL_WoodinGHNormActualGeneratorSeed",

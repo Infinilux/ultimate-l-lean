@@ -30,3 +30,29 @@ This module makes no such assumption or claim.
 Checked with Lean 4.36.0 and `-DwarningAsError=true`. The exported
 endpoint's axiom audit reports only `propext`, `Classical.choice`,
 and `Quot.sound`.
+
+
+## A matched symmetric collapse and actual ordinal agreement
+
+`UltimateL_WoodinGHSteelAlignedSymmetric` proves the existential
+part of the comparison: rather than assume a matching relation,
+`gh_steel_build_matched_symmetric_at` constructs the cofinal tower and
+an actual matched finite-support product collapse. It obtains the
+common-collapse condition set from the literal bounded generics,
+constructs its generic over the countable tower extension, and reads
+the real set of the resulting product generic from its canonical
+finite-prefix name. The result is the **same set** as the reals of the
+collapsed tower rank cut in a common full ambient presentation. The
+proof also gives a literal point in that rank cut for a prescribed
+accessible ground ordinal, and its two images in the common model
+are equal.
+
+The hypotheses for the combined endpoint are a countable ground ZFC
+presentation with the existing measurable budget, an increasing
+internal sequence of Woodins, standard ground natural numbers, and an
+accessible queried ground ordinal. The argument does not select a
+match for an arbitrary previously supplied symmetric generic. In
+particular, equality of these real sets does not yet prove the Case 1
+cross-small-forcing generic absoluteness claim. The two exported
+endpoints are strict (Lean 4.36.0); their axiom audits consist of
+`propext`, `Classical.choice`, and `Quot.sound`.
