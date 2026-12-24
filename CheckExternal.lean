@@ -9742,6 +9742,14 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_steel_tagged_tree_local
 #print axioms UltimateL.Intro.RankMarker.gh_steel_tagged_tree_local_intro
 #print axioms UltimateL.Intro.RankMarker.gh_steel_reflect_complete_tree
+#print axioms UltimateL.Intro.RankMarker.gh_steel_prefix_certificate
+#print axioms UltimateL.Intro.RankMarker.gh_steel_kernel_exact
+#print axioms UltimateL.Intro.RankMarker.gh_steel_kernel_least_exact
+#print axioms UltimateL.Intro.RankMarker.gh_steel_kernel_ambient_certificate
+#print axioms UltimateL.Intro.RankMarker.gh_steel_kernel_chart_read
+#print axioms UltimateL.Intro.RankMarker.gh_steel_sound_chart_extend
+#print axioms UltimateL.Intro.RankMarker.gh_steel_raw_chart_truth
+#print axioms UltimateL.Intro.RankMarker.gh_steel_sound_candidate_real
 #print axioms UltimateL.Intro.RankMarker.gh_steel_sigma21_collect_forall
 #print axioms UltimateL.Intro.RankMarker.gh_woodin_native_scale_of_scs_reflection
 
