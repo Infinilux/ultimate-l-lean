@@ -159,6 +159,7 @@ globs = [
   "UltimateL_WoodinGHSteelStationaryProjection",
   "UltimateL_WoodinGHSteelHomWitnessPullback",
   "UltimateL_WoodinGHSteelCountableAbsorption",
+  "UltimateL_WoodinGHSteelShiftedMeasureTree",
   "UltimateL_WoodinGHSteelCofinalProjection",
   "UltimateL_WoodinGHSteelAlignedSymmetric",
   "UltimateL_WoodinGHSteelNewStageSection",
