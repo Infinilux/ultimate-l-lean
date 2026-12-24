@@ -799,6 +799,7 @@ globs = [
   "UltimateL_WoodinGHMarkedLiftSystems",
   "UltimateL_WoodinGHUnionCountReduction",
   "UltimateL_WoodinGHUnionOrdinalFiber",
+  "UltimateL_WoodinGHFixedCofinalCut",
   "UltimateL_WoodinGHFixedFirstGap",
   "UltimateL_WoodinGHFixedHfBasis",
   "UltimateL_WoodinGHFixedHfFull",
