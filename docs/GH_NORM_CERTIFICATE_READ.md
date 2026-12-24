@@ -7,3 +7,10 @@
 3. **同一公式。** 读取固定三槽公式 χ(z,r,t)，按 [真实成员图](../src/References/Woodin/UltimateL_WoodinGHNormCertificateDiagram.lean) 读出指定 Jensen 层内的真值。不同名字、不同外壳和不同主证书均可。逐点一致不依赖先选一个成功图，原 x、f、g 仍用于合法性与配对，而不是添入一份证书或一张图作为定义的自由参数。
 
 **尚待接入：** 将完整的原参数实数模板编译为实际候选谓词，验证其通过者给出 `GhNormCanonicalFrame` 的两个局部最小性检验和真实坍塌名字；另外仍需建立一份通过模板的规范证书。这里没有假设候选族一致，也没有推出实际比较集有 Suslin 树。
+## 连续原像的实数化检验
+
+[实际算术图](../src/References/Woodin/UltimateL_WoodinGHNormArithmeticDiagram.lean) 给出真实基、全体实数 R 与实际命名。有限基的载体可数；并入以 R 为根的传递壳后仍有 R 到载体的真实满射。对实码的定义检查有三个部分：总性、单值性和连续性。闭图本身不算连续性证明。
+
+[具体解析器](../src/References/Woodin/UltimateL_WoodinGHNormConcreteParser.lean) 和 [主证书最小性公式](../src/References/Woodin/UltimateL_WoodinGHNormMainCheck.lean) 把这个检查接进实数模板。每个真实的有符号连续原像有代码。读原像时只有主证书那一列改变，固定算术图保留。最小性检查对每一个原始合法的有符号原像，从实数码读出一条反向归约。这一层的精确性已经证明，不需要把算术帮助图并进主证书的 Wadge 度数。
+
+余下仍包括真实算术帮助图和完整原始合法谓词的最终绑定、不同候选的真实阶段及标记序数比较，以及把全部检查接进同一个正负定义；这里没有声明整个原证书谓词已编译。
