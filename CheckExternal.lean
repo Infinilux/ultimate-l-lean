@@ -10277,3 +10277,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.GhNormTermData.fork_inj
 #print axioms UltimateL.Intro.RankMarker.GhNormTermData.fork_code
 #print axioms UltimateL.Intro.RankMarker.GhNormTermData.named_hull
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_prefix_rank
+#print axioms UltimateL.Intro.RankMarker.gh_norm_first_missing_rank
+#print axioms UltimateL.Intro.RankMarker.gh_norm_successor_query_shelf
+#print axioms UltimateL.Intro.RankMarker.gh_norm_selected_earlier_power_obstruction
