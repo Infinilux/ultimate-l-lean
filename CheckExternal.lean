@@ -1,3 +1,4 @@
+import UltimateL_WoodinGHNormHardPackedPass
 import UltimateL_WoodinGHTracedScaleSource
 import CheckGHLarsonOriginalPayoff
 import UltimateL_WoodinGHNormCertificateDiagram
@@ -9284,3 +9285,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_rank_test_of_dc
 #check UltimateL.Intro.RankMarker.gh_trace_dc
 #print axioms UltimateL.Intro.RankMarker.gh_trace_dc
+
+-- Actual proof-certificate passing row in the high theta-zero branch.
+#check UltimateL.Intro.RankMarker.gh_norm_hard_packed_passing
+#print axioms UltimateL.Intro.RankMarker.gh_norm_hard_packed_passing
