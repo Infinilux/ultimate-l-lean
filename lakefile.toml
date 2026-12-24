@@ -190,6 +190,7 @@ globs = [
   "UltimateL_WoodinGHSteelSelectedHC",
   "UltimateL_WoodinGHSteelSelectedFirstRead",
   "UltimateL_WoodinGHSteelCase1SymmetricQuery",
+  "UltimateL_WoodinGHSteelCase1NativeQuery",
   "UltimateL_WoodinGHSteelMatchedFirstRead",
   "UltimateL_WoodinGHSteelFreshQueryTransport",
   "UltimateL_WoodinGHSteelDenseQueryTransport",
