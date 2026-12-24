@@ -16,6 +16,7 @@ import UltimateL_WoodinGHSteelFullScale
 import UltimateL_WoodinGHSteelStationaryProjection
 import UltimateL_WoodinGHSteelHomWitnessPullback
 import UltimateL_WoodinGHSteelCountableAbsorption
+import UltimateL_WoodinGHSteelShiftedMeasureTree
 import UltimateL_WoodinGHSteelCofinalProjection
 import UltimateL_WoodinGHSteelAlignedSymmetric
 import UltimateL_WoodinGHSteelSelectedHC
@@ -9697,3 +9698,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_wide_code_absolute
 #print axioms UltimateL.Intro.RankMarker.gh_wide_read_absolute
 #print axioms UltimateL.Intro.RankMarker.gh_new_stage_section
+#print axioms UltimateL.Sealing.Measure.shifted_base_hit
+#print axioms UltimateL.Sealing.Measure.steel_measured_positive_of_representation
+#print axioms UltimateL.Sealing.Measure.steel_measured_bounded_complement
