@@ -179,6 +179,7 @@ globs = [
   "UltimateL_WoodinGHSteelBairePrograms",
   "UltimateL_WoodinGHSteelQueryAtoms",
   "UltimateL_WoodinGHSteelRelativeFormula",
+  "UltimateL_WoodinGHSteelHCTwoForcing",
   "UltimateL_WoodinGHSteelCofinalProjection",
   "UltimateL_WoodinGHSteelMatchedStagePoints",
   "UltimateL_WoodinGHSteelAlignedSymmetric",

@@ -30,6 +30,7 @@ import UltimateL_WoodinGHSteelQueryCatalogue
 import UltimateL_WoodinGHSteelBairePrograms
 import UltimateL_WoodinGHSteelQueryAtoms
 import UltimateL_WoodinGHSteelRelativeFormula
+import UltimateL_WoodinGHSteelHCTwoForcing
 import UltimateL_WoodinGHSteelCofinalProjection
 import UltimateL_WoodinGHSteelMatchedStagePoints
 import UltimateL_WoodinGHSteelAlignedSymmetric
@@ -9853,3 +9854,4 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_query_real_formula
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_shared_formula_trees
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_hc_truth_of_named_native
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_hc_two_formula_truth
