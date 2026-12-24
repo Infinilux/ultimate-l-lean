@@ -1266,6 +1266,7 @@ import UltimateL_WoodinSteelSharpCriticalRank
 import UltimateL_WoodinSteelSharpCriticalZF
 import UltimateL_WoodinSteelSharpNativeStage
 import UltimateL_WoodinSteelSharpThetaCapture
+import UltimateL_WoodinSteelSharpNativeBlueprint
 import UltimateL_WoodinGHSteelTrangOldCoincidence
 import UltimateL_WoodinGHSteelTrangOldThreshold
 import UltimateL_WoodinGHPositiveDescent
@@ -9280,6 +9281,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measured_marked_native_stage
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.native_real_captured_below_theta
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.native_real_in_stage_above_theta
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measured_real_blueprint
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measured_marked_native_blueprint
 #print axioms UltimateL.Intro.RankMarker.gh_steel_trang_reflection_of_all_scs
 #print axioms UltimateL.Intro.RankMarker.gh_marked_scs_basis_of_all
 #print axioms UltimateL.Intro.RankMarker.gh_separation_of_marked_scs_martin

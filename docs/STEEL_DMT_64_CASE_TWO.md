@@ -183,3 +183,19 @@ of ℝ, measurable in N, or bound on the external size of ℝ enters this
 argument. In particular the native ZF Jensen stage at the actual critical
 point above Θ contains every original real set. This is stage coverage
 for the marked-sharp construction, not an assertion that the sharp is Hom*.
+
+## A single full marked blueprint at the native stage
+
+`measured_marked_native_blueprint` on the ZF+DC comparison side
+joins the previous two constructions without requiring any new diagram
+as a hypothesis. It returns the actual original ZF Jensen stage at κ
+containing every native subset of ℝ, an outer normal measure and an
+increasing κ-enumeration of a positive H, and the actual satisfaction
+blueprint on all coded tasks for that one H. The diagram uses all
+internally finite lists of native real parameters and C as the
+distinguished default coordinate. Full membership and finite-function
+pullback give genuine indiscernibility in the comparison universe, not
+just comparison of an externally chosen list of queries. The result
+does not assert that H belongs to the inner model. Indiscernibility in
+one set structure does not by itself certify the proper-class sharp
+or give Hom* membership.
