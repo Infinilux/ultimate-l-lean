@@ -9,4 +9,8 @@ UltimateL_WoodinGHWoodinWideCode
 'UltimateL.Intro.RankMarker.gh_wide_family_alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UltimateL.Intro.RankMarker.gh_wide_native_join' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UltimateL.Intro.RankMarker.gh_wide_native_union' depends on axioms: [propext, Classical.choice, Quot.sound]
-
+UltimateL_WoodinGHWoodinWideAbsolute
+'UltimateL.Intro.RankMarker.gh_wide_wf_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_wide_btree_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_wide_code_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_wide_read_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
