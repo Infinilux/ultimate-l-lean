@@ -2267,6 +2267,7 @@ globs = [
   "UltimateL_WoodinSteelNamedSharpSeed",
   "UltimateL_WoodinSteelNamedSharpTermHull",
   "UltimateL_WoodinSteelNamedSharpRealTerms",
+  "UltimateL_WoodinSteelNamedSharpMeasure",
   "UltimateL_WoodinGHSteelTrangOldCoincidence",
   "UltimateL_WoodinGHSteelTrangOldThreshold",
   "UltimateL_WoodinGHPositiveDescent",

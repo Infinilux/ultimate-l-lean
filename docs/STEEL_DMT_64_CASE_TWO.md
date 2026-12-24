@@ -37,3 +37,9 @@ This condensation is a theorem **about an elementary term-hull chart**. Producin
 * Still separate: the measure and the correct chart/height must exist in the comparison ground. The finite code with B-coordinates must be read as a set of **reals** using tags for the two extra constants; it cannot simply be plugged into a query encoder for real coordinates only. Steel's printed definition on p35 explicitly mentions real names but not a predicate for C. No identification of the marked diagram with the sharp certified in Hom* is made here.
 
 For the private compiler adapted from the pinned YesMetaZFC helper, provenance and license are recorded in the source and in `third_party/YesMetaZFC`.
+
+## Building the actual marked chart from a measurable
+
+In a single ZFC comparison ground with standard omega, suppose the Baire reals have cardinality at most an infinite cardinal mu strictly below a measurable kappa. For arbitrary C contained in the reals, `measurable_named_chart` now constructs the chart in the literal stage J_kappa(TC({C,R})). The input contains no indiscernible sequence, type diagram, chart, term-covering assumption, or large-cardinal hypothesis beyond the stated measure. The normal-measure construction homogenizes the finite marked types over R union {C,R}; the elementary term hull then supplies a supported term for every set of reals of the full L(C,R).
+
+This is a theorem internal to the specified comparison ground. It does **not** itself supply the measurable there from old-derived-model hypotheses; nor does it show that the raw marked type diagram has a real code belonging to Hom*, or identify that code with the unmarked sharp in the printed theorem. In particular this is not the whole Case 2 reflection proof.
