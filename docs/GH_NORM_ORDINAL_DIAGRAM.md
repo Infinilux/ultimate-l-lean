@@ -6,4 +6,6 @@
 - [递归正确性](../src/References/Woodin/UltimateL_WoodinGHNormRankComparison.lean)：J(c,d) 当且仅当 d 有一个同 lane 的序数前驱 e，且 J(e,c) 不成立。比较在所有有效节点间工作。通过递归的 J 读到的严格比较必等于两个实际序数的成员关系。
 - [实数核验](../src/References/Woodin/UltimateL_WoodinGHNormRankCheck.lean)：固定模板只量化实数；输入主读法与辅助读法分开。读出 β、t 时比较的是各自实际序数，两个方向都不严格更小恰对应相等（用序数三歧）。为 J 留出的 lane 不参与主 H 的度最小化。
 
+[实际三层接入](../src/References/Woodin/UltimateL_WoodinGHNormConcreteRank.lean) 从 H 与算术表构造同一 Q 和外层证书，核验器在真实打包读法下严格等价于 J 的递归；对任意合法有符号候选，实际主 lane 足以比较其命名序数，不需要候选的无关位全部清空。
+
 该成果提供实际 J、核验以及跨候选名的比较，并不单独证明两道全局最小性已接回最终合法证书。

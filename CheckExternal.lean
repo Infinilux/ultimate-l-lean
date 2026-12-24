@@ -7,6 +7,7 @@ import UltimateL_WoodinGHNormIntrinsicMinimum
 import UltimateL_WoodinGHNormIntrinsicSelected
 import UltimateL_WoodinGHNormIntrinsicChartTest
 import UltimateL_WoodinGHNormRankCheck
+import UltimateL_WoodinGHNormConcreteRank
 import UltimateL_WoodinGHNormRankComparison
 import UltimateL_WoodinGHNormRankDiagram
 import UltimateL_WoodinGHNormFlatFamilySeed
@@ -9386,6 +9387,14 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_norm_j_check_truth
 #check UltimateL.Intro.RankMarker.gh_norm_j_compare_actual
 #print axioms UltimateL.Intro.RankMarker.gh_norm_j_compare_actual
+#check UltimateL.Intro.RankMarker.gh_norm_concrete_j_check_exact
+#print axioms UltimateL.Intro.RankMarker.gh_norm_concrete_j_check_exact
+#check UltimateL.Intro.RankMarker.gh_norm_concrete_j_packet_exists
+#print axioms UltimateL.Intro.RankMarker.gh_norm_concrete_j_packet_exists
+#check UltimateL.Intro.RankMarker.gh_norm_concrete_j_lane
+#print axioms UltimateL.Intro.RankMarker.gh_norm_concrete_j_lane
+#check UltimateL.Intro.RankMarker.gh_norm_concrete_j_compare
+#print axioms UltimateL.Intro.RankMarker.gh_norm_concrete_j_compare
 #check UltimateL.Intro.RankMarker.gh_norm_rank_recursor_correct
 #print axioms UltimateL.Intro.RankMarker.gh_norm_rank_recursor_correct
 #check UltimateL.Intro.RankMarker.gh_norm_j_rank_graph
