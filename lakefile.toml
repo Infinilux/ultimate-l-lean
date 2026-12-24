@@ -168,6 +168,8 @@ globs = [
   "UltimateL_WoodinGHSteelSignedBranchPool",
   "UltimateL_WoodinGHSteelTowerPruneImage",
   "UltimateL_WoodinGHSteelAnyTowerCover",
+  "UltimateL_WoodinGHSteelWeakProjectionClosure",
+  "UltimateL_WoodinGHSteelWeakProjectionGeneric",
   "UltimateL_WoodinGHSteelCofinalProjection",
   "UltimateL_WoodinGHSteelMatchedStagePoints",
   "UltimateL_WoodinGHSteelAlignedSymmetric",
