@@ -1,4 +1,5 @@
 import UltimateL_WoodinGHNormCompareSets
+import UltimateL_WoodinGHNormPackedLanesRead
 
 /-! Two f-tag projections expose the *actual* chart of a signed
 pullback. The intermediate tagged certificate does not become a new
@@ -24,10 +25,10 @@ noncomputable def ghNormPullbackChart_t {k} (p q : Fin k)
     (.conj (ghNormPairAt 1 (up4 p) (up4 p) (up4 q) 0)
       (kc_rt_rename_m ask (Fin.cases 0 (Fin.cases 3 up4))))))
 
-theorem gh_norm_pullback_chart_exact {b : Basis M} {w R f g H A c Y L C z : M.Domain}
+theorem gh_norm_pullback_chart_from_main_lane {b : Basis M} {w R f g H A c Y L z : M.Domain}
     (real : Baire_d J w R) (idx : Kc_index_d J w f g)
-    (hr : M.MemberSubset H R) (ar' : M.MemberSubset A R) (lr : M.MemberSubset L R) (cr : M.MemberSubset C R)
-    (zr : M.mem z R) (tag : GhNormTwoLanes w R f g L C Y)
+    (hr : M.MemberSubset H R) (ar' : M.MemberSubset A R)
+    (zr : M.mem z R) (lane : GhNormMainLane (M:=M) w R f g Y L)
     (cell : GhNormSignedCodeCell (b:=b) R f g H c Y)
     {k} (p q : Fin k) (v : Fin k → M.Domain)
     (vf : v p = f) (vg : v q = g) (vr : ∀i, M.mem (v i) R)
@@ -37,8 +38,11 @@ theorem gh_norm_pullback_chart_exact {b : Basis M} {w R f g H A c Y L C z : M.Do
       (Fin.cases z (Fin.cases c v)) ↔ M.mem z L := by
   let pack := ghNormPackedLanes Z w R f g A
   let O := pack H
-  let tr := (gh_norm_lanes_read Z real idx lr cr tag).1 z zr
   have yr := gh_norm_signed_cell_subset cell
+  have edge : Rt_truth_d Y R gh_real_edge_t (fun i => [z,f,f,g].get i) ↔
+      ∃ c, M.mem c Y ∧ GhCodePair w f g z f c :=
+    (gh_real_edge_truth Z real idx.fst yr).trans (exists_congr fun _ => and_comm)
+  let tr := (lane.2 z zr).trans edge.symm
   have rf a (ar : M.mem a R) := fn0_of_function_l K ((real.2 a).mp ar)
   have body (a l : M.Domain) (ar : M.mem a R) (lr' : M.mem l R) :
       let s : Fin (k+4) → M.Domain := Fin.cases l (Fin.cases a (Fin.cases z (Fin.cases c v)))
@@ -85,5 +89,23 @@ theorem gh_norm_pullback_chart_exact {b : Basis M} {w R f g H A c Y L C z : M.Do
     have lr' := (real.2 l).mpr (fn0_function_l K pl.1)
     exact ⟨a,ar,l,lr',(body a l ar lr').mpr ⟨pa,pl,(data a l ar pa pl).mpr hz⟩⟩
 
+/-- The two-lane special case of the literal main-lane readback. -/
+theorem gh_norm_pullback_chart_exact {b : Basis M} {w R f g H A c Y L C z : M.Domain}
+    (real : Baire_d J w R) (idx : Kc_index_d J w f g)
+    (hr : M.MemberSubset H R) (ar' : M.MemberSubset A R) (lr : M.MemberSubset L R) (cr : M.MemberSubset C R)
+    (zr : M.mem z R) (tag : GhNormTwoLanes w R f g L C Y)
+    (cell : GhNormSignedCodeCell (b:=b) R f g H c Y)
+    {k} (p q : Fin k) (v : Fin k → M.Domain)
+    (vf : v p = f) (vg : v q = g) (vr : ∀i, M.mem (v i) R)
+    {ok : Rt_form_m (k+1)} {ask : Rt_form_m (k+2)}
+    (parser : GhNormConeTemplate (b:=b) R f g (ghNormPackedLanes Z w R f g A) v ok ask) :
+    Rt_truth_d (ghNormPackedLanes Z w R f g A H) R (ghNormPullbackChart_t p q ask)
+      (Fin.cases z (Fin.cases c v)) ↔ M.mem z L :=
+  gh_norm_pullback_chart_from_main_lane Z real idx hr ar' zr
+    ⟨lr,fun u ur => ((gh_norm_lanes_read Z real idx lr cr tag).1 u ur).trans
+      ((gh_real_edge_truth Z real idx.fst (gh_norm_signed_cell_subset cell)).trans
+        (exists_congr fun _ => and_comm))⟩ cell p q v vf vg vr parser
+
+#print axioms gh_norm_pullback_chart_from_main_lane
 #print axioms gh_norm_pullback_chart_exact
 end UltimateL.Intro.RankMarker
