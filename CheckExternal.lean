@@ -9795,6 +9795,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_new_stage_name_graph_image
 #print axioms UltimateL.Intro.RankMarker.gh_joint_symmetric_reals
 #print axioms UltimateL.Intro.RankMarker.gh_fresh_absorbed_symmetric_reals
+#print axioms UltimateL.Intro.RankMarker.gh_countable_ordinal_mask_code
+#print axioms UltimateL.Intro.RankMarker.gh_countable_ordinal_mask_unique
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_mask_code_image
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_mask_formula_iff
+#print axioms UltimateL.Intro.RankMarker.gh_generic_mask_read_unique
+#print axioms UltimateL.Intro.RankMarker.gh_small_generic_symmetric_real_code
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_ct_real_name_cover
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_weak_pair_of_any_tower_cover
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_weak_neg_exists_at
