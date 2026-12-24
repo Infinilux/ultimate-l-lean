@@ -10254,3 +10254,14 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Woodin 1.63: source-exact local Boolean and product proof stages.
 #print axioms UltimateL.Intro.RankMarker.gh_norm_successor_finite_trace_stock
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_enclosure_chart
+#print axioms UltimateL.Intro.RankMarker.gh_norm_successor_skolem_apply
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_successor_tuple_skolem_apply
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_micro_hit_support
+#print axioms UltimateL.Intro.RankMarker.gh_norm_micro_pair_table
