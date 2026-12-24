@@ -1,0 +1,13 @@
+# Steel §5.1: checked stationary witness lowering
+
+Source: [Steel, The Derived Model Theorem, Corollary 4.6 and Theorem 5.1](https://math.berkeley.edu/~steel/papers/dm.pdf#page=25); the separate projective generic-absoluteness input is Theorem 2.6.
+
+`UltimateL_WoodinGHSteelHomWitnessPullback` implements the stationary descent of a literal two-predicate HC witness. The starting stage is the actual countable stationary extension of a ZFC ground at its Woodin `δ`. Here `L` is a ground strong limit above `δ` with an actual internal omega-cofinal sequence. The native set `Γ` is the collection of subsets of the actual ground Baire space with `Represents` at each ground degree below `L`, not an abstract family supplied with a membership-preservation postulate.
+
+* `steel_bounded_sources_from_measured` obtains one completeness budget below the strong limit for the forcing, its power set, and each condition. At any requested degree it normalizes the actual extension representation to old support and transports the degree and the budget through genuine check-map injections.
+* `steel_ct_measured_witness_mem` applies the checked descent recovery at every required degree. The recovered set is always the same, by injectivity of the actual collapse. Each tower degree below `j L` is bounded by an image degree, using the internal cofinal sequence and the theorem that every natural is an image. Elementarity of the native definition now gives membership in `j Γ`.
+* `steel_ct_measured_hc_witness_of_named_pair` uses the checked signed-tree comparison for the literal first predicate, the actual same-reals HC isomorphism for the full two-predicate formula, and the first-order translation of witness existence. Łoś produces an actual member of `Γ` in the ground with that formula true. The extension witness need not have been a named ground set.
+
+This module covers the stationary leg for the repository's cofinal rejection-by-descent measure representation. It does not assert that every earlier small forcing extension has already been absorbed into this one, or transport arbitrary projective formulas between those distinct stages. Those steps use forcing absorption and Steel §2.6. It also does not assert the equivalence of every published signed/weak homogeneity formulation with the native representation. To avoid the omega-cofinality restriction in the stationary leg, the source's Theorem 2.7 stabilization would suffice: prove the actual equality to one fixed ground-degree class, then apply recovery just at that degree.
+
+The new module was compiled with Lean 4.36.0 and `warningAsError=true`. Its endpoint audits use only `propext`, `Classical.choice`, and `Quot.sound`.

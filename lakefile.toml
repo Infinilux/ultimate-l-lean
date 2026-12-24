@@ -154,6 +154,7 @@ globs = [
   "UltimateL_WoodinGHSteelFourSlice",
   "UltimateL_WoodinGHSteelFullScale",
   "UltimateL_WoodinGHSteelStationaryProjection",
+  "UltimateL_WoodinGHSteelHomWitnessPullback",
   "UltimateL_WoodinGHJoinedEscape",
   "UltimateL_WoodinGHLocalChartExtend",
   "UltimateL_WoodinGHNormActualGeneratorSeed",
