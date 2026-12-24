@@ -1233,6 +1233,8 @@ import UltimateL_WoodinSteelSharpRelativeTypes
 import UltimateL_WoodinSteelSharpTypeRows
 import UltimateL_WoodinSteelSharpIndiscernibles
 import UltimateL_WoodinSteelSharpMeasuredTypes
+import UltimateL_WoodinSteelNamedSharpStretches
+import UltimateL_WoodinSteelNamedSharpLongCode
 import UltimateL_WoodinGHSteelTrangOldCoincidence
 import UltimateL_WoodinGHSteelTrangOldThreshold
 import UltimateL_WoodinGHPositiveDescent
@@ -9219,6 +9221,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.real_rows_for_native_types
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.relative_real_indiscernibles
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measurable_real_stage_types
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measurable_bounds_baire
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.marked_blueprint_long
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measured_named_stretches
 #print axioms UltimateL.Intro.RankMarker.gh_steel_trang_reflection_of_all_scs
 #print axioms UltimateL.Intro.RankMarker.gh_marked_scs_basis_of_all
 #print axioms UltimateL.Intro.RankMarker.gh_separation_of_marked_scs_martin

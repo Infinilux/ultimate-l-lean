@@ -67,3 +67,22 @@ This is the Wadge bound for a particular **marked finite-type diagram** in the c
 The proof is deliberately different from selecting a homogeneous set for each real and intersecting: that real-indexed selection need not belong to the inner model. Here the ordinal words themselves are wellorderable in ZF. The complete type of each word is a single actual inner set of reals: formulas and arity headers have a countable numbering in ZF and the actual finite real tuple is packed into another real. Its Wadge rank and its canonical within-rank first-occurrence number form a pair below inner Theta, uniformly for all words. In the outer model this is a small set of colors; a single normal-measure homogeneity table handles every internal arity. Types are read back on the original set structure with the original real parameters.
 
 This endpoint is set-stage indiscernibility, not a club class of indiscernibles for the full L(C,R). It does not assert that one can choose the measurable in the required Theta gap from AD alone, that all real sets are captured at a particular stage in the AD comparison model, or that the diagram is recognized as the correct sharp in Hom*. Those further steps cannot be inferred merely by reinterpreting the previous ZFC cardinal bound.
+
+### All ordinal stretches in the ZFC comparison ground
+
+`measured_named_stretches` constructs a single marked blueprint and the same
+real-coded table bounding the sets of reals of the full $L(C,\mathbb R)$.
+For **every** ordinal length, its literal term equality is a setoid,
+membership descends to its quotient, and there is an ordinal ranking of all
+membership edges. The chart is not chosen again for different lengths.
+`measurable_bounds_baire` derives the real-carrier size bound from the
+actual measurable in the *ZFC* comparison universe: $\mathbb R,\omega\in
+V_\kappa$ and a common earlier rank bounds both. This is not an appeal to
+choice in the AD model. For the separate AD argument, see
+[Larson, §3.4, Theorem 3.18](https://paulblarson.github.io/Tutorial_AD_plus.pdf#page=10)
+on cofinal strong partition cardinals below its own $\Theta$.
+
+The arbitrary-length result is the literal `Cr_long_d` invariant, not an
+identification of the EM collapses with the full marked constructible class,
+nor certification that this particular diagram belongs to the ground Hom
+pointclass. Those further steps of Steel's sharp argument remain separate.
