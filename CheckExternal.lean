@@ -6,6 +6,12 @@ import UltimateL_WoodinGHNormIntrinsicMinimum
 import UltimateL_WoodinGHNormIntrinsicSelected
 import UltimateL_WoodinGHNormIntrinsicChartTest
 import UltimateL_WoodinGHNormFlatFamilySeed
+import UltimateL_WoodinGHNormNamedRealSet
+import UltimateL_WoodinGHNormNamedCertifiedCore
+import UltimateL_WoodinGHNormPackedLanesRead
+import UltimateL_WoodinGHNormRawShapeSyntax
+import UltimateL_WoodinGHNormRawKeyProjection
+import UltimateL_WoodinGHNormIntrinsicConeTest
 import UltimateL_WoodinGHTracedScaleSource
 import CheckGHLarsonOriginalPayoff
 import UltimateL_WoodinGHNormCertificateDiagram
@@ -9355,3 +9361,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_true_cut_positive_iff
 #print axioms UltimateL.Intro.RankMarker.gh_true_cut_positive_cfomega
 #print axioms UltimateL.Intro.RankMarker.gh_first_failed_true_cut
+#check UltimateL.Intro.RankMarker.gh_norm_shape_at_exact
+#check UltimateL.Intro.RankMarker.gh_norm_raw_key_named_iff
+#check UltimateL.Intro.RankMarker.gh_norm_covers_cone_exact
