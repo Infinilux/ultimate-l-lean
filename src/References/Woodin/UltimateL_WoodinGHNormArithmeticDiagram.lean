@@ -55,11 +55,13 @@ private theorem gh_norm_reals_cover_countable {w R C h x : M.Domain}
   have rr := (real.2 r).mpr rF
   exact ⟨r,rr,(read r y).mpr ⟨rr,.inl ⟨yc,k,kw,(law e k).mpr ⟨ew,rfl⟩,yk⟩⟩⟩
 
-/-- A single actual bounded arithmetic chart exists in ZF. Its
-index codes may be chosen once and shared across different main H. -/
-theorem gh_norm_arithmetic_diagram_exists {w R f g : M.Domain}
-    (real : Baire_d J w R) (idx : Kc_index_d J w f g) :
-    ∃ b T A G, GhNormArithmeticDiagram Z b w R f g T A G := by
+/-- An actual transitive, real-surjected carrier of the entire bounded
+arithmetic basis, before making any choices of real names. -/
+theorem gh_norm_arithmetic_carrier_exists {w R : M.Domain}
+    (real : Baire_d J w R) :
+    ∃ b T Q, b.Valid Z R ∧ b.w=w ∧ M.TransitiveSet T ∧ M.MemberSubset R T ∧
+      M.IsSetFunctionFromTo J Q R T ∧ M.IsSetSurjectiveOnto J Q R T ∧
+      ∀ i, M.mem (ghNormArithmeticValues b R i) T := by
   obtain ⟨b,basis,bw,C,ι,CT,cι,wC,TC,UC,VC,EC,dC⟩ := countable_baire_basis_carrier Z real
   obtain ⟨G,GF,GO⟩ := gh_norm_reals_cover_countable Z real cι wC
   obtain ⟨S,seed⟩ := seed_exists Z R R
@@ -74,12 +76,20 @@ theorem gh_norm_arithmetic_diagram_exists {w R f g : M.Domain}
       (fun xs => seed.transitive x xs y yx))
   have rsub : M.MemberSubset R T := fun x xr => (union x).mpr (.inr (seed.transitive R rS x xr))
   obtain ⟨Q,QF,QO⟩ := baire_union_surj Z real union GF GO NF NO
-  obtain ⟨A,L,dia⟩ := gh_norm_certificate_diagram Z real idx tr rsub QF QO
   have all i : M.mem (ghNormArithmeticValues b R i) T :=
     Fin.cases ((union b.w).mpr (.inl wC)) (Fin.cases ((union R).mpr (.inr rS))
       (Fin.cases ((union b.T).mpr (.inl TC)) (Fin.cases ((union b.U).mpr (.inl UC))
         (Fin.cases ((union b.V).mpr (.inl VC)) (Fin.cases ((union b.E).mpr (.inl EC))
           (Fin.cases ((union b.d).mpr (.inl dC)) (fun j => j.elim0))))))) i
+  exact ⟨b,T,Q,basis,bw,tr,rsub,QF,QO,all⟩
+
+/-- A single actual bounded arithmetic chart exists in ZF. Its
+index codes may be chosen once and shared across different main H. -/
+theorem gh_norm_arithmetic_diagram_exists {w R f g : M.Domain}
+    (real : Baire_d J w R) (idx : Kc_index_d J w f g) :
+    ∃ b T A G, GhNormArithmeticDiagram Z b w R f g T A G := by
+  obtain ⟨b,T,Q,basis,bw,tr,rsub,QF,QO,all⟩ := gh_norm_arithmetic_carrier_exists Z real
+  obtain ⟨A,L,dia⟩ := gh_norm_certificate_diagram Z real idx tr rsub QF QO
   exact ⟨b,T,A,L,basis,bw,dia,fun i => Classical.choose (dia.surj _ (all i)),
     fun i => Classical.choose_spec (dia.surj _ (all i))⟩
 
@@ -125,6 +135,7 @@ theorem gh_norm_arithmetic_read_map_exact {b : Basis M} {w R f g T A G c x y : M
   exact (d.chart.evaluates ghNormRunMap_m gh_norm_run_map_closed (decodes_delta ..)
     p q a v η vf vg vr val).trans (decodes_sat_l Z.1 η ..)
 
+#print axioms gh_norm_arithmetic_carrier_exists
 #print axioms gh_norm_arithmetic_diagram_exists
 #print axioms gh_norm_arithmetic_good_map_exact
 #print axioms gh_norm_arithmetic_read_map_exact

@@ -50,7 +50,7 @@ private def normPointArgs {k : Nat} : Fin (k+2) → Fin (k+3) :=
 private def normPointOracle {k : Nat} : Fin (k+1) → Fin (k+3) :=
   Fin.cases 2 (fun i => i.succ.succ.succ)
 
-private noncomputable def ghNormBackCheck {k : Nat} (ok : Rt_form_m (k+1))
+noncomputable def ghNormBackCheck {k : Nat} (ok : Rt_form_m (k+1))
     (ask : Rt_form_m (k+2)) : Rt_form_m (k+2) :=
   .conj (gh_rt_decode_m ask ok normBackArgs normBackOracle)
     (.forallR (ghNormIff (.holds 0) (gh_rt_decode_m ask ask normPointArgs normPointOracle)))
@@ -105,7 +105,7 @@ private theorem gh_norm_back_matrix {b : Basis M} {R f g H Y c d : M.Domain} {pa
   rw [a₁] at f₁
   exact (gh_norm_iff_eval (.holds 0) _ t).trans (iff_congr Iff.rfl f₁)
 
-private theorem gh_norm_back_real_iff {b : Basis M} {R f g H Y c : M.Domain} {pack : M.Domain → M.Domain} {k : Nat}
+theorem gh_norm_back_real_iff {b : Basis M} {R f g H Y c : M.Domain} {pack : M.Domain → M.Domain} {k : Nat}
     {v : Fin k → M.Domain} {ok : Rt_form_m (k+1)} {ask : Rt_form_m (k+2)}
     (basis : b.Valid Z R) (idx : Kc_index_d J b.w f g) (parser : GhNormConeTemplate (b:=b) R f g pack v ok ask)
     (hR : M.MemberSubset H R) (h : GhNormSignedCodeCell (b:=b) R f g H c Y)
@@ -177,5 +177,6 @@ theorem gh_norm_main_check_exact {b : Basis M} {R f g H : M.Domain}
       exact (gh_norm_back_real_iff Z basis idx parser hr h vr).mpr
         (least Y ((legality h).mp hit) (gh_norm_signed_code_cell_sound Z h))
 
+#print axioms gh_norm_back_real_iff
 #print axioms gh_norm_main_check_exact
 end UltimateL.Intro.RankMarker
