@@ -9350,3 +9350,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check UltimateL.Intro.RankMarker.gh_norm_hard_selected_passing
 #check UltimateL.Intro.RankMarker.gh_norm_raw_chart_test_exact
 #check UltimateL.Intro.RankMarker.gh_norm_flat_seed_exact
+
+-- Fixed rank comparison, 4-1-1(iii).
+#print axioms UltimateL.Intro.RankMarker.gh_true_cut_positive_iff
+#print axioms UltimateL.Intro.RankMarker.gh_true_cut_positive_cfomega
+#print axioms UltimateL.Intro.RankMarker.gh_first_failed_true_cut

@@ -129,6 +129,7 @@ globs = [
 name = "ReferencesWoodin"
 srcDir = "src/References/Woodin"
 globs = [
+  "UltimateL_WoodinGHTrueCutFirstFailure",
   "UltimateL_WoodinGHBooleanPacketBound",
   "UltimateL_WoodinGHJoinedEscape",
   "UltimateL_WoodinGHLocalChartExtend",
