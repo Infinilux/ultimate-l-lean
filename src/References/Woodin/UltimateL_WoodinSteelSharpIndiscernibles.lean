@@ -1,4 +1,4 @@
-import UltimateL_WoodinSteelSharpTypeRows
+import UltimateL_WoodinSteelSharpNamedRows
 import YesMetaZFC.Model.Forcing.Collapse.WeakFinite
 /-! Steel, DMT footnote 15. One normal-measure-large set of indiscernibles
 for real-parameter truth in the actual inner set-sized structure, without
@@ -17,17 +17,18 @@ local_alias "I" => kp_pair_l K
 
 include Z in
 set_option maxHeartbeats 3400000 in
-theorem relative_real_indiscernibles {w R θ κ Q G : N.Domain} {U : M.Domain}
-    (real : Baire_d J w R) (th : Theta J R θ) (inf : N.IsInfiniteCardinal J w κ)
+theorem relative_named_indiscernibles {w R B gg θ κ Q G : N.Domain} {U : M.Domain}
+    (real : Baire_d J w R) (gf : N.IsSetFunctionFromTo J gg R B)
+    (go : N.IsSetSurjectiveOnto J gg R B) (th : Theta J R θ) (inf : N.IsInfiniteCardinal J w κ)
     (rw : RankedWadge (D:=N) w R Q θ G) (wk : N.mem w κ) (tk : N.mem θ κ)
     (measure : Nm_measure_d (M:=M) (e.map κ) U) (c X u : N.Domain) :
     ∃ H, M.mem H U ∧ ∀ (n : N.Domain), N.mem n w → ∀ (s t : M.Domain),
       Fn0_d (e.map n) H s → Fn0_d (e.map n) H t →
       M.IsIncreasingOrdinalSequence I s (e.map n) → M.IsIncreasingOrdinalSequence I t (e.map n) →
       ∃ s₀ t₀, e.map s₀=s ∧ e.map t₀=t ∧
-        ∀ a l F z m p, Sformula_d J w a l F z → N.mem m w → Fn0_d m R p →
-          (Mc_truth_d J w c X R u n a p s₀ ↔ Mc_truth_d J w c X R u n a p t₀) := by
-  obtain ⟨S,F,ws,fn,law⟩ := real_rows_for_native_types W (κ:=κ) (c:=c) (X:=X) (u:=u) real rw.1
+        ∀ a l F z m p, Sformula_d J w a l F z → N.mem m w → Fn0_d m B p →
+          (Mc_truth_d J w c X B u n a p s₀ ↔ Mc_truth_d J w c X B u n a p t₀) := by
+  obtain ⟨S,F,ws,fn,law⟩ := real_rows_for_named_types W (κ:=κ) (c:=c) (X:=X) (u:=u) real gf go rw.1
   obtain ⟨H,hu,hom⟩ := real_type_rows_homogeneous W Z e real th inf rw ws fn wk tk measure
   have wk' := image_omega_kp_l e.map e.inj e.full W K real.1
   have words := image_fseq_l W Z e.map e.inj e.full real.1 wk' ws
@@ -46,6 +47,20 @@ theorem relative_real_indiscernibles {w R θ κ Q G : N.Domain} {U : M.Domain}
   intro a l E z m p form mw pf
   exact law form nw mw pf ((image_fn0_weak_iff_l K₀ Z.1 e.map e.inj e.full).mpr sf)
     ((image_fn0_weak_iff_l K₀ Z.1 e.map e.inj e.full).mpr tf) sa tb
+
+set_option maxHeartbeats 3400000 in
+theorem relative_real_indiscernibles {w R θ κ Q G : N.Domain} {U : M.Domain}
+    (real : Baire_d J w R) (th : Theta J R θ) (inf : N.IsInfiniteCardinal J w κ)
+    (rw : RankedWadge (D:=N) w R Q θ G) (wk : N.mem w κ) (tk : N.mem θ κ)
+    (measure : Nm_measure_d (M:=M) (e.map κ) U) (c X u : N.Domain) :
+    ∃ H, M.mem H U ∧ ∀ (n : N.Domain), N.mem n w → ∀ (s t : M.Domain),
+      Fn0_d (e.map n) H s → Fn0_d (e.map n) H t →
+      M.IsIncreasingOrdinalSequence I s (e.map n) → M.IsIncreasingOrdinalSequence I t (e.map n) →
+      ∃ s₀ t₀, e.map s₀=s ∧ e.map t₀=t ∧
+        ∀ a l F z m p, Sformula_d J w a l F z → N.mem m w → Fn0_d m R p →
+          (Mc_truth_d J w c X R u n a p s₀ ↔ Mc_truth_d J w c X R u n a p t₀) := by
+  obtainₛ f,id := ⟪idₛ(R)⟫ using J
+  exact relative_named_indiscernibles W Z e real id.1.1 id.2 th inf rw wk tk measure c X u
 
 #print axioms relative_real_indiscernibles
 end UltimateL.Intro.RankMarker.SteelCaseTwo

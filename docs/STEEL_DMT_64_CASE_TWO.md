@@ -199,3 +199,34 @@ just comparison of an externally chosen list of queries. The result
 does not assert that H belongs to the inner model. Indiscernibility in
 one set structure does not by itself certify the proper-class sharp
 or give Hom* membership.
+
+## All ordinal stretches of one genuinely marked diagram
+
+`measured_marked_native_stretches` returns **one** blueprint on the
+original, real-set-complete Jensen stage at κ, naming every real, C,
+and the object ℝ. For every ordinal α in the comparison universe its
+α-length standard term system has a coherent equality/membership quotient
+and an actual ordinal-valued strictly descending rank for membership.
+The proof does not assume correct quotients, ranks, homogeneity, a
+real well-order, a source sharp, or a measure in the inner universe.
+
+* For an internally real-surjected name space B, finite lists of names
+  lift along the chart in ZF, even at nonstandard finite lengths. A lifted
+  query and a code with singleton support decide exactly the original
+  marked task. Thus the native real-parameter homogeneity argument now
+  covers B=ℝ∪{C,ℝ}; the distinction between a constant and a name list
+  is not suppressed.
+* For a purported descending chain of finite-support terms of arbitrary
+  ordinal length, each ordinal used is addressed by a pair of natural
+  numbers (chain index, position in the finite word). Least addresses
+  give an injection of the whole support into ω in ZF. An order copy of
+  this countable support fits into the same κ-long homogeneous set.
+  Dependent choice in the comparison universe suffices for the
+  ill-foundedness test; evaluation in the transitive stage contradicts a
+  descending chain there. No choice of countably many arbitrary
+  enumerations and no well-ordering of the name space is needed.
+
+This is the all-ordinal-length part of a marked EM sharp in the AD-side
+ground. It does not identify a proper-class stretch with all of L(C,ℝ),
+prove the required stabilization of old values under end extensions, or
+establish generic absoluteness / Hom* membership.

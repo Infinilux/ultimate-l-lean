@@ -18,22 +18,23 @@ local_alias "K" => ZF.modelsKP Z
 local_alias "I" => kp_pair_l K
 
 set_option maxHeartbeats 4400000 in
-theorem measured_real_blueprint {w R θ κ c X u L : N.Domain}
-    (real : Baire_d J w R) (th : Theta J R θ) (ad : AD_d J)
+theorem measured_named_blueprint {w R B gg θ κ c X u L : N.Domain}
+    (real : Baire_d J w R) (gf : N.IsSetFunctionFromTo J gg R B)
+    (go : N.IsSetSurjectiveOnto J gg R B) (th : Theta J R θ) (ad : AD_d J)
     (minimum : ∀ Q, N.IsPowerSetOf Q R → InternalWadgeMinimal w R Q)
     (tk : N.mem θ κ) (meas : Measurable_d I (e.map κ)) (src : Smdl_d J c X L)
-    (rx : N.MemberSubset R X) (ux : N.mem u X) (kx : N.MemberSubset κ X) :
-    ∃ U H g C Q S P T B A F Y, Nm_measure_d (M:=M) (e.map κ) U ∧ M.mem H U ∧
+    (rx : N.MemberSubset B X) (ux : N.mem u X) (kx : N.MemberSubset κ X) :
+    ∃ U H g C Q S P T B' A F Y, Nm_measure_d (M:=M) (e.map κ) U ∧ M.mem H U ∧
       M.IsSetBijectionFromTo I g (e.map κ) H ∧ M.IsIncreasingOrdinalSequence I g (e.map κ) ∧
-      Mc_indiscernible_d I (e.map w) (e.map c) (e.map X) (e.map R) (e.map u) H ∧
-      Mc_family_d K (e.map w) (e.map κ) (e.map c) (e.map X) (e.map R) (e.map u) C Q S P T B A F ∧
-      Bp_set_d I (e.map w) (e.map c) (e.map X) (e.map R) (e.map u) H B Y := by
+      Mc_indiscernible_d I (e.map w) (e.map c) (e.map X) (e.map B) (e.map u) H ∧
+      Mc_family_d K (e.map w) (e.map κ) (e.map c) (e.map X) (e.map B) (e.map u) C Q S P T B' A F ∧
+      Bp_set_d I (e.map w) (e.map c) (e.map X) (e.map B) (e.map u) H B' Y := by
   have hw := image_omega_kp_l e.map e.inj e.full W K real.1
   obtain ⟨C₀,codes⟩ := scode_exists_l J W real.1
-  obtain ⟨U,H,g,mu,hU,gf,gi,keep⟩ := measurable_real_stage_types W D e real th ad minimum tk meas c X u
-  obtain ⟨C,Q,S,P,T,B,A,F,family⟩ := mc_family_exists_l Z hw (e.map κ) (e.map c) (e.map X) (e.map R) (e.map u)
-  obtain ⟨Y,bp⟩ := bp_exists_l I Z (e.map w) (e.map c) (e.map X) (e.map R) (e.map u) H B
-  refine ⟨U,H,g,C,Q,S,P,T,B,A,F,Y,mu,hU,gf,gi,?_,family,bp⟩
+  obtain ⟨U,H,g,mu,hU,gf,gi,keep⟩ := measurable_named_stage_types W D e real gf go th ad minimum tk meas c X u
+  obtain ⟨C,Q,S,P,T,B',A,F,family⟩ := mc_family_exists_l Z hw (e.map κ) (e.map c) (e.map X) (e.map B) (e.map u)
+  obtain ⟨Y,bp⟩ := bp_exists_l I Z (e.map w) (e.map c) (e.map X) (e.map B) (e.map u) H B'
+  refine ⟨U,H,g,C,Q,S,P,T,B',A,F,Y,mu,hU,gf,gi,?_,family,bp⟩
   intro a l V z n m p s t ha hn hm hp hs ht si ti
   have codes' := image_scode_l e.map e.inj e.full W Z real.1 hw codes
   obtain ⟨a₀,ac,rfl⟩ := (e.full C₀ a).mp ((codes' a).mpr ⟨l,V,z,ha⟩)
@@ -47,6 +48,20 @@ theorem measured_real_blueprint {w R θ κ c X u L : N.Domain}
       ((fn0_function_l K₀ ((image_fn0_weak_iff_l K₀ Z.1 e.map e.inj e.full).mpr
         (hf.mono_target_l sub))).mono_target_l J kx) code
   exact (read hs).symm.trans ((same a₀ l₀ V₀ z₀ m₀ p₀ code mw (fn0_of_function_l K₀ pF)).trans (read ht))
+
+set_option maxHeartbeats 4400000 in
+theorem measured_real_blueprint {w R θ κ c X u L : N.Domain}
+    (real : Baire_d J w R) (th : Theta J R θ) (ad : AD_d J)
+    (minimum : ∀ Q, N.IsPowerSetOf Q R → InternalWadgeMinimal w R Q)
+    (tk : N.mem θ κ) (meas : Measurable_d I (e.map κ)) (src : Smdl_d J c X L)
+    (rx : N.MemberSubset R X) (ux : N.mem u X) (kx : N.MemberSubset κ X) :
+    ∃ U H g C Q S P T B A F Y, Nm_measure_d (M:=M) (e.map κ) U ∧ M.mem H U ∧
+      M.IsSetBijectionFromTo I g (e.map κ) H ∧ M.IsIncreasingOrdinalSequence I g (e.map κ) ∧
+      Mc_indiscernible_d I (e.map w) (e.map c) (e.map X) (e.map R) (e.map u) H ∧
+      Mc_family_d K (e.map w) (e.map κ) (e.map c) (e.map X) (e.map R) (e.map u) C Q S P T B A F ∧
+      Bp_set_d I (e.map w) (e.map c) (e.map X) (e.map R) (e.map u) H B Y := by
+  obtainₛ f,id := ⟪idₛ(R)⟫ using J
+  exact measured_named_blueprint W D e real id.1.1 id.2 th ad minimum tk meas src rx ux kx
 
 set_option maxHeartbeats 4200000 in
 theorem measured_marked_native_blueprint {w R C S θ κ : N.Domain}

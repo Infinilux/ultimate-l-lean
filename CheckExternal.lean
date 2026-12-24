@@ -1248,6 +1248,7 @@ import UltimateL_WoodinSteelSharpWadgeAddresses
 import UltimateL_WoodinSteelSharpHomogeneous
 import UltimateL_WoodinSteelSharpRelativeTypes
 import UltimateL_WoodinSteelSharpTypeRows
+import UltimateL_WoodinSteelSharpNamedRows
 import UltimateL_WoodinSteelSharpIndiscernibles
 import UltimateL_WoodinSteelSharpMeasuredTypes
 import UltimateL_WoodinSteelNamedSharpStretches
@@ -1274,6 +1275,9 @@ import UltimateL_WoodinSteelSharpCriticalZF
 import UltimateL_WoodinSteelSharpNativeStage
 import UltimateL_WoodinSteelSharpThetaCapture
 import UltimateL_WoodinSteelSharpNativeBlueprint
+import UltimateL_WoodinSteelSharpStretchSupport
+import UltimateL_WoodinSteelSharpStretchRank
+import UltimateL_WoodinSteelSharpNativeStretches
 import UltimateL_WoodinGHSteelTrangOldCoincidence
 import UltimateL_WoodinGHSteelTrangOldThreshold
 import UltimateL_WoodinGHPositiveDescent
@@ -9290,6 +9294,14 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.native_real_in_stage_above_theta
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measured_real_blueprint
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measured_marked_native_blueprint
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.finite_lift_read
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.real_rows_for_named_types
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.relative_named_indiscernibles
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measurable_named_stage_types
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measured_named_blueprint
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.union_term_support_countable
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.stretch_blueprint_rank
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measured_marked_native_stretches
 #print axioms UltimateL.Intro.RankMarker.gh_steel_trang_reflection_of_all_scs
 #print axioms UltimateL.Intro.RankMarker.gh_marked_scs_basis_of_all
 #print axioms UltimateL.Intro.RankMarker.gh_separation_of_marked_scs_martin
