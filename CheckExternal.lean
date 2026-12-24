@@ -22,6 +22,8 @@ import UltimateL_WoodinGHSteelBranchAlphabet
 import UltimateL_WoodinGHSteelSignedBranchPool
 import UltimateL_WoodinGHSteelTowerPruneImage
 import UltimateL_WoodinGHSteelAnyTowerCover
+import UltimateL_WoodinGHSteelWeakProjectionClosure
+import UltimateL_WoodinGHSteelWeakProjectionGeneric
 import UltimateL_WoodinGHSteelCofinalProjection
 import UltimateL_WoodinGHSteelMatchedStagePoints
 import UltimateL_WoodinGHSteelAlignedSymmetric
@@ -9795,3 +9797,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_fresh_absorbed_symmetric_reals
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_ct_real_name_cover
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_weak_pair_of_any_tower_cover
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_weak_neg_exists_at
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_weak_not_exists_cofinal
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_weak_cofinal_of_native
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_weak_neg_exists_generic
