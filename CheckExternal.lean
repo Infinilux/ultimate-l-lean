@@ -23,6 +23,9 @@ import UltimateL_WoodinGHNormArithmeticDiagram
 import UltimateL_WoodinGHNormLiteralMap
 import UltimateL_WoodinGHNormArithmeticLanes
 import UltimateL_WoodinGHNormConcreteParser
+import UltimateL_WoodinGHNormVirtualPack
+import UltimateL_WoodinGHNormCompareSets
+import UltimateL_WoodinGHNormPullbackChart
 import UltimateL_WoodinGHNormPassingRow
 import UBScaleSourceFinal
 import UBScaleGhTraceComplete
@@ -9266,6 +9269,15 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHNormConcreteParser.
 #print axioms UltimateL.Intro.RankMarker.gh_norm_signed_ask_exact
 #print axioms UltimateL.Intro.RankMarker.gh_norm_concrete_cone_template
+
+-- Audited declarations in UltimateL_WoodinGHNormVirtualPack.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_virtual_pack_exact
+
+-- Audited declarations in UltimateL_WoodinGHNormCompareSets.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_signed_compare_exact
+
+-- Audited declarations in UltimateL_WoodinGHNormPullbackChart.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_pullback_chart_exact
 
 -- Fixed rank comparison, 4-1-1(iii).
 #print axioms UltimateL.Intro.RankMarker.gh_positive_omega_union
