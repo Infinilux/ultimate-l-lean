@@ -15,6 +15,7 @@ import UltimateL_WoodinGHSteelFourSlice
 import UltimateL_WoodinGHSteelFullScale
 import UltimateL_WoodinGHSteelStationaryProjection
 import UltimateL_WoodinGHSteelHomWitnessPullback
+import UltimateL_WoodinGHSteelCountableAbsorption
 import UltimateL_WoodinGHSteelCofinalProjection
 import UltimateL_WoodinGHNormHardPackedPass
 import UltimateL_WoodinGHNormIntrinsicPacket
@@ -9671,3 +9672,4 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_wide_native_join
 #print axioms UltimateL.Intro.RankMarker.gh_wide_native_union
 #print axioms UltimateL.Intro.RankMarker.gh_wide_code_read_iff
+#print axioms UltimateL.Sealing.Measure.steel_ct_absorb_small_below
