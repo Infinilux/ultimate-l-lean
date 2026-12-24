@@ -1073,6 +1073,7 @@ globs = [
   "UltimateL_WoodinGHNormLiteralMap",
   "UltimateL_WoodinGHNormArithmeticLanes",
   "UltimateL_WoodinGHNormConcreteParser",
+  "UltimateL_WoodinGHNormPassingRow",
   "UltimateL_WoodinSteelClassification",
   "UltimateL_WoodinSteelOrdinalCut",
   "UltimateL_WoodinSteelRankedCut",
