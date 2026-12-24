@@ -5,6 +5,7 @@ import UltimateL_WoodinGHBoundedGeneratorCode
 import UltimateL_WoodinGHBoundedGeneratorPowerset
 import UltimateL_WoodinGHODCodingCharts
 import UltimateL_WoodinGHODFinePowerset
+import UltimateL_WoodinGHRelativePacketRead
 import UltimateL_WoodinGHWoodinLocalCodeBound
 import UltimateL_WoodinGHSteelJointMatrix
 import UltimateL_WoodinGHSteelUniformAttempt
@@ -9632,3 +9633,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_woodin_relative_hod_collapse_generic
 #print axioms UltimateL.Intro.RankMarker.gh_steel_ct_pair_projection_eq
 #print axioms UltimateL.Intro.RankMarker.gh_steel_ct_pair_parameter_read
+
+#print axioms UltimateL.Intro.RankMarker.gh_packet_la_read_exact
+#print axioms UltimateL.Intro.RankMarker.gh_relative_seed_exact_formula
+#print axioms UltimateL.Intro.RankMarker.gh_packet_la_read_absolute
+#print axioms UltimateL.Intro.RankMarker.gh_woodin_local_code_representatives
+#print axioms UltimateL.Intro.RankMarker.gh_woodin_local_filter_recovery

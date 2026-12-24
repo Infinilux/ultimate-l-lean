@@ -1,4 +1,4 @@
-import UltimateL_WoodinGHBoundedGeneratorCode
+import UltimateL_WoodinGHRelativePacketRead
 import UltimateL_WoodinGHLarsonThinPowersets
 import UltimateL_WoodinGHLarsonFibreGeneric
 import UltimateL_WoodinGHLarsonSmallCollapse
@@ -73,19 +73,20 @@ theorem gh_relative_od_ordinal_index {p A : M.Domain}
 
 
 set_predicate GhLocalPacketTrace / ghLocalPacketTrace_m (σ P Y) in M using Z, Z.1, J :=
-  ⟪∀ x, x ∈ Y ↔ x ∈ σ ∧ GhPureBooleanHit(P,x)⟫
+  ⟪∀ x, x ∈ Y ↔ x ∈ σ ∧ GhPacketLaRead(P,x)⟫
 
 set_predicate GhLocalPacketRow / ghLocalPacketRow_m (p σ Y) in M using Z, Z.1, J :=
   ⟪∃ P α, KP.ord0_sat_l(α) ∧ P ⊆ α ∧ Ob_d(p,P) ∧ GhLocalPacketTrace(σ,P,Y)⟫
 
+include Z in
 private theorem gh_local_packet_row_ob {p σ Y : M.Domain} (os : Ob_d p σ)
-    (row : GhLocalPacketRow Z p σ Y) : Ob_d p Y := by
+    (row : GhLocalPacketRow (M:=M) p σ Y) : Ob_d p Y := by
   obtain ⟨P,α,oa,sub,op,law⟩ := row
   let φ : UnarySchema 2 := ⟨closedₛ ghLocalPacketTrace_m (.bound 1) (.bound 2) .newest⟩
   let ρ : Env M 2 := ⟨fun i => [σ,P].get i,fun _ => p⟩
   apply ob_closed_l Z p φ ρ (Fin.cases os (Fin.cases op (fun i => i.elim0)))
   intro A
-  have sat : φ.denote ρ A ↔ GhLocalPacketTrace Z σ P A := by
+  have sat : φ.denote ρ A ↔ GhLocalPacketTrace (M:=M) σ P A := by
     simp only [φ,schema_eval,ghLocalPacketTrace_sat_l Z]
     rfl
   exact sat.trans ⟨fun h => Z.1.eq_of_same_members A Y fun x => (h x).trans (law x).symm,
@@ -115,14 +116,14 @@ assumed, and no selection of packet representatives is needed. -/
 theorem gh_woodin_local_packet_quotient {w R p σ : M.Domain}
     (real : Baire_d J w R) (ad : AD_d J) (dc : Dc_d J w)
     (os : Ob_d p σ) (count : M.CardinalLessOrEqual J σ w) :
-    ∃ A B F, (∀ Y, M.mem Y A ↔ GhLocalPacketRow Z p σ Y) ∧
+    ∃ A B F, (∀ Y, M.mem Y A ↔ GhLocalPacketRow (M:=M) p σ Y) ∧
       GhLocalPacketLabels Z p σ B ∧ Hb_d p B ∧
       M.IsSetInjectionFromTo J F A B ∧ M.IsSetSurjectiveOnto J F A B ∧
       (∀ Y q, Rd_entry_d Y q F ↔ M.mem Y A ∧ GhLocalObMin Z p Y q) ∧
       M.CardinalLessOrEqual J A w ∧ M.CardinalLessOrEqual J B w := by
   obtainₛ W,pow := ⟪𝒫(σ)⟫
   obtainₛ A,a := ⟪Y ∈ W | GhLocalPacketRow(p,σ,Y)⟫
-  have law Y : M.mem Y A ↔ GhLocalPacketRow Z p σ Y := by
+  have law Y : M.mem Y A ↔ GhLocalPacketRow (M:=M) p σ Y := by
     refine (a Y).trans ⟨And.right,fun row => ⟨?_,row⟩⟩
     obtain ⟨P,_,_,_,_,h⟩ := row
     exact (pow Y).mpr fun x xy => ((h x).mp xy).1
@@ -232,4 +233,151 @@ theorem gh_woodin_relative_hod_collapse_generic {w R p κ : M.Domain}
   exact ⟨v,B,L,G,vw,space,order,gb,hg⟩
 
 #print axioms gh_woodin_relative_hod_collapse_generic
+
+
+set_predicate GhPacketTraceCandidate / ghPacketTraceCandidate_m (p σ Y P) in M using Z, Z.1, J :=
+  ⟪∃ α, KP.ord0_sat_l(α) ∧ P ⊆ α ∧ Ob_d(p,P) ∧ GhLocalPacketTrace(σ,P,Y)⟫
+
+set_predicate GhPacketTraceRepresentative / ghPacketTraceRepresentative_m (p σ Y P) in M using Z, Z.1, J :=
+  ⟪GhPacketTraceCandidate(p,σ,Y,P) ∧
+    ∃ i, Ob_eval_d(i,p,P) ∧ ∀ j ∈ i, ∀ Q, Ob_eval_d(j,p,Q) → ¬ GhPacketTraceCandidate(p,σ,Y,Q)⟫
+
+include Z in
+private theorem gh_packet_rep_exists {p σ Y : M.Domain} (row : GhLocalPacketRow (M:=M) p σ Y) :
+    ∃ P, GhPacketTraceRepresentative Z p σ Y P := by
+  obtain ⟨P,α,oa,sub,op,read⟩ := row
+  obtain ⟨i,ip⟩ := (ob_code_l J Z).mp op
+  let φ : UnarySchema 3 := ⟨closedₛ .existsE (.conj
+    (ob_eval_m (.bound 1) (.bound 2) .newest)
+    (ghPacketTraceCandidate_m (.bound 2) (.bound 3) (.bound 4) .newest))⟩
+  let ρ : Env M 3 := ⟨fun i => [p,σ,Y].get i,fun _ => p⟩
+  have sat q : φ.denote ρ q ↔ ∃ Q, Ob_eval_d J q p Q ∧ GhPacketTraceCandidate (M:=M) p σ Y Q := by
+    simp only [φ,schema_eval,Formula.satisfies_exists_iff,Formula.satisfies_conj_iff,
+      ob_eval_sat_l J Z.1,ghPacketTraceCandidate_sat_l Z K]
+    rfl
+  obtain ⟨q,_,hq,min⟩ := ZF.ordinal_min_l Z φ ρ (local_ob_eval_ord Z ip)
+    ((sat i).mpr ⟨P,ip,α,oa,sub,op,read⟩)
+  obtain ⟨Q,qp,qr⟩ := (sat q).mp hq
+  exact ⟨Q,qr,q,qp,fun j jq P jp pr => min j jq ((sat j).mpr ⟨P,jp,pr⟩)⟩
+
+private theorem gh_packet_rep_unique {p σ Y P Q : M.Domain}
+    (h : GhPacketTraceRepresentative Z p σ Y P) (g : GhPacketTraceRepresentative Z p σ Y Q) : P = Q := by
+  obtain ⟨a,i,ip,min⟩ := h
+  obtain ⟨b,j,jq,min'⟩ := g
+  rcases KP.ordinal_trichotomy_l K (local_ob_eval_ord Z ip) (local_ob_eval_ord Z jq) with e|lt|gt
+  · exact ob_eval_unique_l J Z (e ▸ ip) jq
+  · exact (min' i lt P ip a).elim
+  · exact (min j gt Q jq b).elim
+
+set_predicate GhLocalCodeRep / ghLocalCodeRep_m (p σ q P) in M using Z, Z.1, J :=
+  ⟪∃ Y, GhLocalObMin(p,Y,q) ∧ GhPacketTraceRepresentative(p,σ,Y,P)⟫
+
+set_predicate GhLocalCodeRepTable / ghLocalCodeRepTable_m (p σ B L) in M using Z, Z.1, J :=
+  ⟪Formula.satisfies_isRelation_iff(L) ∧
+    ∀ q P, rd_entry0_sat_l(q,P,L) ↔ q ∈ B ∧ GhLocalCodeRep(p,σ,q,P)⟫
+
+include Z in
+private theorem gh_relative_hod_pair {p a b c : M.Domain}
+    (ha : Hb_d p a) (hb : Hb_d p b) (pr : KPair_d M c a b) : Hb_d p c := by
+  let H := hb_model_l Z p
+  let W := hb_model_zf_l Z p
+  let I := kp_pair_l (ZF.modelsKP W)
+  let e : FullMap H M := ⟨Subtype.val,fun _ _ h => Subtype.ext h,
+    fun a y => ⟨fun h => ⟨(⟨y,ha_trans_l a.property h⟩ : H.Domain),h,rfl⟩,fun ⟨_,h,eq⟩ => eq ▸ h⟩⟩
+  let x : H.Domain := ⟨a,ha⟩
+  let y : H.Domain := ⟨b,hb⟩
+  obtain ⟨z,pair⟩ := I.total x y
+  have eq := J.unique (image_kpair_l e.map e.full pair) pr
+  exact eq ▸ z.property
+
+/-- Canonically choose one actual ordinal-set packet for each local
+trace label. The graph of chosen packets belongs to the same relative
+HOD; the trace members themselves need not belong to HOD. -/
+theorem gh_woodin_local_code_representatives {p σ B : M.Domain}
+    (os : Ob_d p σ) (bo : Hb_d p B) (labels : GhLocalPacketLabels Z p σ B) :
+    ∃ C L, Hb_d p L ∧ M.IsSetFunctionFromTo J L B C ∧
+      ∀ q P, Rd_entry_d q P L ↔ M.mem q B ∧ GhLocalCodeRep Z p σ q P := by
+  let φ : BinarySchema 2 := ⟨closedₛ ghLocalCodeRep_m (.bound 2) (.bound 3) (.bound 1) .newest⟩
+  let ρ : Env M 2 := ⟨fun i => [p,σ].get i,fun _ => p⟩
+  have sat q P : φ.denote ρ q P ↔ GhLocalCodeRep Z p σ q P := by
+    simp only [φ,schema_eval,ghLocalCodeRep_sat_l Z K]
+    rfl
+  have total q (qb : M.mem q B) : ∃ P, GhLocalCodeRep Z p σ q P := by
+    obtain ⟨Y,row,min⟩ := (labels q).mp qb
+    obtain ⟨P,rep⟩ := gh_packet_rep_exists Z row
+    exact ⟨P,Y,min,rep⟩
+  have unique q (_ : M.mem q B) P Q (a : GhLocalCodeRep Z p σ q P)
+      (b : GhLocalCodeRep Z p σ q Q) : P=Q := by
+    obtain ⟨Y,min,r⟩ := a
+    obtain ⟨Y',min',r'⟩ := b
+    obtain rfl := ob_eval_unique_l J Z min.1 min'.1
+    exact gh_packet_rep_unique Z r r'
+  obtain ⟨C,cc⟩ := ZF.collection_exists_d Z φ ρ B
+    (fun q qb => (total q qb).imp fun P h => (sat q P).mpr h)
+  obtain ⟨L,lf,rd⟩ := ZF.exists_setFunctionFromTo_of_denote Z J φ ρ
+    (fun q qb => (total q qb).imp fun P h => (sat q P).mpr h)
+    (fun q qb P Q h g => unique q qb P Q ((sat q P).mp h) ((sat q Q).mp g))
+    (target:=C) (by
+      intro q P qb h
+      obtain ⟨Q,qc,g⟩ := cc q qb
+      exact (unique q qb P Q ((sat q P).mp h) ((sat q Q).mp g)).symm ▸ qc)
+  have read q P := (rd q P).trans (and_congr_right fun _ => sat q P)
+  let ψ : UnarySchema 3 := ⟨closedₛ ghLocalCodeRepTable_m (.bound 1) (.bound 2) (.bound 3) .newest⟩
+  let η : Env M 3 := ⟨fun i => [p,σ,B].get i,fun _ => p⟩
+  have ol : Ob_d p L := by
+    apply ob_closed_l Z p ψ η (Fin.cases (ob_parameter_l Z p) (Fin.cases os
+      (Fin.cases (oa_bracket_l.mp (ha_oa_l bo)) (fun i => i.elim0))))
+    intro V
+    have law : ψ.denote η V ↔ GhLocalCodeRepTable Z p σ B V := by
+      simp only [ψ,schema_eval,ghLocalCodeRepTable_sat_l Z K]
+      rfl
+    exact law.trans ⟨fun h => h.1.eq_of_pairMember_iff Z.1 lf.1.1
+      (fun q P => (h.2 q P).trans (read q P).symm),fun e => e.symm ▸ ⟨lf.1.1,read⟩⟩
+  have hl : Hb_d p L := ha_of_members_l Z (oa_bracket_l.mpr ol) fun z zl => by
+    obtain ⟨q,P,pr⟩ := lf.1.1 z zl
+    obtain ⟨qb,Y,min,rep⟩ := (read q P).mp ⟨z,pr,zl⟩
+    obtain ⟨α,oa,sub,op,_⟩ := rep.1
+    exact gh_relative_hod_pair Z (ha_trans_l bo qb) (gh_local_ob_ordinal_set_hb Z op oa sub) pr
+  exact ⟨C,L,hl,lf,read⟩
+
+set_predicate GhLocalFilterRead / ghLocalFilterRead_m (L q x) in M :=
+  ⟪∃ P, rd_entry0_sat_l(q,P,L) ∧ GhPacketLaRead(P,x)⟫
+
+/- Exact recovery of the local ordered trace of a real. The table and
+the real are the only parameters in the smaller model, and the
+constructible read was proved absolute for every packet. -/
+include Z in
+theorem gh_woodin_local_filter_recovery {N : Structure.{0}} (W : N.Models ZF) (e : FullMap N M)
+    (ontoOrd : ∀ a, M.IsOrdinal a → ∃ b, e.map b = a)
+    {B L x : N.Domain} :
+    ∃ F : N.Domain, ∀ q, M.mem q (e.map F) ↔ M.mem q (e.map B) ∧
+      GhLocalFilterRead (M:=M) (e.map L) q (e.map x) := by
+  let K' := ZF.modelsKP W
+  have abs q : GhLocalFilterRead (M:=N) L q x ↔
+      GhLocalFilterRead (M:=M) (e.map L) (e.map q) (e.map x) := by
+    constructor
+    · rintro ⟨P,qp,h⟩
+      exact ⟨e.map P,(image_entry_iff_l e.map e.inj e.full (KP.exists_pair K') Z.1 q P L).mp qp,
+        (gh_packet_la_read_absolute Z W e ontoOrd).mp h⟩
+    · rintro ⟨P,qp,h⟩
+      obtain ⟨q',P',ep,eq,rfl⟩ := image_entry_pull_l K' Z.1 e.map e.inj e.full qp
+      exact ⟨P',e.inj eq ▸ ep,(gh_packet_la_read_absolute Z W e ontoOrd).mpr h⟩
+  let φ : UnarySchema 2 := ⟨closedₛ ghLocalFilterRead_m (.bound 1) .newest (.bound 2)⟩
+  let ρ : Env N 2 := ⟨fun i => [L,x].get i,fun _ => x⟩
+  obtain ⟨F,f⟩ := ZF.separation_exists_d W φ ρ B
+  have read q : N.mem q F ↔ N.mem q B ∧ GhLocalFilterRead (M:=N) L q x := by
+    refine (f q).trans (and_congr_right fun _ => ?_)
+    simp only [φ,schema_eval,ghLocalFilterRead_sat_l W.1 W]
+    rfl
+  refine ⟨F,fun q => ⟨?_,?_⟩⟩
+  · intro h
+    obtain ⟨q',qf,rfl⟩ := (e.full F q).mp h
+    obtain ⟨qb,yes⟩ := (read q').mp qf
+    exact ⟨e.mem.mpr qb,(abs q').mp yes⟩
+  · rintro ⟨qb,yes⟩
+    obtain ⟨q',qb',rfl⟩ := (e.full B q).mp qb
+    exact e.mem.mpr ((read q').mpr ⟨qb',(abs q').mpr yes⟩)
+
+#print axioms gh_woodin_local_code_representatives
+#print axioms gh_woodin_local_filter_recovery
 end UltimateL.Intro.RankMarker

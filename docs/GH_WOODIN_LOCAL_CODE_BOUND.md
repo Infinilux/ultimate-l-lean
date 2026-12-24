@@ -13,12 +13,27 @@ packet, where the defining parameter p includes σ. This uses
 separation on P(σ), so no a priori upper bound on the packet ordinals
 is needed. It wellorders the quotient by the actual least relative-OD
 ordinal labels and constructs the duplicate-free label set in HOD_p.
-The quotient is countable in the native ambient AD model. This
-cardinality result uses the ambient literal packet readout,
-GhPureBooleanHit. Even malformed packets admitted by the current
-predicate cannot affect the upper bound; a genuinely valid packet's
-readout is included. The relative-constructibility exact reader
-and algebra closure are subsequent obligations.
+The quotient is countable in the native ambient AD model. It now uses
+the exact relative-constructibility readout `GhPacketLaRead`, not the
+ambient interpretation of the Boolean formula.
+
+`gh_packet_la_read_exact` formalizes the actual L(P,x) truth via the
+existing class-relativization compiler. `gh_relative_seed_exact_formula`
+proves exact isomorphism of the common Jensen seed classes under a
+full ordinal inner map. Consequently `gh_packet_la_read_absolute`
+proves absolute readout of every literal packet under such maps,
+even without assuming a particular packet came from the earlier
+compressed diagrams. On legitimate packets this is exactly the
+previously checked pure Boolean code read.
+
+`gh_woodin_local_code_representatives` selects the least relative-OD
+ordinal description of one packet for each trace label. It proves that
+the actual table of ordinal-set-valued packets belongs to HOD_p.
+`gh_woodin_local_filter_recovery` proves actual internal construction
+of the exact real-induced membership set in *any* full ordinal inner
+model containing the labels, table, and the real, as required by the
+recovery half of Woodin 1.63 (2.3). This is not yet a proof that the
+membership set is generic for a complete Boolean algebra.
 
 `gh_woodin_local_hod_power_countable` gives an actual countable family
 containing all native subsets of the ordinal label set in HOD_p.
@@ -32,10 +47,9 @@ also applies with a fixed real f combined into p, which provides a
 generic over the larger relative-HOD class containing the relevant
 ground and f.
 
-The remaining source-exact steps are: (i) absolute L(P,x) code readout
-with a canonical table of code representatives and exact complete
-Boolean algebra (not just its trace quotient), (ii) local real-induced
-genericity and recovery of the filter from its real, (iii) the actual
+The remaining source-exact steps are: (i) actual complete Boolean
+algebra of ordinal-code traces (not only its exact countable quotient),
+(ii) local real-induced genericity, (iii) the actual
 countably complete ultraproduct, factorization and collapse truth
 equivalence (5.1)--(5.4) of Woodin 1.63, and (iv) the symmetric
 finite-support extension in 1.59. The relative-HOD and derived-model
