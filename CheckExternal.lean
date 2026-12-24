@@ -1,3 +1,4 @@
+import UltimateL_WoodinGHBooleanPacketBound
 import UltimateL_WoodinGHNormHardPackedPass
 import UltimateL_WoodinGHTracedScaleSource
 import CheckGHLarsonOriginalPayoff
@@ -9289,3 +9290,15 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Actual proof-certificate passing row in the high theta-zero branch.
 #check UltimateL.Intro.RankMarker.gh_norm_hard_packed_passing
 #print axioms UltimateL.Intro.RankMarker.gh_norm_hard_packed_passing
+
+-- Exact bounded Boolean packet, without a maximality claim.
+#check UltimateL.Intro.RankMarker.gh_ordinal_pair_below_infinite_cardinal
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_pair_below_infinite_cardinal
+#check UltimateL.Intro.RankMarker.gh_ordinal_pair_uniform_bound
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_pair_uniform_bound
+#check UltimateL.Intro.RankMarker.gh_boolean_packet_bounded
+#print axioms UltimateL.Intro.RankMarker.gh_boolean_packet_bounded
+#check UltimateL.Intro.RankMarker.gh_boolean_packet_fields_in_seed
+#print axioms UltimateL.Intro.RankMarker.gh_boolean_packet_fields_in_seed
+#check UltimateL.Intro.RankMarker.gh_bounded_boolean_packet_seed
+#print axioms UltimateL.Intro.RankMarker.gh_bounded_boolean_packet_seed
