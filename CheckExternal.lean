@@ -10237,3 +10237,20 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_norm_countable_ordinal_code_read
 #print axioms UltimateL.Intro.RankMarker.gh_norm_hartogs_first_preorder
 #print axioms UltimateL.Intro.RankMarker.gh_norm_selected_above_omega_one
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_changed_tag_names
+#print axioms UltimateL.Intro.RankMarker.gh_norm_selected_no_earlier_changed_tag
+#print axioms UltimateL.Intro.RankMarker.gh_norm_jensen_micro_tape
+#print axioms UltimateL.Intro.RankMarker.gh_norm_micro_tape_match
+#print axioms UltimateL.Intro.RankMarker.gh_norm_jensen_micro_tower
+#print axioms UltimateL.Intro.RankMarker.gh_norm_native_ordinal_name_chart
+#print axioms UltimateL.Intro.RankMarker.gh_norm_successor_word_space
+#print axioms UltimateL.Intro.RankMarker.gh_norm_successor_chart_of_spaces
+#print axioms UltimateL.Intro.RankMarker.gh_norm_successor_name_order
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_successor_predecessor_names
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_successor_finite_trace_stock
