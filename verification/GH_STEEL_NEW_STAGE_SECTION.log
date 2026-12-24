@@ -1,2 +1,6 @@
 Lean 4.36.0 -DwarningAsError=true
 'UltimateL.Intro.RankMarker.gh_new_stage_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_new_stage_section_read_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_new_stage_section_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_new_stage_name_graph' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_new_stage_name_graph_image' depends on axioms: [propext, Quot.sound]
