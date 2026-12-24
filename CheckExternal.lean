@@ -10265,3 +10265,15 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Woodin 1.63: source-exact local Boolean and product proof stages.
 #print axioms UltimateL.Intro.RankMarker.gh_norm_micro_hit_support
 #print axioms UltimateL.Intro.RankMarker.gh_norm_micro_pair_table
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_native_rank_power_iff
+#print axioms UltimateL.Intro.RankMarker.gh_norm_assign_space_up
+#print axioms UltimateL.Intro.RankMarker.gh_norm_decoder_one_power
+#print axioms UltimateL.Intro.RankMarker.gh_norm_successor_finite_proof_stock
+#print axioms UltimateL.Intro.RankMarker.GhNormTermData.read_unique
+#print axioms UltimateL.Intro.RankMarker.GhNormTermData.derive_leaf
+#print axioms UltimateL.Intro.RankMarker.GhNormTermData.derive_fork
+#print axioms UltimateL.Intro.RankMarker.GhNormTermData.fork_inj
+#print axioms UltimateL.Intro.RankMarker.GhNormTermData.fork_code
+#print axioms UltimateL.Intro.RankMarker.GhNormTermData.named_hull
