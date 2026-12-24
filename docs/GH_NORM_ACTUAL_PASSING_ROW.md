@@ -33,3 +33,10 @@ The first two syntax components are checked. `gh_norm_raw_chart_test_exact` uses
 `gh_norm_raw_exists_exact` hides all ten names via ordinary finite real quantification. It proves equivalence with **the same** intrinsic eligible family used by canonical minimization. `gh_norm_raw_main_minimum_exact` plugs that concrete formula into the native signed pullback checker and gives precisely its real-coded minimum-main clause. The arithmetic diagram is shared and unchanged in all pullbacks; only H's degree is minimized. Neither theorem asserts that a failing candidate passes, that the lexicographic stage/tag comparison is done, or that Remark 4.4 is proved.
 
 Strict Lean 4.36.0 targeted checks for this batch are in [the audit](../verification/GH_NORM_RAW_SYNTAX.log).
+
+
+## Hard-branch realization and exact downstream archive endpoint
+
+`gh_norm_hard_checked_main_stage` starts with the actual θ₀=Θ hard-branch hypotheses. It constructs the arithmetic basis and its real-named chart, obtains a genuinely canonically selected H with a globally minimal original passing row, and checks the concrete raw and minimum-main formula in their actual two-lane packet. Its output has only the original three slots x,f,g; even the seven arithmetic names are existentially bound. An arbitrary invalid helper is not certified by this one-way construction. For a complete canonical-validity characterization the checked ordinal comparison, all key-minimum tests and helper admissibility still must be combined.
+
+The five unchanged archive sources needed to expose `gh_norm_canonical_packed_of_trace` are now normal imported modules: `GHNormNativeColumn`, `GHNormMinimumNative`, `GHNormKeptLabels`, `GHNormPackedComparison`, and `GHNormCanonicalTrace`. They come verbatim from the collaborator's [conditional archive](https://github.com/Infinilux/ultimate-l-lean/blob/ea1c12721b36376399c8cd66425a963bc5deeed5/Woodin44-4-1-1-Lemmas1-2-Conditional-Lean.zip). That downstream endpoint explicitly requires both existence of an admitted passing certificate and agreement of every pair of valid certificates; importing it is not discharging those hypotheses.
