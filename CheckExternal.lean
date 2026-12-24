@@ -10313,3 +10313,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.GhNormFragmentCopy.level
 #print axioms UltimateL.Intro.RankMarker.GhNormFragmentCopy.micro
 #print axioms UltimateL.Intro.RankMarker.GhNormFragmentCopy.subset_up
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_successor_no_new_real_sets
+#print axioms UltimateL.Intro.RankMarker.gh_norm_successor_assignment_recover
+#print axioms UltimateL.Intro.RankMarker.gh_norm_successor_row_shelf
+#print axioms UltimateL.Intro.RankMarker.gh_norm_assignment_shelf_delta
+#print axioms UltimateL.Intro.RankMarker.gh_norm_assignment_shelf_exists
+#print axioms UltimateL.Intro.RankMarker.gh_norm_selected_no_new_real_sets
+#print axioms UltimateL.Intro.RankMarker.gh_norm_packed_family_in_predecessor
