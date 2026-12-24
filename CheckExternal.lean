@@ -10417,3 +10417,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Woodin 1.63: source-exact local Boolean and product proof stages.
 #print axioms UltimateL.Intro.RankMarker.gh_norm_counted_real_core
 #print axioms UltimateL.Intro.RankMarker.gh_norm_counted_root_collapse
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_kw_kernel_safe
+#print axioms UltimateL.Intro.RankMarker.gh_kw_kernel_absorbs
+#print axioms UltimateL.Intro.RankMarker.gh_kw_color_large
+#print axioms UltimateL.Intro.RankMarker.gh_norm_core_label_unique
+#print axioms UltimateL.Intro.RankMarker.gh_norm_core_label_monotone
+#print axioms UltimateL.Intro.RankMarker.gh_norm_core_label_exists
+#print axioms UltimateL.Intro.RankMarker.gh_norm_core_label_read
