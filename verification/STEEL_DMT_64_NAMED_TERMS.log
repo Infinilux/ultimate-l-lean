@@ -1,0 +1,16 @@
+Lean 4.36.0; strict target replays (-DwarningAsError=true)
+'UltimateL.Intro.RankMarker.SteelCaseTwo.seed_ordinal_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.SteelCaseTwo.named_seed_tarski_vaught' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.SteelCaseTwo.named_generators_tarski_vaught' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.SteelCaseTwo.named_supported_terms_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.SteelCaseTwo.named_em_chart_real_terms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
