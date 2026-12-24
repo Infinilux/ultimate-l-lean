@@ -734,6 +734,8 @@ globs = [
   "UltimateL_WoodinGHRealHCRoot",
   "UltimateL_WoodinGHRealRawTruth",
   "UltimateL_WoodinGHNormCertificateDiagram",
+  "UltimateL_WoodinGHNormCertificateKey",
+  "UltimateL_WoodinGHNormCertificateRead",
   "UltimateL_WoodinSteelClassification",
   "UltimateL_WoodinSteelOrdinalCut",
   "UltimateL_WoodinSteelRankedCut",

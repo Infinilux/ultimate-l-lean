@@ -1,4 +1,6 @@
 import UltimateL_WoodinGHNormCertificateDiagram
+import UltimateL_WoodinGHNormCertificateKey
+import UltimateL_WoodinGHNormCertificateRead
 import UBScaleSourceFinal
 import UBScaleGhTraceComplete
 import RouteAUltimate
@@ -9196,3 +9198,16 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Real-only certificate graph for a genuinely real-named transitive carrier.
 #check UltimateL.Intro.RankMarker.gh_norm_certificate_diagram
 #print axioms UltimateL.Intro.RankMarker.gh_norm_certificate_diagram
+
+-- Audited declarations in UltimateL_WoodinGHNormCertificateKey.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_seed_downset_exists
+#print axioms UltimateL.Intro.RankMarker.gh_norm_seed_downset_eq
+#print axioms UltimateL.Intro.RankMarker.gh_norm_degree_window_exists
+#print axioms UltimateL.Intro.RankMarker.gh_norm_degree_window_real
+#print axioms UltimateL.Intro.RankMarker.gh_norm_degree_window_eq
+#print axioms UltimateL.Intro.RankMarker.gh_norm_certificate_key_eq
+#print axioms UltimateL.Intro.RankMarker.gh_norm_canonical_actual_chi_agree
+
+-- Audited declarations in UltimateL_WoodinGHNormCertificateRead.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_diagram_chi_exact
+#print axioms UltimateL.Intro.RankMarker.gh_norm_canonical_diagram_read_agree
