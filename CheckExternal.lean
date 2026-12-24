@@ -9639,3 +9639,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_packet_la_read_absolute
 #print axioms UltimateL.Intro.RankMarker.gh_woodin_local_code_representatives
 #print axioms UltimateL.Intro.RankMarker.gh_woodin_local_filter_recovery
+#print axioms UltimateL.Intro.WeakCollapse.hc_first_read_full_same_reals_ordinals
+#print axioms UltimateL.Intro.RankMarker.gh_steel_ct_first_read_correct
+#print axioms UltimateL.Intro.RankMarker.gh_steel_ct_case1_stationary_read

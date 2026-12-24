@@ -1,6 +1,8 @@
 import UltimateL_WoodinWilsonExactPair
 import UltimateL_SteelMeasure
 import UltimateL_SteelTransport
+import UltimateL_WoodinDerivedHCFirstRead
+import UltimateL_Intro_NestedJensen
 
 /-! The projection equality used in DMT 6.4 Case 1. The check map
 and the collapse of the stationary embedding are distinct. A literal
@@ -9,7 +11,7 @@ so projection agreement is proved even on newly added reals. -/
 namespace UltimateL.Intro.RankMarker
 open YesMetaZFC.SetTheory YesMetaZFC.Model.Forcing.Internal
 open Definitional.Project InnerModel Internal Descriptive LargeCardinal Stationary
-open UltimateL.Sealing UltimateL.Sealing.Measure UltimateL.Intro.WeakCollapse
+open UltimateL.Sealing UltimateL.Sealing.Measure UltimateL.Intro.WeakCollapse UltimateL.Intro
 universe u
 variable {M : Structure.{u}} (C : M.Models ZFC)
 local_alias "Z" => ZFC.models_zf_l C
@@ -105,6 +107,72 @@ theorem gh_steel_ct_pair_parameter_read {R B κ Q F T S : M.Domain}
   have rn := readsN y (fn0_of_function_l (ZF.modelsKP ZN) yf)
   exact ⟨(equal (i y)).1.trans ((reflect posN).trans (rn.1.trans a.i.mem.symm)),
     (equal (i y)).2.trans ((reflect negN).trans (rn.2.trans (not_congr a.i.mem.symm)))⟩
+
+/-- The first-witness query fields, with all original parameters of the
+defining matrix kept in their original order after the witness data. -/
+def ghSteelFirstEnv {L : Structure.{u}} {n : Nat} (ρ : Env L n) (A R w S : L.Domain) :
+    Env L (n+4) :=
+  (((ρ.push S).push w).push R).push A
+
+include hw wd rank carrier in
+set_option maxHeartbeats 3500000 in
+/-- Stationary correctness of the actual first-witness definition
+(DMT 6.4 Case 1), on the exact copy of the real space. No specified
+least stage, witness, or bound on the height is an input. -/
+theorem gh_steel_ct_first_read_correct {R : M.Domain}
+    (real : Baire_d I w R) {n : Nat} (φ : HcTwoFormula 0) (ψ : Formula 1 n)
+    (ρ : Env N n) (A S : N.Domain) :
+    Formula.satisfies (ghSteelFirstEnv ρ A (j R) (j w) S) (hcFirstRead_m φ ψ) ↔
+      Formula.satisfies (ghSteelFirstEnv (image_env_l i ρ) (i A) (i (j R)) (i (j w)) (i S))
+        (hcFirstRead_m φ ψ) := by
+  let v : Env M 2 := ⟨fun t => [w,R].get t,fun _ => w⟩
+  have el : UltimateL.Sealing.Elementary j := countable_elementary C order g hw rank carrier a
+  have realsN : Baire_d (kp_pair_l (ZF.modelsKP ZN)) (j w) (j R) :=
+    (baire_sat_l _ ZN.1 (image_env_l j v) (.bound 0) (.bound 1)).mp
+      ((el _ (baire_m_freeClosed _ _ rfl rfl) v).mp
+        ((baire_sat_l I Z.1 v (.bound 0) (.bound 1)).mpr real))
+  have realsE := countable_reals C order g hw wd rank carrier a real
+  have ords α (oa : D.IsOrdinal α) : ∃ β, N.IsOrdinal β ∧ i β = α :=
+    ct_ordinals_l C hw wd rank carrier order g e a.e.inj a.e.full a.ground
+      i a.i.inj a.i.full a.copy oa
+  have moved := hc_first_read_full_same_reals_ordinals ZN ZE a.i φ ψ
+    (ghSteelFirstEnv ρ A (j R) (j w) S) realsN realsE
+    (ZFC.dc_l (kp_pair_l (ZF.modelsKP ZN)) CN realsN.1) ords
+  simpa only [ghSteelFirstEnv,image_env_push_l] using moved
+
+include hw wd rank carrier in
+set_option maxHeartbeats 4200000 in
+/-- Case 1's two tree parameters and its first-witness query agree in
+the same tower extension. The relative seed is constructed from the
+actual second predicate and all reals. Both predicates are the exact
+projections of the original checked trees, not names agreeing only
+on the old reals. This is stationary correctness; it is not the
+separate generic-absoluteness premise of tree production. -/
+theorem gh_steel_ct_case1_stationary_read {R A B κ₁ Q₁ F₁ T₁ S₁ κ₂ Q₂ F₂ T₂ S₂ : M.Domain}
+    (pair₁ : GroundPair Z w R A κ₁ Q₁ F₁ T₁ S₁)
+    (cover₁ : Cr_force_cover_d (M:=M) P U w Q₁ F₁ T₁ S₁)
+    (pair₂ : GroundPair Z w R B κ₂ Q₂ F₂ T₂ S₂)
+    (cover₂ : Cr_force_cover_d (M:=M) P U w Q₂ F₂ T₂ S₂) :
+    ∃ S : N.Domain, Seed (M:=N) (j B) (j R) S ∧ Seed (M:=D) (i (j B)) (i (j R)) (i S) ∧
+      (∀ x : D.Domain, Fn0_d (e w) (e w) x →
+        (Tp_projection_d IE (e w) (e w) (e Q₁) (e F₁) (e T₁) x ↔ D.mem x (i (j A))) ∧
+        (Tp_projection_d IE (e w) (e w) (e Q₂) (e F₂) (e T₂) x ↔ D.mem x (i (j B)))) ∧
+      ∀ {n : Nat} (φ : HcTwoFormula 0) (ψ : Formula 1 n) (ρ : Env N n),
+        Formula.satisfies (ghSteelFirstEnv ρ (j A) (j R) (j w) S) (hcFirstRead_m φ ψ) ↔
+          Formula.satisfies (ghSteelFirstEnv (image_env_l i ρ) (i (j A)) (i (j R)) (i (j w)) (i S))
+            (hcFirstRead_m φ ψ) := by
+  obtain ⟨S,seed⟩ := seed_exists ZN (j B) (j R)
+  have inner : Im_d i := ⟨a.i.inj,a.i.full,fun x hx =>
+    (ct_ordinals_l C hw wd rank carrier order g e a.e.inj a.e.full a.ground
+      i a.i.inj a.i.full a.copy hx).imp fun _ h => h.2⟩
+  refine ⟨S,seed,seed.image ZE ZN inner,?_,fun φ ψ ρ =>
+    gh_steel_ct_first_read_correct C order g hw wd rank carrier a pair₁.1 φ ψ ρ (j A) S⟩
+  intro x xf
+  exact ⟨(gh_steel_ct_pair_parameter_read C order g hw wd rank carrier a pair₁ cover₁ x xf).1,
+    (gh_steel_ct_pair_parameter_read C order g hw wd rank carrier a pair₂ cover₂ x xf).1⟩
+
+#print axioms gh_steel_ct_first_read_correct
+#print axioms gh_steel_ct_case1_stationary_read
 
 #print axioms gh_steel_ct_pair_projection_eq
 #print axioms gh_steel_ct_pair_parameter_read
