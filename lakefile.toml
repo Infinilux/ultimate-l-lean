@@ -143,6 +143,7 @@ globs = [
   "UltimateL_WoodinGHBooleanPacketBound",
   "UltimateL_WoodinGHBoundedGeneratorCode",
   "UltimateL_WoodinGHBoundedGeneratorPowerset",
+  "UltimateL_WoodinGHSteelJointMatrix",
   "UltimateL_WoodinGHJoinedEscape",
   "UltimateL_WoodinGHLocalChartExtend",
   "UltimateL_WoodinGHNormActualGeneratorSeed",

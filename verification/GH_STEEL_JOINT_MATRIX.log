@@ -1,0 +1,7 @@
+Lean 4.36.0 strict targeted check; existing compiled dependency cache reused.
+lean -DwarningAsError=true src/References/Woodin/UltimateL_WoodinGHSteelJointMatrix.lean
+'UltimateL.Intro.RankMarker.gh_joint_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_family_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_joint_matrix_of_scs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_traced_joint_four_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 2847 Lean modules and 345 local links.
