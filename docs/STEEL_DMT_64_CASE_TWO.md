@@ -111,3 +111,36 @@ The predicate-ultrapower quotient and formula manipulations use pinned
 YesMetaZFC's NormalUltrapowerExternal (Apache-2.0; see the bundled
 YesMetaZFC notices). The choice-free witness construction is adapted
 from this repository's GHAlmostChoice/GHAlmostLos for an outer trace.
+
+### Genuine full marked-class self-embedding
+
+`measured_marked_self_embedding` improves the raw ultrapower endpoint:
+the actual original $N=L(C,\mathbb R)$ has a **nontrivial elementary map
+to itself**, fixing $C$, the real carrier, each individual real and the
+whole transitive seed pointwise. Its graph is the particular formula
+`TraceShift` with the original measure as an **outer** parameter.
+The identity seed witnesses nontriviality. This uses no choice in $N$;
+outer DC, countable completeness, inner Wadge minima and the indicated
+high outer measure are explicit. The full-map presentation has the defining
+range $L(C,\mathbb R)$ of the original model, not an assumed identification
+of an ultrapower.
+
+1. Restrict the outer membership relation on each function window to
+   genuine inner functions. Outer DC and completeness prove internal
+   well-foundedness. Use Mostowski recursion in the outer universe.
+2. To place a predecessor back into a smaller transitive window, splice
+   the two original functions on an actual **inner** truth fibre. Its
+   image is large; the spliced function remains in the original model.
+   Outer foundation then proves all local collapses compatible.
+3. The collapse range is transitive and contains **all** outer ordinals
+   (a least shifted-down ordinal would give a smaller one). Real-coded
+   charts prove the generators are fixed. Absoluteness of relative Jensen
+   levels gives both inclusions: the range is exactly $L(C,\mathbb R)$.
+
+This establishes the self-embedding part of Steel's p. 35 footnote 15
+in the marked, non-wellorderable setting. To finish Claim 1 in Steel's
+**indiscernible-type** formulation, its specific real-coded sharp still
+needs identification and transfer to Hom. A single elementary embedding
+is not recorded here as a proved proper-class iteration or as membership
+of its diagram in Hom. For the unrelativized analogue and its additional
+iteration argument, see Kunen's theorem in Jech, *Set Theory*, Thm. 18.20.
