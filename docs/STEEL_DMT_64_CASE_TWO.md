@@ -86,3 +86,28 @@ The arbitrary-length result is the literal `Cr_long_d` invariant, not an
 identification of the EM collapses with the full marked constructible class,
 nor certification that this particular diagram belongs to the ground Hom
 pointclass. Those further steps of Steel's sharp argument remain separate.
+
+### Footnote 15: whole-source elementary ultrapower
+
+`whole_marked_trace_embedding` constructs the actual function ultrapower and
+the elementary constant embedding of the entire input $N=L(C,\mathbb R)$
+(only functions belonging to $N$ are representatives). The outer
+nonprincipal complete measure on $\kappa>\Theta^N$ need not be in $N$.
+The target satisfies ZF. For each original set of reals $A$, the elements
+of $j(A)$ are exactly the $j(x)$, $x\in A$; this applies simultaneously to
+$C$ and to all of $\mathbb R$. The identity seed lies in $j(\kappa)$ but is
+not $j(i)$ for any $i<\kappa$. Thus this is not the identity embedding.
+
+The key to Łoś without inner choice is the *inner* fibre of a fixed
+Scott row: its image contains the outer measure-one set supplied by
+rank stabilization. On this fibre choose one real and then the least
+ordinal presenting a witness. The resulting selector is an actual
+member of $N$, not an outside sequence. Hypotheses state inner AD and
+Wadge minima and the actual high outer measure. This is a single **raw**
+ultrapower, not yet an identification of its transitive collapse with
+the source class, an iterable $♯$, or closure of Hom under sharps.
+
+The predicate-ultrapower quotient and formula manipulations use pinned
+YesMetaZFC's NormalUltrapowerExternal (Apache-2.0; see the bundled
+YesMetaZFC notices). The choice-free witness construction is adapted
+from this repository's GHAlmostChoice/GHAlmostLos for an outer trace.
