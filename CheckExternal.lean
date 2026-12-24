@@ -10307,3 +10307,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_norm_rank_tear_above_hf
 #print axioms UltimateL.Intro.RankMarker.gh_norm_rank_tear_real_cut
 #print axioms UltimateL.Intro.RankMarker.gh_norm_high_rank_tear_unnameable
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_native_micro_descent
+#print axioms UltimateL.Intro.RankMarker.GhNormFragmentCopy.level
+#print axioms UltimateL.Intro.RankMarker.GhNormFragmentCopy.micro
+#print axioms UltimateL.Intro.RankMarker.GhNormFragmentCopy.subset_up

@@ -150,6 +150,8 @@ globs = [
   "UltimateL_WoodinGHWoodinWideBorel",
   "UltimateL_WoodinGHWoodinWideCode",
   "UltimateL_WoodinGHWoodinWideAbsolute",
+  "UltimateL_WoodinGHNormProperMicroDescent",
+  "UltimateL_WoodinGHNormTapeTransport",
   "UltimateL_WoodinGHNormFragmentCollapse",
   "UltimateL_WoodinGHNormHfPowerChart",
   "UltimateL_WoodinGHNormRealRankTear",
