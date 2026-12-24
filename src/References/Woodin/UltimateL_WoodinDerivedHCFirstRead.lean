@@ -167,5 +167,61 @@ theorem hc_first_read_of_aligned_tower {n : Nat} (ZM : M.Models ZF) (ZE : E.Mode
 
 end Aligned
 
+
+set_option maxHeartbeats 3500000 in
+/-- The first-witness read used in DMT 6.4 Case 1 is absolute between
+full models with the same reals and all the same ordinals. The least
+stage is found in either model, not supplied in the range. At an exact
+relative stage even a non-named upper witness reflects by member
+fullness of that stage. This is not SCS witness reflection. -/
+theorem hc_first_read_full_same_reals_ordinals {M : Structure.{u}} {E : Structure.{v}} {n : Nat}
+    (ZM : M.Models ZF) (ZE : E.Models ZF) (e : FullMap M E)
+    (φ : HcTwoFormula 0) (ψ : Formula 1 n) (ρ : Env M (n+4))
+    (ba : Baire_d (kp_pair_l (ZF.modelsKP ZM)) (ρ.bound 2) (ρ.bound 1))
+    (baE : Baire_d (kp_pair_l (ZF.modelsKP ZE)) (e.map (ρ.bound 2)) (e.map (ρ.bound 1)))
+    (dc : Dc_d (kp_pair_l (ZF.modelsKP ZM)) (ρ.bound 2))
+    (ords : ∀ α, E.IsOrdinal α → ∃ β, M.IsOrdinal β ∧ e.map β = α) :
+    Formula.satisfies ρ (hcFirstRead_m φ ψ) ↔
+      Formula.satisfies (image_env_l e.map ρ) (hcFirstRead_m φ ψ) := by
+  let σ := image_env_l e.map ρ
+  have zero : e.map ∘ (Fin.elim0 : Fin 0 → M.Domain) = (Fin.elim0 : Fin 0 → E.Domain) :=
+    funext fun i => Fin.elim0 i
+  have witnesses (α : M.Domain) :
+      (∃ B, HcWitnessAt (ρ.bound 3) (ρ.bound 2) (ρ.bound 1) (ρ.bound 0) α B φ Fin.elim0) ↔
+      (∃ B, HcWitnessAt (σ.bound 3) (σ.bound 2) (σ.bound 1) (σ.bound 0) (e.map α) B φ Fin.elim0) := by
+    constructor
+    · rintro ⟨B,h⟩
+      exact ⟨e.map B,zero ▸ (hc_witness_at_image e ZM ZE ba baE dc φ Fin.elim0).mp h⟩
+    · rintro ⟨B,h⟩
+      obtain ⟨b,_,hb⟩ := hc_saved_witness_reflect e ZM ZE ba baE dc φ Fin.elim0 (zero.symm ▸ h)
+      exact ⟨b,hb⟩
+  have move (α D : M.Domain) : hcReadAt ψ ρ α D ↔ hcReadAt ψ σ (e.map α) (e.map D) := by
+    unfold hcReadAt
+    have h := delta0_image_l e.map e.inj e.full (lr_rel_delta_l ψ (.newest : Term (n+6)) readSlots)
+      ((ρ.push α).push D)
+    rw [image_env_push_l,image_env_push_l] at h
+    exact h
+  refine (hcFirstRead_sat ZM φ ψ ρ).trans (Iff.trans ?_ (hcFirstRead_sat ZE φ ψ σ).symm)
+  constructor
+  · rintro ⟨α,D,oa,lev,hit,first,read⟩
+    refine ⟨e.map α,e.map D,
+      (image_ordinal_kp_iff_l e.map e.inj e.full (ZF.modelsKP ZM) (ZF.modelsKP ZE)).mp oa,
+      Relative.ja_value_image_l e.map e.inj e.full lev,(witnesses α).mp hit,?_,(move α D).mp read⟩
+    intro β hb B hitB
+    obtain ⟨b,ba,rfl⟩ := (e.full α β).mp hb
+    obtain ⟨bW,yes⟩ := (witnesses b).mpr ⟨B,hitB⟩
+    exact first b ba bW yes
+  · rintro ⟨β,U,ob,lev,hit,first,read⟩
+    obtain ⟨α,oa,rfl⟩ := ords β ob
+    obtain ⟨D,ld⟩ := Relative.ja_value_exists_l (ρ.bound 3) (ZF.models_kpi_l ZM) α
+    have eq := Relative.ja_value_unique_l (σ.bound 3) (ZF.models_kpi_l ZE)
+      (Relative.ja_value_image_l e.map e.inj e.full ld) lev
+    refine ⟨α,D,oa,ld,(witnesses α).mpr hit,?_,(move α D).mpr (eq.symm ▸ read)⟩
+    intro b ba B h
+    obtain ⟨B',h'⟩ := (witnesses b).mp ⟨B,h⟩
+    exact first (e.map b) (e.mem.mpr ba) B' h'
+
+#print axioms hc_first_read_full_same_reals_ordinals
+
 #print axioms hc_first_read_of_aligned_tower
 end UltimateL.Intro.WeakCollapse
