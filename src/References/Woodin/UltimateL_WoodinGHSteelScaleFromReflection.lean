@@ -74,24 +74,23 @@ theorem gh_steel_uniform_matrix_tree {w R θ P I D X : M.Domain}
     exact ⟨F,t,good⟩
 
 set_option maxHeartbeats 9500000 in
-/-- Pointwise witness reflection yields the actual pointwise sound OD
+/-- Pointwise presented witnesses yield the actual pointwise sound OD
 trees required by the positive part of Steel 7.2. The input naming is
 fixed across all trees, including at arguments different from the
 witnessed point. -/
-theorem gh_woodin_pointwise_od_trees_of_scs_reflection {w R θ A S U : M.Domain}
+theorem gh_steel_pointwise_od_trees_of_presented {w R θ A S U : M.Domain}
     (real : Baire_d J w R) (ad : AD_d J) (dc : Dc_d J w) (th : Theta J R θ)
     (sub : M.MemberSubset A R) (seed : Seed (M:=M) A R S) (all : ∀ y, La_d S y)
     (minimum : ∀ I, Fseq_space_d J w w I → GhDegreeMinimum Z R I)
     {n : Nat} (φ : Rt_form_m n) {v : M.Domain → Fin n → M.Domain}
     (names : GhVariables (M:=M) w v) (ur : M.MemberSubset U R)
-    (sound : ∀ x, M.mem x R → ∀ B, M.MemberSubset B R → Rt_truth_d B R φ (v x) → M.mem x U)
-    (reflect : ∀ x, M.mem x U → ∃ B, GhTwoSuslin Z w R B ∧ Rt_truth_d B R φ (v x)) :
+    (sound : ∀ x, M.mem x R → ∀ B, GhPresented Z w R θ B → Rt_truth_d B R φ (v x) → M.mem x U)
+    (witness : ∀ x, M.mem x U → ∃ B, GhPresented Z w R θ B ∧ Rt_truth_d B R φ (v x)) :
     ∀ x, M.mem x U → ∃ β Q F T, M.IsOrdinal β ∧ M.IsCartesianProduct J Q w β ∧
       Fseq_space_d J w Q F ∧ Od_d T ∧ Tree_d F T ∧
       (∀ y, Tp_projection_d J w w Q F T y → M.mem y U) ∧ Tp_projection_d J w w Q F T x := by
   intro x xu
-  obtain ⟨B,two,truth⟩ := reflect x xu
-  obtain ⟨P,pt,I,F,idx,pres,read⟩ := (gh_martin_two_suslin Z real ad dc th two).1
+  obtain ⟨B,⟨P,pt,I,F,idx,pres,read⟩,truth⟩ := witness x xu
   obtain ⟨C,tab⟩ := pres.1
   obtain ⟨D,od,pool,each,G,gf,onto⟩ := gh_od_measure_pool Z real sub seed all th idx
     minimum ad dc pt tab pres.2.1
@@ -106,8 +105,29 @@ theorem gh_woodin_pointwise_od_trees_of_scs_reflection {w R θ A S U : M.Domain}
   intro y hit
   obtain ⟨b,bf,bt',left⟩ := hit
   have yr := (real.2 y).mpr left.1
-  obtain ⟨G,Y,_,readY,ytruth⟩ := (law y yr).mp ⟨b,bf,bt',left⟩
-  exact sound y yr Y (fun r ry => ((readY r).mp ry).1) ytruth
+  obtain ⟨G,Y,gx,readY,ytruth⟩ := (law y yr).mp ⟨b,bf,bt',left⟩
+  exact sound y yr Y ⟨P,pt,I,G,idx,((fam G).mp gx).2,readY⟩ ytruth
+
+set_option maxHeartbeats 9000000 in
+/-- Steel 7.2 pointwise cover from a genuinely SCS reflected witness. -/
+theorem gh_woodin_pointwise_od_trees_of_scs_reflection {w R θ A S U : M.Domain}
+    (real : Baire_d J w R) (ad : AD_d J) (dc : Dc_d J w) (th : Theta J R θ)
+    (sub : M.MemberSubset A R) (seed : Seed (M:=M) A R S) (all : ∀ y, La_d S y)
+    (minimum : ∀ I, Fseq_space_d J w w I → GhDegreeMinimum Z R I)
+    {n : Nat} (φ : Rt_form_m n) {v : M.Domain → Fin n → M.Domain}
+    (names : GhVariables (M:=M) w v) (ur : M.MemberSubset U R)
+    (sound : ∀ x, M.mem x R → ∀ B, M.MemberSubset B R → Rt_truth_d B R φ (v x) → M.mem x U)
+    (reflect : ∀ x, M.mem x U → ∃ B, GhTwoSuslin Z w R B ∧ Rt_truth_d B R φ (v x)) :
+    ∀ x, M.mem x U → ∃ β Q F T, M.IsOrdinal β ∧ M.IsCartesianProduct J Q w β ∧
+      Fseq_space_d J w Q F ∧ Od_d T ∧ Tree_d F T ∧
+      (∀ y, Tp_projection_d J w w Q F T y → M.mem y U) ∧ Tp_projection_d J w w Q F T x := by
+  apply gh_steel_pointwise_od_trees_of_presented Z real ad dc th sub seed all minimum φ names ur
+  · intro x xr B h truth
+    obtain ⟨_,_,_,_,_,_,rd⟩ := h
+    exact sound x xr B (fun y hy => ((rd y).mp hy).1) truth
+  · intro x xu
+    obtain ⟨B,two,truth⟩ := reflect x xu
+    exact ⟨B,(gh_martin_two_suslin Z real ad dc th two).1,truth⟩
 
 set_option maxHeartbeats 9000000 in
 /-- The same-model OD specialization of the positive part of 7.2.
@@ -129,6 +149,7 @@ theorem gh_woodin_native_semiscale_of_scs_reflection {w R θ A S U : M.Domain}
     (gh_woodin_pointwise_od_trees_of_scs_reflection Z real ad dc th sub seed all minimum φ names ur sound reflect)
 
 #print axioms gh_steel_uniform_matrix_tree
+#print axioms gh_steel_pointwise_od_trees_of_presented
 #print axioms gh_woodin_pointwise_od_trees_of_scs_reflection
 #print axioms gh_woodin_native_semiscale_of_scs_reflection
 end UltimateL.Intro.RankMarker

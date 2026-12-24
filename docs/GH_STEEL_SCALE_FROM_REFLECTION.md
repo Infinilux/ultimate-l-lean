@@ -19,3 +19,11 @@ The native cover-to-tree construction in `UltimateL_WoodinPointwiseODScale.lean`
 `gh_woodin_native_scale_of_scs_reflection` gives the actual ordinary scale from Steel's pointwise SCS reflection premise: it constructs the exact ordinary tree and one set function on omega times U with ordinal values, namely the ranks of the finite right prefixes of the selected leftmost branches. It proves the full limiting inequality from `actual_ordinary_scale_limit`, not just membership of the limit. Every norm at the limit is at most its eventual value along an internally convergent sequence.
 
 This does not yet give the paired low-complexity norm comparisons of the full pointclass claim in [DMT Lemma 7.3](https://math.berkeley.edu/~steel/papers/dm.pdf#page=38). Nor does it prove the independent SCS witness-reflection premise used in [DMT Lemma 7.2](https://math.berkeley.edu/~steel/papers/dm.pdf#page=45). The ordinary tree and full limit property are already sufficient on the scale side of the fixed Remark 4.4 application once that reflection premise is independently supplied.
+
+## Literal real parameters in a fixed section
+
+The later fixed-section construction forms the global set of four-tuples with a **presented** witness. Being presented is a first-order predicate of the model and is equivalent here to being Suslin and co-Suslin. A branch through one of the local finite-attempt trees already gives a presented witness, so no global reflection principle is needed to construct an ordinary tree for this locus.
+
+Fixing the three coordinates x, f and g is an actual continuous map given by even/odd interleaving; none of the parameters is required to be OD. The pullback has an ordinal alphabet strictly below Θ and projects to exactly the section with **SCS** witnesses. To replace this membership condition by existence of arbitrary witnesses for a fixed section, it is enough to prove SCS witness reflection on that section alone. No claim is made that such reflection is already proved.
+
+Checked endpoints: **gh_steel_fixed_scs_locus_suslin** and **gh_steel_fixed_matrix_suslin_of_reflection**.
