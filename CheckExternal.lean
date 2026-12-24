@@ -10426,3 +10426,14 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_norm_core_label_monotone
 #print axioms UltimateL.Intro.RankMarker.gh_norm_core_label_exists
 #print axioms UltimateL.Intro.RankMarker.gh_norm_core_label_read
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_kw_row_meet
+#print axioms UltimateL.Intro.RankMarker.gh_kw_canonical_shrink
+#print axioms UltimateL.Intro.RankMarker.gh_kw_direct_upper_unique
+#print axioms UltimateL.Intro.RankMarker.gh_kw_append_permitted
+#print axioms UltimateL.Intro.RankMarker.gh_kw_all_permitted
+#print axioms UltimateL.Intro.RankMarker.gh_kw_missing_extension_safe
+#print axioms UltimateL.Intro.RankMarker.gh_kw_decide_regular
+#print axioms UltimateL.Intro.RankMarker.gh_kw_prikry_decision
+#print axioms UltimateL.Intro.RankMarker.gh_kw_pure_choice_unique
