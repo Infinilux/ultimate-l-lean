@@ -18,6 +18,8 @@ import UltimateL_WoodinGHSteelHomWitnessPullback
 import UltimateL_WoodinGHSteelCountableAbsorption
 import UltimateL_WoodinGHSteelCofinalProjection
 import UltimateL_WoodinGHSteelAlignedSymmetric
+import UltimateL_WoodinGHSteelSelectedHC
+import UltimateL_WoodinGHSteelSelectedFirstRead
 import UltimateL_WoodinGHNormHardPackedPass
 import UltimateL_WoodinGHNormIntrinsicPacket
 import UltimateL_WoodinGHNormIntrinsicWitness
@@ -9665,6 +9667,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_steel_cofinal_signed_union
 #print axioms UltimateL.Intro.RankMarker.gh_steel_match_symmetric_collapse
 #print axioms UltimateL.Intro.RankMarker.gh_steel_build_matched_symmetric_at
+#print axioms UltimateL.Intro.RankMarker.gh_steel_selected_hc_image
+#print axioms UltimateL.Intro.RankMarker.gh_steel_selected_hc_truth_image
+#print axioms UltimateL.Intro.RankMarker.gh_steel_selected_first_read_closed
+#print axioms UltimateL.Intro.RankMarker.gh_steel_selected_first_read_sat
+#print axioms UltimateL.Intro.RankMarker.gh_steel_selected_first_stage_image
+#print axioms UltimateL.Intro.RankMarker.gh_steel_selected_first_read_image
 
 #print axioms UltimateL.Intro.RankMarker.gh_packet_la_read_exact
 #print axioms UltimateL.Intro.RankMarker.gh_relative_seed_exact_formula

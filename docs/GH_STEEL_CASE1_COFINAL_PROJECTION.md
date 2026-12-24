@@ -56,3 +56,28 @@ particular, equality of these real sets does not yet prove the Case 1
 cross-small-forcing generic absoluteness claim. The two exported
 endpoints are strict (Lean 4.36.0); their axiom audits consist of
 `propext`, `Classical.choice`, and `Quot.sound`.
+
+
+## HC* and the actual least-stage query
+
+The full product extension can have reals outside the symmetric
+union, so “hereditarily countable there” is not the right domain for
+the Case 1 test. `gh_steel_selected_hc_image` decodes exactly the HC
+objects with a rooted real code in the selected real set. For a
+member-full comparison it constructs the lower collapse from the
+actual selected upper code. The validity test is still checked with
+all the lower reals, not just the selected ones. Its two-predicate
+formula consequence is `gh_steel_selected_hc_truth_image`.
+
+`ghSteelSelectedFirstRead_m` uses that domain, with a closed
+first-order formula for the first relative witness stage. Both
+existence at the layer and earlier absence transport via
+`gh_steel_selected_first_stage_image`, and
+`gh_steel_selected_first_read_image` transports the actual matrix
+read without requiring the compared structures to agree above the
+saved height. The same selected real set is the input; this is not a
+claim that arbitrary competing product extensions already agree on
+their relative hierarchy.
+
+These endpoints strictly compile in Lean 4.36.0 and use no
+`sorry` or axiom beyond the standard trio.
