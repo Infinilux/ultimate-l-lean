@@ -23,6 +23,7 @@ import UltimateL_WoodinGHNormArithmeticDiagram
 import UltimateL_WoodinGHNormLiteralMap
 import UltimateL_WoodinGHNormArithmeticLanes
 import UltimateL_WoodinGHNormConcreteParser
+import UltimateL_WoodinGHNormPassingRow
 import UBScaleSourceFinal
 import UBScaleGhTraceComplete
 import RouteAUltimate
@@ -9364,3 +9365,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check UltimateL.Intro.RankMarker.gh_norm_shape_at_exact
 #check UltimateL.Intro.RankMarker.gh_norm_raw_key_named_iff
 #check UltimateL.Intro.RankMarker.gh_norm_covers_cone_exact
+
+#check UltimateL.Intro.RankMarker.gh_norm_passing_row_exact
+#print axioms UltimateL.Intro.RankMarker.gh_norm_passing_row_exact
+
+#check UltimateL.Intro.RankMarker.gh_norm_concrete_passing_row_exact
+#print axioms UltimateL.Intro.RankMarker.gh_norm_concrete_passing_row_exact
