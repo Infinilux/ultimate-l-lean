@@ -10230,3 +10230,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_norm_selected_uncountable_predecessor
 #print axioms UltimateL.Intro.RankMarker.gh_norm_selected_above_cone_length
 #print axioms UltimateL.Intro.RankMarker.gh_norm_hard_selected_above_generator
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_level_tape_sound
+#print axioms UltimateL.Intro.RankMarker.gh_norm_jensen_condensation_tape
+#print axioms UltimateL.Intro.RankMarker.gh_norm_countable_ordinal_code_read
+#print axioms UltimateL.Intro.RankMarker.gh_norm_hartogs_first_preorder
+#print axioms UltimateL.Intro.RankMarker.gh_norm_selected_above_omega_one
