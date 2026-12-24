@@ -81,3 +81,30 @@ their relative hierarchy.
 
 These endpoints strictly compile in Lean 4.36.0 and use no
 `sorry` or axiom beyond the standard trio.
+
+
+## Exact signed parameters in the actual common model
+
+`gh_steel_stage_extension_in_common` recovers each bounded generic
+as a literal set in the common extension and constructs its full
+forcing-extension map there. The raw cofinal tower has no new
+natural numbers. Using its literal constant representatives,
+`gh_steel_matched_stage_real` identifies an entire bounded-stage
+real graph with the corresponding collapsed raw-limit graph, not
+just a finite prefix.
+
+`gh_steel_construct_matched_signed_parameter` applies this to
+either fixed parameter of Case 1. The positive projection of its
+actual checked ground tree, restricted to the symmetric real union,
+is constructed in the product extension and is **equal as a set** in
+the common ambient to the collapsed raw constant image of the
+ground parameter. The negative checked tree gives the literal
+relative complement there. The hypotheses require that the ground
+parameter is a subset of the ground real set, the tree data are
+accessible, and the exact fixed pair covers each bounded stage. No
+agreement of parameter sets is assumed.
+
+These outputs concern one actual matched product and cofinal tower.
+They do not yet compare the same first-witness statement after every
+possible small continuation. All three exported endpoints pass
+strict Lean 4.36.0 and use only the standard axiom trio.

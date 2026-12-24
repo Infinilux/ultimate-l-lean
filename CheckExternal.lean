@@ -18,6 +18,7 @@ import UltimateL_WoodinGHSteelHomWitnessPullback
 import UltimateL_WoodinGHSteelCountableAbsorption
 import UltimateL_WoodinGHSteelShiftedMeasureTree
 import UltimateL_WoodinGHSteelCofinalProjection
+import UltimateL_WoodinGHSteelMatchedStagePoints
 import UltimateL_WoodinGHSteelAlignedSymmetric
 import UltimateL_WoodinGHSteelSelectedHC
 import UltimateL_WoodinGHSteelSelectedFirstRead
@@ -9673,6 +9674,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_steel_ct_pair_projection_eq
 #print axioms UltimateL.Intro.RankMarker.gh_steel_ct_pair_parameter_read
 #print axioms UltimateL.Intro.RankMarker.gh_steel_cofinal_signed_union
+#print axioms UltimateL.Intro.RankMarker.gh_steel_cofinal_nat_members
+#print axioms UltimateL.Intro.RankMarker.gh_steel_stage_extension_in_common
+#print axioms UltimateL.Intro.RankMarker.gh_steel_matched_stage_real
+#print axioms UltimateL.Intro.RankMarker.gh_steel_construct_matched_signed_parameter
 #print axioms UltimateL.Intro.RankMarker.gh_steel_match_symmetric_collapse
 #print axioms UltimateL.Intro.RankMarker.gh_steel_build_matched_symmetric_at
 #print axioms UltimateL.Intro.RankMarker.gh_steel_selected_hc_image

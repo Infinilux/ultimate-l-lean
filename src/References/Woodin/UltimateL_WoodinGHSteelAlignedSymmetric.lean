@@ -61,7 +61,7 @@ structure GhSteelMatchedSymmetricCollapse where
   value : Qval_d M carrier order carrier collapse σ collapseReals
   sameRealSet : l.map collapseReals = j.map (lift.map rawReals)
 
-private theorem gh_steel_real_rows_equal {H F : Structure.{u}} (z : F.Models ZF)
+theorem gh_steel_real_rows_equal {H F : Structure.{u}} (z : F.Models ZF)
     (k : FullMap M H) (l : FullMap H F) (i : M.Domain → F.Domain) {w : M.Domain}
     (fix : ∀ n, M.mem n w → l.map (k.map n) = i n)
     {y : H.Domain} {x : F.Domain} (fy : Fn0_d (k.map w) (k.map w) y)
