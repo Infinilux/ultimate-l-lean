@@ -1,3 +1,4 @@
+import UltimateL_WoodinGHTracedScaleSource
 import CheckGHLarsonOriginalPayoff
 import UltimateL_WoodinGHNormCertificateDiagram
 import UltimateL_WoodinGHNormCertificateKey
@@ -9246,3 +9247,40 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Fixed rank comparison, 4-1-1(iii).
 #print axioms UltimateL.Intro.RankMarker.gh_true_cut_of_countable_lower_sections
+
+-- Exact local AD+ sources (Item 3)
+#print axioms UltimateL.Intro.RankMarker.gh_infinitary_uniform_compression
+#print axioms UltimateL.Intro.RankMarker.gh_pure_boolean_inner
+#print axioms UltimateL.Intro.RankMarker.gh_local_infinity_borel_of_diagram
+#print axioms UltimateL.Intro.RankMarker.gh_survival_iff_branch
+#print axioms UltimateL.Intro.RankMarker.gh_projection_boolean_diagram
+#print axioms UltimateL.Intro.RankMarker.gh_local_infinity_borel_of_suslin
+#print axioms UltimateL.Intro.RankMarker.gh_trace_pointwise_cover
+#print axioms UltimateL.Intro.RankMarker.gh_trace_within_scales
+#print axioms UltimateL.Intro.RankMarker.gh_trace_local_infinity_borel
+#print axioms UltimateL.Intro.RankMarker.gh_trace_local_ad_plus_of_sources
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_game_tree_rank
+#print axioms UltimateL.Intro.RankMarker.gh_short_avoidance_iff
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_scs_games_iff_rank_test
+#print axioms UltimateL.Intro.RankMarker.gh_traced_infinity_borel
+#print axioms UltimateL.Intro.RankMarker.gh_traced_local_ad_plus
+#check UltimateL.Intro.RankMarker.gh_local_infinity_borel_of_suslin
+#check UltimateL.Intro.RankMarker.gh_trace_within_scales
+#check UltimateL.Intro.RankMarker.gh_traced_infinity_borel
+#check UltimateL.Intro.RankMarker.gh_traced_local_ad_plus
+#check UltimateL.Intro.RankMarker.gh_ub_scale
+#print axioms UltimateL.Intro.RankMarker.gh_ub_scale
+#check UltimateL.Intro.RankMarker.gh_traced_scale_source
+#print axioms UltimateL.Intro.RankMarker.gh_traced_scale_source
+#check UltimateL.Intro.RankMarker.gh_traced_rank_source
+#print axioms UltimateL.Intro.RankMarker.gh_traced_rank_source
+#check UltimateL.Intro.RankMarker.gh_traced_infinity_borel_checked
+#print axioms UltimateL.Intro.RankMarker.gh_traced_infinity_borel_checked
+#check UltimateL.Intro.RankMarker.gh_traced_local_ad_plus_checked
+#print axioms UltimateL.Intro.RankMarker.gh_traced_local_ad_plus_checked
+#check UltimateL.Intro.RankMarker.gh_ordinal_scs_games_of_dc
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_scs_games_of_dc
+#check UltimateL.Intro.RankMarker.gh_ordinal_rank_test_of_dc
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_rank_test_of_dc
+#check UltimateL.Intro.RankMarker.gh_trace_dc
+#print axioms UltimateL.Intro.RankMarker.gh_trace_dc

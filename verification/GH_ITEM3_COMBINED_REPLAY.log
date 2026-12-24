@@ -1,0 +1,133 @@
+Independent replay: 65 new sources and public visibility change strict passed with existing dependency caches.
+UltimateL_WoodinGHInfinitaryCompression 0
+UltimateL_WoodinGHInfinitaryFields 0
+UltimateL_WoodinGHInfinitaryHeight 0
+UltimateL_WoodinGHInfinitaryIndex 0
+UltimateL_WoodinGHInfinitaryNetwork 0
+UltimateL_WoodinGHInfinitaryPayload 0
+UltimateL_WoodinGHInfinitaryPure 0
+UltimateL_WoodinGHInfinitarySources 0
+UltimateL_WoodinGHInfinitarySurvival 0
+UltimateL_WoodinGHInfinitaryTrace 0
+UltimateL_WoodinGHInfinitaryTree 0
+UltimateL_WoodinGHInfinitaryTuple 0
+UltimateL_WoodinGHLocalADPlus 0
+UltimateL_WoodinGHOrdinalGameArena 0
+UltimateL_WoodinGHOrdinalGameBallot 0
+UltimateL_WoodinGHOrdinalGameDetermined 0
+UltimateL_WoodinGHOrdinalGameGuide 0
+UltimateL_WoodinGHOrdinalGameLift 0
+UltimateL_WoodinGHOrdinalGamePolicy 0
+UltimateL_WoodinGHOrdinalGameProjection 0
+UltimateL_WoodinGHOrdinalGameRank 0
+UltimateL_WoodinGHOrdinalGameSchedule 0
+UltimateL_WoodinGHOrdinalGameSecond 0
+UltimateL_WoodinGHOrdinalGameThread 0
+UltimateL_WoodinGHTraceDC 0
+UltimateL_WoodinGHTraceDCDecoder 0
+UltimateL_WoodinGHTraceDCPath 0
+UltimateL_WoodinGHTraceDCReplay 0
+UltimateL_WoodinGHTraceOmega 0
+UltimateL_WoodinGHTraceOmegaCover 0
+UltimateL_WoodinGHTraceOmegaSeed 0
+UltimateL_WoodinGHTraceOmegaWords 0
+UltimateL_WoodinGHTracedRankSource 0
+UltimateL_WoodinGHTracedScaleSource 0
+UltimateL_WoodinGHUBAlignedFunctions 0
+UltimateL_WoodinGHUBAlignedOrder 0
+UltimateL_WoodinGHUBCommonDomain 0
+UltimateL_WoodinGHUBCompareTransport 0
+UltimateL_WoodinGHUBDecisionOpen 0
+UltimateL_WoodinGHUBFixedPresentation 0
+UltimateL_WoodinGHUBFixedScale 0
+UltimateL_WoodinGHUBGroundSelection 0
+UltimateL_WoodinGHUBLabelBound 0
+UltimateL_WoodinGHUBLabelRelation 0
+UltimateL_WoodinGHUBMSBuild 0
+UltimateL_WoodinGHUBMSChecks 0
+UltimateL_WoodinGHUBMSFiniteTree 0
+UltimateL_WoodinGHUBMSHeight 0
+UltimateL_WoodinGHUBMSRKTree 0
+UltimateL_WoodinGHUBMeetingArena 0
+UltimateL_WoodinGHUBMeetingHull 0
+UltimateL_WoodinGHUBMeetingSeed 0
+UltimateL_WoodinGHUBMeetingSlots 0
+UltimateL_WoodinGHUBMeetingStationary 0
+UltimateL_WoodinGHUBMeetingThread 0
+UltimateL_WoodinGHUBOldGeneric 0
+UltimateL_WoodinGHUBQuotientFixed 0
+UltimateL_WoodinGHUBRKAlignment 0
+UltimateL_WoodinGHUBRKLabels 0
+UltimateL_WoodinGHUBRepresentativeRows 0
+UltimateL_WoodinGHUBSelectedPoint 0
+UltimateL_WoodinGHUBTopologyCut 0
+UltimateL_WoodinGHUBTowerAgreement 0
+UltimateL_WoodinGHUBTowerCertificate 0
+UltimateL_WoodinGHUBTowerTranspose 0
+UltimateL_WoodinOrdinaryMeasures 0
+
+'UltimateL.Intro.RankMarker.gh_ub_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_traced_scale_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_traced_rank_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_traced_infinity_borel_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_traced_local_ad_plus_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Combined Larson + local AD+ endpoint imports strict replay:
+UltimateL.Intro.RankMarker.gh_traced_local_ad_plus_checked : GhTraced fun {L} Z R => GhLocalADPlus Z R
+def UltimateL.Intro.RankMarker.GhLocalADPlus : {M : YesMetaZFC.SetTheory.Structure} →
+  M.Models YesMetaZFC.SetTheory.ZF → M.Domain → Prop :=
+fun {M} Z R =>
+  YesMetaZFC.SetTheory.Descriptive.AD_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) ∧
+    (∀ (B : M.Domain), M.MemberSubset B R → GhLocalInfinityBorel Z R B) ∧
+      ∃ v θ,
+        YesMetaZFC.SetTheory.Descriptive.Baire_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) v R ∧
+          UltimateL.Intro.Theta (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) R θ ∧
+            YesMetaZFC.SetTheory.Dc_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) v ∧ GhOrdinalDeterminacy Z v R θ
+'UltimateL.Intro.RankMarker.gh_traced_local_ad_plus_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.RankMarker.gh_larson_original_payoff_comparison_projection {M : YesMetaZFC.SetTheory.Structure}
+  (Z : M.Models YesMetaZFC.SetTheory.ZF)
+  {w R D U E θ S A₀ ξ δ Words T H L F q C₀ D₀ κ z W V Hwide δwide qwide : M.Domain}
+  (real : YesMetaZFC.SetTheory.Descriptive.Baire_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w R)
+  (ad : YesMetaZFC.SetTheory.Descriptive.AD_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯))
+  (dc : YesMetaZFC.SetTheory.Dc_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w) (degrees : GhSDegrees S R D)
+  (mu : GhSCone R D U) (ultra : YesMetaZFC.SetTheory.FilterZF.Maximal_d D U)
+  (cc : YesMetaZFC.SetTheory.FilterZF.Cc_d w D U) (base : UltimateL.Intro.Seed S S A₀) (oξ : M.IsOrdinal ξ)
+  (sξ : M.MemberSubset S ξ) (ord : M.IsOrdinal δ) (wd : M.mem w δ)
+  (words : YesMetaZFC.SetTheory.Fseq_space_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w w Words)
+  (row : GhLocalBooleanRow δ Words T H L F q)
+  (fields :
+    YesMetaZFC.SetTheory.InnerModel.Relative.La_d A₀ T ∧
+      YesMetaZFC.SetTheory.InnerModel.Relative.La_d A₀ H ∧
+        YesMetaZFC.SetTheory.InnerModel.Relative.La_d A₀ L ∧
+          YesMetaZFC.SetTheory.InnerModel.Relative.La_d A₀ F ∧
+            YesMetaZFC.SetTheory.InnerModel.Relative.La_d A₀ q ∧
+              YesMetaZFC.SetTheory.InnerModel.Relative.La_d A₀ C₀ ∧ YesMetaZFC.SetTheory.InnerModel.Relative.La_d A₀ D₀)
+  (read : ∀ (x : M.Domain), M.mem x R → (M.mem x E ↔ GhPrefixLess Z w δ Words T H L F q C₀ D₀ x))
+  (product : GhLarsonOmegaTwoProduct Z w S R D U κ z W V Hwide δwide qwide)
+  (inf : YesMetaZFC.SetTheory.Structure.IsInfiniteCardinal (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w θ)
+  (low : M.mem δwide θ) (det : GhOrdinalDeterminacy Z w R θ)
+  (ne : ∃ x, YesMetaZFC.SetTheory.InnerModel.Fn0_d w w x ∧ M.mem x E) : GhOrdinaryProjection Z w θ E
+'UltimateL.Intro.RankMarker.gh_larson_original_payoff_comparison_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+UltimateL.Intro.RankMarker.gh_larson_9_4_of_strong_ordinal_code {M : YesMetaZFC.SetTheory.Structure}
+  (Z : M.Models YesMetaZFC.SetTheory.ZF) {w R θ κ D H O P L B τ Runs E Exact : M.Domain}
+  (real : YesMetaZFC.SetTheory.Descriptive.Baire_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w R)
+  (inf : YesMetaZFC.SetTheory.Structure.IsInfiniteCardinal (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w κ)
+  (det : GhOrdinalDeterminacy Z w R θ) (lt : M.mem D θ) (nz : ∃ a, M.mem a D) (dκ : M.MemberSubset D κ)
+  (arena : ∀ (p : M.Domain), M.mem p D ↔ GhLarsonLegalLabel P B p)
+  (hist : YesMetaZFC.SetTheory.Fseq_space_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w D H)
+  (runs : YesMetaZFC.SetTheory.Structure.IsFunctionSpace (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) Runs w D)
+  (parity : YesMetaZFC.SetTheory.Descriptive.Gs_parity_d w O)
+  (bf : YesMetaZFC.SetTheory.Structure.IsSetFunction (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) B)
+  (nt : ∀ (p i a : M.Domain), GhLarsonNamePair τ p i a → M.mem a w)
+  (coverage :
+    ∀ (x : M.Domain),
+      YesMetaZFC.SetTheory.InnerModel.Fn0_d w w x →
+        M.mem x E → ∃ G, GhLarsonFilterOn P L B κ G ∧ GhLarsonValueOn w τ G x)
+  (exactRuns : M.MemberSubset Exact Runs)
+  (exactSound : ∀ (y : M.Domain), M.mem y Exact → GhLarsonSoundRun w P L B τ E y)
+  (noSecond : ¬∃ σ, GhOrdinalWin false w D H O Runs Exact σ) : GhOrdinaryProjection Z w κ E
+'UltimateL.Intro.RankMarker.gh_larson_9_4_of_strong_ordinal_code' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
