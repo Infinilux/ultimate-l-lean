@@ -334,6 +334,7 @@ import UltimateL_TowerCopy
 import UltimateL_TowerCut
 import UltimateL_TowerFragments
 import UltimateL_TowerMaximality
+import UltimateL_PiTwoTower
 import UltimateL_TowerMaximalityWF
 import UltimateL_TowerReduction
 import UltimateL_TowerSealing
