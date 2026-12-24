@@ -10195,3 +10195,25 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_norm_selected_predecessor_uncoded
 #print axioms UltimateL.Intro.RankMarker.gh_norm_partial_names_of_surjection
 #print axioms UltimateL.Intro.RankMarker.gh_norm_successor_family_seed_names
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_step_in_eq
+#print axioms UltimateL.Intro.RankMarker.gh_norm_bounded_stage_row
+#print axioms UltimateL.Intro.RankMarker.gh_norm_jensen_native_history
+#print axioms UltimateL.Intro.RankMarker.gh_norm_jensen_native_history_graph
+#print axioms UltimateL.Intro.RankMarker.gh_norm_prewellorder_names
+#print axioms UltimateL.Intro.RankMarker.GhNormActualRanking.read
+#print axioms UltimateL.Intro.RankMarker.GhNormActualRanking.run
+#print axioms UltimateL.Intro.RankMarker.GhNormActualRanking.correct_run
+#print axioms UltimateL.Intro.RankMarker.gh_norm_first_step_subset
+#print axioms UltimateL.Intro.RankMarker.gh_norm_real_rank_prefix
+#print axioms UltimateL.Intro.RankMarker.gh_norm_selected_index_unnameable
+#print axioms UltimateL.Intro.RankMarker.gh_norm_selected_index_no_surjection
+#print axioms UltimateL.Intro.RankMarker.gh_norm_finite_index_nameable
+#print axioms UltimateL.Intro.RankMarker.gh_norm_selected_infinite_predecessor
+#print axioms UltimateL.Intro.RankMarker.gh_norm_successor_signed_seed_names
+#print axioms UltimateL.Intro.RankMarker.gh_norm_trace_correct
+#print axioms UltimateL.Intro.RankMarker.gh_norm_stage_label_exact
+#print axioms UltimateL.Intro.RankMarker.gh_norm_whole_hull_names
+#print axioms UltimateL.Intro.RankMarker.gh_norm_named_range
+#print axioms UltimateL.Intro.RankMarker.gh_norm_stage_from_named_index
