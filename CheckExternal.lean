@@ -11,6 +11,12 @@ import UltimateL_WoodinGHNormConcreteRank
 import UltimateL_WoodinGHNormRankComparison
 import UltimateL_WoodinGHNormRankDiagram
 import UltimateL_WoodinGHNormFlatFamilySeed
+import UltimateL_WoodinGHNormNativeColumn
+import UltimateL_WoodinGHNormMinimumNative
+import UltimateL_WoodinGHNormKeptLabels
+import UltimateL_WoodinGHNormPackedComparison
+import UltimateL_WoodinGHNormCanonicalTrace
+import UltimateL_WoodinGHNormHardCheckedMainStage
 import UltimateL_WoodinGHNormVirtualSignedReplies
 import UltimateL_WoodinGHNormNamedLaneBits
 import UltimateL_WoodinGHNormRawConeSyntax
@@ -9415,6 +9421,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_norm_concrete_raw_at
 #print axioms UltimateL.Intro.RankMarker.gh_norm_raw_exists_exact
 #print axioms UltimateL.Intro.RankMarker.gh_norm_raw_main_minimum_exact
+#print axioms UltimateL.Intro.RankMarker.gh_norm_hard_checked_main_stage
+#print axioms UltimateL.Intro.RankMarker.gh_norm_canonical_packed_of_trace
 
 #check UltimateL.Intro.RankMarker.gh_norm_passing_row_exact
 #print axioms UltimateL.Intro.RankMarker.gh_norm_passing_row_exact
