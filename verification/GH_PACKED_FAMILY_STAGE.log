@@ -1,0 +1,5 @@
+Lean 4.36.0  -DwarningAsError=true  UltimateL_WoodinGHNormStageFunction.lean
+'UltimateL.Intro.RankMarker.gh_norm_stage_single_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean 4.36.0  -DwarningAsError=true  UltimateL_WoodinGHNormFamilyStageBound.lean
+'UltimateL.Intro.RankMarker.gh_norm_rud_family_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_packed_family_selected_stage' depends on axioms: [propext, Classical.choice, Quot.sound]

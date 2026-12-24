@@ -2235,6 +2235,8 @@ globs = [
   "UltimateL_WoodinGHSteelMarkedCompiler",
   "UltimateL_WoodinGHSteelMarkedParameters",
   "UltimateL_WoodinGHSteelMarkedLower",
+  "UltimateL_WoodinGHNormStageFunction",
+  "UltimateL_WoodinGHNormFamilyStageBound",
   "UltimateL_WoodinGHSteelTrangOldCoincidence",
   "UltimateL_WoodinGHSteelTrangOldThreshold",
   "UltimateL_WoodinGHPositiveDescent",
