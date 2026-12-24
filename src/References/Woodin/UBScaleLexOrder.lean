@@ -24,8 +24,8 @@ theorem agreement_symm {n df dg Λ f g : M.Domain}
   exact eq ▸ ib
 include Z in
 theorem first_prefix_disagreement {n df dg Λ f g : M.Domain}
-    (on : M.IsOrdinal n) (nf : M.MemberSubset n df) (ng : M.MemberSubset n dg)
-    (ff : Fn0_d df Λ f) (gf : Fn0_d dg Λ g)
+    (on : M.IsOrdinal n) (_nf : M.MemberSubset n df) (ng : M.MemberSubset n dg)
+    (_ff : Fn0_d df Λ f) (gf : Fn0_d dg Λ g)
     (bad : ¬ PrefixAgreement n Λ f g) :
     ∃ i, M.mem i n ∧ PrefixAgreement i Λ f g ∧
       ∃ a b, M.mem a Λ ∧ M.mem b Λ ∧ Rd_entry_d i a f ∧ Rd_entry_d i b g ∧ a≠b := by
@@ -65,8 +65,8 @@ theorem lex_prefix_irrefl {n d Λ f : M.Domain} (ff : Fn0_d d Λ f) :
 include Z in
 theorem lex_prefix_trans {n df dg dh Λ f g h : M.Domain}
     (on : M.IsOrdinal n) (oΛ : M.IsOrdinal Λ)
-    (nf : M.MemberSubset n df) (ng : M.MemberSubset n dg) (nh : M.MemberSubset n dh)
-    (ff : Fn0_d df Λ f) (gf : Fn0_d dg Λ g) (hf : Fn0_d dh Λ h)
+    (nf : M.MemberSubset n df) (_ng : M.MemberSubset n dg) (_nh : M.MemberSubset n dh)
+    (ff : Fn0_d df Λ f) (gf : Fn0_d dg Λ g) (_hf : Fn0_d dh Λ h)
     (fg : LexPrefixLT n Λ f g) (gh : LexPrefixLT n Λ g h) : LexPrefixLT n Λ f h := by
   obtain ⟨i,in',fg₀,a,aΛ,b,bΛ,ia,ib,ab⟩ := fg
   obtain ⟨j,jn,gh₀,c,cΛ,d,dΛ,jc,jd,cd⟩ := gh

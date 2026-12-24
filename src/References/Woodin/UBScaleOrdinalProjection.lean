@@ -7,7 +7,7 @@ universe u v
 variable {M : Structure.{u}} (Z : M.Models ZF)
 local_alias "I" => kp_pair_l (ZF.modelsKP Z)
 
-def CoordinateMap (w A B X Y f d : M.Domain) : Prop :=
+def CoordinateMap (_w _A _B X Y f d : M.Domain) : Prop :=
   M.IsSetFunctionFromTo I d X Y ∧
     ∀ x y, Rd_entry_d x y d ↔ M.mem x X ∧ M.mem y Y ∧
       ∃ i a b, KPair_d M x i a ∧ KPair_d M y i b ∧ Rd_entry_d a b f
@@ -45,7 +45,7 @@ theorem coordinate_keep {w A B X Y f d : M.Domain}
 include Z in
 theorem coordinate_right_inverse {w A B X Y f g d l : M.Domain}
     (cm : CoordinateMap Z w A B X Y f d) (lm : CoordinateMap Z w B A Y X g l)
-    (prodX : M.IsCartesianProduct I X w A)
+    (_prodX : M.IsCartesianProduct I X w A)
     (inv : ∀ b a, Rd_entry_d b a g → Rd_entry_d a b f) :
     ∀ y x, Rd_entry_d y x l → Rd_entry_d x y d := by
   intro y x yx

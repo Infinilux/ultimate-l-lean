@@ -42,7 +42,7 @@ theorem common_ordinal_tree_pair_l {w H₀ H₁ Y₀ Y₁ F₀ F₁ T₀ T₁ : 
       Tree_d F S₀ ∧ Tree_d F S₁ ∧
       (∀ x, (Tp_projection_d I w w Y F S₀ x ↔ Tp_projection_d I w w Y₀ F₀ T₀ x) ∧
         (Tp_projection_d I w w Y F S₁ x ↔ Tp_projection_d I w w Y₁ F₁ T₁ x)) ∧
-      ∀ (N : Structure.{u}) (W : N.Models ZF) (e : CheckedMap M N) (hw' : N.IsOmega (e.map w)),
+      ∀ (N : Structure.{u}) (W : N.Models ZF) (e : CheckedMap M N) (_hw' : N.IsOmega (e.map w)),
         ∀ x, (Tp_projection_d (kp_pair_l (ZF.modelsKP W)) (e.map w) (e.map w) (e.map Y) (e.map F) (e.map S₀) x ↔
           Tp_projection_d (kp_pair_l (ZF.modelsKP W)) (e.map w) (e.map w) (e.map Y₀) (e.map F₀) (e.map T₀) x) ∧
         (Tp_projection_d (kp_pair_l (ZF.modelsKP W)) (e.map w) (e.map w) (e.map Y) (e.map F) (e.map S₁) x ↔

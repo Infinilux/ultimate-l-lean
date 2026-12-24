@@ -25,7 +25,7 @@ private theorem ordinal_cut {w s i : M.Domain} (hw : M.IsOmega w)
 
 include C in
 theorem digit_stages_prefix {w B A x : M.Domain} (hw : M.IsOmega w)
-    (fx : Fn0_d w w x) (seq : Fn0_d w B A)
+    (_fx : Fn0_d w w x) (_seq : Fn0_d w B A)
     (st : ∀ k, M.mem k w → ∃ s, M.mem s w ∧ DigitStage w A x k s) :
     ∀ n, M.mem n w → ∃ m, M.mem m w ∧ ∀ i, M.mem i w → ¬ M.mem i m →
       ∀ y, Rd_entry_d i y A → PrefixAgreement n w x y := by
@@ -52,7 +52,7 @@ theorem actual_bundled_scale_coordinate_limit {w Λ Y F T B D η G S V : M.Domai
     (realB : ∀ y, M.mem y B → Fn0_d w w y)
     (gread : ∀ u a, Rd_entry_d u a G ↔ M.mem u D ∧ IndexedNorm Z w Λ Y F T u a)
     (bundle : ∀ x g, Rd_entry_d x g V → BundleValue G x g)
-    (space : M.IsFunctionSpace I S w η) (vf : M.IsSetFunctionFromTo I V B S) :
+    (_space : M.IsFunctionSpace I S w η) (_vf : M.IsSetFunctionFromTo I V B S) :
     ScaleCoordinateLimit w η B V := by
   have rank_from_vector n y a g (yg : Rd_entry_d y g V) (na : Rd_entry_d n a g) :
       NormValue Z w Λ Y F T n y a := by

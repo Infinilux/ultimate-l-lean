@@ -39,7 +39,7 @@ private theorem ordinal_upper_pair (pc : Wd_proper_d I) {a b : M.Domain}
 
 include C in
 theorem choose_measure_threshold (pc : Wd_proper_d I) {w δ P : M.Domain}
-    (hw : M.IsOmega w) (oδ : M.IsOrdinal δ) (wd : M.mem w δ) :
+    (_hw : M.IsOmega w) (oδ : M.IsOrdinal δ) (wd : M.mem w δ) :
     ∃ κ μ k W τ, M.IsOrdinal κ ∧ M.mem δ κ ∧ M.mem w κ ∧
       M.mem μ κ ∧ M.IsSetInjectionFromTo I k P μ ∧
       M.IsPowerSetOf W w ∧ M.CardinalLessOrEqual I W τ ∧ M.mem τ κ := by

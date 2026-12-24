@@ -51,7 +51,7 @@ theorem native_signed_tree_factory_l
       (∀ x, Tp_projection_d I w w Y F S x →
         (if sign then Formula.satisfies (⟨fun i=>[w,a,x].get i,fun _=>w⟩ : Env M 3) φ
           else ¬ Formula.satisfies (⟨fun i=>[w,a,x].get i,fun _=>w⟩ : Env M 3) φ)) ∧
-      (∀ {G : M.Domain → Prop} (gen : Generic_d M Q Qr Q G) {b : M.Domain} (gb : G b),
+      (∀ {G : M.Domain → Prop} (gen : Generic_d M Q Qr Q G) {b : M.Domain} (_gb : G b),
         let E := extension_l M Z Q Qr Q G
         let ZE := ZFC.models_zf_l (preserves_zfc_l O C gen)
         ∀ (e : CheckedMap M E), (∀ a t, Check_d M b a t → Qval_d M Q Qr Q G t (e.map a)) →
