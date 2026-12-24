@@ -1,3 +1,4 @@
+import UltimateL_WoodinGHSlidingLimitGap
 import UltimateL_WoodinGHSlidingPresentedLengths
 import UltimateL_WoodinGHBooleanPacketBound
 import UltimateL_WoodinGHNormHardPackedPass
@@ -9473,3 +9474,43 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.RankMarker.gh_norm_identity_at_exact
 #print axioms UltimateL.Intro.RankMarker.gh_norm_identity_at_exact
+
+-- Archived exact singular-limit and double-cofinality-cut proofs.
+#check UltimateL.Intro.RankMarker.gh_sliding_move
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_move
+#check UltimateL.Intro.RankMarker.gh_sliding_hard_move
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_hard_move
+#check UltimateL.Intro.RankMarker.gh_sliding_hard_cardinal
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_hard_cardinal
+#check UltimateL.Intro.RankMarker.gh_sliding_decoder
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_decoder
+#check UltimateL.Intro.RankMarker.gh_sliding_code
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_code
+#check UltimateL.Intro.RankMarker.gh_sliding_old_success
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_old_success
+#check UltimateL.Intro.RankMarker.gh_sliding_gap_cut
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_gap_cut
+#check UltimateL.Intro.RankMarker.gh_sliding_not_hartogs
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_not_hartogs
+#check UltimateL.Intro.RankMarker.gh_sliding_hard_limit
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_hard_limit
+#check UltimateL.Intro.RankMarker.gh_sliding_interpreter
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_interpreter
+#check UltimateL.Intro.RankMarker.gh_sliding_moschovakis
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_moschovakis
+#check UltimateL.Intro.RankMarker.gh_sliding_norm
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_norm
+#check UltimateL.Intro.RankMarker.gh_indexed_gap_singular_limit
+#print axioms UltimateL.Intro.RankMarker.gh_indexed_gap_singular_limit
+#check UltimateL.Intro.RankMarker.gh_sliding_matrix
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_matrix
+#check UltimateL.Intro.RankMarker.gh_sliding_clock
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_clock
+#check UltimateL.Intro.RankMarker.gh_sliding_responses
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_responses
+#check UltimateL.Intro.RankMarker.gh_sliding_program_rows
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_program_rows
+#check UltimateL.Intro.RankMarker.gh_sliding_relation
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_relation
+#check UltimateL.Intro.RankMarker.gh_sliding_old_map
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_old_map
