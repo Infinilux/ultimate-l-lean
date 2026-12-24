@@ -147,6 +147,8 @@ globs = [
   "UltimateL_WoodinGHNormIntrinsicMinimum",
   "UltimateL_WoodinGHNormIntrinsicSelected",
   "UltimateL_WoodinGHNormIntrinsicChartTest",
+  "UltimateL_WoodinGHNormRankComparison",
+  "UltimateL_WoodinGHNormRankDiagram",
   "UltimateL_WoodinGHNormFlatFamilySeed",
   "UltimateL_WoodinGHNormNamedRealSet",
   "UltimateL_WoodinGHNormNamedCertifiedCore",

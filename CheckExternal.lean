@@ -6,6 +6,8 @@ import UltimateL_WoodinGHNormIntrinsicWitness
 import UltimateL_WoodinGHNormIntrinsicMinimum
 import UltimateL_WoodinGHNormIntrinsicSelected
 import UltimateL_WoodinGHNormIntrinsicChartTest
+import UltimateL_WoodinGHNormRankComparison
+import UltimateL_WoodinGHNormRankDiagram
 import UltimateL_WoodinGHNormFlatFamilySeed
 import UltimateL_WoodinGHNormNamedRealSet
 import UltimateL_WoodinGHNormNamedCertifiedCore
@@ -9369,6 +9371,14 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check UltimateL.Intro.RankMarker.gh_norm_selected_all_real_agree
 #check UltimateL.Intro.RankMarker.gh_norm_hard_selected_passing
 #check UltimateL.Intro.RankMarker.gh_norm_raw_chart_test_exact
+#check UltimateL.Intro.RankMarker.gh_norm_rank_recursor_correct
+#print axioms UltimateL.Intro.RankMarker.gh_norm_rank_recursor_correct
+#check UltimateL.Intro.RankMarker.gh_norm_j_rank_graph
+#print axioms UltimateL.Intro.RankMarker.gh_norm_j_rank_graph
+#check UltimateL.Intro.RankMarker.gh_norm_j_exists
+#print axioms UltimateL.Intro.RankMarker.gh_norm_j_exists
+#check UltimateL.Intro.RankMarker.gh_norm_j_checked_comparison
+#print axioms UltimateL.Intro.RankMarker.gh_norm_j_checked_comparison
 #check UltimateL.Intro.RankMarker.gh_norm_flat_seed_exact
 
 -- Fixed rank comparison, 4-1-1(iii).
