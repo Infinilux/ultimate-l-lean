@@ -1,3 +1,4 @@
+import UltimateL_WoodinGHSlidingPresentedLengths
 import UltimateL_WoodinGHBooleanPacketBound
 import UltimateL_WoodinGHNormHardPackedPass
 import UltimateL_WoodinGHNormIntrinsicPacket
@@ -9383,3 +9384,15 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #check UltimateL.Intro.RankMarker.gh_norm_concrete_passing_row_exact
 #print axioms UltimateL.Intro.RankMarker.gh_norm_concrete_passing_row_exact
+
+-- Actual presented norm lengths are below the same hard carrier boundary.
+#check UltimateL.Intro.RankMarker.gh_sliding_hard_presented_length
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_hard_presented_length
+#check UltimateL.Intro.RankMarker.gh_sliding_hard_not_below_omega_two
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_hard_not_below_omega_two
+#check UltimateL.Intro.RankMarker.gh_sliding_hard_presented_hartogs_length
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_hard_presented_hartogs_length
+#check UltimateL.Intro.RankMarker.gh_sliding_hard_above_omega_two
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_hard_above_omega_two
+#check UltimateL.Intro.RankMarker.gh_sliding_hard_scs_height_bound
+#print axioms UltimateL.Intro.RankMarker.gh_sliding_hard_scs_height_bound
