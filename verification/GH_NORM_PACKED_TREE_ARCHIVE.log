@@ -1,0 +1,140 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking UltimateL_WoodinGHNormPackedTreeRead.lean
+'UltimateL.Intro.RankMarker.PackedTree.strict_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UltimateL_WoodinGHNormPackedTreeSyntax.lean
+'UltimateL.Intro.RankMarker.PackedTree.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UltimateL_WoodinGHNormPackedTree.lean
+'UltimateL.Intro.RankMarker.gh_packed_read_of_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_norm_hard_packed_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_norm_packed_tree_of_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UltimateL_WoodinGHNormPackedTreeTrace.lean
+'UltimateL.Intro.RankMarker.gh_norm_hard_packed_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_norm_hard_packed_tree_absurd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_norm_packed_tree_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+def UltimateL.Intro.RankMarker.GhPackedDeltaScale : {M : YesMetaZFC.SetTheory.Structure} →
+  M.Models YesMetaZFC.SetTheory.ZF → M.Domain → M.Domain → M.Domain → M.Domain → M.Domain → Prop :=
+fun {M} Z w R x f g =>
+  ∀ (T : M.Domain),
+    M.MemberSubset T R →
+      GhDelta21 R x f g T →
+        ∃ δ Q G,
+          M.IsOrdinal δ ∧
+            YesMetaZFC.SetTheory.Structure.IsCartesianProduct (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) Q w δ ∧
+              GhSemiscale Z w R Q G fun z => M.mem z T
+def UltimateL.Intro.RankMarker.GhOrdinaryProjection : {M : YesMetaZFC.SetTheory.Structure} →
+  M.Models YesMetaZFC.SetTheory.ZF → M.Domain → M.Domain → M.Domain → Prop :=
+fun {M} Z w P Y =>
+  ∃ Q H T,
+    YesMetaZFC.SetTheory.Structure.IsCartesianProduct (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) Q w P ∧
+      YesMetaZFC.SetTheory.Fseq_space_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w Q H ∧
+        YesMetaZFC.SetTheory.Descriptive.Tree_d H T ∧
+          ∀ (x : M.Domain),
+            YesMetaZFC.SetTheory.InnerModel.Fn0_d w w x →
+              (YesMetaZFC.SetTheory.LargeCardinal.Tp_projection_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w w Q H
+                  T x ↔
+                M.mem x Y)
+UltimateL.Intro.RankMarker.PackedTree.strict_exact {M : YesMetaZFC.SetTheory.Structure}
+  (Z : M.Models YesMetaZFC.SetTheory.ZF) {k : Nat} {b : UltimateL.Intro.Wadge.Basis M}
+  {R f g H A D Good X C F W T ζ x : M.Domain} (bs : UltimateL.Intro.Wadge.Basis.Valid Z b R)
+  (idx : YesMetaZFC.SetTheory.Pmax.Kc_index_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) b.w f g)
+  (hr : M.MemberSubset H R) (ar : M.MemberSubset A R) (ev : YesMetaZFC.SetTheory.InnerModel.Relative.Rt_form_m 4)
+  (read : ∀ (z : M.Domain), M.mem z D ↔ M.mem z R ∧ GhNormCertValue R x f g ev H z) (a : Fin 3 → Fin k)
+  (v : Fin k → M.Domain) (vf : v (a 1) = f) (vg : v (a 2) = g) (vx : v (a 0) = x) (vr : ∀ (i : Fin k), M.mem (v i) R)
+  (ad : YesMetaZFC.SetTheory.Descriptive.AD_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯))
+  {ok : YesMetaZFC.SetTheory.InnerModel.Relative.Rt_form_m (k + 1)}
+  {ask : YesMetaZFC.SetTheory.InnerModel.Relative.Rt_form_m (k + 2)}
+  (parser : GhNormConeTemplate R f g (ghNormPackedLanes Z b.w R f g A) v ok ask)
+  (labels : ∀ (s : M.Domain), M.mem s Good ↔ ∃ E, GhNormKeep Z b.w R b.T x f g D s E)
+  (pack : GhNormPackedRank Z b.w R f g D Good ζ X C F W T) (r s r' s' u u' c : Fin k)
+  (l : GhCodePair b.w f g (v r) (v s) (v u)) (h : GhCodePair b.w f g (v r') (v s') (v u'))
+  (code : GhCodePair b.w f g (v u) (v u') (v c)) :
+  YesMetaZFC.SetTheory.InnerModel.Relative.Rt_truth_d (ghNormPackedLanes Z b.w R f g A H) R
+      (PackedTree.strict ev a r s r' s' ok ask) v ↔
+    M.mem (v c) T
+UltimateL.Intro.RankMarker.PackedTree.delta {M : YesMetaZFC.SetTheory.Structure} (Z : M.Models YesMetaZFC.SetTheory.ZF)
+  {w R I x f g D Good X C F W T ζ : M.Domain}
+  (real : YesMetaZFC.SetTheory.Descriptive.Baire_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w R)
+  (idx : YesMetaZFC.SetTheory.Pmax.Kc_index_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w f g)
+  (words : YesMetaZFC.SetTheory.Fseq_space_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w w I)
+  (ad : YesMetaZFC.SetTheory.Descriptive.AD_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯))
+  (dc : YesMetaZFC.SetTheory.Dc_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w)
+  (valid : YesMetaZFC.SetTheory.InnerModel.Relative.Rt_form_m 3)
+  (ev : YesMetaZFC.SetTheory.InnerModel.Relative.Rt_form_m 4)
+  (allRead :
+    ∀ (H : M.Domain),
+      GhNormCertValid R x f g valid H → ∀ (z : M.Domain), M.mem z D ↔ M.mem z R ∧ GhNormCertValue R x f g ev H z)
+  (labels : ∀ (s : M.Domain), M.mem s Good ↔ ∃ E, GhNormKeep Z w R I x f g D s E)
+  (pack : GhNormPackedRank Z w R f g D Good ζ X C F W T) (xr : M.mem x R)
+  (existsH : ∃ H, GhNormCertValid R x f g valid H) : GhDelta21 R x f g T
+UltimateL.Intro.RankMarker.gh_norm_hard_packed_delta {M : YesMetaZFC.SetTheory.Structure}
+  (Z : M.Models YesMetaZFC.SetTheory.ZF) {w R I x f g E A S U β ζ θ B Y : M.Domain}
+  (real : YesMetaZFC.SetTheory.Descriptive.Baire_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w R)
+  (words : YesMetaZFC.SetTheory.Fseq_space_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w w I)
+  (dc : YesMetaZFC.SetTheory.Dc_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w)
+  (idx : YesMetaZFC.SetTheory.Pmax.Kc_index_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w f g)
+  (ad : YesMetaZFC.SetTheory.Descriptive.AD_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯)) (xr : M.mem x R)
+  (th : UltimateL.Intro.Theta (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) R θ) (zero : GhNormThetaZero Z R θ)
+  (hard : GhSlidingHard Z w R I x f g E A S U β ζ) (mn : UltimateL.Intro.Remark44.Bounded.GhDegreeMinimum Z R I)
+  (br : M.MemberSubset B R) (source : UltimateL.Intro.Seed B R Y)
+  (gen : ∀ (y : M.Domain), YesMetaZFC.SetTheory.InnerModel.Relative.La_d Y y) :
+  ∃ D Good X C F W T,
+    GhNormCanonical Z w R I x f g D ∧
+      GhPackedRead R x f g D ghNormFinalValid ghNormFinalEval ∧
+        (∀ (s : M.Domain), M.mem s Good ↔ ∃ E, GhNormKeep Z w R I x f g D s E) ∧
+          GhNormPackedRank Z w R f g D Good ζ X C F W T ∧ GhDelta21 R x f g T
+UltimateL.Intro.RankMarker.gh_norm_packed_tree_of_scale {M : YesMetaZFC.SetTheory.Structure}
+  (Z : M.Models YesMetaZFC.SetTheory.ZF) {w R I x f g ζ θ D Good X C F W T : M.Domain}
+  (real : YesMetaZFC.SetTheory.Descriptive.Baire_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w R)
+  (words : YesMetaZFC.SetTheory.Fseq_space_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w w I)
+  (dc : YesMetaZFC.SetTheory.Dc_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w)
+  (idx : YesMetaZFC.SetTheory.Pmax.Kc_index_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w f g)
+  (ad : YesMetaZFC.SetTheory.Descriptive.AD_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯)) (xr : M.mem x R)
+  (th : UltimateL.Intro.Theta (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) R θ)
+  {valid : YesMetaZFC.SetTheory.InnerModel.Relative.Rt_form_m 3}
+  {ev : YesMetaZFC.SetTheory.InnerModel.Relative.Rt_form_m 4} (read : GhPackedRead R x f g D valid ev)
+  (labels : ∀ (s : M.Domain), M.mem s Good ↔ ∃ E, GhNormKeep Z w R I x f g D s E)
+  (pack : GhNormPackedRank Z w R f g D Good ζ X C F W T) (scale : GhLocalSigmaScale Z w R x f g) :
+  ∃ κ, M.mem κ θ ∧ GhOrdinaryProjection Z w κ T
+UltimateL.Intro.RankMarker.gh_norm_hard_packed_outside {M : YesMetaZFC.SetTheory.Structure}
+  (Z : M.Models YesMetaZFC.SetTheory.ZF) {w R I x f g E A S U β ζ D Good X C₀ F W T : M.Domain}
+  (real : YesMetaZFC.SetTheory.Descriptive.Baire_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w R)
+  (idx : YesMetaZFC.SetTheory.Pmax.Kc_index_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w f g) (xr : M.mem x R)
+  (hard : GhSlidingHard Z w R I x f g E A S U β ζ) (pack : GhNormPackedRank Z w R f g D Good ζ X C₀ F W T) : ¬M.mem T U
+UltimateL.Intro.RankMarker.gh_norm_hard_packed_tree_absurd {M : YesMetaZFC.SetTheory.Structure}
+  (Z : M.Models YesMetaZFC.SetTheory.ZF) {w R I x f g E A S U β ζ D Good X C F W T κ : M.Domain}
+  (real : YesMetaZFC.SetTheory.Descriptive.Baire_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w R)
+  (idx : YesMetaZFC.SetTheory.Pmax.Kc_index_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w f g) (xr : M.mem x R)
+  (hard : GhSlidingHard Z w R I x f g E A S U β ζ) (pack : GhNormPackedRank Z w R f g D Good ζ X C F W T)
+  (ord : M.IsOrdinal κ) (tree : GhOrdinaryProjection Z w κ T) : False
+UltimateL.Intro.RankMarker.gh_norm_packed_tree_of_trace {V : YesMetaZFC.SetTheory.Structure}
+  (C : V.Models YesMetaZFC.SetTheory.ZFC) (count : ∃ h, Function.Surjective h)
+  (pc : YesMetaZFC.SetTheory.LargeCardinal.Wd_proper_d (UltimateL.Intro.pairs C))
+  (trace : V.SatisfiesSentence UltimateL.Intro.traceSentence) {ω R₀ B S₀ : V.Domain}
+  (full : YesMetaZFC.SetTheory.Descriptive.Baire_d (UltimateL.Intro.pairs C) ω R₀) (sub : V.MemberSubset B R₀)
+  (ub : UltimateL.Intro.UniversalBaire ω R₀ B) (seed : UltimateL.Intro.Seed B R₀ S₀) :
+  have D := ⋯;
+  let N := UltimateL.Intro.relativeModel D S₀;
+  have Z := ⋯;
+  have R := UltimateL.Intro.Seed.real D seed;
+  ∀ {w I θ x f g E A S U β ζ : N.Domain},
+    YesMetaZFC.SetTheory.Descriptive.Baire_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w R →
+      YesMetaZFC.SetTheory.Pmax.Kc_index_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w f g →
+        YesMetaZFC.SetTheory.Fseq_space_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w w I →
+          N.mem x R →
+            UltimateL.Intro.Theta (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) R θ →
+              GhNormThetaZero Z R θ →
+                GhSlidingHard Z w R I x f g E A S U β ζ →
+                  ∃ D_1 Good X C₀ F W T,
+                    GhNormCanonical Z w R I x f g D_1 ∧
+                      (∀ (s : N.Domain), N.mem s Good ↔ ∃ Y, GhNormKeep Z w R I x f g D_1 s Y) ∧
+                        GhNormPackedRank Z w R f g D_1 Good ζ X C₀ F W T ∧
+                          GhDelta21 R x f g T ∧
+                            ¬N.mem T U ∧
+                              (GhPackedDeltaScale Z w R x f g → ∃ κ, N.mem κ θ ∧ GhOrdinaryProjection Z w κ T)
+'UltimateL.Intro.RankMarker.PackedTree.strict_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.PackedTree.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_norm_hard_packed_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_norm_packed_tree_of_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_norm_hard_packed_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_norm_hard_packed_tree_absurd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_norm_packed_tree_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
