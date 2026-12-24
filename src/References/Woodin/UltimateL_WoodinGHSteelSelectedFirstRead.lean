@@ -216,6 +216,50 @@ def GhSteelSelectedFirstStage {M : Structure} {n : Nat} (φ : HcTwoFormula 0)
     (∀ β, M.mem β α → ∀ B, ¬ GhSteelSelectedWitnessAt (ρ.bound 3) (ρ.bound 2) (ρ.bound 4)
       (ρ.bound 5) (ρ.bound 6) (ρ.bound 1) (ρ.bound 0) β B φ Fin.elim0)
 
+noncomputable def ghSteelSelectedSavedStage_m {d : Nat} (φ : HcTwoFormula 0)
+    (S w o f g R A α : Term d) : Formula 1 d :=
+  .conj (KP.ord0_m α)
+    (.conj (ghSteelSelectedExists_m φ S w o f g R A α)
+      (Formula.forallMem α (.neg
+        (ghSteelSelectedExists_m φ S.weaken w.weaken o.weaken f.weaken g.weaken
+          R.weaken A.weaken .newest))))
+
+theorem gh_steel_selected_saved_stage_closed {d : Nat} (φ : HcTwoFormula 0)
+    (S w o f g R A α : Term d) (hS : S.freeSupport = [])
+    (hw : w.freeSupport = []) (ho : o.freeSupport = []) (hf : f.freeSupport = [])
+    (hg : g.freeSupport = []) (hR : R.freeSupport = []) (hA : A.freeSupport = [])
+    (hα : α.freeSupport = []) :
+    (ghSteelSelectedSavedStage_m φ S w o f g R A α).FreeClosed := by
+  simp only [ghSteelSelectedSavedStage_m,Definitional.Formula.FreeClosed]
+  exact ⟨KP.ord0_m_freeClosed _ hα,gh_steel_selected_exists_closed φ _ _ _ _ _ _ _ _
+    hS hw ho hf hg hR hA hα,⟨⟨rfl,by simpa using hα⟩,
+      gh_steel_selected_exists_closed φ _ _ _ _ _ _ _ _ (by simpa using hS)
+        (by simpa using hw) (by simpa using ho) (by simpa using hf) (by simpa using hg)
+        (by simpa using hR) (by simpa using hA) rfl⟩⟩
+
+theorem gh_steel_selected_saved_stage_sat {d : Nat} (Z : M.Models ZF)
+    (φ : HcTwoFormula 0) (ρ : Env M d) (S w o f g R A α : Term d) :
+    Formula.satisfies ρ (ghSteelSelectedSavedStage_m φ S w o f g R A α) ↔
+      M.IsOrdinal (α.eval ρ) ∧
+      (∃ B, GhSteelSelectedWitnessAt (S.eval ρ) (w.eval ρ) (o.eval ρ)
+        (f.eval ρ) (g.eval ρ) (R.eval ρ) (A.eval ρ) (α.eval ρ) B φ Fin.elim0) ∧
+      (∀ β, M.mem β (α.eval ρ) → ∀ B, ¬ GhSteelSelectedWitnessAt (S.eval ρ) (w.eval ρ) (o.eval ρ)
+        (f.eval ρ) (g.eval ρ) (R.eval ρ) (A.eval ρ) β B φ Fin.elim0) := by
+  simp only [ghSteelSelectedSavedStage_m,Formula.satisfies_conj_iff]
+  exact and_congr (KP.ord0_sat_l (ZF.modelsKP Z) ρ α)
+    (and_congr (gh_steel_selected_exists_sat Z.1 φ ρ S w o f g R A α) (by
+      refine (Formula.satisfies_forallMem_iff ..).trans ?_
+      apply forall_congr'
+      intro β
+      apply forall_congr'
+      intro hβ
+      exact (Formula.satisfies_neg_iff ..).trans ((not_congr (by
+        simpa only [Definitional.Term.eval_weaken,Definitional.Term.eval_newest] using
+          gh_steel_selected_exists_sat Z.1 φ (ρ.push β) S.weaken w.weaken o.weaken f.weaken
+            g.weaken R.weaken A.weaken .newest)).trans not_exists)))
+
+#print axioms gh_steel_selected_saved_stage_sat
+
 private theorem gh_steel_selected_read_saved {n : Nat} (Z : M.Models ZF)
     (φ : HcTwoFormula 0) (ψ : Formula 1 n) (ρ : Env M (n+7)) {α D : M.Domain}
     (lev : Relative.Ja_value_d (ρ.bound 3) α D)

@@ -151,3 +151,29 @@ fresh-ground product after a small continuation has the same
 canonical R*. The latter needs a comparison compatible with all
 sufficiently long finite prefixes. These endpoints strictly compile
 on Lean 4.36.0 with the standard axiom trio.
+
+
+## Actual fresh-ground transport of closed symmetric queries
+
+`gh_steel_symmetric_checked_after_small` consumes the coherent
+first-block absorption with equality of the **canonical symmetric
+real sets**. It transports any closed same-name formula with its
+finite literal checked row after the passed small forcing to an
+actual fresh symmetric product. Both products may have unrelated
+full real sets; absorbing the actual small generic matches R* and
+the checks. Same-ground homogeneity removes the particular old
+product generic selected by absorption.
+
+For Case 1 this applies both to the literal tree-based membership
+query and to `ghSteelCase1SymmetricStage_m`, the closed assertion
+that a specified checked ordinal is the first witness stage. This
+assertion computes the actual two lifted sets and does not reuse
+a check name for either lifted predicate.
+
+The remaining native-tree-production issue is to obtain the actual
+small-quotient comparison for the specific intermediate shell filter
+and ambient stationary extension used by the factory, or specialize
+the factory to comparisons for which that quotient is constructed.
+This transport theorem does not assert that an arbitrary commuting
+full map is a small forcing inclusion. Strict Lean 4.36.0 checks and
+the standard axiom trio apply to the new transport endpoints.

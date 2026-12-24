@@ -177,6 +177,7 @@ globs = [
   "UltimateL_WoodinGHSteelSelectedFirstRead",
   "UltimateL_WoodinGHSteelCase1SymmetricQuery",
   "UltimateL_WoodinGHSteelMatchedFirstRead",
+  "UltimateL_WoodinGHSteelFreshQueryTransport",
   "UltimateL_WoodinGHJoinedEscape",
   "UltimateL_WoodinGHLocalChartExtend",
   "UltimateL_WoodinGHNormActualGeneratorSeed",

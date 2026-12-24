@@ -78,6 +78,47 @@ theorem gh_steel_case1_symmetric_query_sat {n : Nat} (ZM : M.Models ZF)
       (.bound 4) (.bound 11) (.bound 12) (.bound 13) (.bound 3) (.bound 1)
   · exact ghSteelRealSeed_sat_l ZM.1 σ (.bound 1) (.bound 3) .newest
 
+noncomputable def ghSteelCase1SymmetricStage_m (φ : HcTwoFormula 0) : Formula 1 12 :=
+  .existsE (.existsE (.existsE
+    (.conj (ghSteelProjectionSection_m (.bound 4) (.bound 8) (.bound 9) (.bound 10) (.bound 3) (.bound 2))
+      (.conj (ghSteelProjectionSection_m (.bound 4) (.bound 11) (.bound 12) (.bound 13) (.bound 3) (.bound 1))
+        (.conj (ghSteelRealSeed_m (.bound 1) (.bound 3) .newest)
+          (ghSteelSelectedSavedStage_m φ .newest (.bound 4) (.bound 5) (.bound 6)
+            (.bound 7) (.bound 3) (.bound 2) (.bound 14)))))))
+
+theorem gh_steel_case1_symmetric_stage_closed (φ : HcTwoFormula 0) :
+    (ghSteelCase1SymmetricStage_m φ).FreeClosed := by
+  simp only [ghSteelCase1SymmetricStage_m,Definitional.Formula.FreeClosed]
+  exact ⟨ghSteelProjectionSection_m_freeClosed _ _ _ _ _ _ rfl rfl rfl rfl rfl rfl,
+    ghSteelProjectionSection_m_freeClosed _ _ _ _ _ _ rfl rfl rfl rfl rfl rfl,
+    ghSteelRealSeed_m_freeClosed _ _ _ rfl rfl rfl,
+    gh_steel_selected_saved_stage_closed φ _ _ _ _ _ _ _ _ rfl rfl rfl rfl rfl rfl rfl rfl⟩
+
+set_option maxHeartbeats 4000000 in
+/-- Slot 11 is the checked ordinal of the first witness, not the
+ordinal image of a candidate under a stationary embedding. -/
+theorem gh_steel_case1_symmetric_stage_sat (ZM : M.Models ZF) (φ : HcTwoFormula 0)
+    (ρ : Env M 12) :
+    Formula.satisfies ρ (ghSteelCase1SymmetricStage_m φ) ↔
+      ∃ A C S, GhSteelProjectionSection ZM (ρ.bound 1) (ρ.bound 5) (ρ.bound 6)
+          (ρ.bound 7) (ρ.bound 0) A ∧
+        GhSteelProjectionSection ZM (ρ.bound 1) (ρ.bound 8) (ρ.bound 9)
+          (ρ.bound 10) (ρ.bound 0) C ∧ Seed (M := M) C (ρ.bound 0) S ∧
+        GhSteelSelectedFirstStage (n := 0) φ
+          ⟨fun i => [A,ρ.bound 0,ρ.bound 1,S,ρ.bound 2,ρ.bound 3,ρ.bound 4].get i,ρ.free⟩
+          (ρ.bound 11) := by
+  simp only [ghSteelCase1SymmetricStage_m,Formula.satisfies_exists_iff,Formula.satisfies_conj_iff]
+  refine exists_congr fun A => exists_congr fun C => exists_congr fun S => ?_
+  let σ := ((ρ.push A).push C).push S
+  refine and_congr ?_ (and_congr ?_ (and_congr ?_ ?_))
+  · exact ghSteelProjectionSection_sat_l ZM ZM.1 σ
+      (.bound 4) (.bound 8) (.bound 9) (.bound 10) (.bound 3) (.bound 2)
+  · exact ghSteelProjectionSection_sat_l ZM ZM.1 σ
+      (.bound 4) (.bound 11) (.bound 12) (.bound 13) (.bound 3) (.bound 1)
+  · exact ghSteelRealSeed_sat_l ZM.1 σ (.bound 1) (.bound 3) .newest
+  · exact gh_steel_selected_saved_stage_sat ZM φ σ .newest (.bound 4)
+      (.bound 5) (.bound 6) (.bound 7) (.bound 3) (.bound 2) (.bound 14)
+
 def ghSteelCase1CheckedEnv {D : Structure} {n : Nat} (Rstar : D.Domain)
     (check : M.Domain → D.Domain) (params : Fin (n+10) → M.Domain) : Env D (n+11) :=
   ⟨Fin.cases Rstar (fun i => check (params i)),fun _ => Rstar⟩
@@ -86,11 +127,11 @@ set_option maxHeartbeats 5500000 in
 /-- Actual top-condition invariance of the Case 1 query on the two
 ground tree triples and the actual symmetric real union. Neither
 the lifted sets nor a correct first witness are supplied. -/
-theorem gh_steel_case1_query_same_symmetric_product {n : Nat} (Z : M.Models ZF)
+theorem gh_steel_symmetric_checked_formula_same {n : Nat} (Z : M.Models ZF)
     {w A W P T r o : M.Domain}
     (hw : M.IsOmega w) (fa : M.IsSetFunctionFromTo (kp_pair_l (ZF.modelsKP Z)) A w W)
     (prod : Fp_product_d Z w A P T) (name : Rp_name_d Z w A P r) (empty : ∀ x, ¬ M.mem x o)
-    (φ : HcTwoFormula 0) (ψ : Formula 1 (n+2)) (closed : ψ.FreeClosed)
+    (f : Formula 1 (n+11)) (cl : f.FreeClosed)
     (params : Fin (n+10) → M.Domain)
     {G₀ G₁} (g₀ : Generic_d M P T P G₀) (g₁ : Generic_d M P T P G₁)
     (j₀ : M.Domain → (extension_l M Z P T P G₀).Domain)
@@ -99,8 +140,8 @@ theorem gh_steel_case1_query_same_symmetric_product {n : Nat} (Z : M.Models ZF)
     (ck₁ : ∀ a, Gval_d M P T P G₁ a (j₁ a))
     {R₀ : (extension_l M Z P T P G₀).Domain} {R₁ : (extension_l M Z P T P G₁).Domain}
     (v₀ : Qval_d M P T P G₀ r R₀) (v₁ : Qval_d M P T P G₁ r R₁) :
-    Formula.satisfies (ghSteelCase1CheckedEnv R₀ j₀ params) (ghSteelCase1SymmetricQuery_m φ ψ) ↔
-      Formula.satisfies (ghSteelCase1CheckedEnv R₁ j₁ params) (ghSteelCase1SymmetricQuery_m φ ψ) := by
+    Formula.satisfies (ghSteelCase1CheckedEnv R₀ j₀ params) f ↔
+      Formula.satisfies (ghSteelCase1CheckedEnv R₁ j₁ params) f := by
   have io := (prod.empty_top_l Z hw empty).1
   have cp (i : Fin (n+10)) : ∃ t, Check_d M o (params i) t := by
     obtain ⟨t,h,_⟩ := zf_check_l M Z io (params i)
@@ -121,10 +162,25 @@ theorem gh_steel_case1_query_same_symmetric_product {n : Nat} (Z : M.Models ZF)
       change Qval_d M P T P G (χ i) (j (params i))
       rw [← (gval_check_map_l O Z gen go j' checks (params i) (j (params i))).mp (base (params i))]
       exact checks (params i) (χ i) (cs i))
-  let f := ghSteelCase1SymmetricQuery_m φ ψ
-  have cl : f.FreeClosed := gh_steel_case1_symmetric_query_closed φ ψ closed
   exact (name.top_truth_l Z hw fa.1 prod empty g₀ f cl ρ quality _ (one g₀ j₀ ck₀ R₀ v₀)).symm.trans
     (name.top_truth_l Z hw fa.1 prod empty g₁ f cl ρ quality _ (one g₁ j₁ ck₁ R₁ v₁))
 
+theorem gh_steel_case1_query_same_symmetric_product {n : Nat} (Z : M.Models ZF)
+    {w A W P T r o : M.Domain}
+    (hw : M.IsOmega w) (fa : M.IsSetFunctionFromTo (kp_pair_l (ZF.modelsKP Z)) A w W)
+    (prod : Fp_product_d Z w A P T) (name : Rp_name_d Z w A P r) (empty : ∀ x, ¬ M.mem x o)
+    (φ : HcTwoFormula 0) (ψ : Formula 1 (n+2)) (closed : ψ.FreeClosed)
+    (params : Fin (n+10) → M.Domain)
+    {G₀ G₁} (g₀ : Generic_d M P T P G₀) (g₁ : Generic_d M P T P G₁)
+    (j₀ : M.Domain → (extension_l M Z P T P G₀).Domain)
+    (j₁ : M.Domain → (extension_l M Z P T P G₁).Domain)
+    (ck₀ : ∀ a, Gval_d M P T P G₀ a (j₀ a))
+    (ck₁ : ∀ a, Gval_d M P T P G₁ a (j₁ a))
+    {R₀ : (extension_l M Z P T P G₀).Domain} {R₁ : (extension_l M Z P T P G₁).Domain}
+    (v₀ : Qval_d M P T P G₀ r R₀) (v₁ : Qval_d M P T P G₁ r R₁) :
+    Formula.satisfies (ghSteelCase1CheckedEnv R₀ j₀ params) (ghSteelCase1SymmetricQuery_m φ ψ) ↔
+      Formula.satisfies (ghSteelCase1CheckedEnv R₁ j₁ params) (ghSteelCase1SymmetricQuery_m φ ψ) :=
+  gh_steel_symmetric_checked_formula_same Z hw fa prod name empty (ghSteelCase1SymmetricQuery_m φ ψ)
+    (gh_steel_case1_symmetric_query_closed φ ψ closed) params g₀ g₁ j₀ j₁ ck₀ ck₁ v₀ v₁
 #print axioms gh_steel_case1_query_same_symmetric_product
 end UltimateL.Intro.RankMarker
