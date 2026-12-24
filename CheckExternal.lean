@@ -10400,3 +10400,11 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Woodin 1.63: source-exact local Boolean and product proof stages.
 #print axioms UltimateL.Intro.RankMarker.gh_kw_dichotomy
 #print axioms UltimateL.Intro.RankMarker.gh_kw_cone_exists
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_kw_maximal
+#print axioms UltimateL.Intro.RankMarker.gh_kw_complete
+#print axioms UltimateL.Intro.RankMarker.gh_kw_ultrafilter
+#print axioms UltimateL.Intro.RankMarker.gh_kw_trace_countable
+#print axioms UltimateL.Intro.RankMarker.gh_kw_class_countable
+#print axioms UltimateL.Intro.RankMarker.gh_kw_degree_preservation
