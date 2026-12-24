@@ -15,6 +15,7 @@ import UltimateL_WoodinGHSteelFourSlice
 import UltimateL_WoodinGHSteelFullScale
 import UltimateL_WoodinGHSteelStationaryProjection
 import UltimateL_WoodinGHSteelHomWitnessPullback
+import UltimateL_WoodinGHSteelCofinalProjection
 import UltimateL_WoodinGHNormHardPackedPass
 import UltimateL_WoodinGHNormIntrinsicPacket
 import UltimateL_WoodinGHNormIntrinsicWitness
@@ -9641,6 +9642,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_woodin_relative_hod_collapse_generic
 #print axioms UltimateL.Intro.RankMarker.gh_steel_ct_pair_projection_eq
 #print axioms UltimateL.Intro.RankMarker.gh_steel_ct_pair_parameter_read
+#print axioms UltimateL.Intro.RankMarker.gh_steel_cofinal_signed_union
 
 #print axioms UltimateL.Intro.RankMarker.gh_packet_la_read_exact
 #print axioms UltimateL.Intro.RankMarker.gh_relative_seed_exact_formula
