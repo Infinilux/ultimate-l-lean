@@ -9,6 +9,13 @@ import UltimateL_WoodinGHNormIntrinsicChartTest
 import UltimateL_WoodinGHNormRankComparison
 import UltimateL_WoodinGHNormRankDiagram
 import UltimateL_WoodinGHNormFlatFamilySeed
+import UltimateL_WoodinGHNormVirtualSignedReplies
+import UltimateL_WoodinGHNormNamedLaneBits
+import UltimateL_WoodinGHNormRawConeSyntax
+import UltimateL_WoodinGHNormFiniteRealBlock
+import UltimateL_WoodinGHNormRawAt
+import UltimateL_WoodinGHNormRawExists
+import UltimateL_WoodinGHNormRawMainMinimum
 import UltimateL_WoodinGHNormNamedRealSet
 import UltimateL_WoodinGHNormNamedCertifiedCore
 import UltimateL_WoodinGHNormPackedLanesRead
@@ -9388,6 +9395,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check UltimateL.Intro.RankMarker.gh_norm_shape_at_exact
 #check UltimateL.Intro.RankMarker.gh_norm_raw_key_named_iff
 #check UltimateL.Intro.RankMarker.gh_norm_covers_cone_exact
+#print axioms UltimateL.Intro.RankMarker.gh_norm_concrete_raw_at
+#print axioms UltimateL.Intro.RankMarker.gh_norm_raw_exists_exact
+#print axioms UltimateL.Intro.RankMarker.gh_norm_raw_main_minimum_exact
 
 #check UltimateL.Intro.RankMarker.gh_norm_passing_row_exact
 #print axioms UltimateL.Intro.RankMarker.gh_norm_passing_row_exact

@@ -24,3 +24,12 @@ The first two syntax components are checked. `gh_norm_raw_chart_test_exact` uses
 ## Named parser
 
 `ghNormShapeAt` is one finite real template for the actual native chart and Jensen metadata at ten real names: R, B, P, S, stage, D, tag, and the three recursion witnesses. The marked D and tag use the actual oracle labels rather than newly interchangeable literal names. `gh_norm_shape_at_exact` proves its semantics. `gh_norm_raw_key_named_iff` matches the exact intrinsic key to this finite shape, the exact signed cone and the original passing row. `gh_norm_covers_cone_exact` checks both directions of cone coverage through real codes and names, universally on literal real inputs; its remaining inputs are concrete bit decoders. The global three-free-real validator and uncountable-key comparison are separate tasks.
+
+
+## Concrete raw legality and main-degree minimality
+
+`gh_norm_concrete_raw_at` evaluates one actual finite real formula on the combined main/arithmetic packet. The ten names select R, B, P, S, the stage, the stage model, the frontier, and the three Jensen recursion witnesses. The check enforces the full ambient signed Wadge cone, not merely coverage of the rows already present, as well as a globally minimal passing row for the original fixed test. The two distinguished names agree with H's tag, including when some sets have multiple names.
+
+`gh_norm_raw_exists_exact` hides all ten names via ordinary finite real quantification. It proves equivalence with **the same** intrinsic eligible family used by canonical minimization. `gh_norm_raw_main_minimum_exact` plugs that concrete formula into the native signed pullback checker and gives precisely its real-coded minimum-main clause. The arithmetic diagram is shared and unchanged in all pullbacks; only H's degree is minimized. Neither theorem asserts that a failing candidate passes, that the lexicographic stage/tag comparison is done, or that Remark 4.4 is proved.
+
+Strict Lean 4.36.0 targeted checks for this batch are in [the audit](../verification/GH_NORM_RAW_SYNTAX.log).
