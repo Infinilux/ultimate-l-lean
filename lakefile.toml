@@ -144,6 +144,8 @@ globs = [
   "UltimateL_WoodinGHNormIntrinsicWitness",
   "UltimateL_WoodinGHNormIntrinsicMinimum",
   "UltimateL_WoodinGHNormIntrinsicSelected",
+  "UltimateL_WoodinGHNormIntrinsicChartTest",
+  "UltimateL_WoodinGHNormFlatFamilySeed",
   "UltimateL_WoodinGHNormNamedReflection",
   "UltimateL_WoodinGHNormNativeNames",
   "UltimateL_WoodinGHNormOrdinalBasis",
