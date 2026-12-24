@@ -1203,6 +1203,8 @@ import UltimateL_WoodinSteelProperGenerator
 import UltimateL_WoodinSteelCaseTwoGenerator
 import UltimateL_WoodinSteelNamedSharpDiagram
 import UltimateL_WoodinSteelNamedSharpReduction
+import UltimateL_WoodinSteelNamedSharpCapture
+import UltimateL_WoodinSteelNamedSharpCondensation
 import UltimateL_WoodinGHSteelTrangOldCoincidence
 import UltimateL_WoodinGHSteelTrangOldThreshold
 import UltimateL_WoodinGHPositiveDescent
@@ -9165,6 +9167,11 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.sharp_diagram_exists
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.encoded_row
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.named_indiscernible_diagram
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.named_seed_size
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.named_real_set_captured
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.named_chart_fixes_seed
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.named_chart_captures_all
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.named_chart_dominates_lcr
 #print axioms UltimateL.Intro.RankMarker.gh_steel_trang_reflection_of_all_scs
 #print axioms UltimateL.Intro.RankMarker.gh_marked_scs_basis_of_all
 #print axioms UltimateL.Intro.RankMarker.gh_separation_of_marked_scs_martin
