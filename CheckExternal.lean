@@ -9237,3 +9237,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_larson_comparison_row_exact_of_low_product
 #check UltimateL.Intro.RankMarker.gh_larson_original_payoff_comparison_projection
 #print axioms UltimateL.Intro.RankMarker.gh_larson_original_payoff_comparison_projection
+
+-- Fixed rank comparison, 4-1-1(iii).
+#print axioms UltimateL.Intro.RankMarker.gh_actual_packed_cut_exists
+#print axioms UltimateL.Intro.RankMarker.gh_packed_cut_at_representative
+#print axioms UltimateL.Intro.RankMarker.gh_packed_rank_positive_of_cofinal_cuts
+#print axioms UltimateL.Intro.RankMarker.gh_packed_rank_positive_of_true_cuts
+
+-- Fixed rank comparison, 4-1-1(iii).
+#print axioms UltimateL.Intro.RankMarker.gh_true_cut_of_countable_lower_sections
