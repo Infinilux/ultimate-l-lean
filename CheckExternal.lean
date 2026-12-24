@@ -1225,6 +1225,12 @@ import UltimateL_WoodinSteelNamedSharpDegree
 import UltimateL_WoodinSteelSharpRankFiber
 import UltimateL_WoodinSteelSharpRankLabels
 import UltimateL_WoodinSteelSharpRelativeMeasure
+import UltimateL_WoodinSteelSharpWadgeAddresses
+import UltimateL_WoodinSteelSharpHomogeneous
+import UltimateL_WoodinSteelSharpRelativeTypes
+import UltimateL_WoodinSteelSharpTypeRows
+import UltimateL_WoodinSteelSharpIndiscernibles
+import UltimateL_WoodinSteelSharpMeasuredTypes
 import UltimateL_WoodinGHSteelTrangOldCoincidence
 import UltimateL_WoodinGHSteelTrangOldThreshold
 import UltimateL_WoodinGHPositiveDescent
@@ -9205,6 +9211,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.ranked_slice_labels
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.relative_ranked_constant
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.real_complete_over_wadge_model
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.wellordered_real_set_addresses
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.homogeneous_small_colors
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.real_type_rows_homogeneous
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.real_rows_for_native_types
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.relative_real_indiscernibles
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measurable_real_stage_types
 #print axioms UltimateL.Intro.RankMarker.gh_steel_trang_reflection_of_all_scs
 #print axioms UltimateL.Intro.RankMarker.gh_marked_scs_basis_of_all
 #print axioms UltimateL.Intro.RankMarker.gh_separation_of_marked_scs_martin
