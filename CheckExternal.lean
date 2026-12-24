@@ -1180,6 +1180,9 @@ import UltimateL_WoodinGHSCSCarrierSeparation
 import UltimateL_WoodinGHSteelTrangParameterCarrier
 import UltimateL_WoodinGHSteelTrangInnerPowerset
 import UltimateL_WoodinGHSteelTrangRealHull
+import UltimateL_WoodinGHSteelMarkedCompiler
+import UltimateL_WoodinGHSteelMarkedParameters
+import UltimateL_WoodinGHSteelMarkedLower
 import UltimateL_WoodinGHSteelTrangOldCoincidence
 import UltimateL_WoodinGHSteelTrangOldThreshold
 import UltimateL_WoodinGHPositiveDescent
@@ -9130,6 +9133,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Exact real-sized hull and the narrow fixed-test source.
 #print axioms UltimateL.Intro.RankMarker.gh_steel_trang_real_hull
+#print axioms UltimateL.Intro.RankMarker.SteelMarked.fixedSentence_read
+#print axioms UltimateL.Intro.RankMarker.SteelMarked.finite_parameter_scs
+#print axioms UltimateL.Intro.RankMarker.SteelMarked.fixed_of_steel68
 #print axioms UltimateL.Intro.RankMarker.gh_steel_trang_reflection_of_all_scs
 #print axioms UltimateL.Intro.RankMarker.gh_marked_scs_basis_of_all
 #print axioms UltimateL.Intro.RankMarker.gh_separation_of_marked_scs_martin
