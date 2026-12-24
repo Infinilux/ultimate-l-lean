@@ -733,6 +733,7 @@ globs = [
   "UltimateL_WoodinGHRealFormulaEdges",
   "UltimateL_WoodinGHRealHCRoot",
   "UltimateL_WoodinGHRealRawTruth",
+  "UltimateL_WoodinGHNormCertificateDiagram",
   "UltimateL_WoodinSteelClassification",
   "UltimateL_WoodinSteelOrdinalCut",
   "UltimateL_WoodinSteelRankedCut",
