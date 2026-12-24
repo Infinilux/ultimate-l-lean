@@ -10217,3 +10217,16 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_norm_whole_hull_names
 #print axioms UltimateL.Intro.RankMarker.gh_norm_named_range
 #print axioms UltimateL.Intro.RankMarker.gh_norm_stage_from_named_index
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_cone_initial_order
+#print axioms UltimateL.Intro.RankMarker.gh_norm_cone_initial_ranking
+#print axioms UltimateL.Intro.RankMarker.gh_norm_omega_internal_names
+#print axioms UltimateL.Intro.RankMarker.gh_norm_countable_ordinal_early_order
+#print axioms UltimateL.Intro.RankMarker.gh_norm_countable_index_internal
+#print axioms UltimateL.Intro.RankMarker.gh_norm_generated_sound
+#print axioms UltimateL.Intro.RankMarker.gh_norm_generated_exact
+#print axioms UltimateL.Intro.RankMarker.gh_norm_selected_early_bound
+#print axioms UltimateL.Intro.RankMarker.gh_norm_selected_uncountable_predecessor
+#print axioms UltimateL.Intro.RankMarker.gh_norm_selected_above_cone_length
+#print axioms UltimateL.Intro.RankMarker.gh_norm_hard_selected_above_generator
