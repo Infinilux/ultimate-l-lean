@@ -10334,3 +10334,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_norm_earlier_power_row
 #print axioms UltimateL.Intro.RankMarker.gh_norm_omega_code
 #print axioms UltimateL.Intro.RankMarker.gh_norm_successor_named_omega_stock
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_named_hull_diagram_predecessor
+#print axioms UltimateL.Intro.RankMarker.gh_norm_pair_matrix_read
+#print axioms UltimateL.Intro.RankMarker.gh_norm_pair_matrix_delta
+#print axioms UltimateL.Intro.RankMarker.gh_norm_successor_power_iff_no_new
+#print axioms UltimateL.Intro.RankMarker.gh_norm_named_predecessor_power_complete_iff
+#print axioms UltimateL.Intro.RankMarker.gh_norm_seq_matrix_read
+#print axioms UltimateL.Intro.RankMarker.gh_norm_seq_matrix_delta
