@@ -14,6 +14,7 @@ import UltimateL_WoodinGHSteelScaleFromReflection
 import UltimateL_WoodinGHSteelFourSlice
 import UltimateL_WoodinGHSteelFullScale
 import UltimateL_WoodinGHSteelStationaryProjection
+import UltimateL_WoodinGHSteelHomWitnessPullback
 import UltimateL_WoodinGHNormHardPackedPass
 import UltimateL_WoodinGHNormIntrinsicPacket
 import UltimateL_WoodinGHNormIntrinsicWitness
@@ -9649,3 +9650,5 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.WeakCollapse.hc_first_read_full_same_reals_ordinals
 #print axioms UltimateL.Intro.RankMarker.gh_steel_ct_first_read_correct
 #print axioms UltimateL.Intro.RankMarker.gh_steel_ct_case1_stationary_read
+
+#print axioms UltimateL.Sealing.Measure.steel_ct_measured_hc_witness_of_named_pair
