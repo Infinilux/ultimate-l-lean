@@ -9,3 +9,11 @@ The choice of D in the first sentence of that proof reverses the two arguments: 
 * `SteelCaseTwo.higher_generator`: when C belongs to H, H admits the Wadge alternative on its own sets, and each L(D,R*) for D in H satisfies AD, the same D can be taken strictly above **every real set of L(C,R*)** in Wadge degree, with C belonging to L(D,R*). This uses comparison in H and then determinacy inside L(D,R*), **not** AD in the ambient collapse extension.
 
 The first-seed internal ordinal Wadge ranking, the Case 2 witness discrepancy, and the stated pointclass closure are explicit inputs. No general scale, sharp, tree production, or witness reflection is assumed. These results give the higher generator needed to bound the finite indiscernible types in Claim 1. They do not construct those indiscernibles, identify the full tower pointclass, prove Lemma 6.4, or complete the Woodin scale theorem.
+
+## Reading a genuine C-named blueprint (Claim 3)
+
+`named_indiscernible_diagram` builds one real-coded finite-type diagram from an actual Skolem system, indiscernibles, and truth blueprint **with C as distinguished parameter and ℝ as a separate real carrier**. All supported real-set terms of that chart have explicit continuous Wadge reductions to this same diagram. The code and its HF-header numbering are in the conclusion, not an unspecified dominating set.
+
+The proof uses the general unpacked query `bp_real_member_query_l` from YesMetaZFC (the library's packed variant specializes the named parameter to ℝ). It encodes the fixed finite syntax/arity header independently of the input. Two actual continuous finite-row maps encode the variable real and constants; injectivity of the numbering and uniqueness of finite Baire-row decoding give the converse direction on the exact produced codes.
+
+This is the finite-term reduction used in the passage from a relative sharp to its real-set Wadge bound. It does **not** assume the Wadge reductions or replace C by a real. Obtaining the right indiscernibles and showing that the term hull covers **all** real subsets of L(C,R*) remain mathematical prerequisites. This is not yet Claim 3 or Lemma 6.4.

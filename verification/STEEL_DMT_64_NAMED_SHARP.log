@@ -1,0 +1,6 @@
+lean 4.36.0 -DwarningAsError=true UltimateL_WoodinSteelNamedSharpDiagram.lean
+'UltimateL.Intro.RankMarker.SteelCaseTwo.sharp_diagram_exists' depends on axioms: [propext, Quot.sound]
+lean 4.36.0 -DwarningAsError=true UltimateL_WoodinSteelNamedSharpReduction.lean
+'UltimateL.Intro.RankMarker.SteelCaseTwo.named_indiscernible_diagram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
