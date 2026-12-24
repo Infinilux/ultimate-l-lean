@@ -149,6 +149,7 @@ globs = [
   "UltimateL_WoodinGHSteelUniformAttempt",
   "UltimateL_WoodinGHSteelODTreeRecode",
   "UltimateL_WoodinGHSteelScaleFromReflection",
+  "UltimateL_WoodinGHSteelFullScale",
   "UltimateL_WoodinGHJoinedEscape",
   "UltimateL_WoodinGHLocalChartExtend",
   "UltimateL_WoodinGHNormActualGeneratorSeed",
