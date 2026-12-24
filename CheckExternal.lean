@@ -1,6 +1,8 @@
 import UltimateL_WoodinGHSlidingLimitGap
 import UltimateL_WoodinGHSlidingPresentedLengths
 import UltimateL_WoodinGHBooleanPacketBound
+import UltimateL_WoodinGHBoundedGeneratorCode
+import UltimateL_WoodinGHBoundedGeneratorPowerset
 import UltimateL_WoodinGHNormHardPackedPass
 import UltimateL_WoodinGHNormIntrinsicPacket
 import UltimateL_WoodinGHNormIntrinsicWitness
@@ -9556,3 +9558,11 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check UltimateL.Intro.RankMarker.gh_original_scs_of_family_tree
 #check UltimateL.Intro.RankMarker.gh_hard_family_tree_absurd
 #check UltimateL.Intro.RankMarker.gh_hard_canonical_family_obstruction
+
+-- Bounded ordinal generator in the very same relative trace model.
+#print axioms UltimateL.Intro.RankMarker.gh_compressed_boolean_bounded_pure
+#print axioms UltimateL.Intro.RankMarker.gh_bounded_infinity_borel_of_diagram
+#print axioms UltimateL.Intro.RankMarker.gh_bounded_infinity_borel_of_suslin
+#print axioms UltimateL.Intro.RankMarker.gh_traced_bounded_infinity_borel_checked
+#print axioms UltimateL.Intro.RankMarker.gh_bounded_generator_powerset
+#print axioms UltimateL.Intro.RankMarker.gh_traced_bounded_native_powerset_checked
