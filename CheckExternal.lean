@@ -10343,3 +10343,15 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_norm_named_predecessor_power_complete_iff
 #print axioms UltimateL.Intro.RankMarker.gh_norm_seq_matrix_read
 #print axioms UltimateL.Intro.RankMarker.gh_norm_seq_matrix_delta
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_actual_root_tear
+#print axioms UltimateL.Intro.RankMarker.gh_norm_assignment_source_lift
+#print axioms UltimateL.Intro.RankMarker.gh_norm_missing_assignment_lifts
+#print axioms UltimateL.Intro.RankMarker.GhNormProperMicro.move_root
+#print axioms UltimateL.Intro.RankMarker.gh_norm_fixed_matrix_read
+#print axioms UltimateL.Intro.RankMarker.gh_norm_root_matrix_read
+#print axioms UltimateL.Intro.RankMarker.gh_norm_root_matrix_delta
+#print axioms UltimateL.Intro.RankMarker.gh_norm_syntax_matrix_read
+#print axioms UltimateL.Intro.RankMarker.gh_norm_program_read
+#print axioms UltimateL.Intro.RankMarker.gh_norm_truth_matrix_read
