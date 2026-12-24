@@ -26,6 +26,7 @@ import UltimateL_WoodinGHNormRival
 import UltimateL_WoodinGHNormKeyMinimumAt
 import UltimateL_WoodinGHNormFinalArithmetic
 import UltimateL_WoodinGHNormFinal
+import UltimateL_WoodinGHNormFamilyEscape
 import UltimateL_WoodinGHNormNativeColumn
 import UltimateL_WoodinGHNormMinimumNative
 import UltimateL_WoodinGHNormKeptLabels
@@ -9542,3 +9543,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_norm_final_valid_exists
 #print axioms UltimateL.Intro.RankMarker.gh_norm_final_canonical_of_selected
 #print axioms UltimateL.Intro.RankMarker.gh_norm_final_hard_canonical
+
+-- Positive tree for the canonical passing family: exact hard-branch endpoints.
+#check UltimateL.Intro.RankMarker.gh_passing_family_outside
+#check UltimateL.Intro.RankMarker.gh_coinitial_family_outside
+#check UltimateL.Intro.RankMarker.gh_original_scs_of_family_tree
+#check UltimateL.Intro.RankMarker.gh_hard_family_tree_absurd
+#check UltimateL.Intro.RankMarker.gh_hard_canonical_family_obstruction
