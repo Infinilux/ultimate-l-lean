@@ -12,6 +12,7 @@ import UltimateL_WoodinGHSteelODTreeRecode
 import UltimateL_WoodinGHSteelScaleFromReflection
 import UltimateL_WoodinGHSteelFourSlice
 import UltimateL_WoodinGHSteelFullScale
+import UltimateL_WoodinGHSteelStationaryProjection
 import UltimateL_WoodinGHNormHardPackedPass
 import UltimateL_WoodinGHNormIntrinsicPacket
 import UltimateL_WoodinGHNormIntrinsicWitness
@@ -9629,3 +9630,5 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_woodin_local_packet_quotient
 #print axioms UltimateL.Intro.RankMarker.gh_woodin_local_hod_power_countable
 #print axioms UltimateL.Intro.RankMarker.gh_woodin_relative_hod_collapse_generic
+#print axioms UltimateL.Intro.RankMarker.gh_steel_ct_pair_projection_eq
+#print axioms UltimateL.Intro.RankMarker.gh_steel_ct_pair_parameter_read
