@@ -15,6 +15,8 @@ import UltimateL_WoodinGHNormEarlierAt
 import UltimateL_WoodinGHNormRankComparison
 import UltimateL_WoodinGHNormRankDiagram
 import UltimateL_WoodinGHNormFlatFamilySeed
+import UltimateL_WoodinGHNormFixedPackedRank
+import UltimateL_WoodinGHNormHardFixedPacked
 import UltimateL_WoodinGHNormKeyScan
 import UltimateL_WoodinGHNormRival
 import UltimateL_WoodinGHNormKeyMinimumAt
@@ -9448,6 +9450,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_norm_raw_exists_exact
 #print axioms UltimateL.Intro.RankMarker.gh_norm_raw_main_minimum_exact
 #print axioms UltimateL.Intro.RankMarker.gh_norm_key_minimum_at_exact
+#print axioms UltimateL.Intro.RankMarker.gh_norm_fixed_minimum_rank_unique
+#print axioms UltimateL.Intro.RankMarker.gh_norm_hard_fixed_packed
+#print axioms UltimateL.Intro.RankMarker.gh_norm_fixed_packed_of_trace
 #print axioms UltimateL.Intro.RankMarker.gh_norm_hard_checked_main_stage
 #print axioms UltimateL.Intro.RankMarker.gh_norm_canonical_packed_of_trace
 

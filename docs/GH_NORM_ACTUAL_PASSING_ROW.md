@@ -45,3 +45,12 @@ The five unchanged archive sources needed to expose `gh_norm_canonical_packed_of
 ## Concrete all-rival minimum-key test
 
 `ghNormKeyMinimumAt` binds a genuine signed pullback code and ten rival object names. It tests the reverse reduction in the main degree window, interprets the very same raw certificate test in the rival's own pulled-back graph, compares the actual generators in both signed directions, then compares the two actual stage/tag ordinal keys through the shared validated ordinal diagram. The root identity lane is pinned. `gh_norm_key_minimum_at_exact` proves equivalence to the original `GhNormCanonicalFrame.minimum_key` statement, including arbitrary alternative presentations of the very same H. An arbitrary assigned earlier-key callback is not a hypothesis of this endpoint. This still requires the outer validator to supply the checked helpers, identity and a genuinely parsed root tuple.
+
+
+## Completed hard-branch construction of the canonical family and comparison (① and ②)
+
+The actual terminal is **`gh_norm_fixed_packed_of_trace`**. In the original countable relative trace model, from its UB seed and the explicit original hard branch with θ₀=Θ, it constructs the canonical real family D, a kept globally least successful row E′, the set of good labels, and an actual strict prewellordering comparison code T of the **input's original first omitted Wadge rank ζ**. It does not assume valid/eval templates, a passing row, an auxiliary ordinal diagram, a preselected arithmetic basis, an internally supplied generator, or that the chosen E′ equals the original E. The internal generator is rebuilt from the very same outer seed. `gh_norm_hard_fixed_packed` is the corresponding theorem for an arbitrary model with the intrinsic hard data and an explicit real-set generator.
+
+The rank equality is substantive: `gh_norm_fixed_minimum_rank_unique` places two least successful graphs in one native ranking and transports between rankings. Strict inequality in either direction would contradict their actual two signed reductions. The packed strict comparison is unique for **fixed D** across all alternate label/rank presentations, including ranks denoted by different ordinal names.
+
+**Scope:** no positive tree, membership of T in the old U, or contradiction for ③ is claimed here. Nor does this prove θ₀=Θ, the hard hypothesis in every model, or all of Remark 4.4. Strict checks: [combined endpoint audit](../verification/GH_NORM_HARD_FIXED_PACKED.log).
