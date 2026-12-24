@@ -193,6 +193,7 @@ globs = [
   "UltimateL_WoodinGHSteelCase1SymmetricQuery",
   "UltimateL_WoodinGHSteelCase1NativeQuery",
   "UltimateL_WoodinGHSteelMatchedFirstRead",
+  "UltimateL_WoodinGHSteelCase1RawTheta",
   "UltimateL_WoodinGHSteelFreshQueryTransport",
   "UltimateL_WoodinGHSteelDenseQueryTransport",
   "UltimateL_WoodinGHSteelMatchedChosenWitness",
