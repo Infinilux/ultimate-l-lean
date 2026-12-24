@@ -10448,3 +10448,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Woodin 1.63: source-exact local Boolean and product proof stages.
 #print axioms UltimateL.Intro.RankMarker.gh_kw_stem_bits_hod
 #print axioms UltimateL.Intro.RankMarker.gh_kw_preserve_od_family
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_kw_decoded_in_seed
+#print axioms UltimateL.Intro.RankMarker.gh_kw_ordinal_seed
+#print axioms UltimateL.Intro.RankMarker.gh_kw_traced_ordinal_seed
