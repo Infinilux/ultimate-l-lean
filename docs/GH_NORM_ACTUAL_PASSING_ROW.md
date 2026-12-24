@@ -10,3 +10,11 @@
 **Not proved here.** A passing oracle need not be a canonical legal oracle. One must still (i) choose a suitable least legal main graph and genuine key within its signed degree window; (ii) verify the same three-real legality template on the chosen oracle and for arbitrary competitors and match it to the extensional-agreement theorem. No whole-paper conclusion or Suslin tree follows from this commit alone.
 
 **Checks.** Lean 4.36.0 with warnings treated as errors, on the integrated new modules. The final theorem's axiom audit gives only `propext`, `Classical.choice`, and `Quot.sound`. No new axiom or placeholder was introduced. GitHub CI for the whole repository is a separate check.
+
+## Canonical semantic selection
+
+The fixed first-order class `GhNormActualRaw` binds all candidate data. It requires a genuine passing row among all ambient fixed tests, the signed downset of B (not necessarily E), its full seed, a true Jensen stage with a native recursion certificate, and a transitive real-named diagram with literal real anchors and exact metadata lanes. `gh_norm_hard_actual_raw` constructs such a packet directly from the hard branch and the displayed original assumptions.
+
+`gh_norm_actual_raw_minimum` uses Separation twice (least main signed degree and least generator signed degree over the **entire** chosen main degree) and internal ordinal minimization twice (stage, tag). A single resulting packet attains all four minima and retains a globally passing row. No assumed least chart and no external well-foundedness of the model ordinals is used. `gh_norm_hard_selected_passing` supplies the resulting H. `gh_norm_selected_all_real_agree` proves pointwise agreement on **every** real code across selected main certificates, not just those coding a particular row.
+
+Still open: a fixed three-real *syntactic* legality check with the required soundness and coverage for these actual packets. First-order definability in the ambient set theory is not the required real template. Therefore neither full 4-1-1(1) nor Remark 4.4 is asserted by these semantic results.
