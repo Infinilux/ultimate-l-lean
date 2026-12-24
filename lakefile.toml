@@ -141,6 +141,8 @@ globs = [
   "UltimateL_WoodinGHSlidingPresentedLengths",
   "UltimateL_WoodinGHTrueCutFirstFailure",
   "UltimateL_WoodinGHBooleanPacketBound",
+  "UltimateL_WoodinGHBoundedGeneratorCode",
+  "UltimateL_WoodinGHBoundedGeneratorPowerset",
   "UltimateL_WoodinGHJoinedEscape",
   "UltimateL_WoodinGHLocalChartExtend",
   "UltimateL_WoodinGHNormActualGeneratorSeed",
