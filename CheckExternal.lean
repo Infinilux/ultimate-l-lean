@@ -11,6 +11,12 @@ import CheckGHLarsonOriginalPayoff
 import UltimateL_WoodinGHNormCertificateDiagram
 import UltimateL_WoodinGHNormCertificateKey
 import UltimateL_WoodinGHNormCertificateRead
+import UltimateL_WoodinGHNormSignedMapCell
+import UltimateL_WoodinGHNormMainCheck
+import UltimateL_WoodinGHNormArithmeticDiagram
+import UltimateL_WoodinGHNormLiteralMap
+import UltimateL_WoodinGHNormArithmeticLanes
+import UltimateL_WoodinGHNormConcreteParser
 import UBScaleSourceFinal
 import UBScaleGhTraceComplete
 import RouteAUltimate
@@ -9221,6 +9227,38 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Audited declarations in UltimateL_WoodinGHNormCertificateRead.
 #print axioms UltimateL.Intro.RankMarker.gh_norm_diagram_chi_exact
 #print axioms UltimateL.Intro.RankMarker.gh_norm_canonical_diagram_read_agree
+
+-- Audited declarations in UltimateL_WoodinGHNormSignedMapCell.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_signed_code_cell_sound
+#print axioms UltimateL.Intro.RankMarker.gh_norm_signed_code_cell_complete
+#print axioms UltimateL.Intro.RankMarker.gh_norm_signed_code_cell_exists
+
+-- Audited declarations in UltimateL_WoodinGHNormMainCheck.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_signed_cell_subset
+#print axioms UltimateL.Intro.RankMarker.gh_norm_main_check_exact
+
+-- Audited declarations in UltimateL_WoodinGHNormArithmeticDiagram.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_arithmetic_diagram_exists
+#print axioms UltimateL.Intro.RankMarker.gh_norm_arithmetic_good_map_exact
+#print axioms UltimateL.Intro.RankMarker.gh_norm_arithmetic_read_map_exact
+
+-- Audited declarations in UltimateL_WoodinGHNormLiteralMap.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_pair_at_truth
+#print axioms UltimateL.Intro.RankMarker.gh_norm_bind_literal_truth
+#print axioms UltimateL.Intro.RankMarker.gh_norm_good_literal_exact
+#print axioms UltimateL.Intro.RankMarker.gh_norm_run_literal_exact
+
+-- Audited declarations in UltimateL_WoodinGHNormArithmeticLanes.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_two_lanes_exists
+#print axioms UltimateL.Intro.RankMarker.gh_norm_lanes_read
+#print axioms UltimateL.Intro.RankMarker.gh_norm_lanes_read_at
+#print axioms UltimateL.Intro.RankMarker.gh_norm_packed_lanes_law
+#print axioms UltimateL.Intro.RankMarker.gh_norm_packed_lanes_inj
+#print axioms UltimateL.Intro.RankMarker.gh_norm_read_helper_exact
+
+-- Audited declarations in UltimateL_WoodinGHNormConcreteParser.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_signed_ask_exact
+#print axioms UltimateL.Intro.RankMarker.gh_norm_concrete_cone_template
 
 -- Fixed rank comparison, 4-1-1(iii).
 #print axioms UltimateL.Intro.RankMarker.gh_positive_omega_union
