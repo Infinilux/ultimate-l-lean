@@ -1,3 +1,4 @@
+import UltimateL_WoodinLevel
 import UltimateL_WoodinRemark44RealHull
 import UltimateL_WoodinDescentHelpers
 import UltimateL_WoodinPartialLevel
@@ -79,7 +80,7 @@ private set_predicate InsertChart_d / insertChart_m (R J a b f r x) in M using J
     ((Formula.satisfies_extensionalEq_iff_eq(p,b) ∧ rd_entry0_sat_l(q,x,f)) ∨
       ((¬ Formula.satisfies_extensionalEq_iff_eq(p,b)) ∧ Formula.satisfies_extensionalEq_iff_eq(x,a)))⟫
 
-private theorem real_cover_insert {ω R A f a : M.Domain}
+theorem real_cover_insert {ω R A f a : M.Domain}
     (real : Baire_d I ω R) (fF : M.IsSetFunctionFromTo I f R A) (fO : M.IsSetSurjectiveOnto I f R A) :
     ∃ N, (∀ x, M.mem x N ↔ M.mem x A ∨ x = a) ∧
       ∃ g, M.IsSetFunctionFromTo I g R N ∧ M.IsSetSurjectiveOnto I g R N := by

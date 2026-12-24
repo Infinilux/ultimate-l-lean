@@ -2326,6 +2326,7 @@ globs = [
   "UltimateL_WoodinSteelSharpCriticalRank",
   "UltimateL_WoodinSteelSharpCriticalZF",
   "UltimateL_WoodinSteelSharpNativeStage",
+  "UltimateL_WoodinSteelSharpThetaCapture",
   "UltimateL_WoodinGHSteelTrangOldCoincidence",
   "UltimateL_WoodinGHSteelTrangOldThreshold",
   "UltimateL_WoodinGHPositiveDescent",

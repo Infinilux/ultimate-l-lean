@@ -169,3 +169,17 @@ native collection instances rather than postulating replacement in a chart.
 This supplies the good original set stage for the marked-indiscernible
 construction of the Case 2 sharp. It is not a proof of class iterability,
 closure of Hom* under marked sharps, or the reflection theorem.
+
+## Choice-free capture below the actual inner Θ
+
+In the original N=L(C,ℝ), for every actual A⊆ℝ of N,
+`native_real_captured_below_theta` produces α<Θ and A∈Jα(TC({C,ℝ})).
+The proof takes an elementary hull surjected by ℝ containing the transitive
+seed, the seed as a named point, and A; its collapse fixes those points.
+The bounded relative-hierarchy certificate descends to the collapse, and
+its ordinal index cannot reach Θ because the entire transitive collapse is
+an internal image of ℝ. No choice, AD, regularity of Θ, well-ordering
+of ℝ, measurable in N, or bound on the external size of ℝ enters this
+argument. In particular the native ZF Jensen stage at the actual critical
+point above Θ contains every original real set. This is stage coverage
+for the marked-sharp construction, not an assertion that the sharp is Hom*.
