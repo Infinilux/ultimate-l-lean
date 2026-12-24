@@ -17,6 +17,7 @@ import UltimateL_WoodinGHSteelStationaryProjection
 import UltimateL_WoodinGHSteelHomWitnessPullback
 import UltimateL_WoodinGHSteelCountableAbsorption
 import UltimateL_WoodinGHSteelShiftedMeasureTree
+import UltimateL_WoodinGHSteelTowerRealNames
 import UltimateL_WoodinGHSteelCofinalProjection
 import UltimateL_WoodinGHSteelMatchedStagePoints
 import UltimateL_WoodinGHSteelAlignedSymmetric
@@ -9736,3 +9737,4 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_new_stage_section_name
 #print axioms UltimateL.Intro.RankMarker.gh_new_stage_name_graph
 #print axioms UltimateL.Intro.RankMarker.gh_new_stage_name_graph_image
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_ct_real_name_cover
