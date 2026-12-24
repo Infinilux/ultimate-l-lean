@@ -10388,3 +10388,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Woodin 1.63: source-exact local Boolean and product proof stages.
 #print axioms UltimateL.Intro.RankMarker.gh_norm_anchored_jump_family
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_kw_class_is_hod_equality
+#print axioms UltimateL.Intro.RankMarker.gh_kw_degrees_exists
