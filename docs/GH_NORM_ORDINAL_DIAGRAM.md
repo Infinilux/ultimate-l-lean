@@ -4,5 +4,6 @@
 
 - [实际构造](../src/References/Woodin/UltimateL_WoodinGHNormRankDiagram.lean)：每个节点解码唯一；同一 lane 内向下覆盖全部序数前驱；内部收集和取序数界给出一张统一函数图。无需为实数族选择坍塌，也不把任何两个不同 lane 的原始名字视作同一对象。
 - [递归正确性](../src/References/Woodin/UltimateL_WoodinGHNormRankComparison.lean)：J(c,d) 当且仅当 d 有一个同 lane 的序数前驱 e，且 J(e,c) 不成立。比较在所有有效节点间工作。通过递归的 J 读到的严格比较必等于两个实际序数的成员关系。
+- [实数核验](../src/References/Woodin/UltimateL_WoodinGHNormRankCheck.lean)：固定模板只量化实数；输入主读法与辅助读法分开。读出 β、t 时比较的是各自实际序数，两个方向都不严格更小恰对应相等（用序数三歧）。为 J 留出的 lane 不参与主 H 的度最小化。
 
-该成果提供实际 J 与比较递归正确性；纯实数核验器仍在接入，并不单独证明两道全局最小性已接回最终合法证书。
+该成果提供实际 J、核验以及跨候选名的比较，并不单独证明两道全局最小性已接回最终合法证书。
