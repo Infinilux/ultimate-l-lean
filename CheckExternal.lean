@@ -9714,3 +9714,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Sealing.Measure.shifted_base_hit
 #print axioms UltimateL.Sealing.Measure.steel_measured_positive_of_representation
 #print axioms UltimateL.Sealing.Measure.steel_measured_bounded_complement
+#print axioms UltimateL.Intro.RankMarker.gh_new_stage_section_read_graph
+#print axioms UltimateL.Intro.RankMarker.gh_new_stage_section_name
+#print axioms UltimateL.Intro.RankMarker.gh_new_stage_name_graph
+#print axioms UltimateL.Intro.RankMarker.gh_new_stage_name_graph_image

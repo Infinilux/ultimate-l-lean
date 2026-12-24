@@ -26,6 +26,16 @@ restriction of the given formula to the very same prefix reals, not just
 a pointwise definability assertion. No Hom membership, witness reflection
 or new=old premise is used.
 
+The strengthened construction now gives **one fixed stage name**
+independent of the full generic. Its graph is determined in the ground by
+the explicit forcing formula and the stage-real name. 
+`gh_new_stage_name_graph_image` transports this entire defining equation
+under elementary embeddings, for all target names and conditions, not only old
+ones. `gh_new_stage_section_read_graph` then evaluates the transported graph
+in any target product generic satisfying the stated name/support facts.
+This supplies actual term transport on the new-model side, without assuming
+its predicate belongs to the old Hom pointclass.
+
 The next essential obligation is to obtain a code whose stage restrictions
 also give the relevant HC witness truth and commute with the cofinal
 stationary-tower or equivalent embeddings. Mere recovery of all
