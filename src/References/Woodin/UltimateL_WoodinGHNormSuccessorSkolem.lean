@@ -1,0 +1,161 @@
+import UltimateL_WoodinGHNormSuccessorSeparation
+import UltimateL_WoodinGHLocalSkolemPick
+
+/-! One actual native successor Skolem graph, for a fixed genuine query table.
+The ordinal word is minimized without choosing a real. -/
+namespace UltimateL.Intro.RankMarker
+open YesMetaZFC.SetTheory
+open Definitional.Project InnerModel InnerModel.Relative Descriptive Internal Pmax
+open UltimateL.Intro.Remark44.Bounded
+
+variable {M : Structure.{0}} (Z : M.Models ZF)
+local_alias "K" => ZF.modelsKP Z
+local_alias "J" => kp_pair_l K
+
+private set_predicate NormSuccNameHit / normSuccNameHit_m (R C PR D W t p) in M :=
+  ⟪∃ r ∈ R, ∃ y ∈ C, GhBoundedNameVal(PR,D,p,r,y) ∧ rd_entry0_sat_l(y,t,W)⟫
+
+private theorem localNameHit_delta {n} (R C PR D W t p : Term n) :
+    (normSuccNameHit_m R C PR D W t p).IsDelta0 :=
+  .existsMem _ (.existsMem _ (.conj (ghBoundedNameVal_delta ..) (rd_entry0_delta_l ..)))
+
+private set_predicate NormSuccNameLeast / normSuccNameLeast_m (R C P PR D O W t p) in M :=
+  ⟪NormSuccNameHit(R,C,PR,D,W,t,p) ∧
+    ∀ q ∈ P, rd_entry0_sat_l(q,p,O) → ¬ NormSuccNameHit(R,C,PR,D,W,t,q)⟫
+
+private theorem localNameLeast_delta {n} (R C P PR D O W t p : Term n) :
+    (normSuccNameLeast_m R C P PR D O W t p).IsDelta0 :=
+  .conj (localNameHit_delta ..) (.forallMem _ (.imp (rd_entry0_delta_l ..) (.neg (localNameHit_delta ..))))
+
+private set_predicate NormSuccNamePick / normSuccNamePick_m (R C P PR D O W t r y) in M :=
+  ⟪∃ p ∈ P, NormSuccNameLeast(R,C,P,PR,D,O,W,t,p) ∧
+    GhBoundedNameVal(PR,D,p,r,y) ∧ rd_entry0_sat_l(y,t,W)⟫
+
+private theorem localNamePick_delta {n} (R C P PR D O W t r y : Term n) :
+    (normSuccNamePick_m R C P PR D O W t r y).IsDelta0 :=
+  .existsMem _ (.conj (localNameLeast_delta ..) (.conj (ghBoundedNameVal_delta ..) (rd_entry0_delta_l ..)))
+
+private set_predicate NormSuccSkolemRow / normSuccSkolemRow_m (R C P PR D O W u B h) in M using Z.1 :=
+  ⟪∃ t ∈ C, ∃ r ∈ R, ∃ y ∈ C, ∃ a ∈ B, kpair0_sat_l(a,t,r) ∧ kpair0_sat_l(h,a,y) ∧
+    (NormSuccNamePick(R,C,P,PR,D,O,W,t,r,y) ∨
+      ((¬ ∃ z ∈ C, NormSuccNamePick(R,C,P,PR,D,O,W,t,r,z)) ∧
+        Formula.satisfies_extensionalEq_iff_eq(y,u)))⟫
+
+private theorem localSkolemRow_delta {n} (R C P PR D O W u B h : Term n) :
+    (normSuccSkolemRow_m R C P PR D O W u B h).IsDelta0 := by
+  refine .existsMem _ (.existsMem _ (.existsMem _ (.existsMem _ ?_)))
+  exact .conj (kpair0_delta_l ..) (.conj (kpair0_delta_l ..) (.disj (localNamePick_delta ..)
+    (.conj (.neg (.existsMem _ (localNamePick_delta ..))) (.atom _ _ _))))
+
+variable {R C P PR D O W u B X V : M.Domain}
+
+include Z in
+private theorem localNameLeast_exists (order : M.IsSetCodedWellOrder J O P) {t : M.Domain}
+    (hit : ∃ p, M.mem p P ∧ NormSuccNameHit (M := M) R C PR D W t p) :
+    ∃ p, M.mem p P ∧ NormSuccNameLeast (M := M) R C P PR D O W t p := by
+  obtainₛ A,read := ⟪p ∈ P | NormSuccNameHit(R,C,PR,D,W,t,p)⟫
+  have sub : M.MemberSubset A P := fun p pa => ((read p).mp pa).1
+  obtain ⟨p,pa,least⟩ := order.2 A sub (hit.imp fun a h => (read a).mpr h)
+  refine ⟨p,sub p pa,((read p).mp pa).2,?_⟩
+  intro q qp lt hq
+  rcases least q ((read q).mpr ⟨qp,hq⟩) with same|gt
+  · have eq := Z.1.eq_of_same_members p q same
+    exact order.1.2.1.1 p (sub p pa) (eq.symm ▸ lt)
+  · exact order.1.2.1.1 q qp (order.1.2.1.2 q qp p (sub p pa) q qp lt gt)
+
+include Z in
+private theorem localNameLeast_unique (order : M.IsSetCodedWellOrder J O P)
+    {t p q : M.Domain} (pp : M.mem p P) (qp : M.mem q P)
+    (pl : NormSuccNameLeast (M := M) R C P PR D O W t p)
+    (ql : NormSuccNameLeast (M := M) R C P PR D O W t q) : p = q := by
+  rcases order.1.2.2 p pp q qp with same|lt|gt
+  · exact Z.1.eq_of_same_members p q same
+  · exact (ql.2 p pp lt pl.1).elim
+  · exact (pl.2 q qp gt ql.1).elim
+
+include Z in
+set_option maxHeartbeats 1900000 in
+/-- Build one actual total Skolem graph in the high X. Truth of a fixed
+query is read from W, and the potential value is selected by the real
+attempt, never by well-ordering the reals. -/
+theorem gh_norm_successor_skolem_apply
+    (tv : M.TransitiveSet V) (step : Jh_step_d V X)
+    (rX : M.mem R X) (cX : M.mem C X) (pX : M.mem P X) (prX : M.mem PR X)
+    (dX : M.mem D X) (oX : M.mem O X) (wX : M.mem W X) (uc : M.mem u C)
+    (order : M.IsSetCodedWellOrder J O P)
+    (single : ∀ p r y z, GhBoundedNameVal (M := M) PR D p r y →
+      GhBoundedNameVal (M := M) PR D p r z → y = z)
+    (covers : ∀ y, M.mem y C → ∃ p r, M.mem p P ∧ M.mem r R ∧ GhBoundedNameVal (M := M) PR D p r y)
+    (bX : M.mem B X) (pairs : M.IsCartesianProduct J B C R) :
+    ∃ G, M.mem G X ∧ M.IsSetFunctionFromTo J G B C ∧
+      ∀ t y, M.mem t C → M.mem y C → Rd_entry_d y t W →
+        ∃ r a z, M.mem r R ∧ KPair_d M a t r ∧ M.mem z C ∧
+          Rd_entry_d a z G ∧ Rd_entry_d z t W := by
+  have tx := jh_step_transitive_l (ZF.models_kpi_l Z) tv step
+  have rud := (jh_step_spec_l (ZF.models_kpi_l Z) step).1
+  obtain ⟨BC,bcX,bc⟩ := gh_club_product Z rud bX cX
+  let φ : Delta0UnarySchema 9 := {
+    code := closedₛ normSuccSkolemRow_m (.bound 1) (.bound 2) (.bound 3) (.bound 4) (.bound 5)
+      (.bound 6) (.bound 7) (.bound 8) (.bound 9) .newest
+    delta0 := deltaₛ localSkolemRow_delta .. }
+  let ρ : Env M 9 := ⟨fun i => [R,C,P,PR,D,O,W,u,B].get i,fun _ => R⟩
+  obtain ⟨G,gX,filter⟩ := gh_norm_successor_separation Z tv step bcX φ ρ
+    (Fin.cases rX (Fin.cases cX (Fin.cases pX (Fin.cases prX (Fin.cases dX (Fin.cases oX
+      (Fin.cases wX (Fin.cases (tx C cX u uc) (Fin.cases bX (fun i => i.elim0))))))))))
+  have law h : M.mem h G ↔ M.mem h BC ∧ NormSuccSkolemRow (M := M) R C P PR D O W u B h := by
+    rw [filter]; simp only [φ,schema_read,normSuccSkolemRow_sat_l Z]; rfl
+  let Pick := NormSuccNamePick (M := M) R C P PR D O W
+  let Out t r y := Pick t r y ∨ ((¬ ∃ z, M.mem z C ∧ Pick t r z) ∧ y = u)
+  have graph {a t r y} (pair : KPair_d M a t r) :
+      Rd_entry_d a y G ↔ M.mem t C ∧ M.mem r R ∧ M.mem y C ∧ Out t r y := by
+    constructor
+    · rintro ⟨h,ah,hg⟩
+      obtain ⟨_,t',tc,r',rr,y',yc,a',_,pair',ah',out⟩ := (law h).mp hg
+      obtain ⟨rfl,rfl⟩ := kpair_injective_l M ah ah'
+      obtain ⟨rfl,rfl⟩ := kpair_injective_l M pair pair'
+      exact ⟨tc,rr,yc,out⟩
+    · rintro ⟨tc,rr,yc,out⟩
+      have ab := (pairs a).mpr ⟨t,tc,r,rr,pair⟩
+      obtain ⟨h,ah⟩ := J.total a y
+      exact ⟨h,ah,(law h).mpr ⟨(bc h).mpr ⟨a,ab,y,yc,ah⟩,t,tc,r,rr,y,yc,a,ab,pair,ah,out⟩⟩
+  have one t r y z (hy : Pick t r y) (hz : Pick t r z) : y = z := by
+    obtain ⟨p,pp,min,ny,_⟩ := hy
+    obtain ⟨q,qp,min',nz,_⟩ := hz
+    obtain rfl := localNameLeast_unique Z order pp qp min min'
+    exact single p r y z ny nz
+  have total a (ab : M.mem a B) : ∃ y, M.mem y C ∧ Rd_entry_d a y G := by
+    obtain ⟨t,tc,r,rr,pair⟩ := (pairs a).mp ab
+    by_cases h : ∃ z, M.mem z C ∧ Pick t r z
+    · obtain ⟨z,zc,hz⟩ := h
+      exact ⟨z,zc,(graph pair).mpr ⟨tc,rr,zc,.inl hz⟩⟩
+    · exact ⟨u,uc,(graph pair).mpr ⟨tc,rr,uc,.inr ⟨h,rfl⟩⟩⟩
+  have bound a y (ay : Rd_entry_d a y G) : M.mem a B ∧ M.mem y C := by
+    obtain ⟨h,p,hg⟩ := ay
+    obtain ⟨q,qb,z,zc,pp⟩ := (bc h).mp ((law h).mp hg).1
+    obtain ⟨rfl,rfl⟩ := kpair_injective_l M p pp
+    exact ⟨qb,zc⟩
+  refine ⟨G,gX,⟨⟨?_,?_⟩,?_,total⟩,?_⟩
+  · intro h hg
+    obtain ⟨a,_,y,_,pair⟩ := (bc h).mp ((law h).mp hg).1
+    exact ⟨a,y,pair⟩
+  · intro a y z ay az
+    obtain ⟨t,_,r,_,pair⟩ := (pairs a).mp (bound a y ay).1
+    obtain ⟨_,_,yc,hy⟩ := (graph pair).mp ay
+    obtain ⟨_,_,zc,hz⟩ := (graph pair).mp az
+    rcases hy with hy|hy <;> rcases hz with hz|hz
+    · exact one t r y z hy hz
+    · exact (hz.1 ⟨y,yc,hy⟩).elim
+    · exact (hy.1 ⟨z,zc,hz⟩).elim
+    · exact hy.2.trans hz.2.symm
+  · exact fun a => ⟨fun ab => (total a ab).imp fun _ hy => hy.2,
+      fun ⟨y,ay⟩ => (bound a y ay).1⟩
+  · intro t y tc yc yt
+    obtain ⟨p,r,pp,rr,val⟩ := covers y yc
+    obtain ⟨m,mp,min⟩ := localNameLeast_exists Z order ⟨p,pp,r,rr,y,yc,val,yt⟩
+    obtain ⟨s,sr,z,zc,mz,zt⟩ := min.1
+    obtain ⟨a,ta⟩ := J.total t s
+    exact ⟨s,a,z,sr,ta,zc,(graph ta).mpr ⟨tc,sr,zc,.inl ⟨m,mp,min,mz,zt⟩⟩,zt⟩
+
+
+#print axioms gh_norm_successor_skolem_apply
+end UltimateL.Intro.RankMarker
