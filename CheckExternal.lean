@@ -1,3 +1,5 @@
+import UBScaleSourceFinal
+import UBScaleGhTraceComplete
 import UltimateL_WoodinGHMartinBinaryAmalgam
 import UltimateL_WoodinGHMartinChildShift
 import UltimateL_WoodinGHMartinChildTails
@@ -9164,3 +9166,11 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_large_pruned_continuous_pullback
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_small_pullback
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_two_small_trees
+
+-- Native universally Baire scale source and original GH trace interface.
+#check UltimateL.HODSeat.UBScaleSource.ub_source_scale_l
+#print axioms UltimateL.HODSeat.UBScaleSource.ub_source_scale_l
+#check UltimateL.HODSeat.UBScaleSource.gh_individually_ub_scale_l
+#print axioms UltimateL.HODSeat.UBScaleSource.gh_individually_ub_scale_l
+#check UltimateL.HODSeat.UBScaleSource.gh_trace_common_ad_scale_cover_l
+#print axioms UltimateL.HODSeat.UBScaleSource.gh_trace_common_ad_scale_cover_l
