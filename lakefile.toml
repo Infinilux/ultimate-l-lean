@@ -150,6 +150,7 @@ globs = [
   "UltimateL_WoodinGHWoodinWideBorel",
   "UltimateL_WoodinGHWoodinWideCode",
   "UltimateL_WoodinGHWoodinWideAbsolute",
+  "UltimateL_WoodinGHNormCountedRootCore",
   "UltimateL_WoodinGHKWPrikry",
   "UltimateL_WoodinGHKWDegreePreservation",
   "UltimateL_WoodinGHKWUltrafilter",
