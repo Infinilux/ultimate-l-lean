@@ -10437,3 +10437,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_kw_decide_regular
 #print axioms UltimateL.Intro.RankMarker.gh_kw_prikry_decision
 #print axioms UltimateL.Intro.RankMarker.gh_kw_pure_choice_unique
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_kw_upper_meet
+#print axioms UltimateL.Intro.RankMarker.gh_kw_fused_unique
+#print axioms UltimateL.Intro.RankMarker.gh_kw_simultaneous
+#print axioms UltimateL.Intro.RankMarker.gh_kw_generic_trace
+#print axioms UltimateL.Intro.RankMarker.gh_kw_extension_small_powersets
