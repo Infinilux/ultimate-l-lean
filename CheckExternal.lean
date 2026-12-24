@@ -10364,3 +10364,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.GhNormPassingMicro.descend
 #print axioms UltimateL.Intro.RankMarker.gh_norm_passing_code_exact
 #print axioms UltimateL.Intro.RankMarker.gh_norm_high_passing_minimum
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_trace_name
+#print axioms UltimateL.Intro.RankMarker.gh_norm_successor_chart_omega_stock
+#print axioms UltimateL.Intro.RankMarker.GhNormMicroTower.predecessor_mem
+#print axioms UltimateL.Intro.RankMarker.GhNormPassingMicro.critical_real_tear
+#print axioms UltimateL.Intro.RankMarker.gh_norm_passing_critical_minimum
