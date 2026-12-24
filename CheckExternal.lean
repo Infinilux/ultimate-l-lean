@@ -4,6 +4,8 @@ import UltimateL_WoodinGHNormIntrinsicPacket
 import UltimateL_WoodinGHNormIntrinsicWitness
 import UltimateL_WoodinGHNormIntrinsicMinimum
 import UltimateL_WoodinGHNormIntrinsicSelected
+import UltimateL_WoodinGHNormIntrinsicChartTest
+import UltimateL_WoodinGHNormFlatFamilySeed
 import UltimateL_WoodinGHTracedScaleSource
 import CheckGHLarsonOriginalPayoff
 import UltimateL_WoodinGHNormCertificateDiagram
@@ -9308,3 +9310,5 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_bounded_boolean_packet_seed
 #check UltimateL.Intro.RankMarker.gh_norm_selected_all_real_agree
 #check UltimateL.Intro.RankMarker.gh_norm_hard_selected_passing
+#check UltimateL.Intro.RankMarker.gh_norm_raw_chart_test_exact
+#check UltimateL.Intro.RankMarker.gh_norm_flat_seed_exact

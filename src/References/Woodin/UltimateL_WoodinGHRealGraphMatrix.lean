@@ -24,11 +24,11 @@ private def ghCongrRaw_m : Formula 1 0 :=
 private theorem ghCongrRaw_closed : ghCongrRaw_m.FreeClosed :=
   ⟨Fin.cases rfl (Fin.cases rfl (fun i => i.elim0)),⟨rfl,rfl⟩,⟨rfl,rfl⟩⟩
 
-private noncomputable def ghCongrReal_t : Rt_form_m 2 :=
+noncomputable def ghCongrReal_t : Rt_form_m 2 :=
   gh_real_raw_t ghCongrRaw_m ghCongrRaw_closed 0 1 Fin.elim0
 
 include real idx sub read in
-private theorem gh_congr_real_truth (hne : ∃ a, M.mem a R) :
+theorem gh_congr_real_truth (hne : ∃ a, M.mem a R) :
     Rt_truth_d E R ghCongrReal_t (fun i => [f,g].get i) ↔
       ∀ a b, M.mem a R → M.mem b R → GhPredEq R P a b →
         ∀ u, M.mem u R → Rd_entry_d a u P → Rd_entry_d b u P := by
