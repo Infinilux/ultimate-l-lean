@@ -9,6 +9,7 @@ import UltimateL_WoodinGHSteelJointMatrix
 import UltimateL_WoodinGHSteelUniformAttempt
 import UltimateL_WoodinGHSteelODTreeRecode
 import UltimateL_WoodinGHSteelScaleFromReflection
+import UltimateL_WoodinGHSteelFourSlice
 import UltimateL_WoodinGHSteelFullScale
 import UltimateL_WoodinGHNormHardPackedPass
 import UltimateL_WoodinGHNormIntrinsicPacket
@@ -9598,6 +9599,11 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_ordinal_od_tree_recode
 #print axioms UltimateL.Intro.RankMarker.gh_steel_uniform_matrix_tree
 #print axioms UltimateL.Intro.RankMarker.gh_woodin_pointwise_od_trees_of_scs_reflection
+#print axioms UltimateL.Intro.RankMarker.gh_steel_pointwise_od_trees_of_presented
+#print axioms UltimateL.Intro.RankMarker.gh_steel_four_slice_map
+#print axioms UltimateL.Intro.RankMarker.gh_steel_presented_four_locus
+#print axioms UltimateL.Intro.RankMarker.gh_steel_fixed_scs_locus_suslin
+#print axioms UltimateL.Intro.RankMarker.gh_steel_fixed_matrix_suslin_of_reflection
 #print axioms UltimateL.Intro.RankMarker.gh_woodin_native_semiscale_of_scs_reflection
 
 #print axioms UltimateL.Intro.RankMarker.gh_od_moschovakis
