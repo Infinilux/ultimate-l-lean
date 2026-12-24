@@ -149,6 +149,7 @@ globs = [
   "UltimateL_WoodinGHWoodinLocalCodeBound",
   "UltimateL_WoodinGHWoodinWideBorel",
   "UltimateL_WoodinGHWoodinWideCode",
+  "UltimateL_WoodinGHWoodinWideAbsolute",
   "UltimateL_WoodinGHSteelJointMatrix",
   "UltimateL_WoodinGHSteelUniformAttempt",
   "UltimateL_WoodinGHSteelODTreeRecode",

@@ -18,9 +18,13 @@ the required genuine operations natively.
   for ordinal-indexed unions, with singleton negation supported by a marked
   new root.
 
-Next required step: show code validity, graft shape and evaluation are absolute
-under full-ordinal inner embeddings, then compute joins of the local quotient
-over HOD from the same real sections in the ambient model. This packet alone
+The follow-up module `GHWoodinWideAbsolute` proves literal code validity
+and exact common-real truth absolute for full ordinal inner embeddings.
+`gh_wide_wf_up` uses an actual native ordinal rank and the least rank in any
+outer subset, so no outer power-set agreement or common-real assumption is
+needed for validity. The graft family shape transfer and HOD local quotient
+joins remain; the all-real truth of an inner join must still be obtained
+from the same actual syntax in the ambient model. This packet alone
 does not prove the local quotient complete in HOD, genericity, the ultrapower
 projection argument, strong infinity-Borel closure, scales, reverse derived
 model representation, or Steel–Trang reflection.

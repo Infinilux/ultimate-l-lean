@@ -9676,3 +9676,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_wide_native_union
 #print axioms UltimateL.Intro.RankMarker.gh_wide_code_read_iff
 #print axioms UltimateL.Sealing.Measure.steel_ct_absorb_small_below
+#print axioms UltimateL.Intro.RankMarker.gh_wide_wf_up
+#print axioms UltimateL.Intro.RankMarker.gh_wide_btree_up
+#print axioms UltimateL.Intro.RankMarker.gh_wide_code_absolute
+#print axioms UltimateL.Intro.RankMarker.gh_wide_read_absolute
