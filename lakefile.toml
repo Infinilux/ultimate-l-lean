@@ -145,6 +145,7 @@ globs = [
   "UltimateL_WoodinGHBoundedGeneratorPowerset",
   "UltimateL_WoodinGHODCodingCharts",
   "UltimateL_WoodinGHODFinePowerset",
+  "UltimateL_WoodinGHWoodinLocalCodeBound",
   "UltimateL_WoodinGHSteelJointMatrix",
   "UltimateL_WoodinGHSteelUniformAttempt",
   "UltimateL_WoodinGHSteelODTreeRecode",
