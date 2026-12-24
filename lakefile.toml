@@ -155,6 +155,7 @@ globs = [
   "UltimateL_WoodinGHSteelODTreeRecode",
   "UltimateL_WoodinGHSteelScaleFromReflection",
   "UltimateL_WoodinGHSteelFourSlice",
+  "UltimateL_WoodinGHSteelCollectedSigma",
   "UltimateL_WoodinGHSteelFullScale",
   "UltimateL_WoodinGHSteelStationaryProjection",
   "UltimateL_WoodinGHSteelHomWitnessPullback",
