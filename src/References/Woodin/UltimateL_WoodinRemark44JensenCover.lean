@@ -101,7 +101,7 @@ theorem ja_flat_rudimentary {S α Y U : M.Domain}
 section RealImages
 local_alias "I" => kp_pair_l (ZF.modelsKP Z)
 
-private theorem baire_union_surj {ω R S H U f g : M.Domain}
+theorem baire_union_surj {ω R S H U f g : M.Domain}
     (real : Baire_d I ω R) (un : M.IsUnionOfTwo U S H)
     (fF : M.IsSetFunctionFromTo I f R S) (fO : M.IsSetSurjectiveOnto I f R S)
     (gF : M.IsSetFunctionFromTo I g R H) (gO : M.IsSetSurjectiveOnto I g R H) :
