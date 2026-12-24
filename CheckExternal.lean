@@ -180,6 +180,7 @@ import UltimateL_WoodinGHLeftmostOD
 import UltimateL_WoodinGHMarkedLiftSystems
 import UltimateL_WoodinGHUnionCountReduction
 import UltimateL_WoodinGHUnionOrdinalFiber
+import UltimateL_WoodinGHFixedCofinalCut
 import UltimateL_WoodinGHFixedFirstGap
 import UltimateL_WoodinGHFixedHfBasis
 import UltimateL_WoodinGHFixedHfFull
@@ -8952,6 +8953,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_union_omitted_name_fiber
 #print axioms UltimateL.Intro.RankMarker.gh_union_failed_fiber_bound
 #print axioms UltimateL.Intro.RankMarker.gh_union_separation_of_ordinal_basis
+
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_root_generates
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_high_proper_cut
+#print axioms UltimateL.Intro.RankMarker.gh_fixed_cut_generates
 
 #print axioms UltimateL.Intro.RankMarker.gh_fixed_minimum_real_cof_of_trace
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.gh_fixed_graph_scs_or_high
