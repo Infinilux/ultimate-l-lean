@@ -144,3 +144,28 @@ needs identification and transfer to Hom. A single elementary embedding
 is not recorded here as a proved proper-class iteration or as membership
 of its diagram in Hom. For the unrelativized analogue and its additional
 iteration argument, see Kunen's theorem in Jech, *Set Theory*, Thm. 18.20.
+
+## Native ZF at the actual marked critical stage
+
+`measured_marked_critical_embedding` strengthens the same elementary
+self-map of the whole original inner model: its critical point is exactly κ.
+For each α<κ an outer measure-positive fibre gives a native definable fibre;
+all members of the collapsed constant α are constants. Internal outer
+foundation applied to the definable shift then fixes every such ordinal.
+The nonconstant identity class below jκ forces κ<jκ.
+
+`measured_marked_native_stage` constructs *the actual*
+`Vκ^N` and `Jκ(TC({C,ℝ}))^N` and proves that both model ZF. For the
+second it also obtains the exact ordinal cut κ and its own recognition of the
+same relative constructible universe. The proof does not import ZFC into
+N, use a well-order of its reals, require that the outer measure belongs to
+N, or transfer an outer rank powerset to N. The native rank history and the
+outer-definable graph first show that j fixes all of native Vκ pointwise.
+Given a relation F in N total on D∈Vκ with output in Vκ, the single set
+Vκ∈j(Vκ) bounds the lifted witnesses for j(F) on the unchanged D;
+elementarity brings a witness bound back inside Vκ. This proves all the
+native collection instances rather than postulating replacement in a chart.
+
+This supplies the good original set stage for the marked-indiscernible
+construction of the Case 2 sharp. It is not a proof of class iterability,
+closure of Hom* under marked sharps, or the reflection theorem.

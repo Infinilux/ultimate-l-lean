@@ -1,4 +1,4 @@
-import UltimateL_WoodinSteelSharpTraceRange
+import UltimateL_WoodinSteelSharpTraceCritical
 import UltimateL_WoodinGHScottLeast
 /-! A genuine, nontrivial, outer-definable elementary self-embedding of the
 entire marked L(C,R), constructed from the high outer measure. -/
@@ -34,7 +34,7 @@ private theorem same_range_iso {P : Structure.{0}} (v : FullMap P M)
   exact ⟨p,ι.inj ((eq p).trans h)⟩
 
 set_option maxHeartbeats 2400000 in
-theorem measured_marked_self_embedding {w R C S θ κ : N.Domain} {U : M.Domain}
+theorem measured_marked_critical_embedding {w R C S θ κ : N.Domain} {U : M.Domain}
     (real : Baire_d J w R) (cr : N.MemberSubset C R) (seed : Seed (M:=N) C R S)
     (whole : ∀ x, La_d (M:=N) S x) (rangeS : ∀ y, La_d (M:=M) (ι.map S) y ↔ ∃ x,ι.map x=y)
     (th : Theta J R θ) (ok : N.IsOrdinal κ) (ad : AD_d J)
@@ -46,6 +46,7 @@ theorem measured_marked_self_embedding {w R C S θ κ : N.Domain} {U : M.Domain}
       (∀ {n} (φ : Formula 1 n), φ.FreeClosed → ∀ ρ : Env N n,
         Formula.satisfies (image_env_l j ρ) φ ↔ Formula.satisfies ρ φ) ∧
       (∀ x, N.mem x S ∨ x=S → j x=x) ∧ j C=C ∧ j R=R ∧ (∀ r, N.mem r R → j r=r) ∧
+      (∀ i, N.mem i κ → j i=i) ∧ N.mem κ (j κ) ∧
       (∃ a, N.mem a (j κ) ∧ ∀ i, N.mem i κ → j i≠a) ∧
       ∀ x y, TraceShift (M:=M) (ι.map S) (ι.map κ) U (ι.map x) (ι.map y) ↔ j x=y := by
   let u := trace_filter W Z ι ultra
@@ -64,10 +65,26 @@ theorem measured_marked_self_embedding {w R C S θ κ : N.Domain} {U : M.Domain}
   let j (x : N.Domain) := k.map (j₀ x)
   have fix x (xs : N.mem x S ∨ x=S) : j x=x := ι.inj ((ke _).trans
     (collapse_fixes_seed_point W Z ι rangeS ultra ch v vals rows real cr seed xs (im x)))
+  have low (i : N.Domain) (ik : N.mem i κ) : j i=i := ι.inj ((ke _).trans
+    (collapse_fixes_short_ordinal W Z ι ultra rangeS ch v vals ok cc ik (im i)))
+  have sub (i : N.Domain) (ik : N.mem i κ) : N.mem i (j κ) := low i ik ▸
+    k.mem.mpr ((nu_pred_image_member_l J u (im i) (im κ)).mpr ik)
+  have moved : N.mem κ (j κ) := by
+    have oj' : M.IsOrdinal (ι.map (j κ)) := by
+      change M.IsOrdinal (ι.map (k.map (j₀ κ)))
+      rw [ke]
+      exact shifted_ordinal W Z ι ultra ch v ok (im κ)
+    have oj : N.IsOrdinal (j κ) := (KP.kp_ord_image_l K₀ K ι.map ι.inj ι.full).mpr oj'
+    rcases ok.trichotomy W.1 oj (KP.difference_exists_d K₀) (KP.intersection_exists_d K₀ _ _) with same|lt|gt
+    · obtain ⟨a,ak,notconst⟩ := miss
+      have ia : N.mem (k.map a) κ := (same _).mpr (k.mem.mpr ak)
+      exact (notconst _ ia (k.inj (low _ ia))).elim
+    · exact lt
+    · exact (KP.mem_irrefl_d K₀ _ (sub _ gt)).elim
   obtain ⟨p,hp,tc⟩ := seed
   have cs := tc.1 p tc.2.1 C ((hp C).mpr (.inl rfl))
   have rs := tc.1 p tc.2.1 R ((hp R).mpr (.inr rfl))
-  refine ⟨j,k.inj.comp inj,?_,fix,fix C (.inl cs),fix R (.inl rs),fun r rr => fix r (.inl (tc.1 R rs r rr)),?_,?_⟩
+  refine ⟨j,k.inj.comp inj,?_,fix,fix C (.inl cs),fix R (.inl rs),fun r rr => fix r (.inl (tc.1 R rs r rr)),low,moved,?_,?_⟩
   · intro n φ closed ρ
     let τ : Env P n := image_env_l j₀ ρ
     exact (gh_onto_truth k onto φ τ).symm.trans (elem φ closed ρ τ (fun _ => rfl))
@@ -82,5 +99,25 @@ theorem measured_marked_self_embedding {w R C S θ κ : N.Domain} {U : M.Domain}
     · intro eq
       exact ⟨j₀ x,im x,(ke _).symm.trans (congrArg ι.map eq)⟩
 
+set_option maxHeartbeats 2400000 in
+theorem measured_marked_self_embedding {w R C S θ κ : N.Domain} {U : M.Domain}
+    (real : Baire_d J w R) (cr : N.MemberSubset C R) (seed : Seed (M:=N) C R S)
+    (whole : ∀ x, La_d (M:=N) S x) (rangeS : ∀ y, La_d (M:=M) (ι.map S) y ↔ ∃ x,ι.map x=y)
+    (th : Theta J R θ) (ok : N.IsOrdinal κ) (ad : AD_d J)
+    (minimum : ∀ Q, N.IsPowerSetOf Q R → InternalWadgeMinimal w R Q) (tk : N.mem θ κ)
+    (wk : N.mem w κ) (dc : Dc_d I (ι.map w))
+    (ultra : Maximal_d (ℳ:=M) (ι.map κ) U) (np : Ed_nonprincipal_d (M:=M) U)
+    (cc : Ed_complete_d (M:=M) (ι.map κ) (ι.map κ) U) :
+    ∃ j : N.Domain → N.Domain, Function.Injective j ∧
+      (∀ {n} (φ : Formula 1 n), φ.FreeClosed → ∀ ρ : Env N n,
+        Formula.satisfies (image_env_l j ρ) φ ↔ Formula.satisfies ρ φ) ∧
+      (∀ x, N.mem x S ∨ x=S → j x=x) ∧ j C=C ∧ j R=R ∧ (∀ r, N.mem r R → j r=r) ∧
+      (∃ a, N.mem a (j κ) ∧ ∀ i, N.mem i κ → j i≠a) ∧
+      ∀ x y, TraceShift (M:=M) (ι.map S) (ι.map κ) U (ι.map x) (ι.map y) ↔ j x=y := by
+  obtain ⟨j,inj,elem,fs,fc,fr,pts,_crit,_moved,extra,graph⟩ :=
+    measured_marked_critical_embedding W Z ι real cr seed whole rangeS th ok ad minimum tk wk dc ultra np cc
+  exact ⟨j,inj,elem,fs,fc,fr,pts,extra,graph⟩
+
+#print axioms measured_marked_critical_embedding
 #print axioms measured_marked_self_embedding
 end UltimateL.Intro.RankMarker.SteelCaseTwo

@@ -1258,7 +1258,11 @@ import UltimateL_WoodinSteelSharpTraceCollapse
 import UltimateL_WoodinSteelSharpTraceOrdinals
 import UltimateL_WoodinSteelSharpTraceSeed
 import UltimateL_WoodinSteelSharpTraceRange
+import UltimateL_WoodinSteelSharpTraceCritical
 import UltimateL_WoodinSteelSharpSelfEmbedding
+import UltimateL_WoodinSteelSharpCriticalRank
+import UltimateL_WoodinSteelSharpCriticalZF
+import UltimateL_WoodinSteelSharpNativeStage
 import UltimateL_WoodinGHSteelTrangOldCoincidence
 import UltimateL_WoodinGHSteelTrangOldThreshold
 import UltimateL_WoodinGHPositiveDescent
@@ -9264,6 +9268,13 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.collapse_fixes_seed_point
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.collapse_range_exact
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measured_marked_self_embedding
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.small_ordinal_members
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.collapse_fixes_short_ordinal
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measured_marked_critical_embedding
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.critical_rank_fixed
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.bounded_rank_models_zf
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.critical_collection
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measured_marked_native_stage
 #print axioms UltimateL.Intro.RankMarker.gh_steel_trang_reflection_of_all_scs
 #print axioms UltimateL.Intro.RankMarker.gh_marked_scs_basis_of_all
 #print axioms UltimateL.Intro.RankMarker.gh_separation_of_marked_scs_martin
