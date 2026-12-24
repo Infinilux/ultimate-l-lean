@@ -3,6 +3,8 @@ import UltimateL_WoodinGHSlidingPresentedLengths
 import UltimateL_WoodinGHBooleanPacketBound
 import UltimateL_WoodinGHBoundedGeneratorCode
 import UltimateL_WoodinGHBoundedGeneratorPowerset
+import UltimateL_WoodinGHODCodingCharts
+import UltimateL_WoodinGHODFinePowerset
 import UltimateL_WoodinGHSteelJointMatrix
 import UltimateL_WoodinGHNormHardPackedPass
 import UltimateL_WoodinGHNormIntrinsicPacket
@@ -9578,3 +9580,11 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_family_matrix
 #print axioms UltimateL.Intro.RankMarker.gh_joint_matrix_of_scs
 #print axioms UltimateL.Intro.RankMarker.gh_traced_joint_four_matrix
+
+#print axioms UltimateL.Intro.RankMarker.gh_od_moschovakis
+#print axioms UltimateL.Intro.RankMarker.gh_od_coding_choices
+#print axioms UltimateL.Intro.RankMarker.gh_od_subset_chart
+#print axioms UltimateL.Intro.RankMarker.gh_od_subset_surjection
+#print axioms UltimateL.Intro.RankMarker.gh_od_fine_of_od_surjection
+#print axioms UltimateL.Intro.RankMarker.gh_od_fine_bounded_powerset
+#print axioms UltimateL.Intro.RankMarker.gh_bounded_generator_fine_measure

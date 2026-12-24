@@ -1,0 +1,13 @@
+Lean 4.36.0, strict -DwarningAsError=true, targeted real modules with actual compiled imports (no full Lake build).
+=== UltimateL_WoodinGHODCodingCharts ===
+'UltimateL.Intro.RankMarker.gh_od_moschovakis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_od_coding_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_od_subset_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_od_subset_surjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== UltimateL_WoodinGHODFinePowerset ===
+'UltimateL.Intro.RankMarker.gh_bounded_generator_fine_measure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_od_fine_of_od_surjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_od_fine_bounded_powerset' depends on axioms: [propext, Classical.choice, Quot.sound]
