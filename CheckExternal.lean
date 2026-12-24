@@ -6,6 +6,9 @@ import UltimateL_WoodinGHBoundedGeneratorPowerset
 import UltimateL_WoodinGHODCodingCharts
 import UltimateL_WoodinGHODFinePowerset
 import UltimateL_WoodinGHSteelJointMatrix
+import UltimateL_WoodinGHSteelUniformAttempt
+import UltimateL_WoodinGHSteelODTreeRecode
+import UltimateL_WoodinGHSteelScaleFromReflection
 import UltimateL_WoodinGHNormHardPackedPass
 import UltimateL_WoodinGHNormIntrinsicPacket
 import UltimateL_WoodinGHNormIntrinsicWitness
@@ -9580,6 +9583,15 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_family_matrix
 #print axioms UltimateL.Intro.RankMarker.gh_joint_matrix_of_scs
 #print axioms UltimateL.Intro.RankMarker.gh_traced_joint_four_matrix
+
+-- Steel DMT §7.2 positive tree construction and native semiscale.
+#print axioms UltimateL.Intro.RankMarker.gh_steel_uniform_attempt_tree
+#print axioms UltimateL.Intro.RankMarker.gh_steel_uniform_attempt_projection
+#print axioms UltimateL.Intro.RankMarker.gh_steel_uniform_attempt_tree_od
+#print axioms UltimateL.Intro.RankMarker.gh_ordinal_od_tree_recode
+#print axioms UltimateL.Intro.RankMarker.gh_steel_uniform_matrix_tree
+#print axioms UltimateL.Intro.RankMarker.gh_woodin_pointwise_od_trees_of_scs_reflection
+#print axioms UltimateL.Intro.RankMarker.gh_woodin_native_semiscale_of_scs_reflection
 
 #print axioms UltimateL.Intro.RankMarker.gh_od_moschovakis
 #print axioms UltimateL.Intro.RankMarker.gh_od_coding_choices
