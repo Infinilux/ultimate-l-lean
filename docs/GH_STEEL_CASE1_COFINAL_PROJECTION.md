@@ -177,3 +177,35 @@ the factory to comparisons for which that quotient is constructed.
 This transport theorem does not assert that an arbitrary commuting
 full map is a small forcing inclusion. Strict Lean 4.36.0 checks and
 the standard axiom trio apply to the new transport endpoints.
+
+
+
+### The literal shell generic and the closed witness-section assertion
+
+`steel_native_pair_probe_with_quotient_l` retains the existing
+signed-tree construction, but passes its genuine intermediate quotient
+to the generic comparison. It uses the filter actually read from the
+given copied shell, not a replacement selected through one positive
+condition. `NativeShellFactor` exposes the old-index dense basis,
+accepted top, actual quotient generic and the full isomorphism over
+every lower value. The former probe endpoint is unchanged as a
+corollary.
+
+`gh_steel_checked_top_shell` proves preservation of an arbitrary
+closed symmetric-real test along precisely this quotient. It restricts
+the quotient to its small dense basis with the top adjoined, preserves
+all checked lower values under the dense isomorphism, then uses
+literal fresh-ground absorption. In particular a real which is new
+over the original ground but already belongs to the lower extension
+is allowed as a checked parameter in the comparison.
+
+`ghSteelCase1SymmetricChosen_m` is the stronger closed assertion
+required for extracting a witness: it computes the two lifted
+predicates from the actual trees and says that the exact section
+defined by the fixed matrix at the saved first level itself
+satisfies the original HC witness formula. The assertion does not
+replace this section by an arbitrary successful set. To finish
+Case 1 one must still transfer the section to the ordinary ground
+test through its raw cofinal tower, use that test in both signed-tree
+premises, and lower the resulting witness into the required Hom
+pointclass.

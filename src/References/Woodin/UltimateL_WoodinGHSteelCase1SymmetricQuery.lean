@@ -182,5 +182,121 @@ theorem gh_steel_case1_query_same_symmetric_product {n : Nat} (Z : M.Models ZF)
       Formula.satisfies (ghSteelCase1CheckedEnv R₁ j₁ params) (ghSteelCase1SymmetricQuery_m φ ψ) :=
   gh_steel_symmetric_checked_formula_same Z hw fa prod name empty (ghSteelCase1SymmetricQuery_m φ ψ)
     (gh_steel_case1_symmetric_query_closed φ ψ closed) params g₀ g₁ j₀ j₁ ck₀ ck₁ v₀ v₁
+
+private def ghSteelChosenReadSlots {n : Nat} (i : Fin (n+3)) : Term (n+12) :=
+  .bound ⟨if i.val = 0 then 3 else if i.val = 1 then 11 else if i.val = 2 then 0 else i.val+9,
+    by repeat' first | omega | split⟩
+
+/-- The first-stage section itself is a witness.  Outer coordinates:
+A, R*, ω, seed, zero, the two HC indices, β, C, and the checked real
+row.  The matrix receives A, C, the query point, and that same row. -/
+noncomputable def ghSteelSelectedChosen_m {n : Nat} (φ : HcTwoFormula 0)
+    (ψ : Formula 1 (n+3)) : Formula 1 (n+9) :=
+  .existsE (.existsE
+    (.conj (Relative.ja_value_m (.bound 5) (.bound 9) (.bound 1))
+      (.conj (.mem (.bound 2) (.bound 1))
+        (.conj (.mem .newest (.bound 1))
+          (.conj (Formula.subset .newest (.bound 3))
+            (.conj (ghSteelSelectedFormula φ Fin.elim0 (.bound 4) (.bound 6) (.bound 7) (.bound 8)
+              (.bound 3) (.bound 2) .newest)
+              (Formula.forallMem (.bound 3) (.iff (.mem .newest (.bound 1))
+                (lr_rel_m ψ (.bound 2) ghSteelChosenReadSlots)))))))))
+
+theorem gh_steel_selected_chosen_closed {n : Nat} (φ : HcTwoFormula 0)
+    (ψ : Formula 1 (n+3)) (cl : ψ.FreeClosed) : (ghSteelSelectedChosen_m φ ψ).FreeClosed := by
+  simp only [ghSteelSelectedChosen_m,Definitional.Formula.FreeClosed]
+  exact ⟨Relative.ja_value_m_freeClosed _ _ _ rfl rfl rfl,⟨rfl,rfl⟩,⟨rfl,rfl⟩,
+    (Formula.subset_freeClosed_iff ..).mpr ⟨rfl,rfl⟩,
+    gh_steel_selected_formula_closed φ Fin.elim0 _ _ _ _ _ _ _ (fun i => Fin.elim0 i) rfl rfl rfl rfl rfl rfl rfl,
+    ⟨⟨rfl,rfl⟩,⟨rfl,rfl⟩,lr_rel_closed_l ψ cl _ _ rfl (fun _ => rfl)⟩⟩
+
+def GhSteelChosenRead {n : Nat} (ψ : Formula 1 (n+3)) (ρ : Env M (n+9))
+    (D B x : M.Domain) : Prop :=
+  Formula.satisfies (((ρ.push D).push B).push x) (lr_rel_m ψ (.bound 2) ghSteelChosenReadSlots)
+
+set_option maxHeartbeats 4400000 in
+theorem gh_steel_selected_chosen_sat {n : Nat} (ZM : M.Models ZF) (φ : HcTwoFormula 0)
+    (ψ : Formula 1 (n+3)) (ρ : Env M (n+9)) :
+    Formula.satisfies ρ (ghSteelSelectedChosen_m φ ψ) ↔
+      ∃ D B, Relative.Ja_value_d (ρ.bound 3) (ρ.bound 7) D ∧
+        M.mem (ρ.bound 0) D ∧ M.mem B D ∧ M.MemberSubset B (ρ.bound 1) ∧
+        φ.truth (GhSteelSelectedHC (ρ.bound 2) (ρ.bound 4) (ρ.bound 5) (ρ.bound 6) (ρ.bound 1))
+          (ρ.bound 0) B Fin.elim0 ∧
+        ∀ x, M.mem x (ρ.bound 1) → (M.mem x B ↔ GhSteelChosenRead ψ ρ D B x) := by
+  simp only [ghSteelSelectedChosen_m,Formula.satisfies_exists_iff,Formula.satisfies_conj_iff]
+  refine exists_congr fun D => exists_congr fun B => ?_
+  let η := (ρ.push D).push B
+  refine and_congr (Relative.ja_value_sat_l η (.bound 5) (.bound 9) (.bound 1)) ?_
+  simp only [Formula.satisfies_mem_iff,Formula.satisfies_subset_iff]
+  refine and_congr Iff.rfl (and_congr Iff.rfl (and_congr Iff.rfl (and_congr ?_ ?_)))
+  · refine (gh_steel_selected_formula_sat ZM.1 φ η Fin.elim0 (.bound 4) (.bound 6)
+      (.bound 7) (.bound 8) (.bound 3) (.bound 2) .newest).trans ?_
+    have zero : (fun i => ((Fin.elim0 i : Term (n+11))).eval η) =
+        (Fin.elim0 : Fin 0 → M.Domain) := funext (fun i => Fin.elim0 i)
+    rw [zero]
+    rfl
+  · refine (Formula.satisfies_forallMem_iff ..).trans (forall_congr' fun x =>
+      forall_congr' fun _ => ?_)
+    exact (Formula.satisfies_iff_iff ..).trans (iff_congr (Formula.satisfies_mem_iff ..) Iff.rfl)
+
+private def ghSteelCase1ChosenField {n : Nat} (i : Fin (n+9)) : Fin (n+15) :=
+  ⟨if i.val = 0 then 2 else if i.val = 1 then 3 else if i.val = 2 then 4 else
+    if i.val = 3 then 0 else if i.val = 4 then 5 else if i.val = 5 then 6 else
+    if i.val = 6 then 7 else if i.val = 7 then 14 else if i.val = 8 then 1 else i.val+6,
+    by repeat' first | omega | split⟩
+
+def ghSteelCase1ChosenEnv {n : Nat} (ρ : Env M (n+12))
+    (A C S : M.Domain) : Env M (n+9) :=
+  ⟨fun i => (((ρ.push A).push C).push S).bound (ghSteelCase1ChosenField i),ρ.free⟩
+
+/-- Closed symmetric-collapse assertion that the very set defined by ψ
+at the checked first height is an original φ-witness.  In contrast to
+the stage assertion, this rules out substituting an unrelated witness. -/
+noncomputable def ghSteelCase1SymmetricChosen_m {n : Nat} (φ : HcTwoFormula 0)
+    (ψ : Formula 1 (n+3)) : Formula 1 (n+12) :=
+  .existsE (.existsE (.existsE
+    (.conj (ghSteelProjectionSection_m (.bound 4) (.bound 8) (.bound 9) (.bound 10) (.bound 3) (.bound 2))
+      (.conj (ghSteelProjectionSection_m (.bound 4) (.bound 11) (.bound 12) (.bound 13) (.bound 3) (.bound 1))
+        (.conj (ghSteelRealSeed_m (.bound 1) (.bound 3) .newest)
+          (.conj (ghSteelSelectedSavedStage_m φ .newest (.bound 4) (.bound 5) (.bound 6) (.bound 7)
+            (.bound 3) (.bound 2) (.bound 14))
+            ((ghSteelSelectedChosen_m φ ψ).rename ghSteelCase1ChosenField)))))))
+
+theorem gh_steel_case1_symmetric_chosen_closed {n : Nat} (φ : HcTwoFormula 0)
+    (ψ : Formula 1 (n+3)) (cl : ψ.FreeClosed) :
+    (ghSteelCase1SymmetricChosen_m φ ψ).FreeClosed := by
+  simp only [ghSteelCase1SymmetricChosen_m,Definitional.Formula.FreeClosed]
+  exact ⟨ghSteelProjectionSection_m_freeClosed _ _ _ _ _ _ rfl rfl rfl rfl rfl rfl,
+    ghSteelProjectionSection_m_freeClosed _ _ _ _ _ _ rfl rfl rfl rfl rfl rfl,
+    ghSteelRealSeed_m_freeClosed _ _ _ rfl rfl rfl,
+    gh_steel_selected_saved_stage_closed φ _ _ _ _ _ _ _ _ rfl rfl rfl rfl rfl rfl rfl rfl,
+    (Definitional.Formula.freeClosed_rename _ _).mpr (gh_steel_selected_chosen_closed φ ψ cl)⟩
+
+set_option maxHeartbeats 6500000 in
+theorem gh_steel_case1_symmetric_chosen_sat {n : Nat} (ZM : M.Models ZF) (φ : HcTwoFormula 0)
+    (ψ : Formula 1 (n+3)) (ρ : Env M (n+12)) :
+    Formula.satisfies ρ (ghSteelCase1SymmetricChosen_m φ ψ) ↔
+      ∃ A C S, GhSteelProjectionSection ZM (ρ.bound 1) (ρ.bound 5) (ρ.bound 6)
+          (ρ.bound 7) (ρ.bound 0) A ∧
+        GhSteelProjectionSection ZM (ρ.bound 1) (ρ.bound 8) (ρ.bound 9)
+          (ρ.bound 10) (ρ.bound 0) C ∧ Seed (M:=M) C (ρ.bound 0) S ∧
+        GhSteelSelectedFirstStage (n:=0) φ
+          ⟨fun i => [A,ρ.bound 0,ρ.bound 1,S,ρ.bound 2,ρ.bound 3,ρ.bound 4].get i,ρ.free⟩ (ρ.bound 11) ∧
+        Formula.satisfies (ghSteelCase1ChosenEnv ρ A C S) (ghSteelSelectedChosen_m φ ψ) := by
+  simp only [ghSteelCase1SymmetricChosen_m,Formula.satisfies_exists_iff,Formula.satisfies_conj_iff,
+    Formula.satisfies_rename]
+  refine exists_congr fun A => exists_congr fun C => exists_congr fun S => ?_
+  let σ := ((ρ.push A).push C).push S
+  refine and_congr ?_ (and_congr ?_ (and_congr ?_ (and_congr ?_ Iff.rfl)))
+  · exact ghSteelProjectionSection_sat_l ZM ZM.1 σ
+      (.bound 4) (.bound 8) (.bound 9) (.bound 10) (.bound 3) (.bound 2)
+  · exact ghSteelProjectionSection_sat_l ZM ZM.1 σ
+      (.bound 4) (.bound 11) (.bound 12) (.bound 13) (.bound 3) (.bound 1)
+  · exact ghSteelRealSeed_sat_l ZM.1 σ (.bound 1) (.bound 3) .newest
+  · exact gh_steel_selected_saved_stage_sat ZM φ σ .newest (.bound 4)
+      (.bound 5) (.bound 6) (.bound 7) (.bound 3) (.bound 2) (.bound 14)
+
+#print axioms gh_steel_selected_chosen_sat
+#print axioms gh_steel_case1_symmetric_chosen_sat
 #print axioms gh_steel_case1_query_same_symmetric_product
 end UltimateL.Intro.RankMarker
