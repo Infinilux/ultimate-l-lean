@@ -85,7 +85,7 @@ private theorem source_for_treeBaire (pc : Wd_proper_d I)
 
 /-- Both signs use the same countable pool. A witnessing row may depend
 on the real. This is the weak, measured-tree conclusion. -/
-private theorem absorbed_pair (pc : Wd_proper_d I)
+theorem absorbed_pair (pc : Wd_proper_d I)
     (real : Baire_d I w R) (tree : TreeBaire Z w R A)
     (ok : M.IsOrdinal κ) (wk : M.mem w κ) :
     ∃ H Y F T S U, M.IsCartesianProduct I Y w H ∧ Fseq_space_d I w Y F ∧
