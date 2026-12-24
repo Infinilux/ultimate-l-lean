@@ -9654,3 +9654,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_steel_ct_case1_stationary_read
 
 #print axioms UltimateL.Sealing.Measure.steel_ct_measured_hc_witness_of_named_pair
+
+#print axioms YesMetaZFC.SetTheory.Descriptive.gh_wide_bjoin_exists_l
+#print axioms YesMetaZFC.SetTheory.Descriptive.gh_wide_bcode_union_l
+#print axioms UltimateL.Intro.RankMarker.gh_wide_family_alphabet
+#print axioms UltimateL.Intro.RankMarker.gh_wide_native_join
+#print axioms UltimateL.Intro.RankMarker.gh_wide_native_union
+#print axioms UltimateL.Intro.RankMarker.gh_wide_code_read_iff

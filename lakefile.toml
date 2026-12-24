@@ -147,6 +147,8 @@ globs = [
   "UltimateL_WoodinGHODFinePowerset",
   "UltimateL_WoodinGHRelativePacketRead",
   "UltimateL_WoodinGHWoodinLocalCodeBound",
+  "UltimateL_WoodinGHWoodinWideBorel",
+  "UltimateL_WoodinGHWoodinWideCode",
   "UltimateL_WoodinGHSteelJointMatrix",
   "UltimateL_WoodinGHSteelUniformAttempt",
   "UltimateL_WoodinGHSteelODTreeRecode",

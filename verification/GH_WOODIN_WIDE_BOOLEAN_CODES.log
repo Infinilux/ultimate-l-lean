@@ -1,0 +1,12 @@
+Lean 4.36.0; strict -DwarningAsError=true, pinned YesMetaZFC source/cache.
+UltimateL_WoodinGHWoodinWideBorel
+'YesMetaZFC.SetTheory.Descriptive.gh_wide_bjoin_exists_l' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YesMetaZFC.SetTheory.Descriptive.gh_wide_bcode_union_l' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+UltimateL_WoodinGHWoodinWideCode
+'UltimateL.Intro.RankMarker.gh_wide_btree_alphabet_lift' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_wide_code_read_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_wide_family_alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_wide_native_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_wide_native_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+
