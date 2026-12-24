@@ -23,7 +23,7 @@ local_alias "I" => kp_pair_l (ZF.modelsKP ZM)
 private set_predicate GhSteelProjectionSection / ghSteelProjectionSection_m (w Q X T R B) in M using I :=
   ⟪∀ x, x ∈ B ↔ x ∈ R ∧ tp_projection_sat_l(w,w,Q,X,T,x)⟫
 
-private set_predicate GhSteelRealSeed / ghSteelRealSeed_m (C R S) in M :=
+set_predicate GhSteelRealSeed / ghSteelRealSeed_m (C R S) in M :=
   ⟪∃ p, pair_sat_l(p,C,R) ∧ tc_sat_l(p,S)⟫
 
 end Syntax
@@ -239,6 +239,152 @@ theorem gh_steel_selected_chosen_sat {n : Nat} (ZM : M.Models ZF) (φ : HcTwoFor
       forall_congr' fun _ => ?_)
     exact (Formula.satisfies_iff_iff ..).trans (iff_congr (Formula.satisfies_mem_iff ..) Iff.rfl)
 
+
+
+def ghSteelChosenPointRow {n : Nat} (ρ : Env M (n+9)) (x : M.Domain)
+    (i : Fin (n+3)) : M.Domain :=
+  if i.val = 0 then ρ.bound 0 else if i.val = 1 then ρ.bound 8 else
+    if i.val = 2 then x else ρ.bound ⟨i.val+6,by omega⟩
+
+def ghSteelChosenPointEnv {n : Nat} (ρ : Env M (n+9)) (x : M.Domain) : Env M (n+10) :=
+  ⟨fun i => if hi : i.val < 7 then ρ.bound ⟨i.val,by omega⟩
+    else ghSteelChosenPointRow ρ x ⟨i.val-7,by omega⟩,ρ.free⟩
+
+def ghSteelChosenOrdinaryEnv {n : Nat} (ρ : Env M (n+9)) (x : M.Domain) : Env M (n+7) :=
+  ⟨fun i => if hi : i.val < 4 then ρ.bound ⟨i.val,by omega⟩
+    else ghSteelChosenPointRow ρ x ⟨i.val-4,by omega⟩,ρ.free⟩
+
+set_option maxHeartbeats 4100000 in
+theorem gh_steel_chosen_point_read {n : Nat} (ψ : Formula 1 (n+3))
+    (ρ : Env M (n+9)) (D B x : M.Domain) :
+    GhSteelChosenRead ψ ρ D B x ↔
+      ghSteelSelectedReadAt ψ (ghSteelChosenPointEnv ρ x) (ρ.bound 7) D := by
+  unfold GhSteelChosenRead
+  rw [lr_rel_open_sat_l,gh_steel_selected_read_at_eval]
+  have rows (i : Fin (n+3)) : (ghSteelChosenReadSlots i).eval (((ρ.push D).push B).push x) =
+      (ghSteelChosenPointEnv ρ x).bound ⟨i.val+7,by omega⟩ := by
+    have hi : i.val+7-7 < n+3 := by simpa only [Nat.add_sub_cancel] using i.isLt
+    have ei : (⟨i.val+7-7,hi⟩ : Fin (n+3)) = i := Fin.ext (Nat.add_sub_cancel _ _)
+    change (((ρ.push D).push B).push x).bound _ =
+      (if h : i.val+7 < 7 then ρ.bound ⟨i.val+7,by omega⟩
+        else ghSteelChosenPointRow ρ x ⟨i.val+7-7,hi⟩)
+    rw [dite_eq_right (show ¬ i.val+7 < 7 by omega),ei]
+    unfold ghSteelChosenPointRow
+    by_cases h0 : i.val = 0
+    · simp only [h0]
+      rfl
+    · by_cases h1 : i.val = 1
+      · simp only [h1]
+        rfl
+      · by_cases h2 : i.val = 2
+        · simp only [h2]
+          rfl
+        · simp only [h0,h1,h2,ite_false]
+          have remove : (⟨i.val+9,by omega⟩ : Fin (n+12)) =
+              (⟨i.val+6,by omega⟩ : Fin (n+9)).succ.succ.succ :=
+            Fin.ext (by simp only [Fin.val_succ])
+          exact congrArg (((ρ.push D).push B).push x).bound remove
+  change Lr_env_d D ρ.free ψ _ ↔ Lr_env_d D ρ.free ψ _
+  rw [funext rows]
+
+set_option maxHeartbeats 8000000 in
+/-- In an ordinary all-real model, the chosen section is an actual
+native HC witness and its membership is the ordinary first-read test,
+with the very same original predicate, relative seed and matrix. -/
+theorem gh_steel_chosen_extract_native {n : Nat} (Z : M.Models ZF) (φ : HcTwoFormula 0)
+    (ψ : Formula 1 (n+3)) (ρ : Env M (n+9))
+    (baire : Baire_d (kp_pair_l (ZF.modelsKP Z)) (ρ.bound 2) (ρ.bound 1))
+    (ow : M.mem (ρ.bound 4) (ρ.bound 2))
+    (idx : Kc_index_d (kp_pair_l (ZF.modelsKP Z)) (ρ.bound 2) (ρ.bound 5) (ρ.bound 6))
+    (first : GhSteelSelectedFirstStage φ (ghSteelChosenPointEnv ρ (ρ.bound 4)) (ρ.bound 7))
+    (chosen : Formula.satisfies ρ (ghSteelSelectedChosen_m φ ψ)) :
+    ∃ B, HcWitnessAt (ρ.bound 3) (ρ.bound 2) (ρ.bound 1) (ρ.bound 0) (ρ.bound 7) B φ Fin.elim0 ∧
+      ∀ x, M.mem x (ρ.bound 1) →
+        (M.mem x B ↔ Formula.satisfies (ghSteelChosenOrdinaryEnv ρ x) (hcFirstRead_m φ ψ)) := by
+  obtain ⟨D,B,lev,ha,hb,sub,truth,read⟩ := (gh_steel_selected_chosen_sat Z φ ψ ρ).mp chosen
+  have whole : GhSteelSelectedHC (ρ.bound 2) (ρ.bound 4) (ρ.bound 5) (ρ.bound 6) (ρ.bound 1) =
+      Kh_counted_d (ρ.bound 2) :=
+    funext (fun x => propext (gh_steel_selected_hc_all Z baire ow idx x))
+  refine ⟨B,⟨D,lev,ha,hb,sub,whole ▸ truth⟩,?_⟩
+  intro x hx
+  have same : GhSteelSelectedFirstStage φ (ghSteelChosenPointEnv ρ x) (ρ.bound 7) := first
+  have nativeRows (i : Fin (n+3)) : (ghSteelChosenOrdinaryEnv ρ x).bound ⟨i.val+4,Nat.add_lt_add_right i.isLt 4⟩ =
+      (ghSteelChosenPointEnv ρ x).bound ⟨i.val+7,Nat.add_lt_add_right i.isLt 7⟩ := by
+    have ne₄ : ¬ i.val+4 < 4 := by omega
+    have ne₇ : ¬ i.val+7 < 7 := by omega
+    have calc₄ : (⟨i.val+4-4,by simpa only [Nat.add_sub_cancel] using i.isLt⟩ : Fin (n+3)) = i :=
+      Fin.ext (Nat.add_sub_cancel _ _)
+    have calc₇ : (⟨i.val+7-7,by simpa only [Nat.add_sub_cancel] using i.isLt⟩ : Fin (n+3)) = i :=
+      Fin.ext (Nat.add_sub_cancel _ _)
+    simp only [ghSteelChosenOrdinaryEnv,ghSteelChosenPointEnv,ne₄,ne₇,dite_false,calc₄,calc₇]
+  have native := gh_steel_selected_first_read_when_all Z φ ψ (ghSteelChosenOrdinaryEnv ρ x)
+    (ghSteelChosenPointEnv ρ x) rfl rfl rfl rfl nativeRows rfl baire ow idx
+  have point := gh_steel_selected_read_saved Z φ ψ (ghSteelChosenPointEnv ρ x) lev same
+  exact (read x hx).trans ((gh_steel_chosen_point_read ψ ρ D B x).trans
+    (point.symm.trans native.symm))
+
+section ChosenTransfer
+variable {E : Structure.{u}} (Z : M.Models ZF) (ZE : E.Models ZF) (e : FullMap M E)
+local_alias "I" => kp_pair_l (ZF.modelsKP Z)
+
+theorem gh_steel_chosen_read_image {n : Nat} (ψ : Formula 1 (n+3))
+    (ρ : Env M (n+9)) (D B x : M.Domain) :
+    GhSteelChosenRead ψ ρ D B x ↔
+      GhSteelChosenRead ψ (image_env_l e.map ρ) (e.map D) (e.map B) (e.map x) := by
+  unfold GhSteelChosenRead
+  have move := delta0_image_l e.map e.inj e.full
+    (lr_rel_delta_l ψ (.bound 2 : Term (n+12)) ghSteelChosenReadSlots) (((ρ.push D).push B).push x)
+  rw [image_env_push_l,image_env_push_l,image_env_push_l] at move
+  exact move
+
+include ZE in
+set_option maxHeartbeats 10000000 in
+/-- The particular successful section, not just the existence of some
+first-level witness, restricts along the full map.  Its two levels are
+literally identified by the relative-hierarchy recursion. -/
+theorem gh_steel_selected_chosen_image {n : Nat} (φ : HcTwoFormula 0)
+    (ψ : Formula 1 (n+3)) (ρ : Env M (n+9)) {Al : M.Domain}
+    (baire : Baire_d I (ρ.bound 2) Al) (sm : M.MemberSubset (ρ.bound 1) Al)
+    (zero : ∀ x, ¬ M.mem x (ρ.bound 4)) (ow : M.mem (ρ.bound 4) (ρ.bound 2))
+    (index : Kc_index_d I (ρ.bound 2) (ρ.bound 5) (ρ.bound 6)) (dc : Dc_d I (ρ.bound 2)) :
+    Formula.satisfies ρ (ghSteelSelectedChosen_m φ ψ) ↔
+      Formula.satisfies (image_env_l e.map ρ) (ghSteelSelectedChosen_m φ ψ) := by
+  let σ := image_env_l e.map ρ
+  let X := ρ.bound 1
+  have zenv : e.map ∘ (Fin.elim0 : Fin 0 → M.Domain) = (Fin.elim0 : Fin 0 → E.Domain) :=
+    funext (fun i => Fin.elim0 i)
+  have hc B := gh_steel_selected_hc_truth_image Z ZE e baire sm zero ow index dc
+    (A:=ρ.bound 0) (T:=B) φ Fin.elim0
+  have pullSection (D B : M.Domain)
+      (sec : ∀ x, E.mem x (e.map X) → (E.mem x (e.map B) ↔
+        GhSteelChosenRead ψ σ (e.map D) (e.map B) x)) :
+      ∀ x, M.mem x X → (M.mem x B ↔ GhSteelChosenRead ψ ρ D B x) := by
+    intro x hx
+    exact e.mem.symm.trans ((sec (e.map x) (e.mem.mpr hx)).trans
+      (gh_steel_chosen_read_image e ψ ρ D B x).symm)
+  refine (gh_steel_selected_chosen_sat Z φ ψ ρ).trans ?_
+  apply Iff.trans ?_ (gh_steel_selected_chosen_sat ZE φ ψ σ).symm
+  constructor
+  · rintro ⟨D,B,lev,hA,hB,sub,wit,sec⟩
+    refine ⟨e.map D,e.map B,Relative.ja_value_image_l e.map e.inj e.full lev,
+      e.mem.mpr hA,e.mem.mpr hB,(image_subset_iff_l e.map e.inj e.full).mpr sub,
+      zenv ▸ (hc B).mp wit,?_⟩
+    intro y hy
+    obtain ⟨x,hx,rfl⟩ := (e.full X y).mp hy
+    exact e.mem.trans ((sec x hx).trans (gh_steel_chosen_read_image e ψ ρ D B x))
+  · rintro ⟨D,B,lev,hA,hB,sub,wit,sec⟩
+    obtain ⟨D₀,lev₀⟩ := Relative.ja_value_exists_l (ρ.bound 3) (ZF.models_kpi_l Z) (ρ.bound 7)
+    have same := Relative.ja_value_unique_l (σ.bound 3) (ZF.models_kpi_l ZE)
+      (Relative.ja_value_image_l e.map e.inj e.full lev₀) lev
+    rw [← same] at hA hB sec
+    obtain ⟨B₀,hB₀,eq⟩ := (e.full D₀ B).mp hB
+    subst B
+    exact ⟨D₀,B₀,lev₀,e.mem.mp hA,hB₀,
+      (image_subset_iff_l e.map e.inj e.full).mp sub,
+      (hc B₀).mpr (zenv.symm ▸ wit),pullSection D₀ B₀ sec⟩
+
+end ChosenTransfer
+
 private def ghSteelCase1ChosenField {n : Nat} (i : Fin (n+9)) : Fin (n+15) :=
   ⟨if i.val = 0 then 2 else if i.val = 1 then 3 else if i.val = 2 then 4 else
     if i.val = 3 then 0 else if i.val = 4 then 5 else if i.val = 5 then 6 else
@@ -297,6 +443,8 @@ theorem gh_steel_case1_symmetric_chosen_sat {n : Nat} (ZM : M.Models ZF) (φ : H
       (.bound 5) (.bound 6) (.bound 7) (.bound 3) (.bound 2) (.bound 14)
 
 #print axioms gh_steel_selected_chosen_sat
+#print axioms gh_steel_selected_chosen_image
+#print axioms gh_steel_chosen_extract_native
 #print axioms gh_steel_case1_symmetric_chosen_sat
 #print axioms gh_steel_case1_query_same_symmetric_product
 end UltimateL.Intro.RankMarker
