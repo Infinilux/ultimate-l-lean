@@ -127,3 +127,27 @@ sets. This directly verifies the symmetric-name decision step. The
 additional transport between products based on different ground
 models (after small continuation) is not asserted. Strict Lean
 4.36.0 with the standard axiom trio.
+
+
+## The native first read at the saved height
+
+`gh_steel_selected_first_read_when_all` identifies, with the exact
+same least level and matrix, the selected formula and the preceding
+standard HC formulation when the selected set is all reals.
+
+For the actually matched collapse, `gh_steel_matched_first_seed`
+constructs the two relative seeds and proves their literal equality
+in the common model. `gh_steel_matched_first_ground_points`
+constructs simultaneous exact representatives of the whole
+finite row of old reals in the actual native rank cut. Given the
+aligned parameter rows and the first stage in the symmetric model
+at an accessible `β` below the budget,
+`gh_steel_matched_first_read_at` obtains the cut ordinal from the
+actual matching theorem and proves agreement of the first-stage
+matrix. No agreement above the saved height is needed.
+
+This is the saved-level comparison, not the assertion that every
+fresh-ground product after a small continuation has the same
+canonical R*. The latter needs a comparison compatible with all
+sufficiently long finite prefixes. These endpoints strictly compile
+on Lean 4.36.0 with the standard axiom trio.

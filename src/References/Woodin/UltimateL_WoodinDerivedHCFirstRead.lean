@@ -77,7 +77,7 @@ def hcReadAt {M : Structure.{u}} {n : Nat} (ψ : Formula 1 n) (ρ : Env M (n+4))
   Formula.satisfies ((ρ.push α).push D) (lr_rel_m ψ .newest readSlots)
 
 set_option maxHeartbeats 1000000 in
-private theorem hcFirstRead_sat {M : Structure.{u}} {n : Nat} (Z : M.Models ZF)
+theorem hcFirstRead_sat {M : Structure.{u}} {n : Nat} (Z : M.Models ZF)
     (φ : HcTwoFormula 0) (ψ : Formula 1 n) (ρ : Env M (n+4)) :
     Formula.satisfies ρ (hcFirstRead_m φ ψ) ↔
       ∃ α D, M.IsOrdinal α ∧ Relative.Ja_value_d (ρ.bound 3) α D ∧

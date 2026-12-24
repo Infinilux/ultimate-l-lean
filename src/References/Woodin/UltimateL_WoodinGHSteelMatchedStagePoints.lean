@@ -220,7 +220,7 @@ local_alias "CH" => preserves_zfc_l (pack.product.order_l Z) C pack.gen
 local_alias "ZH" => ZFC.models_zf_l CH
 local_alias "IH" => kp_pair_l (ZF.modelsKP ZH)
 
-private theorem gh_steel_collapse_reals_are_reals (std : Acc M.mem w)
+theorem gh_steel_collapse_reals_are_reals (std : Acc M.mem w)
     {x : H.Domain} (xr : H.mem x pack.collapseReals) :
     Fn0_d (pack.k.map w) (pack.k.map w) x := by
   let c := pack.lift.composed pack.j
