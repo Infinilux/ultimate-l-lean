@@ -37,6 +37,7 @@ import UltimateL_WoodinGHSteelAlignedSymmetric
 import UltimateL_WoodinGHSteelSelectedHC
 import UltimateL_WoodinGHSteelSelectedFirstRead
 import UltimateL_WoodinGHSteelCase1SymmetricQuery
+import UltimateL_WoodinGHSteelCase1NativeQuery
 import UltimateL_WoodinGHSteelMatchedFirstRead
 import UltimateL_WoodinGHSteelFreshQueryTransport
 import UltimateL_WoodinGHSteelDenseQueryTransport
@@ -9871,3 +9872,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_shared_formula_trees
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_hc_truth_of_named_native
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_hc_two_formula_truth
+#print axioms UltimateL.Intro.RankMarker.gh_steel_native_fields_exists
+#print axioms UltimateL.Intro.RankMarker.gh_steel_native_fields_unique
+#print axioms UltimateL.Intro.RankMarker.gh_steel_native_fields_image
+#print axioms UltimateL.Intro.RankMarker.gh_steel_case1_native_query_closed
+#print axioms UltimateL.Intro.RankMarker.gh_steel_case1_native_query_sat
+#print axioms UltimateL.Intro.RankMarker.gh_steel_case1_native_tau_closed
+#print axioms UltimateL.Intro.RankMarker.gh_steel_case1_native_tau_sat
+#print axioms UltimateL.Intro.RankMarker.gh_steel_case1_native_tau_read
+#print axioms UltimateL.Intro.RankMarker.gh_steel_case1_native_payoff
