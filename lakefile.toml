@@ -2248,6 +2248,8 @@ globs = [
   "UltimateL_WoodinSteelInitialSegmentRecovery",
   "UltimateL_WoodinSteelProperGenerator",
   "UltimateL_WoodinSteelCaseTwoGenerator",
+  "UltimateL_WoodinSteelNamedSharpDiagram",
+  "UltimateL_WoodinSteelNamedSharpReduction",
   "UltimateL_WoodinGHSteelTrangOldCoincidence",
   "UltimateL_WoodinGHSteelTrangOldThreshold",
   "UltimateL_WoodinGHPositiveDescent",
