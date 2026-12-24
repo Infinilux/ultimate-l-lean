@@ -25,7 +25,7 @@ local_alias "H" => ft_structure_l Z h.order h.generic
 noncomputable abbrev cr_stage_structure (s : S) : Structure.{u} :=
   ft_structure_l Z s.order (h.low_generic_l C s)
 
-private theorem actual_cr_stage_elementary (s : S) {n : Nat} (φ : Formula 1 n)
+theorem actual_cr_stage_elementary (s : S) {n : Nat} (φ : Formula 1 n)
     (closed : φ.FreeClosed) (r : Env (cr_stage_structure C h s) n) :
     Formula.satisfies r φ ↔ Formula.satisfies (image_env_l (M := cr_stage_structure C h s) (N := N) (cr_stage_map_l C h s) r) φ := by
   let low := h.low_generic_l C s

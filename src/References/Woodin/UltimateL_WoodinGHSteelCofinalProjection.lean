@@ -1,6 +1,6 @@
 import UltimateL_WoodinDerivedHCTowerReals
 import UltimateL_WoodinGHSteelStationaryProjection
-import YesMetaZFC.SetTheory.Stationary.CountableRankCollapse
+import YesMetaZFC.SetTheory.Stationary.CountableLimitGround
 
 /-! # Steel DMT 6.6(c) on a fixed signed pair in the actual cofinal tower
 
@@ -43,7 +43,7 @@ local_alias "DS" => fun (s : S) =>
   preserves_zf_l (ct_order_l Z s.carrier s.order) Z (h.low_generic_l C s)
 local_alias "k" => cr_to_high_l Z h.order h.generic w η
 
-private theorem gh_steel_cofinal_constant (s : S) (x : M.Domain) :
+theorem gh_steel_cofinal_constant (s : S) (x : M.Domain) :
     cr_stage_map_l C h s ((a s).j x) = j x := by
   have left : Cr_image_d C h x (cr_stage_map_l C h s ((a s).j x)) := by
     unfold Cr_image_d
@@ -53,7 +53,7 @@ private theorem gh_steel_cofinal_constant (s : S) (x : M.Domain) :
     ((ft_image_eq_l Z h.order h.generic (fun _ gp => ft_generic_point_l Z h.carrier h.generic gp)
       left (gh_steel_cofinal_image C h x)).mpr rfl)
 
-private theorem gh_steel_cofinal_baire {R : M.Domain} (real : Baire_d I w R) :
+theorem gh_steel_cofinal_baire {R : M.Domain} (real : Baire_d I w R) :
     Baire_d (kp_pair_l (ZF.modelsKP ZN)) (j w) (j R) := by
   let ρ : Env M 2 := ⟨fun i => [w,R].get i,fun _ => w⟩
   let σ : Env N 2 := image_env_l j ρ
@@ -71,7 +71,7 @@ noncomputable def ghSteelCofinalStageHit (s : S) (Q F T : M.Domain)
       ((a s).e.map Q) ((a s).e.map F) ((a s).e.map T) ((a s).i.map y)
 
 set_option maxHeartbeats 5000000 in
-private theorem gh_steel_cofinal_stage_row {R B κ Q F T U₀ : M.Domain}
+theorem gh_steel_cofinal_stage_row {R B κ Q F T U₀ : M.Domain}
     (pair : GroundPair Z w R B κ Q F T U₀)
     (s : S) (cover : Cr_force_cover_d (M:=M) s.conditions s.relation w Q F T U₀)
     (y : (cr_stage_structure C h s).Domain)
@@ -127,5 +127,46 @@ theorem gh_steel_cofinal_signed_union {J : Type v} (stages : J → S)
   · rintro ⟨i₀,y₀,eq,hp⟩
     exact eq ▸ (row i₀ y₀ (pull i₀ eq)).2.mp hp
 
+theorem gh_steel_cofinal_image_unique {x : M.Domain} {p : N.Domain}
+    (im : Cr_image_d C h x p) : p = j x :=
+  cr_to_high_injective_l Z h.order h.generic w η
+    ((ft_image_eq_l Z h.order h.generic (fun _ gp => ft_generic_point_l Z h.carrier h.generic gp)
+      im (gh_steel_cofinal_image C h x)).mpr rfl)
+
+theorem gh_steel_cofinal_mem {x y : M.Domain} :
+    N.mem (j x) (j y) ↔ M.mem x y :=
+  cr_image_member_l C h (gh_steel_cofinal_image C h x) (gh_steel_cofinal_image C h y)
+
+/-- The raw cofinal quotient preserves all natural numbers literally;
+no element below its ω can be new. -/
+theorem gh_steel_cofinal_nat_members (x : N.Domain) :
+    N.mem x (j w) ↔ ∃ n, M.mem n w ∧ j n = x := by
+  constructor
+  · intro hx
+    obtain ⟨s,y,rfl⟩ := cr_stage_cover_l C h x
+    let p := a s
+    have hwy : (cr_stage_structure C h s).mem y (p.j w) := (cr_stage_mem_l C h s y (p.j w)).mp
+      ((gh_steel_cofinal_constant C h s w).symm ▸ hx)
+    obtain ⟨we,fix⟩ := copy_omega C s.order (h.low_generic_l C s) h.omega
+      (h.woodin _ _ s.edge) s.rank s.carrier p
+    obtain ⟨n,hn,en⟩ := (p.e.full w (p.i.map y)).mp (we ▸ p.i.mem.mpr hwy)
+    have eq : p.j n = y := p.i.inj ((fix ⟨n,hn⟩).trans en)
+    exact ⟨n,hn,(gh_steel_cofinal_constant C h s n).symm.trans (congrArg (cr_stage_map_l C h s) eq)⟩
+  · rintro ⟨n,hn,rfl⟩
+    exact (gh_steel_cofinal_mem C h).mpr hn
+
+theorem gh_steel_cofinal_entries (s : S) (a b c : (cr_stage_structure C h s).Domain) :
+    Rd_entry_d (M := cr_stage_structure C h s) a b c ↔ Rd_entry_d (M := N) (cr_stage_map_l C h s a) (cr_stage_map_l C h s b)
+      (cr_stage_map_l C h s c) := by
+  let Zs := ZFC.models_zf_l (ft_models_zfc_l C h.omega s.rank
+    (Ct_carrier_d.refines_l I s.carrier) s.order (h.low_generic_l C s))
+  let σ : Env (cr_stage_structure C h s) 3 := ⟨fun i => [a,b,c].get i,fun _ => a⟩
+  let τ : Env N 3 := image_env_l (cr_stage_map_l C h s) σ
+  let φ : Formula 1 3 := rd_entry0_m (.bound 0) (.bound 1) (.bound 2)
+  exact (rd_entry0_sat_l Zs.1 σ (.bound 0) (.bound 1) (.bound 2)).symm.trans
+    ((actual_cr_stage_elementary C h s φ (rd_entry0_m_freeClosed _ _ _ rfl rfl rfl) σ).trans
+      (rd_entry0_sat_l ZN.1 τ (.bound 0) (.bound 1) (.bound 2)))
+
+#print axioms gh_steel_cofinal_nat_members
 #print axioms gh_steel_cofinal_signed_union
 end UltimateL.Intro.RankMarker
