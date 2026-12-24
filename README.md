@@ -16,10 +16,15 @@
 | Poveda 的论文主线 | [第 2 节](src/Paper/Section2) · [第 3 节](src/Paper/Section3) | 定态塔、正向包含、比较及条件推论 |
 | Steel 反向包含 | [完整塔](src/References/Steel/UltimateL_SteelFullProof.lean) · [可数塔](src/References/Steel/UltimateL_SteelCriterion.lean) | 完整塔有独立证明，可数塔仍有缺口 |
 | Woodin 点态捕获 | [定理 2.7(1)](src/References/Woodin/UltimateL_WoodinBridge.lean) | 已接通条件推导，仍需证明下降条件 |
+| UB 标度与 GH 共同迹模型 | [UB 标度](src/References/Woodin/UBScaleSourceFinal.lean) · [GH 接口](src/References/Woodin/UBScaleGhTraceComplete.lean) | 全 UB 比较集、实际序数值及完整标度极限公理；原 GH 来源前提已由原生证明给出 |
 | 项目补证 | [测度系统](src/Support/MeasureSystems) · [测度树](src/Support/MeasuredTrees) | 有限轨道、测度池、截面及下降见证 |
 | 各部分如何连接 | [下游组装](src/Integration/UltimateL_DownstreamMaster.lean) · [接口检查](CheckExternal.lean) | 显式列出保留的前提和模型范围 |
 
 **正在协作** · [BaseHit 接口](src/Support/MeasuredTrees/UltimateL_TdBaseHit.lean) · [任务交接](docs/HANDOFF.md) · [提交 PR](CONTRIBUTING.md) · [目录索引](docs/MODULES.md)
+
+## UB 标度补证的范围
+
+在外部可数的对象 ZFC 模型及真类 Woodin 基数前提下，UB 标度端点给出实际投影树、序数值赋范、全 UB 比较集序列和完整标度极限公理。GH 端点沿用原有 TopGamma、Trace 与 Seed 等前提，消去原先的标度来源假设，得到同一 AD 迹模型内对小主种子模型实数集的精确 Suslin 表示。两端点不证明小主种子模型内的 AD+；无穷 Borel 代码与序数决定性的下降，以及 Remark 4.4 的最终标记见证，仍未解决。
 
 ## 构建与复验
 
