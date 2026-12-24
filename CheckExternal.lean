@@ -1235,6 +1235,12 @@ import UltimateL_WoodinSteelSharpIndiscernibles
 import UltimateL_WoodinSteelSharpMeasuredTypes
 import UltimateL_WoodinSteelNamedSharpStretches
 import UltimateL_WoodinSteelNamedSharpLongCode
+import UltimateL_WoodinSteelSharpTrace
+import UltimateL_WoodinSteelSharpTraceChoice
+import UltimateL_WoodinSteelSharpTraceLos
+import UltimateL_WoodinSteelSharpTraceElementary
+import UltimateL_WoodinSteelSharpTraceReals
+import UltimateL_WoodinSteelSharpWholeTrace
 import UltimateL_WoodinGHSteelTrangOldCoincidence
 import UltimateL_WoodinGHSteelTrangOldThreshold
 import UltimateL_WoodinGHPositiveDescent
@@ -9224,6 +9230,13 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measurable_bounds_baire
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.marked_blueprint_long
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measured_named_stretches
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.trace_filter
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.trace_real_rows
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.trace_almost_choice
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.trace_nu_los_rep
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.trace_models_zf
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.trace_real_set_members
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.whole_marked_trace_embedding
 #print axioms UltimateL.Intro.RankMarker.gh_steel_trang_reflection_of_all_scs
 #print axioms UltimateL.Intro.RankMarker.gh_marked_scs_basis_of_all
 #print axioms UltimateL.Intro.RankMarker.gh_separation_of_marked_scs_martin
