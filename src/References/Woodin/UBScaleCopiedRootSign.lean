@@ -37,15 +37,16 @@ include WN C O gen gbig e ec π h hw transT copy copies OQ qT qrT wT power dT aP
 /-- No ground name is supplied as an extra premise. Extract its literal
 old representative from the actual copied B and reflect its finite
 query along σ. The TRUE sign is then in the very same ambient E. -/
-theorem copied_rooted_sign
+theorem copied_rooted_sign_with_quotient
     (oκ : M.IsOrdinal κbig) (size : M.CardinalLessOrEqual I Pbig κbig)
     (sign : Bool)
     (root : shellSat B (signedQueryForce_m φ sign) (fun i=>[k Q,k Qr,k w,k a₀,β',τ',p'].get i))
     (named : shellSat B shellName_m (fun i=>[k Q,τ'].get i))
     (rows : ∀ i j, N.mem i (k w) → N.mem j (k w) → Rd_entry_d i j x →
       ∃ t, N.mem t H ∧ shellSat B shellRow_m (fun l => [k Q,k Qr,β',τ',i,j,t].get l))
-    (absolute : Generic_d M Q Qr Q Gs → ∀ (k' : CheckedMap M L) (l : CheckedMap L E),
-      (∀ a, l.map (k'.map a)=e.map a) → ∀ r,
+    (absolute : ∀ (small : Generic_d M Q Qr Q Gs) (k' : CheckedMap M L) (l : CheckedMap L E),
+      (∀ a, l.map (k'.map a)=e.map a) →
+      NativeShellFactor (preserves_zf_l OQ Z small) (k'.map κbig) l → ∀ r,
       Fn0_d (k'.map w) (k'.map w) r →
       (Formula.satisfies (⟨fun i => [k'.map w,k'.map a,r].get i,fun _ => k'.map w⟩ : Env L 3) φ ↔
         Formula.satisfies (⟨fun i => [e.map w,e.map a,l.map r].get i,fun _ => e.map w⟩ : Env E 3) φ)) :
@@ -55,8 +56,6 @@ theorem copied_rooted_sign
   have eqQr := copies Qr (h.seed Qr qrT)
   have eqw := copies w (h.seed w wT)
   have gset := global_shell_gset Z WN ZE e π OQ h.transitive power (h.seed D dT) eqQ eqQr copy filt
-  have small := (shell_generic_ground WN ZE π Z e OQ h.transitive power (h.seed D dT)
-    eqQ eqQr eqQ copy gset).1
   have rQ q' (hq' : N.mem q' (k Q)) : ∃ q, M.mem q Q ∧ k q=q' := by
     obtain ⟨q,hq,eq⟩ := (e.full Q _).mp (eqQ ▸ (π.full (k Q) _).mpr ⟨q',hq',rfl⟩)
     exact ⟨q,hq,π.inj ((copies q (h.seed q (transT Q qT q hq))).trans eq)⟩
@@ -79,9 +78,29 @@ theorem copied_rooted_sign
     exact rows (k i) (k j) (nat i iw) (nat j jw) ij
   have bH : N.mem (k β) H := by rw [eb]; exact hb
   have pH : N.mem (k p) H := by rw [ep]; exact hp
-  exact finite_shell_positive_accepted_sign C WN O gen gbig e ec π h hw transT copy k copies
+  exact finite_shell_positive_with_quotient C WN O gen gbig e ec π h hw transT copy k copies
     (Q:=Q) (Qr:=Qr) (D:=D) (β:=β) (p:=p) (a₀:=a₀) (a:=a) (τ₀:=τ₀) (τ:=τ) OQ
-    qT qrT wT power dT bQ pQ aP tP aσ tσ (H:=H) (x:=x) gset bH pH xf oκ size sign root' name' rows' (absolute small)
+    qT qrT wT power dT bQ pQ aP tP aσ tσ (H:=H) (x:=x) gset bH pH xf oκ size sign root' name' rows' absolute
 
+include WN C O gen gbig e ec π h hw transT copy copies OQ qT qrT wT power dT aP aσ filt hb hp tB xf in
+theorem copied_rooted_sign
+    (oκ : M.IsOrdinal κbig) (size : M.CardinalLessOrEqual I Pbig κbig)
+    (sign : Bool)
+    (root : shellSat B (signedQueryForce_m φ sign) (fun i=>[k Q,k Qr,k w,k a₀,β',τ',p'].get i))
+    (named : shellSat B shellName_m (fun i=>[k Q,τ'].get i))
+    (rows : ∀ i j, N.mem i (k w) → N.mem j (k w) → Rd_entry_d i j x →
+      ∃ t, N.mem t H ∧ shellSat B shellRow_m (fun l => [k Q,k Qr,β',τ',i,j,t].get l))
+    (absolute : Generic_d M Q Qr Q Gs → ∀ (k' : CheckedMap M L) (l : CheckedMap L E),
+      (∀ a, l.map (k'.map a)=e.map a) → ∀ r,
+      Fn0_d (k'.map w) (k'.map w) r →
+      (Formula.satisfies (⟨fun i => [k'.map w,k'.map a,r].get i,fun _ => k'.map w⟩ : Env L 3) φ ↔
+        Formula.satisfies (⟨fun i => [e.map w,e.map a,l.map r].get i,fun _ => e.map w⟩ : Env E 3) φ)) :
+    if sign then Formula.satisfies (⟨fun i => [e.map w,e.map a,π.map x].get i,fun _ => e.map w⟩ : Env E 3) φ
+      else ¬ Formula.satisfies ⟨fun i => [e.map w,e.map a,π.map x].get i,fun _ => e.map w⟩ φ := by
+  exact copied_rooted_sign_with_quotient C WN O gen gbig e ec π h hw transT copy k copies OQ qT qrT wT
+    power dT aP aσ filt hb hp tB xf oκ size sign root named rows
+    (fun g k l base _ => absolute g k l base)
+
+#print axioms copied_rooted_sign_with_quotient
 #print axioms copied_rooted_sign
 end UltimateL.HODSeat.UBScaleSource
