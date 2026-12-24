@@ -150,6 +150,7 @@ globs = [
   "UltimateL_WoodinGHWoodinWideBorel",
   "UltimateL_WoodinGHWoodinWideCode",
   "UltimateL_WoodinGHWoodinWideAbsolute",
+  "UltimateL_WoodinGHKWArithmetic",
   "UltimateL_WoodinGHKWDegrees",
   "UltimateL_WoodinGHNormAnchoredJumpFamily",
   "UltimateL_WoodinGHNormAnchoredCriticalMinimum",
