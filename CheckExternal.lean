@@ -22,6 +22,7 @@ import UltimateL_WoodinGHSteelMatchedStagePoints
 import UltimateL_WoodinGHSteelAlignedSymmetric
 import UltimateL_WoodinGHSteelSelectedHC
 import UltimateL_WoodinGHSteelSelectedFirstRead
+import UltimateL_WoodinGHSteelCase1SymmetricQuery
 import UltimateL_WoodinGHNormHardPackedPass
 import UltimateL_WoodinGHNormIntrinsicPacket
 import UltimateL_WoodinGHNormIntrinsicWitness
@@ -9699,6 +9700,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_steel_selected_first_read_sat
 #print axioms UltimateL.Intro.RankMarker.gh_steel_selected_first_stage_image
 #print axioms UltimateL.Intro.RankMarker.gh_steel_selected_first_read_image
+#print axioms UltimateL.Intro.RankMarker.gh_steel_case1_query_same_symmetric_product
 
 #print axioms UltimateL.Intro.RankMarker.gh_packet_la_read_exact
 #print axioms UltimateL.Intro.RankMarker.gh_relative_seed_exact_formula
