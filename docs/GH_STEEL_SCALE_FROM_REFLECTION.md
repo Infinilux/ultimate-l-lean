@@ -11,3 +11,11 @@ The verified endpoints are **gh_steel_uniform_matrix_tree**, **gh_woodin_pointwi
 The SCS reflection premise is genuinely needed as an input here: from an arbitrary witness for the fixed matrix, this proof does not manufacture an SCS witness. It also does not assert the full pointclass complexity of the norm comparisons in 7.3, or the basis theorem 7.2(2). These distinctions matter when applying the result to the unresolved Remark 4.4 witness-reflection task.
 
 The three added Lean modules were checked with warnings as errors under Lean 4.36.0; the endpoints use only propext, Classical.choice and Quot.sound at the Lean metalevel.
+
+## Ordinary scale, with no OD assumption on the target
+
+The native cover-to-tree construction in `UltimateL_WoodinPointwiseODScale.lean` now works for an arbitrary target U. For each point, take the least possible alphabet of a sound same-model OD tree. Unique Replacement bounds those ordinals with no choice of trees. Enumerate all sound OD trees over the common alphabet by their least OD codes, then take the ordinal-tagged sum. The tag must be fixed along a branch; the projection is exactly U. If U happens to be OD, the same sum is OD.
+
+`gh_woodin_native_scale_of_scs_reflection` gives the actual ordinary scale from Steel's pointwise SCS reflection premise: it constructs the exact ordinary tree and one set function on omega times U with ordinal values, namely the ranks of the finite right prefixes of the selected leftmost branches. It proves the full limiting inequality from `actual_ordinary_scale_limit`, not just membership of the limit. Every norm at the limit is at most its eventual value along an internally convergent sequence.
+
+This does not yet give the paired low-complexity norm comparisons of the full pointclass claim in [DMT Lemma 7.3](https://math.berkeley.edu/~steel/papers/dm.pdf#page=38). Nor does it prove the independent SCS witness-reflection premise used in [DMT Lemma 7.2](https://math.berkeley.edu/~steel/papers/dm.pdf#page=45). The ordinary tree and full limit property are already sufficient on the scale side of the fixed Remark 4.4 application once that reflection premise is independently supplied.

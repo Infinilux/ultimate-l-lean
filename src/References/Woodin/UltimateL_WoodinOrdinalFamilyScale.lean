@@ -251,6 +251,31 @@ theorem ordinal_sum_is_od {w κ η H W P D Y F d : M.Domain}
       (Fin.cases (ob_ordinal_l Z w s.2.2.1) (Fin.cases (ob_of_od_l Z w Hod) (fun i => i.elim0))))) unique)
 
 include Z in
+/-- An actual ordinal-indexed family, not necessarily OD, has an ordinary
+ordinal tree for the union of its projections. If the family is OD the
+same constructed sum tree is OD. This uses no real-to-tree uniformizer. -/
+theorem ordinal_tree_from_ordinal_tree_family {w κ X F H : M.Domain}
+    (hw : M.IsOmega w) (oκ : M.IsOrdinal κ)
+    (source : M.IsCartesianProduct I X w κ) (fs : Fseq_space_d I w X F)
+    (family : M.IsSetFunction I H)
+    (index : ∀ i T, Rd_entry_d i T H → M.mem i κ)
+    (trees : ∀ i T, Rd_entry_d i T H → Tree_d F T) :
+    ∃ θ Y F' W, M.IsOrdinal θ ∧ M.IsCartesianProduct I Y w θ ∧
+      Fseq_space_d I w Y F' ∧ Tree_d F' W ∧
+      (Od_d (M:=M) H → Od_d (M:=M) W) ∧
+      ∀ x, Tp_projection_d I w w Y F' W x ↔
+        ∃ i T, Rd_entry_d i T H ∧ Tp_projection_d I w w X F T x := by
+  obtain ⟨P,pp⟩ := ZF.exists_cartesianProduct Z I κ κ
+  obtain ⟨θ,D,s⟩ := oc_square_exists_l Z oκ pp
+  obtain ⟨Y,target⟩ := ZF.exists_cartesianProduct Z I w θ
+  obtain ⟨F',fy⟩ := ZF.fseq_space_exists_l I Z hw Y
+  obtain ⟨d,fd,ed⟩ := ordinal_tag_decoder Z s source target
+  obtain ⟨W,tree,nodes,read⟩ :=
+    ordinal_tagged_tree_sum Z hw s source target fs fy family index trees fd ed
+  exact ⟨θ,Y,F',W,s.2.2.1,target,fy,tree,
+    fun od => ordinal_sum_is_od Z hw s od target fy fd.1.1 ed nodes,read⟩
+
+include Z in
 /-- Ordinal-indexed OD covering data are enough to build the internal
 weak norm graph and its stabilization law, even if there is no one
 local tree covering all of the section. This is the final gluing move
@@ -267,17 +292,13 @@ theorem od_norms_from_ordinal_tree_family {w κ X F H : M.Domain}
       (∀ x, M.mem x U ↔ ∃ h, Rd_entry_d x h G) ∧
       (∀ x h, Rd_entry_d x h G → Fn0_d w w x ∧ Fn0_d w η h) ∧
       ScaleCoordinateLimit w η U G := by
-  obtain ⟨P,pp⟩ := ZF.exists_cartesianProduct Z I κ κ
-  obtain ⟨η,D,s⟩ := oc_square_exists_l Z oκ pp
-  obtain ⟨Y,target⟩ := ZF.exists_cartesianProduct Z I w η
-  obtain ⟨F',fy⟩ := ZF.fseq_space_exists_l I Z hw Y
-  obtain ⟨d,fd,ed⟩ := ordinal_tag_decoder Z s source target
-  obtain ⟨W,_,nodes,read⟩ := ordinal_tagged_tree_sum Z hw s source target fs fy family index trees fd ed
-  have od := ordinal_sum_is_od Z hw s Hod target fy fd.1.1 ed nodes
+  obtain ⟨θ,Y,F',W,ord,pair,space,_,od,read⟩ :=
+    ordinal_tree_from_ordinal_tree_family Z hw oκ source fs family index trees
   obtain ⟨U,G,rel,god,readU,dom,typed,limit⟩ :=
-    od_leftmost_norms_for_ordinal_tree Z hw s.2.2.1 target fy od
-  exact ⟨η,U,G,s.2.2.1,rel,god,fun x => (readU x).trans (read x),dom,typed,limit⟩
+    od_leftmost_norms_for_ordinal_tree Z hw ord pair space (od Hod)
+  exact ⟨θ,U,G,ord,rel,god,fun x => (readU x).trans (read x),dom,typed,limit⟩
 
+#print axioms ordinal_tree_from_ordinal_tree_family
 #print axioms ordinal_tagged_tree_sum
 #print axioms ordinal_sum_is_od
 #print axioms od_norms_from_ordinal_tree_family

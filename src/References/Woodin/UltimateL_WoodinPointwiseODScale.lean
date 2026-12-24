@@ -82,22 +82,21 @@ private theorem enlarge_tree_alphabet {w κ Λ Q Y F G T : M.Domain} (hw : M.IsO
     obtain ⟨n,nw,tf⟩ := (gs t).mp tg
     exact bt t ((fs t).mpr ⟨n,nw,into tf bf tb⟩) tb
 
-set_option maxHeartbeats 400000 in
+set_option maxHeartbeats 580000 in
 include Z in
-/-- An OD real set covered pointwise by individually OD sound trees
-has one native OD norm-vector graph under the single common alphabet
-bound. The OD family, its ordinal index bound, and the padded common
-alphabet are constructed; none is an input. -/
-theorem od_norms_from_pointwise_same_model_od_trees {w κ U Q F : M.Domain}
-    (hw : M.IsOmega w) (oκ : M.IsOrdinal κ) (odU : Od_d (M:=M) U)
+/-- Pointwise OD sound trees in the same model yield one ordinary tree
+for the exact union. The covered set itself need not be OD. If it is
+OD, the actual construction yields an OD union tree. -/
+theorem tree_from_pointwise_same_model_od_trees {w κ U Q F : M.Domain}
+    (hw : M.IsOmega w) (oκ : M.IsOrdinal κ)
     (pair : M.IsCartesianProduct I Q w κ) (fs : Fseq_space_d I w Q F)
     (cover : ∀ x, M.mem x U → ∃ T, Od_d (M:=M) T ∧ Tree_d F T ∧
       (∀ y, Tp_projection_d I w w Q F T y → M.mem y U) ∧
       Tp_projection_d I w w Q F T x) :
-    ∃ η G, M.IsOrdinal η ∧ M.IsSetRelation I G ∧ Od_d (M:=M) G ∧
-      (∀ x, M.mem x U ↔ ∃ h, Rd_entry_d x h G) ∧
-      (∀ x h, Rd_entry_d x h G → Fn0_d w w x ∧ Fn0_d w η h) ∧
-      ScaleCoordinateLimit w η U G := by
+    ∃ θ A H T, M.IsOrdinal θ ∧ M.IsCartesianProduct I A w θ ∧
+      Fseq_space_d I w A H ∧ Tree_d H T ∧
+      (Od_d (M:=M) U → Od_d (M:=M) T) ∧
+      ∀ x, M.mem x U ↔ Tp_projection_d I w w A H T x := by
   obtainₛ P, pow := ⟪𝒫(F)⟫
   obtainₛ old, old' := ⟪T ∈ P | SoundODTree_d(w,κ,U,T)⟫ using I
   have oldread T : M.mem T old ↔ SoundODTree_d I w κ U T :=
@@ -147,7 +146,7 @@ theorem od_norms_from_pointwise_same_model_od_trees {w κ U Q F : M.Domain}
   have desc G : φ.denote ρ G ↔ PointwiseTreeCodes_d I w κ Λ U G := by
     simp only [φ,schema_read,pointwiseTreeCodes_sat_l Z I Z]
     rfl
-  have odH : Od_d (M:=M) H := by
+  have odH (odU : Od_d (M:=M) U) : Od_d (M:=M) H := by
     refine (ob_ordinal_parameter_l Z (hw.isOrdinal K)).mp (ob_closed_l Z w φ ρ
       (Fin.cases (ob_ordinal_l Z w (hw.isOrdinal K)) (Fin.cases (ob_ordinal_l Z w oκ)
         (Fin.cases (ob_ordinal_l Z w oΛ) (Fin.cases (ob_of_od_l Z w odU) (fun i => i.elim0))))) ?_)
@@ -163,21 +162,42 @@ theorem od_norms_from_pointwise_same_model_od_trees {w κ U Q F : M.Domain}
     ((sound_tree_read Z pair fs).mp ((graph i T).mp it).2.1).2.1
   have lifted {i T} (it : Rd_entry_d i T H) :=
     enlarge_tree_alphabet Z hw sκ pair py fs fy (oldtree it)
-  obtain ⟨η,V,G,oη,gr,god,memV,dom,typed,lim⟩ := od_norms_from_ordinal_tree_family Z hw oΛ py fy fn odH
-    (fun i T it => ((graph i T).mp it).1) (fun i T it => (lifted it).1)
-  have eq : V = U := by
-    apply Z.1.eq_of_same_members
-    intro x
-    refine (memV x).trans ⟨?_,?_⟩
-    · rintro ⟨i,T,it,px⟩
-      exact ((sound_tree_read Z pair fs).mp ((graph i T).mp it).2.1).2.2 x ((lifted it).2 x |>.mp px)
-    · intro xu
-      obtain ⟨T,od,tree,sound,hit⟩ := cover x xu
-      have t := (sound_tree_read Z pair fs).mpr ⟨od,tree,sound⟩
-      obtain ⟨i,min⟩ := od_min_exists_l I Z od
-      have ic := (code i).mpr ⟨T,(oldread T).mpr t,min⟩
-      have it := (graph i T).mpr ⟨sβ i (inside i ic),t,min⟩
-      exact ⟨i,T,it,((lifted it).2 x).mpr hit⟩
+  obtain ⟨θ,A,F'',W,oθ,target,space,tree,od,read⟩ :=
+    ordinal_tree_from_ordinal_tree_family Z hw oΛ py fy fn
+      (fun i T it => ((graph i T).mp it).1) (fun i T it => (lifted it).1)
+  refine ⟨θ,A,F'',W,oθ,target,space,tree,fun odU => od (odH odU),fun x => ((read x).trans ?_).symm⟩
+  constructor
+  · rintro ⟨i,T,it,px⟩
+    exact ((sound_tree_read Z pair fs).mp ((graph i T).mp it).2.1).2.2 x ((lifted it).2 x |>.mp px)
+  · intro xu
+    obtain ⟨T,od,tree,sound,hit⟩ := cover x xu
+    have t := (sound_tree_read Z pair fs).mpr ⟨od,tree,sound⟩
+    obtain ⟨i,min⟩ := od_min_exists_l I Z od
+    have ic := (code i).mpr ⟨T,(oldread T).mpr t,min⟩
+    have it := (graph i T).mpr ⟨sβ i (inside i ic),t,min⟩
+    exact ⟨i,T,it,((lifted it).2 x).mpr hit⟩
+
+set_option maxHeartbeats 400000 in
+include Z in
+/-- An OD real set covered pointwise by individually OD sound trees
+has one native OD norm-vector graph under the single common alphabet
+bound. The OD family, its ordinal index bound, and the padded common
+alphabet are constructed; none is an input. -/
+theorem od_norms_from_pointwise_same_model_od_trees {w κ U Q F : M.Domain}
+    (hw : M.IsOmega w) (oκ : M.IsOrdinal κ) (odU : Od_d (M:=M) U)
+    (pair : M.IsCartesianProduct I Q w κ) (fs : Fseq_space_d I w Q F)
+    (cover : ∀ x, M.mem x U → ∃ T, Od_d (M:=M) T ∧ Tree_d F T ∧
+      (∀ y, Tp_projection_d I w w Q F T y → M.mem y U) ∧
+      Tp_projection_d I w w Q F T x) :
+    ∃ η G, M.IsOrdinal η ∧ M.IsSetRelation I G ∧ Od_d (M:=M) G ∧
+      (∀ x, M.mem x U ↔ ∃ h, Rd_entry_d x h G) ∧
+      (∀ x h, Rd_entry_d x h G → Fn0_d w w x ∧ Fn0_d w η h) ∧
+      ScaleCoordinateLimit w η U G := by
+  obtain ⟨η,A,H,T,oη,pa,sp,_,od,read⟩ :=
+    tree_from_pointwise_same_model_od_trees Z hw oκ pair fs cover
+  obtain ⟨V,G,gr,god,memV,dom,typed,lim⟩ :=
+    od_leftmost_norms_for_ordinal_tree Z hw oη pa sp (od odU)
+  have eq : V = U := Z.1.eq_of_same_members _ _ fun x => (memV x).trans (read x).symm
   exact ⟨η,G,oη,gr,god,eq ▸ dom,typed,eq ▸ lim⟩
 
 private set_predicate PointwiseAlphabet_d / pointwiseAlphabet_m (w U x κ) in M using Z, Z.1, K, I :=
@@ -187,22 +207,19 @@ private set_predicate PointwiseAlphabet_d / pointwiseAlphabet_m (w U x κ) in M 
     Tp_projection_d(w,w,Q,F,T,x)⟫
 
 include Z in
-/-- With all the local trees OD in the same native model, even an
-initial common alphabet bound need not be supplied. Each point
-selects the least possible ordinal alphabet by unique Replacement;
-their union bounds all needed alphabets. This makes the remaining
-gap very precise: actual sound local trees still have to be obtained
-from arbitrary HC set witnesses, with enough native definability. -/
-theorem od_norms_from_unbounded_pointwise_same_model_od_trees {w U : M.Domain}
-    (hw : M.IsOmega w) (odU : Od_d (M:=M) U)
+/-- No common alphabet bound is needed, and no ordinal definition
+of U is assumed. Unique Replacement bounds the least usable alphabet
+at each point without choosing a single family of witnesses. -/
+theorem tree_from_unbounded_pointwise_same_model_od_trees {w U : M.Domain}
+    (hw : M.IsOmega w)
     (cover : ∀ x, M.mem x U → ∃ κ Q F T : M.Domain,
       M.IsOrdinal κ ∧ M.IsCartesianProduct I Q w κ ∧ Fseq_space_d I w Q F ∧
       Od_d (M:=M) T ∧ Tree_d F T ∧
       (∀ y, Tp_projection_d I w w Q F T y → M.mem y U) ∧ Tp_projection_d I w w Q F T x) :
-    ∃ η G, M.IsOrdinal η ∧ M.IsSetRelation I G ∧ Od_d (M:=M) G ∧
-      (∀ x, M.mem x U ↔ ∃ h, Rd_entry_d x h G) ∧
-      (∀ x h, Rd_entry_d x h G → Fn0_d w w x ∧ Fn0_d w η h) ∧
-      ScaleCoordinateLimit w η U G := by
+    ∃ θ A H T, M.IsOrdinal θ ∧ M.IsCartesianProduct I A w θ ∧
+      Fseq_space_d I w A H ∧ Tree_d H T ∧
+      (Od_d (M:=M) U → Od_d (M:=M) T) ∧
+      ∀ x, M.mem x U ↔ Tp_projection_d I w w A H T x := by
   let φ : UnarySchema 3 := ⟨closedₛ pointwiseAlphabet_m (.bound 1) (.bound 2) (.bound 3) .newest⟩
   let ρ (x : M.Domain) : Env M 3 := ⟨fun i => [w,U,x].get i,fun _ => w⟩
   have read x a : φ.denote (ρ x) a ↔ PointwiseAlphabet_d Z w U x a := by
@@ -227,7 +244,7 @@ theorem od_norms_from_unbounded_pointwise_same_model_od_trees {w U : M.Domain}
     exact ha.1)
   obtain ⟨Y,prod⟩ := ZF.exists_cartesianProduct Z I w Λ
   obtain ⟨F',space⟩ := ZF.fseq_space_exists_l I Z hw Y
-  refine od_norms_from_pointwise_same_model_od_trees Z hw oΛ odU prod space (fun x xu => ?_)
+  refine tree_from_pointwise_same_model_od_trees Z hw oΛ prod space (fun x xu => ?_)
   obtain ⟨κ,Q,F,T,oκ,p,f,od,tr,sound,hit⟩ := cover x xu
   obtain ⟨a,_,ha,least⟩ := ZF.ordinal_min_l Z φ (ρ x) oκ
     ((read x κ).mpr ⟨oκ,Q,F,T,p,f,od,tr,sound,hit⟩)
@@ -236,6 +253,54 @@ theorem od_norms_from_unbounded_pointwise_same_model_od_trees {w U : M.Domain}
   have sub : M.MemberSubset a Λ := fun b ba => (join b).mpr ⟨a,aC,ba⟩
   obtain ⟨tree,proj⟩ := enlarge_tree_alphabet Z hw sub v prod d space tS
   exact ⟨S,odS,tree,fun y yp => good y ((proj y).mp yp),(proj x).mpr hx⟩
+
+include Z in
+/-- With all the local trees OD in the same native model, even an
+initial common alphabet bound need not be supplied. Each point
+selects the least possible ordinal alphabet by unique Replacement;
+their union bounds all needed alphabets. This makes the remaining
+gap very precise: actual sound local trees still have to be obtained
+from arbitrary HC set witnesses, with enough native definability. -/
+theorem od_norms_from_unbounded_pointwise_same_model_od_trees {w U : M.Domain}
+    (hw : M.IsOmega w) (odU : Od_d (M:=M) U)
+    (cover : ∀ x, M.mem x U → ∃ κ Q F T : M.Domain,
+      M.IsOrdinal κ ∧ M.IsCartesianProduct I Q w κ ∧ Fseq_space_d I w Q F ∧
+      Od_d (M:=M) T ∧ Tree_d F T ∧
+      (∀ y, Tp_projection_d I w w Q F T y → M.mem y U) ∧ Tp_projection_d I w w Q F T x) :
+    ∃ η G, M.IsOrdinal η ∧ M.IsSetRelation I G ∧ Od_d (M:=M) G ∧
+      (∀ x, M.mem x U ↔ ∃ h, Rd_entry_d x h G) ∧
+      (∀ x h, Rd_entry_d x h G → Fn0_d w w x ∧ Fn0_d w η h) ∧
+      ScaleCoordinateLimit w η U G := by
+  obtain ⟨η,A,H,T,oη,pa,sp,_,od,read⟩ :=
+    tree_from_unbounded_pointwise_same_model_od_trees Z hw cover
+  obtain ⟨V,G,gr,god,memV,dom,typed,lim⟩ :=
+    od_leftmost_norms_for_ordinal_tree Z hw oη pa sp (od odU)
+  have eq : V = U := Z.1.eq_of_same_members _ _ fun x => (memV x).trans (read x).symm
+  exact ⟨η,G,oη,gr,god,eq ▸ dom,typed,eq ▸ lim⟩
+
+include Z in
+/-- The actual countable norm vectors and their stabilization law from
+the canonical union tree, even for a non-OD target. No supplied family
+or uniform alphabet occurs in the input. This does not assert that
+all norm comparisons have the low pointclass complexity of DMT 7.3. -/
+theorem norm_vectors_from_unbounded_pointwise_same_model_od_trees {w U : M.Domain}
+    (hw : M.IsOmega w)
+    (cover : ∀ x, M.mem x U → ∃ κ Q F T : M.Domain,
+      M.IsOrdinal κ ∧ M.IsCartesianProduct I Q w κ ∧ Fseq_space_d I w Q F ∧
+      Od_d (M:=M) T ∧ Tree_d F T ∧
+      (∀ y, Tp_projection_d I w w Q F T y → M.mem y U) ∧ Tp_projection_d I w w Q F T x) :
+    ∃ θ G Y, M.IsOrdinal θ ∧ M.IsFunctionSpace I Y w θ ∧
+      M.IsSetFunctionFromTo I G U Y ∧ ScaleCoordinateLimit w θ U G := by
+  obtain ⟨θ,A,H,T,oθ,pa,sp,_,_,read⟩ :=
+    tree_from_unbounded_pointwise_same_model_od_trees Z hw cover
+  obtain ⟨V,G,Y,space,fn,memV,lim⟩ :=
+    leftmost_norm_vector_function (T:=T) Z hw oθ pa sp
+  have eq : V = U := Z.1.eq_of_same_members _ _ fun x => (memV x).trans (read x).symm
+  exact ⟨θ,G,Y,oθ,space,eq ▸ fn,eq ▸ lim⟩
+
+#print axioms tree_from_pointwise_same_model_od_trees
+#print axioms tree_from_unbounded_pointwise_same_model_od_trees
+#print axioms norm_vectors_from_unbounded_pointwise_same_model_od_trees
 
 #print axioms od_norms_from_pointwise_same_model_od_trees
 #print axioms od_norms_from_unbounded_pointwise_same_model_od_trees

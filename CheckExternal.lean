@@ -9,6 +9,7 @@ import UltimateL_WoodinGHSteelJointMatrix
 import UltimateL_WoodinGHSteelUniformAttempt
 import UltimateL_WoodinGHSteelODTreeRecode
 import UltimateL_WoodinGHSteelScaleFromReflection
+import UltimateL_WoodinGHSteelFullScale
 import UltimateL_WoodinGHNormHardPackedPass
 import UltimateL_WoodinGHNormIntrinsicPacket
 import UltimateL_WoodinGHNormIntrinsicWitness
@@ -9606,3 +9607,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_od_fine_of_od_surjection
 #print axioms UltimateL.Intro.RankMarker.gh_od_fine_bounded_powerset
 #print axioms UltimateL.Intro.RankMarker.gh_bounded_generator_fine_measure
+
+#print axioms UltimateL.Intro.WeakCollapse.ordinal_tree_from_ordinal_tree_family
+#print axioms UltimateL.Intro.WeakCollapse.tree_from_unbounded_pointwise_same_model_od_trees
+#print axioms UltimateL.Intro.WeakCollapse.norm_vectors_from_unbounded_pointwise_same_model_od_trees
+#print axioms UltimateL.Intro.RankMarker.gh_woodin_native_scale_of_scs_reflection
