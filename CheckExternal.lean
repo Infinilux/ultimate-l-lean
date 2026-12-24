@@ -9808,6 +9808,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_steel_matched_first_seed
 #print axioms UltimateL.Intro.RankMarker.gh_steel_matched_first_ground_points
 #print axioms UltimateL.Intro.RankMarker.gh_steel_matched_first_read_at
+#print axioms UltimateL.Intro.RankMarker.gh_case1_raw_cut_real_set
+#print axioms UltimateL.Intro.RankMarker.gh_case1_cut_constant_real
+#print axioms UltimateL.Intro.RankMarker.gh_case1_align_indices
+#print axioms UltimateL.Intro.RankMarker.gh_case1_build_aligned_rows
+#print axioms UltimateL.Intro.RankMarker.gh_case1_aligned_saved_stage
+#print axioms UltimateL.Intro.RankMarker.gh_case1_ordinary_theta_iff
 #print axioms UltimateL.Intro.RankMarker.gh_steel_selected_saved_stage_sat
 #print axioms UltimateL.Intro.RankMarker.gh_steel_case1_symmetric_stage_sat
 #print axioms UltimateL.Intro.RankMarker.gh_steel_symmetric_checked_after_small

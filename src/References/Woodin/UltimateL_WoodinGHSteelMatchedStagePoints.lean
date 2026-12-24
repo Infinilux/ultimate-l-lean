@@ -68,7 +68,7 @@ theorem gh_steel_stage_extension_in_common (s : S) :
     (h.low_generic_l C s) i.map i.inj i.full small
   exact ⟨⟨v,vi,vf⟩,fix q.e.map q.ground⟩
 
-private theorem gh_steel_common_cut_trans : N.TransitiveSet pack.rawCut := by
+theorem gh_steel_common_cut_trans : N.TransitiveSet pack.rawCut := by
   let σ : Env M 1 := ⟨fun _ => W,fun _ => W⟩
   let τ : Env N 1 := ⟨fun _ => pack.rawCut,fun _ => pack.rawCut⟩
   let φ : Formula 1 1 := Formula.isTransitive .newest
@@ -76,7 +76,7 @@ private theorem gh_steel_common_cut_trans : N.TransitiveSet pack.rawCut := by
     ((cr_ground_elementary_l C h φ (by simp -implicitDefEqProofs [φ,Formula.isTransitive,Definitional.Formula.FreeClosed]) σ τ (fun _ => pack.rawCutImage)).mp
       ((Formula.satisfies_isTransitive_iff σ .newest).mpr (v_transitive_l I h.rank)))
 
-private def ghSteelCommonCutInclusion : FullMap Cut N := by
+def ghSteelCommonCutInclusion : FullMap Cut N := by
   refine ⟨Subtype.val,fun _ _ => Subtype.ext,fun a x => ⟨?_,?_⟩⟩
   · intro hx
     let q : Cut.Domain := ⟨x,gh_steel_common_cut_trans C h pack a.val a.property x hx⟩
@@ -84,16 +84,16 @@ private def ghSteelCommonCutInclusion : FullMap Cut N := by
   · rintro ⟨q,hq,rfl⟩
     exact hq
 
-private theorem gh_steel_common_cut_omega : pack.rawOmega.val = j w :=
+theorem gh_steel_common_cut_omega : pack.rawOmega.val = j w :=
   gh_steel_cofinal_image_unique C h pack.rawOmegaImage
 
-private noncomputable def ghSteelCommonCutNat (n : M.Domain) (hn : M.mem n w) : Cut.Domain :=
+noncomputable def ghSteelCommonCutNat (n : M.Domain) (hn : M.mem n w) : Cut.Domain :=
   ⟨j n,gh_steel_common_cut_trans C h pack pack.rawOmega.val pack.rawOmega.property _ (by
     rw [gh_steel_common_cut_omega C h pack]
     exact (gh_steel_cofinal_mem C h).mpr hn)⟩
 
 set_option maxHeartbeats 4300000 in
-private theorem gh_steel_common_cut_nat (n : M.Domain) (hn : M.mem n w) (wf : Acc M.mem n) :
+theorem gh_steel_common_cut_nat (n : M.Domain) (hn : M.mem n w) (wf : Acc M.mem n) :
     pack.lift.map (ghSteelCommonCutNat C h pack n hn) = pack.e.map n := by
   induction wf with
   | intro n children ih =>
