@@ -1,5 +1,10 @@
 import UBScaleSourceFinal
 import UBScaleGhTraceComplete
+import RouteAUltimate
+import RouteBFixedCut
+import RouteCExact
+import RouteBGraphAssembly
+import RouteBSignedTagged
 import UltimateL_WoodinGHMartinBinaryAmalgam
 import UltimateL_WoodinGHMartinChildShift
 import UltimateL_WoodinGHMartinChildTails
@@ -9174,3 +9179,15 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.HODSeat.UBScaleSource.gh_individually_ub_scale_l
 #check UltimateL.HODSeat.UBScaleSource.gh_trace_common_ad_scale_cover_l
 #print axioms UltimateL.HODSeat.UBScaleSource.gh_trace_common_ad_scale_cover_l
+
+-- Fixed marked witness: Route A and exact first omitted Wadge cut.
+#check UltimateL.RouteA.local_marked_payload
+#print axioms UltimateL.RouteA.local_marked_payload
+#check UltimateL.RouteA.marked_minimum_excludes_uncountable_wadge_cut
+#print axioms UltimateL.RouteA.marked_minimum_excludes_uncountable_wadge_cut
+#check UltimateL.RouteA.marked_minimum_first_omitted_has_cofinality_omega
+#print axioms UltimateL.RouteA.marked_minimum_first_omitted_has_cofinality_omega
+#check UltimateL.RouteA.fixed_gap_first_unpresented_strict_below_first_omitted
+#print axioms UltimateL.RouteA.fixed_gap_first_unpresented_strict_below_first_omitted
+#check UltimateL.RouteA.marked_minimum_exact_first_omitted_selfdual
+#print axioms UltimateL.RouteA.marked_minimum_exact_first_omitted_selfdual

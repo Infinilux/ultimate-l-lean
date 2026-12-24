@@ -40,3 +40,7 @@ lake env lean -DwarningAsError=true CheckExternal.lean
 [默认入口](UltimateL.lean) 和[外部证明入口](ExternalProofs.lean) 保留原模块名。定理类型中的显式前提不会出现在 `#print axioms` 的输出中，复核时请同时查看二者。
 
 [历史记录](docs/history) · [v10 导入提交](https://github.com/Infinilux/ultimate-l-lean/commit/38f98151262541df5eb6a050cfecc90652de3d4d) · [构建流程](.github/workflows/lean-ci.yml)
+
+## Woodin 注 4.4：固定测试的 Wadge 切口
+
+[Route A](src/References/Woodin/RouteAUltimate.lean) 在原标记极小图与 Ready 条件下排除首遗漏 Wadge 秩的不可数共尾情形，直接证明该秩在对象模型内的共尾性为 ω。 [Route B 切口](src/References/Woodin/RouteBFixedCut.lean) 证明实际反例的首不可呈示秩严格低于首遗漏秩；[精确自对偶端点](src/References/Woodin/RouteCExact.lean) 证明最小成功图的秩恰为首遗漏秩并且自对偶。所有端点保留原 N、x、f、g 与 decode；未解决高秩双可数共尾分支，不宣称 Remark 4.4 或最终分离已完成。
