@@ -129,6 +129,15 @@ globs = [
 name = "ReferencesWoodin"
 srcDir = "src/References/Woodin"
 globs = [
+  "UltimateL_WoodinGHSlidingCardinal",
+  "UltimateL_WoodinGHSlidingCode",
+  "UltimateL_WoodinGHSlidingGap",
+  "UltimateL_WoodinGHSlidingHartogs",
+  "UltimateL_WoodinGHSlidingInterpreter",
+  "UltimateL_WoodinGHSlidingLimitGap",
+  "UltimateL_WoodinGHSlidingMatrix",
+  "UltimateL_WoodinGHSlidingPrograms",
+  "UltimateL_WoodinGHSlidingRelation",
   "UltimateL_WoodinGHSlidingPresentedLengths",
   "UltimateL_WoodinGHTrueCutFirstFailure",
   "UltimateL_WoodinGHBooleanPacketBound",
