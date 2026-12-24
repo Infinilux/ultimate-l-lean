@@ -156,6 +156,7 @@ globs = [
   "UltimateL_WoodinGHSteelScaleFromReflection",
   "UltimateL_WoodinGHSteelFourSlice",
   "UltimateL_WoodinGHSteelCertifiedProjection",
+  "UltimateL_WoodinGHSteelTaggedTree",
   "UltimateL_WoodinGHSteelCollectedSigma",
   "UltimateL_WoodinGHSteelFullScale",
   "UltimateL_WoodinGHSteelStationaryProjection",
