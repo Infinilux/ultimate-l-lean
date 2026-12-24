@@ -168,6 +168,7 @@ globs = [
   "UltimateL_WoodinGHSteelMatchedStagePoints",
   "UltimateL_WoodinGHSteelAlignedSymmetric",
   "UltimateL_WoodinGHSteelNewStageSection",
+  "UltimateL_WoodinGHSteelJointRealUnion",
   "UltimateL_WoodinGHSteelSelectedHC",
   "UltimateL_WoodinGHSteelSelectedFirstRead",
   "UltimateL_WoodinGHSteelCase1SymmetricQuery",
