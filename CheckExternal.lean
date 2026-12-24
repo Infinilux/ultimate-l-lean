@@ -10458,3 +10458,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_kw_baire_from_small_powers
 #print axioms UltimateL.Intro.RankMarker.gh_kw_full_packet_ground
 #print axioms UltimateL.Intro.RankMarker.gh_kw_prikry_ground
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_kw_hod_ordinal_seed
+#print axioms UltimateL.Intro.RankMarker.gh_kw_traced_exterior
