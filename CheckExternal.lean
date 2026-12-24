@@ -10322,3 +10322,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_norm_assignment_shelf_exists
 #print axioms UltimateL.Intro.RankMarker.gh_norm_selected_no_new_real_sets
 #print axioms UltimateL.Intro.RankMarker.gh_norm_packed_family_in_predecessor
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_assignment_shelf_block_closed
+#print axioms UltimateL.Intro.RankMarker.gh_norm_assignment_shelf_descent
+#print axioms UltimateL.Intro.RankMarker.gh_norm_earlier_function
+#print axioms UltimateL.Intro.RankMarker.gh_norm_copied_row
