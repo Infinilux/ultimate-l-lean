@@ -186,7 +186,7 @@ theorem tree_ub_of_collapse_probes {w A : M.Domain}
 theorem full_ub_from_one_stable_probe {w R b κ B T A H Y F T₀ T₁ : M.Domain}
     (count : ∃ e : Nat → M.Domain, Function.Surjective e)
     (hw : M.IsOmega w) (card : M.IsUncountableCardinal I w κ)
-    (bκ : M.mem b κ) (sub : M.MemberSubset A R)
+    (_bκ : M.mem b κ) (_sub : M.MemberSubset A R)
     (stable : ¬ SourceFail Z w A κ ↔ AllTreeTests Z w A)
     (space : Fseq_space_d I w κ B) (ord : Cond_order_d M B T B)
     (order : ∀ p q, Entry_d M p q T ↔ M.mem p B ∧ M.mem q B ∧ M.MemberSubset q p)

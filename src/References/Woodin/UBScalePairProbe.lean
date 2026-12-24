@@ -12,7 +12,7 @@ set_option maxHeartbeats 1500000 in
 theorem force_cover_from_actual_generics_l {Q Qr w A F T S : M.Domain}
     (O : Cond_order_d M Q Qr Q)
     (host : Nat → M.Domain) (onto : Function.Surjective host)
-    (cover : ∀ {G : M.Domain → Prop} (g : Generic_d M Q Qr Q G) {b : M.Domain} (gb : G b),
+    (cover : ∀ {G : M.Domain → Prop} (g : Generic_d M Q Qr Q G) {b : M.Domain} (_gb : G b),
       let E := extension_l M Z Q Qr Q G
       let ZE := ZFC.models_zf_l (preserves_zfc_l O C g)
       ∀ (e : CheckedMap M E), (∀ a t, Check_d M b a t → Qval_d M Q Qr Q G t (e.map a)) →
@@ -50,7 +50,7 @@ theorem signed_native_pair_probe_l {Q Qr w H₀ H₁ Y₀ Y₁ F₀ F₁ T₀ T�
     {A₀ : M.Domain}
     (ground₀ : ∀ x, Tp_projection_d I w w Y₀ F₀ T₀ x → M.mem x A₀)
     (ground₁ : ∀ x, Tp_projection_d I w w Y₁ F₁ T₁ x → ¬ M.mem x A₀)
-    (cover : ∀ {G : M.Domain → Prop} (g : Generic_d M Q Qr Q G) {b : M.Domain} (gb : G b),
+    (cover : ∀ {G : M.Domain → Prop} (g : Generic_d M Q Qr Q G) {b : M.Domain} (_gb : G b),
       let E := extension_l M Z Q Qr Q G
       let ZE := ZFC.models_zf_l (preserves_zfc_l O C g)
       ∀ (e : CheckedMap M E), (∀ a t, Check_d M b a t → Qval_d M Q Qr Q G t (e.map a)) →

@@ -11,7 +11,7 @@ local_alias "I" => kp_pair_l (ZF.modelsKP Z)
 actual accepted conditions, which may be placed in the initial hull
 seed. This avoids an additional closure/choice oracle per digit. -/
 theorem digit_seed_l {ω X Q T β τ x H : M.Domain}
-    (hw : M.IsOmega ω)
+    (_hw : M.IsOmega ω)
     (total : ∀ i, M.mem i ω → ∃ q y, M.mem q X ∧ M.mem q H ∧
       Rd_entry_d i y x ∧ Nr_edge_d X Q T β τ i y q) :
     ∃ U, M.MemberSubset U X ∧ M.CardinalLessOrEqual I U ω ∧

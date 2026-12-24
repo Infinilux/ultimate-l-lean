@@ -48,7 +48,7 @@ theorem signedQueryForce_read (hE : Extensional M) (φ : Formula 1 3) (closed : 
 variable (Z : M.Models ZF)
 theorem signedQuery_accepted {Q T b p w a τ : M.Domain}
     (O : Cond_order_d M Q T Q) {G : M.Domain → Prop} (g : Generic_d M Q T Q G)
-    (gb : G b) (gp : G p) (φ : Formula 1 3) (closed : φ.FreeClosed) (s : Bool)
+    (_gb : G b) (gp : G p) (φ : Formula 1 3) (closed : φ.FreeClosed) (s : Bool)
     (force : Formula.satisfies (⟨fun i => [Q,T,w,a,b,τ,p].get i,fun _ => b⟩ : Env M 7)
       (signedQueryForce_m φ s))
     (e : M.Domain → (extension_l M Z Q T Q G).Domain)

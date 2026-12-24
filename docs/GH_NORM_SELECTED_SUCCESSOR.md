@@ -1,0 +1,27 @@
+# Canonical family D: the selected stage is a genuine successor
+
+This is a same-model reduction for the actual canonical-family route of Remark 4.4, not a proof that the family has a Suslin tree. Keep the original model N, the original real parameters x,f,g, and the globally least passing-row test.
+
+## New checked conclusions
+
+- `gh_norm_retag_lanes` (in [RetagLanes](../src/References/Woodin/UltimateL_WoodinGHNormRetagLanes.lean)): when the graph lane at tag f is fixed and the unique marker is at tag g, changing that marker is realized by an actual continuous involution of Baire space. It has both ordinary Wadge reductions; other lanes are transported, not assumed empty. The involution tests one digit separating f and g and performs coordinatewise transpositions only on the appropriate clopen piece.
+- `gh_norm_same_tag_earlier_stage` and `gh_packed_family_earlier_same_tag` (in [EarlierStageRead](../src/References/Woodin/UltimateL_WoodinGHNormEarlierStageRead.lean)): at a genuine limit selected stage, a positive native ordinal definition of a function has a simultaneous support in a strictly earlier stage of the **same seed**. The original tag, function and all real-pair reads persist in that earlier stage. This strengthens mere membership of D in an earlier stage; it does not invoke general elementarity.
+- `gh_norm_chart_earlier_stage` and `gh_norm_earlier_raw_of_row` retain the original T,L,G chart and its actual Jensen recursion certificate, changing only the marked stage. `gh_norm_selected_no_earlier_row` uses the genuine minimum-key test and the mutual Wadge reductions to reject such an earlier passing row.
+- `gh_norm_selected_stage_not_limit` excludes a limit stage for an actually selected frame.
+- `gh_norm_selected_stage_successor` (in [SelectedSuccessor](../src/References/Woodin/UltimateL_WoodinGHNormSelectedSuccessor.lean)) also excludes zero, by the depth of an actual positive function-lookup cell over the flat seed. It concludes that the selected stage is the successor of an ordinal. No Suslin hypothesis, global scale theorem, new-model substitution, or reflection premise enters this conclusion.
+
+The proofs use actual raw certificates and the certified per-real read of the chosen frame. Each named endpoint was elaborated in Lean 4.36 with warnings rejected; its inspected axiom set is contained in propext, Classical.choice, Quot.sound. Repository-wide checks are run separately.
+
+## Exact remaining goal
+
+For the selected **successor** stage, construct a positive ordinary Suslin tree for the actual D in N, or independently construct a positive family having a passing original-test section. In either event `gh_hard_family_tree_absurd` or `gh_passing_family_outside` gives the hard-case contradiction (see [FamilyEscape](../src/References/Woodin/UltimateL_WoodinGHNormFamilyEscape.lean)). The successor restriction alone gives neither tree nor contradiction.
+
+The selected stage is not the old ready cut, which is a limit. A rank-bound or real enumeration in the **outer** chart T is not an enumeration internal to the selected stage. Also, bounded infinitary Boolean codes exist for arbitrary real sets in the local AD+ model; converting such a code to a Suslin tree requires additional mathematical input. Do not use the pending general scale or witness-reflection theorem to discharge it.
+
+## Further successor-stage constraint
+
+The same selected successor has an actual internal collection (C=\{A\in J_\beta(S):A\subseteq\mathbb R\}\) as an element of \(J_\beta(S)\), by `gh_norm_selected_native_powerset`. The positive cell exposes a single function F and a native rank layer containing F; the layer covers all real sets of the carrier by its rank recursion. The result is internal bounded separation, not the ambient powerset of R. The extra requirement of an **internal** real enumeration of the predecessor (or of a finite rudimentary stage containing C) is not established by this result.
+
+The selected stage also contains the original signed-minimal passing graph E and every real set of the old cut. This follows from the actual selected success row and signed Wadge downward closure under rudimentary decoding of continuous real codes (`gh_norm_selected_extends_old_reals`). A true successor-diagonal theorem, `gh_norm_successor_no_full_powerset`, excludes an internal real enumeration of its predecessor whenever it has its complete internal real powerset. It constructs internal covers of the actual finite rudimentary steps and uses the real diagonal, not the outer chart. These sharpen the unresolved successor case; they do not establish the existence of an internal predecessor real enumeration or a positive tree.
+
+The selected predecessor cannot be zero (`gh_norm_selected_predecessor_uncoded`); there is no internal real surjection onto it. The rudimentary program construction (`gh_norm_program_names_full`) produces a real enumeration of the entire rudimentary closure from a genuinely internal naming of its seed, with all finite evaluation witnesses bounded by the closure itself. The old cut's exact family of real sets has an internal real enumeration in the selected successor (`gh_norm_selected_old_ideal_listing`); this is not an enumeration of the whole predecessor. Finally the actual raw chart H lies outside the selected successor and is not signed Wadge reducible to the original E (`gh_norm_raw_chart_outside_stage`, `gh_norm_selected_main_strictly_above_old`). This is an obstruction, not a construction of a low-degree chart or positive Suslin tree.

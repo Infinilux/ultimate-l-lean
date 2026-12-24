@@ -37,7 +37,7 @@ theorem split_decode_exists {w f g r : M.Domain}
     exact (yr.2 i v).trans ⟨fun ⟨j,ij,jv⟩=>⟨j,(gf.bound_l ij).2,ij,jv⟩,fun ⟨j,_,ij,jv⟩=>⟨j,ij,jv⟩⟩
 include Z in
 theorem split_decode_unique {w f g r x y x' y' : M.Domain}
-    (ff : Fn0_d w w f) (gf : Fn0_d w w g)
+    (_ff : Fn0_d w w f) (_gf : Fn0_d w w g)
     (p : SplitDecode w f g r x y) (q : SplitDecode w f g r x' y') :
     x=x' ∧ y=y' := by
   refine ⟨p.2.1.ext_l Z.1 q.2.1 (fun i iw=>?_),
