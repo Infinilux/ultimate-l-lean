@@ -24,6 +24,12 @@ import UltimateL_WoodinGHSteelTowerPruneImage
 import UltimateL_WoodinGHSteelAnyTowerCover
 import UltimateL_WoodinGHSteelWeakProjectionClosure
 import UltimateL_WoodinGHSteelWeakProjectionGeneric
+import UltimateL_WoodinGHSteelWeakBooleanClosure
+import UltimateL_WoodinGHSteelWeakUniformPair
+import UltimateL_WoodinGHSteelQueryCatalogue
+import UltimateL_WoodinGHSteelBairePrograms
+import UltimateL_WoodinGHSteelQueryAtoms
+import UltimateL_WoodinGHSteelRelativeFormula
 import UltimateL_WoodinGHSteelCofinalProjection
 import UltimateL_WoodinGHSteelMatchedStagePoints
 import UltimateL_WoodinGHSteelAlignedSymmetric
@@ -9842,3 +9848,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_weak_not_exists_cofinal
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_weak_cofinal_of_native
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_weak_neg_exists_generic
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_query_bounded
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_query_slot
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_query_real_formula
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_shared_formula_trees
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_hc_truth_of_named_native
