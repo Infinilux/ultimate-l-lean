@@ -1,3 +1,4 @@
+import CheckGHLarsonOriginalPayoff
 import UltimateL_WoodinGHNormCertificateDiagram
 import UltimateL_WoodinGHNormCertificateKey
 import UltimateL_WoodinGHNormCertificateRead
@@ -9214,3 +9215,25 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 -- Fixed rank comparison, 4-1-1(iii).
 #print axioms UltimateL.Intro.RankMarker.gh_positive_omega_union
+
+-- Archived exact original Larson payoff: direct / comparison rows.
+#check UltimateL.Intro.RankMarker.gh_larson_actual_arithmetic_measure
+#print axioms UltimateL.Intro.RankMarker.gh_larson_actual_arithmetic_measure
+#check UltimateL.Intro.RankMarker.gh_larson_actual_omega_two_product
+#print axioms UltimateL.Intro.RankMarker.gh_larson_actual_omega_two_product
+#check UltimateL.Intro.RankMarker.gh_larson_read_numbered_degree_exact
+#print axioms UltimateL.Intro.RankMarker.gh_larson_read_numbered_degree_exact
+#check UltimateL.Intro.RankMarker.gh_larson_exact_of_actual_low_product
+#print axioms UltimateL.Intro.RankMarker.gh_larson_exact_of_actual_low_product
+#check UltimateL.Intro.RankMarker.gh_larson_direct_row_exact_of_low_product
+#print axioms UltimateL.Intro.RankMarker.gh_larson_direct_row_exact_of_low_product
+#check UltimateL.Intro.RankMarker.gh_larson_9_4_of_strong_ordinal_code
+#print axioms UltimateL.Intro.RankMarker.gh_larson_9_4_of_strong_ordinal_code
+#check UltimateL.Intro.RankMarker.gh_larson_original_payoff_direct_projection
+#print axioms UltimateL.Intro.RankMarker.gh_larson_original_payoff_direct_projection
+#check UltimateL.Intro.RankMarker.gh_larson_native_source_of_comparison_row
+#print axioms UltimateL.Intro.RankMarker.gh_larson_native_source_of_comparison_row
+#check UltimateL.Intro.RankMarker.gh_larson_comparison_row_exact_of_low_product
+#print axioms UltimateL.Intro.RankMarker.gh_larson_comparison_row_exact_of_low_product
+#check UltimateL.Intro.RankMarker.gh_larson_original_payoff_comparison_projection
+#print axioms UltimateL.Intro.RankMarker.gh_larson_original_payoff_comparison_projection

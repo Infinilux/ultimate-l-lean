@@ -1,0 +1,36 @@
+'UltimateL.Intro.RankMarker.check_gh_larson_filter_bit_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_larson_checked_path_mem_of_iwin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_larson_projection_of_generic_code_and_iwin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_larson_projection_of_strong_generic_code' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+UltimateL.Intro.RankMarker.gh_larson_9_4_of_strong_ordinal_code {M : YesMetaZFC.SetTheory.Structure}
+  (Z : M.Models YesMetaZFC.SetTheory.ZF) {w R θ κ D H O P L B τ Runs E Exact : M.Domain}
+  (real : YesMetaZFC.SetTheory.Descriptive.Baire_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w R)
+  (inf : YesMetaZFC.SetTheory.Structure.IsInfiniteCardinal (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w κ)
+  (det : UltimateL.Intro.RankMarker.GhOrdinalDeterminacy Z w R θ) (lt : M.mem D θ) (nz : ∃ a, M.mem a D)
+  (dκ : M.MemberSubset D κ) (arena : ∀ (p : M.Domain), M.mem p D ↔ UltimateL.Intro.RankMarker.GhLarsonLegalLabel P B p)
+  (hist : YesMetaZFC.SetTheory.Fseq_space_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w D H)
+  (runs : YesMetaZFC.SetTheory.Structure.IsFunctionSpace (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) Runs w D)
+  (parity : YesMetaZFC.SetTheory.Descriptive.Gs_parity_d w O)
+  (bf : YesMetaZFC.SetTheory.Structure.IsSetFunction (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) B)
+  (nt : ∀ (p i a : M.Domain), UltimateL.Intro.RankMarker.GhLarsonNamePair τ p i a → M.mem a w)
+  (coverage :
+    ∀ (x : M.Domain),
+      YesMetaZFC.SetTheory.InnerModel.Fn0_d w w x →
+        M.mem x E →
+          ∃ G,
+            UltimateL.Intro.RankMarker.GhLarsonFilterOn P L B κ G ∧ UltimateL.Intro.RankMarker.GhLarsonValueOn w τ G x)
+  (exactRuns : M.MemberSubset Exact Runs)
+  (exactSound : ∀ (y : M.Domain), M.mem y Exact → UltimateL.Intro.RankMarker.GhLarsonSoundRun w P L B τ E y)
+  (noSecond : ¬∃ σ, UltimateL.Intro.RankMarker.GhOrdinalWin false w D H O Runs Exact σ) :
+  UltimateL.Intro.RankMarker.GhOrdinaryProjection Z w κ E
+'UltimateL.Intro.RankMarker.gh_larson_9_4_of_strong_ordinal_code' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
