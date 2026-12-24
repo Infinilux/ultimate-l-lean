@@ -1,0 +1,7 @@
+'UltimateL.Intro.RankMarker.gh_boolean_packet_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_boolean_packet_fields_in_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_bounded_boolean_packet_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_ordinal_pair_uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_ordinal_pair_below_infinite_cardinal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
