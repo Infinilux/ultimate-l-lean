@@ -10328,3 +10328,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_norm_assignment_shelf_descent
 #print axioms UltimateL.Intro.RankMarker.gh_norm_earlier_function
 #print axioms UltimateL.Intro.RankMarker.gh_norm_copied_row
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_compressed_power
+#print axioms UltimateL.Intro.RankMarker.gh_norm_earlier_power_row
+#print axioms UltimateL.Intro.RankMarker.gh_norm_omega_code
+#print axioms UltimateL.Intro.RankMarker.gh_norm_successor_named_omega_stock
