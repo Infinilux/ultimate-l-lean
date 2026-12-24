@@ -61,7 +61,7 @@ theorem steel_weak_rows_from_data {w η δ Q H T : M.Domain}
     fun x fx => ⟨push,pull x fx⟩⟩
 
 include C in
-private theorem steel_old_pair_join {w X Q F T Λ Q₁ H S : M.Domain} (hw : M.IsOmega w)
+theorem steel_old_pair_join {w X Q F T Λ Q₁ H S : M.Domain} (hw : M.IsOmega w)
     (pair : M.IsCartesianProduct I Q w X) (fs : Fseq_space_d I w Q F)
     (tree : Tree_d F T) (pair₁ : M.IsCartesianProduct I Q₁ w Λ) (hs : Fseq_space_d I w Q₁ H)
     (tree₁ : Tree_d H S) :
@@ -148,7 +148,7 @@ theorem steel_weak_neg_exists_at
     ((negative x fx).trans (not_congr (labels.projection_l Z hw src.words hs pull fx)))))
 
 include C in
-private theorem steel_budget_join {L a b : M.Domain} (oL : M.IsOrdinal L)
+theorem steel_budget_join {L a b : M.Domain} (oL : M.IsOrdinal L)
     (aL : M.mem a L) (bL : M.mem b L) :
     ∃ c, M.mem c L ∧ M.MemberSubset a c ∧ M.MemberSubset b c := by
   rcases KP.ordinal_trichotomy_l K (oL.mem aL) (oL.mem bL) with rfl | ab | ba
@@ -157,7 +157,7 @@ private theorem steel_budget_join {L a b : M.Domain} (oL : M.IsOrdinal L)
   · exact ⟨a,aL,fun _ h => h,(oL.mem aL).transitive.memberSubset ba⟩
 
 include C in
-private theorem steel_member_above_subset {κ L a c : M.Domain} (oL : M.IsOrdinal L)
+theorem steel_member_above_subset {κ L a c : M.Domain} (oL : M.IsOrdinal L)
     (aL : M.mem a L) (cL : M.mem c L) (kL : M.mem κ L) (ck : M.mem c κ)
     (sub : M.MemberSubset a c) : M.mem a κ := by
   rcases KP.ordinal_trichotomy_l K (oL.mem aL) (oL.mem cL) with rfl | ac | ca
