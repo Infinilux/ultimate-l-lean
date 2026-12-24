@@ -180,6 +180,7 @@ globs = [
   "UltimateL_WoodinGHSteelQueryAtoms",
   "UltimateL_WoodinGHSteelRelativeFormula",
   "UltimateL_WoodinGHSteelHCTwoForcing",
+  "UltimateL_WoodinGHSteelNativeQueryName",
   "UltimateL_WoodinGHSteelCofinalProjection",
   "UltimateL_WoodinGHSteelMatchedStagePoints",
   "UltimateL_WoodinGHSteelAlignedSymmetric",

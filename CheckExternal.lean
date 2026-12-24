@@ -31,6 +31,7 @@ import UltimateL_WoodinGHSteelBairePrograms
 import UltimateL_WoodinGHSteelQueryAtoms
 import UltimateL_WoodinGHSteelRelativeFormula
 import UltimateL_WoodinGHSteelHCTwoForcing
+import UltimateL_WoodinGHSteelNativeQueryName
 import UltimateL_WoodinGHSteelCofinalProjection
 import UltimateL_WoodinGHSteelMatchedStagePoints
 import UltimateL_WoodinGHSteelAlignedSymmetric
@@ -9881,3 +9882,4 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_steel_case1_native_tau_sat
 #print axioms UltimateL.Intro.RankMarker.gh_steel_case1_native_tau_read
 #print axioms UltimateL.Intro.RankMarker.gh_steel_case1_native_payoff
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_named_hc_joint_forward
