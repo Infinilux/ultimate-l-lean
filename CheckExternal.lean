@@ -10413,3 +10413,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_kw_permits_trans
 #print axioms UltimateL.Intro.RankMarker.gh_kw_poset_for
 #print axioms UltimateL.Intro.RankMarker.gh_kw_prikry_forcing
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_counted_real_core
+#print axioms UltimateL.Intro.RankMarker.gh_norm_counted_root_collapse
