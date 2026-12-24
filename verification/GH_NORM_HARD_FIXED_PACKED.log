@@ -1,0 +1,7 @@
+'UltimateL.Intro.RankMarker.gh_norm_final_hard_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_norm_fixed_minimum_rank_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_norm_canonical_fixed_packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_norm_hard_fixed_packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_norm_fixed_packed_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]

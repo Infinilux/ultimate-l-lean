@@ -164,6 +164,8 @@ globs = [
   "UltimateL_WoodinGHNormRankComparison",
   "UltimateL_WoodinGHNormRankDiagram",
   "UltimateL_WoodinGHNormFlatFamilySeed",
+  "UltimateL_WoodinGHNormFixedPackedRank",
+  "UltimateL_WoodinGHNormHardFixedPacked",
   "UltimateL_WoodinGHNormKeyScan",
   "UltimateL_WoodinGHNormRival",
   "UltimateL_WoodinGHNormKeyMinimumAt",
