@@ -17,3 +17,13 @@ The first-seed internal ordinal Wadge ranking, the Case 2 witness discrepancy, a
 The proof uses the general unpacked query `bp_real_member_query_l` from YesMetaZFC (the library's packed variant specializes the named parameter to ℝ). It encodes the fixed finite syntax/arity header independently of the input. Two actual continuous finite-row maps encode the variable real and constants; injectivity of the numbering and uniqueness of finite Baire-row decoding give the converse direction on the exact produced codes.
 
 This is the finite-term reduction used in the passage from a relative sharp to its real-set Wadge bound. It does **not** assume the Wadge reductions or replace C by a real. Obtaining the right indiscernibles and showing that the term hull covers **all** real subsets of L(C,R*) remain mathematical prerequisites. This is not yet Claim 3 or Lemma 6.4.
+
+## Condensation and the universal real-set bound (Claim 3)
+
+The new endpoint `named_chart_dominates_lcr` covers **every** real subset of the proper class `L(C,ℝ)` in one comparison ground. It produces a single coded diagram Y and proves A ≤_W Y for each such A, not just A already known to be a supported term. Its hypotheses describe the actual C-named elementary term hull of the indicated transitive source: inclusion of all real generators and C, a length-κ increasing sequence of indiscernibles in its range, and extraction of a supported term from an element in that range.
+
+1. If |ℝ| ≤ μ < κ for infinite cardinal μ and cardinal κ in the comparison ground, the literal seed TC({C,ℝ}) has size ≤ μ, even for an arbitrary C ⊆ ℝ. Relative condensation puts every real subset of L(C,ℝ) in Jκ(TC({C,ℝ})).
+2. In the elementary collapse, fixing all reals and having C in its range implies that it fixes C, ℝ and the exact same transitive seed. The κ-long increasing sequence forces its ordinal height to be exactly κ, so the collapsed domain is Jκ of this seed, and its embedding fixes each of these sets of reals.
+3. Apply the already verified finite-term query to that same element in the actual hull. No Wadge reduction, correct height, or coverage of all real sets is added as an assumption.
+
+This condensation is a theorem **about an elementary term-hull chart**. Producing the chart in the required comparison ground for arbitrary C (the library's unparameterized ℝ-sharp construction cannot substitute ℝ for C), and proving that its particular diagram is available in Hom* by sharp closure, are separate obligations. No Θ/continuum comparison across different models, arbitrary measurable above the collapse, tower absoluteness or complete proof of Lemma 6.4 is claimed here.
