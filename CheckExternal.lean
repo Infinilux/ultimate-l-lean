@@ -10283,3 +10283,18 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_norm_first_missing_rank
 #print axioms UltimateL.Intro.RankMarker.gh_norm_successor_query_shelf
 #print axioms UltimateL.Intro.RankMarker.gh_norm_selected_earlier_power_obstruction
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_norm_hull_powerset_diagonal
+#print axioms UltimateL.Intro.RankMarker.gh_norm_named_collapse_index_strict
+#print axioms UltimateL.Intro.RankMarker.gh_norm_micro_collapse_index_strict
+#print axioms UltimateL.Intro.RankMarker.gh_norm_assignment_tear
+#print axioms UltimateL.Intro.RankMarker.gh_norm_decoder_tear
+#print axioms UltimateL.Intro.RankMarker.gh_norm_native_fragment_hull
+#print axioms UltimateL.Intro.RankMarker.GhNormRealFragment.truth
+#print axioms UltimateL.Intro.RankMarker.gh_norm_selected_fragment_hull
+#print axioms UltimateL.Intro.RankMarker.gh_norm_finite_named_seed
+#print axioms UltimateL.Intro.RankMarker.gh_norm_surjection_from_partial_names
+#print axioms UltimateL.Intro.RankMarker.gh_norm_successor_shelf_ops
+#print axioms UltimateL.Intro.RankMarker.GhNormShelfOps.single
+#print axioms UltimateL.Intro.RankMarker.gh_norm_shelf_real_hull
