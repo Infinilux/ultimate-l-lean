@@ -9,3 +9,5 @@ This independently supplies the L(P(γ)) hypothesis relevant to [Caicedo–Ketch
 For the more direct fixed-test route, the same ordinal packet theorem applies to the original canonical comparison D or an actual packed family. A strict bound below Θ on the packet does not by itself bound the relevant strong generic code's alphabet or supply a Suslin representation. The user's attached family-escape theorem makes any actual Suslin packed family containing a successful section sufficient to refute the difficult branch. No such family is constructed in this commit.
 
 Validation: Lean 4.36.0 Windows, compiled both modules with warnings as errors using the project dependency caches; all six named theorem endpoints have exactly the standard axioms propext, Classical.choice, and Quot.sound. The full Lake build was not run.
+
+Update: the native fine measure prerequisite is now formalized in [GH_NATIVE_OD_FINE_POWERSET.md](GH_NATIVE_OD_FINE_POWERSET.md) under the hard theta-zero input. This does not close the canonical OD-code theorem or the positive-tree step.
