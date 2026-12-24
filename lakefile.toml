@@ -167,6 +167,8 @@ globs = [
   "UltimateL_WoodinGHNormKeyScan",
   "UltimateL_WoodinGHNormRival",
   "UltimateL_WoodinGHNormKeyMinimumAt",
+  "UltimateL_WoodinGHNormFinalArithmetic",
+  "UltimateL_WoodinGHNormFinal",
   "UltimateL_WoodinGHNormNativeColumn",
   "UltimateL_WoodinGHNormMinimumNative",
   "UltimateL_WoodinGHNormKeptLabels",
