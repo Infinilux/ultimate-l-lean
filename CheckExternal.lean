@@ -18,6 +18,10 @@ import UltimateL_WoodinGHSteelHomWitnessPullback
 import UltimateL_WoodinGHSteelCountableAbsorption
 import UltimateL_WoodinGHSteelShiftedMeasureTree
 import UltimateL_WoodinGHSteelTowerRealNames
+import UltimateL_WoodinGHSteelBranchAlphabet
+import UltimateL_WoodinGHSteelSignedBranchPool
+import UltimateL_WoodinGHSteelTowerPruneImage
+import UltimateL_WoodinGHSteelAnyTowerCover
 import UltimateL_WoodinGHSteelCofinalProjection
 import UltimateL_WoodinGHSteelMatchedStagePoints
 import UltimateL_WoodinGHSteelAlignedSymmetric
@@ -9761,3 +9765,4 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_joint_symmetric_reals
 #print axioms UltimateL.Intro.RankMarker.gh_fresh_absorbed_symmetric_reals
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_ct_real_name_cover
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_weak_pair_of_any_tower_cover
