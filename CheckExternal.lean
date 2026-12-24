@@ -18,6 +18,8 @@ import UltimateL_WoodinGHNormFlatFamilySeed
 import UltimateL_WoodinGHNormKeyScan
 import UltimateL_WoodinGHNormRival
 import UltimateL_WoodinGHNormKeyMinimumAt
+import UltimateL_WoodinGHNormFinalArithmetic
+import UltimateL_WoodinGHNormFinal
 import UltimateL_WoodinGHNormNativeColumn
 import UltimateL_WoodinGHNormMinimumNative
 import UltimateL_WoodinGHNormKeptLabels
@@ -9518,3 +9520,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_sliding_relation
 #check UltimateL.Intro.RankMarker.gh_sliding_old_map
 #print axioms UltimateL.Intro.RankMarker.gh_sliding_old_map
+#print axioms UltimateL.Intro.RankMarker.gh_norm_final_arithmetic_exact
+#print axioms UltimateL.Intro.RankMarker.gh_norm_final_arithmetic_sound
+#print axioms UltimateL.Intro.RankMarker.gh_norm_final_valid_sound
+#print axioms UltimateL.Intro.RankMarker.gh_norm_final_valid_exists
+#print axioms UltimateL.Intro.RankMarker.gh_norm_final_canonical_of_selected
+#print axioms UltimateL.Intro.RankMarker.gh_norm_final_hard_canonical
