@@ -10444,3 +10444,7 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_kw_simultaneous
 #print axioms UltimateL.Intro.RankMarker.gh_kw_generic_trace
 #print axioms UltimateL.Intro.RankMarker.gh_kw_extension_small_powersets
+
+-- Woodin 1.63: source-exact local Boolean and product proof stages.
+#print axioms UltimateL.Intro.RankMarker.gh_kw_stem_bits_hod
+#print axioms UltimateL.Intro.RankMarker.gh_kw_preserve_od_family
