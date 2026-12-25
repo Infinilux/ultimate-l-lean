@@ -1996,6 +1996,10 @@ globs = [
   "UltimateL_Woodin44SectionRankSlices",
   "UltimateL_Woodin44SectionFiniteHeight",
   "UltimateL_Woodin44FiniteConeRanks",
+  "UltimateL_Woodin44FixedTagBranches",
+  "UltimateL_Woodin44FixedTagClock",
+  "UltimateL_Woodin44FixedTagBuild",
+  "UltimateL_Woodin44FixedTagRankSplit",
 ]
 
 [[lean_lib]]
