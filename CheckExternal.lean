@@ -1287,6 +1287,7 @@ import UltimateL_WoodinSteelSharpStretchSupport
 import UltimateL_WoodinSteelSharpStretchRank
 import UltimateL_WoodinSteelSharpNativeStretches
 import UltimateL_WoodinSteelSharpMeasuredCut
+import UltimateL_WoodinSteelSharpTypeDescent
 import UltimateL_WoodinGHSteelTrangOldCoincidence
 import UltimateL_WoodinGHSteelTrangOldThreshold
 import UltimateL_WoodinGHPositiveDescent
@@ -10481,3 +10482,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.steel_two_step_extension_over_small_l
 #check UltimateL.Intro.RankMarker.gh_steel_cover_after_small
 #print axioms UltimateL.Intro.RankMarker.gh_steel_cover_after_small
+
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measured_type_slice_native
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measured_real_query_slice

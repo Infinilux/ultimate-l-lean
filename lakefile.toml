@@ -2608,6 +2608,7 @@ globs = [
   "UltimateL_WoodinSteelSharpStretchRank",
   "UltimateL_WoodinSteelSharpNativeStretches",
   "UltimateL_WoodinSteelSharpMeasuredCut",
+  "UltimateL_WoodinSteelSharpTypeDescent",
   "UltimateL_WoodinGHSteelTrangOldCoincidence",
   "UltimateL_WoodinGHSteelTrangOldThreshold",
   "UltimateL_WoodinGHPositiveDescent",
