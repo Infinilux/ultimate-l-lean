@@ -1,0 +1,3 @@
+'UltimateL.Intro.RankMarker.gh_st_la_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_inner_next_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_inner_two_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
