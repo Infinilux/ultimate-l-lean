@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.Steel66.bounded_cardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.rstar_cover' depends on axioms: [propext, Classical.choice, Quot.sound]

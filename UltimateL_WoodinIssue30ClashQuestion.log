@@ -1,0 +1,5 @@
+'UltimateL.Intro.WeakCollapse.Steel66.TwinGround.transfer_clash' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.Window.clash_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.Window.clash_sat' depends on axioms: [propext, Classical.choice, Quot.sound]

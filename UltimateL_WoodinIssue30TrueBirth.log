@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.Steel66.small_onto' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.unbounded_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.actual_birth' depends on axioms: [propext, Classical.choice, Quot.sound]

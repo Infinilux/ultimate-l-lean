@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.Steel66.returns_of_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.marked_of_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.same_set_of_five' depends on axioms: [propext, Classical.choice, Quot.sound]

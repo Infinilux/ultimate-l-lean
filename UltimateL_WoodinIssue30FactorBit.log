@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.Steel66.image_ground_pair' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.side_bit' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.TwinGround.factor_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
