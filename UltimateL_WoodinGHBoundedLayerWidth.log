@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_layer_collapse_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_collapse_two_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
