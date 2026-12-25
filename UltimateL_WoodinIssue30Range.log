@@ -1,0 +1,5 @@
+'UltimateL.Intro.RankMarker.Issue30Range.range_pointwise' does not depend on any axioms
+'UltimateL.Intro.RankMarker.Issue30Range.global_answers_iff_uniformizer' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.RankMarker.Issue30Range.range_matrix_true' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.RankMarker.Issue30Range.named_answers_uniformize' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.RankMarker.Issue30Range.no_uniform_named_answers' depends on axioms: [propext, Quot.sound]
