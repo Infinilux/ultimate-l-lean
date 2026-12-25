@@ -1,0 +1,3 @@
+'UltimateL.Intro.RankMarker.gh_layer_low_decode_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_low_decode_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_low_decode_read' depends on axioms: [propext, Classical.choice, Quot.sound]

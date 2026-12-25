@@ -1,0 +1,4 @@
+'UltimateL.Intro.RankMarker.gh_layer_core_extract' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_body_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_body_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_body_read' depends on axioms: [propext, Classical.choice, Quot.sound]
