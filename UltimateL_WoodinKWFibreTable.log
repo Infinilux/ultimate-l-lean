@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_kw_fibre_table' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_kw_fibre_table_od' depends on axioms: [propext, Classical.choice, Quot.sound]

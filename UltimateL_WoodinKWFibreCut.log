@@ -1,0 +1,3 @@
+'UltimateL.Intro.RankMarker.gh_kw_fibre_cut_od' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_kw_stem_bits_od' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_kw_first_bit_at' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'UltimateL.Intro.RankMarker.gh_kw_first_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_kw_fibre_cut_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_kw_fibre_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_kw_fibre_countable_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
