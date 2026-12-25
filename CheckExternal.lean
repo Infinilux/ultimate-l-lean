@@ -45,6 +45,9 @@ import UltimateL_WoodinGHSteelFreshQueryTransport
 import UltimateL_WoodinGHSteelDenseQueryTransport
 import UltimateL_WoodinGHSteelSmallRelabel
 import UltimateL_WoodinGHSteelPairCoherence
+import UltimateL_WoodinGHSteelBipartiteUnion
+import UltimateL_WoodinGHSteelLimitAbsolutePair
+import UltimateL_WoodinGHSteelSymmetricPrefixSize
 import UltimateL_WoodinGHSteelBoundedTwoStep
 import UltimateL_WoodinGHSteelFreshCover
 import UltimateL_WoodinGHSteelCase1TauTop
@@ -10487,6 +10490,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_steel_relabel_small_bounded
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_signed_pairs_cohere
 #print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_uniform_pair_inherits_probe_read
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_bipartite_tagged_sum
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_uniform_limit_pair_of_bounded_alphabets
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_collect_small_pair_alphabets
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_one_pair_for_all_small_probes
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_limit_absolute_complements
+#print axioms UltimateL.Intro.WeakCollapse.ReflectingMeasures.steel_symmetric_prefix_size
 
 #check UltimateL.Intro.RankMarker.steel_bounded_two_step_dense
 #print axioms UltimateL.Intro.RankMarker.steel_bounded_two_step_dense
