@@ -1,0 +1,2 @@
+'UltimateL.Intro.Issue30.countableSeparation_of_negTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.Issue30.cor38_and_cor39_of_negTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
