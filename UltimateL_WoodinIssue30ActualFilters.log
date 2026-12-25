@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.Steel66.Realized.push' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.Realized.product' depends on axioms: [propext, Quot.sound]

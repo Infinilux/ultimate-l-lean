@@ -1,0 +1,7 @@
+'UltimateL.Intro.WeakCollapse.Steel66.ct_count_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallFactor.local_carrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallFactor.countable_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
