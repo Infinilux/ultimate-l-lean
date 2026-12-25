@@ -1,0 +1,4 @@
+'UltimateL.Intro.WeakCollapse.Steel66.TwinGround.query_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.TwinGround.compare_packet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

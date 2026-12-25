@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.FiniteShell.Ultra.row_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.FiniteShell.Ultra.row_entry' depends on axioms: [propext, Classical.choice, Quot.sound]

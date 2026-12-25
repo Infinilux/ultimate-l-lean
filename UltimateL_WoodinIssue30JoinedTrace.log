@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.Steel66.joined_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.joined_gen' depends on axioms: [propext, Classical.choice, Quot.sound]

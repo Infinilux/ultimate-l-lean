@@ -1,0 +1,5 @@
+'UltimateL.Intro.WeakCollapse.Steel66.TwinGround.with_real_object' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.TwinGround.facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.TwinGround.realize' depends on axioms: [propext, Classical.choice, Quot.sound]

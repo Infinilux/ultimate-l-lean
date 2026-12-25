@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.Steel66.ground_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.trace_of_five' depends on axioms: [propext, Classical.choice, Quot.sound]

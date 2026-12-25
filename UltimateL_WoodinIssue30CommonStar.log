@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.Steel66.pull_levy' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.common_star' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.common_check' depends on axioms: [propext, Classical.choice, Quot.sound]
