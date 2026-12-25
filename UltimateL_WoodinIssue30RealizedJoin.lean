@@ -49,7 +49,7 @@ theorem paired_filter (zo : O.Models ZF) (front : Realized i g₀)
   exact front.product (C:=C) zo back J
 
 include high base gen in
-theorem realized_join (zo : O.Models ZF) (hw : M.IsOmega w)
+theorem realized_join_at (zo : O.Models ZF) (hw : M.IsOmega w)
     (oa : M.IsOrdinal α) (ab : M.MemberSubset α β)
     (jg : ∀ x, Gval_d M Pa Ua Pa g₀ x (j.map x))
     (tail : OrdinaryTail Ka Pb B S)
@@ -57,6 +57,7 @@ theorem realized_join (zo : O.Models ZF) (hw : M.IsOmega w)
     (front : Realized i g₀) (back : Realized i g₁) :
     ∃ G : M.Domain → Prop, Realized i G ∧ Generic_d M Pb Ub Pb G ∧
       (∀ p, g₀ p ↔ M.mem p Pa ∧ G p) ∧
+      (∀ p t r, g₀ p → g₁ t → JoinGraphs p t r → G r) ∧
       Miso_over_d (extension_l M Z Pb Ub Pb G)
         (extension_l L₀ z₀ (j.map B) (j.map S) (j.map B) (Em_generic_d j.map g₁))
         (Gval_d M Pb Ub Pb G)
@@ -75,7 +76,16 @@ theorem realized_join (zo : O.Models ZF) (hw : M.IsOmega w)
   obtain ⟨a,ha,top'⟩ := Levy.top Z hw high
   obtain ⟨gg,iso'⟩ := d.push_extension_l Z OP (Levy.poset Z high) ha top' pg
   have real := (paired_filter (C:=C) j zo front back J).push (C:=C) zo d
-  refine ⟨_,real,gg,?_,iso'.symm_l.trans_l iso⟩
+  have exact_union (p t r : M.Domain) (hp : g₀ p) (ht : g₁ t) (join : JoinGraphs p t r) :
+      Push_generic_d Pb Ub F (Prod_generic_d Z J j.map (Em_generic_d j.map g₁)) r := by
+    obtain ⟨z,pair⟩ := I.total p t
+    have bt : Em_generic_d j.map g₁ (j.map t) := ⟨t,ht,rfl⟩
+    have ht' := j.mem.mp (genT.proper _ bt).1
+    have hz := (prod.pair z).mpr ⟨p,(gen.proper p hp).1,t,ht',pair⟩
+    have zr := (graph z r).mpr ⟨hz,p,t,pair,join⟩
+    have hr := (d.domain _ _ zr).2.1
+    exact ⟨hr,z,r,⟨hz,p,t,pair,hp,bt⟩,zr,(Levy.poset Z high).refl r hr⟩
+  refine ⟨_,real,gg,?_,exact_union,iso'.symm_l.trans_l iso⟩
   intro p
   constructor
   · intro h
@@ -98,5 +108,22 @@ theorem realized_join (zo : O.Models ZF) (hw : M.IsOmega w)
     intro a ha
     exact (join_front tail ht join (old_front C base hp ha)).mp (((high.order _ _).mp rp).2.2 a ha)
 
+include high base gen in
+theorem realized_join (zo : O.Models ZF) (hw : M.IsOmega w)
+    (oa : M.IsOrdinal α) (ab : M.MemberSubset α β)
+    (jg : ∀ x, Gval_d M Pa Ua Pa g₀ x (j.map x))
+    (tail : OrdinaryTail Ka Pb B S)
+    (genT : Generic_d L₀ (j.map B) (j.map S) (j.map B) (Em_generic_d j.map g₁))
+    (front : Realized i g₀) (back : Realized i g₁) :
+    ∃ G : M.Domain → Prop, Realized i G ∧ Generic_d M Pb Ub Pb G ∧
+      (∀ p, g₀ p ↔ M.mem p Pa ∧ G p) ∧
+      Miso_over_d (extension_l M Z Pb Ub Pb G)
+        (extension_l L₀ z₀ (j.map B) (j.map S) (j.map B) (Em_generic_d j.map g₁))
+        (Gval_d M Pb Ub Pb G)
+        (fun x => Gval_d L₀ (j.map B) (j.map S) (j.map B) (Em_generic_d j.map g₁) (j.map x)) := by
+  obtain ⟨G,live,gg,cut,_,iso⟩ := realized_join_at (C:=C) base high gen j zo hw oa ab jg tail genT front back
+  exact ⟨G,live,gg,cut,iso⟩
+
+#print axioms realized_join_at
 #print axioms realized_join
 end UltimateL.Intro.WeakCollapse.Steel66

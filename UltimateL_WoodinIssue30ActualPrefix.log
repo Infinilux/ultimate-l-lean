@@ -1,0 +1,6 @@
+'UltimateL.Intro.WeakCollapse.Steel66.SmallFactor.open_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallFactor.close_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

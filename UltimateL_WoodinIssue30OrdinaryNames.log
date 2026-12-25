@@ -1,0 +1,6 @@
+'UltimateL.Intro.WeakCollapse.Steel66.SmallFactor.ordinary_names' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallFactor.FullMatch.values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
