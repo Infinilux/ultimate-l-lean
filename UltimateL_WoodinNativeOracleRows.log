@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_native_family_of_oracle_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_native_oracle_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
