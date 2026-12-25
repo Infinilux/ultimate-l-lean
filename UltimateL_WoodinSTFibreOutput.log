@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_st_output_delta' does not depend on any axioms
+'UltimateL.Intro.RankMarker.gh_st_output_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_st_best_delta' does not depend on any axioms
+'UltimateL.Intro.RankMarker.gh_st_best' depends on axioms: [propext, Classical.choice, Quot.sound]

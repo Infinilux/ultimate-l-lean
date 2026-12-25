@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_st_pin_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_pin_values' depends on axioms: [propext, Classical.choice, Quot.sound]
