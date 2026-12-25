@@ -1,0 +1,7 @@
+'UltimateL.Intro.WeakCollapse.Steel66.actual_tower_reals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallFactor.reduce_table' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallFactor.by_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

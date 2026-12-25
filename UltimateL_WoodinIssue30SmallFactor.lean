@@ -40,13 +40,12 @@ structure SmallFactor {C : M.Models ZFC} {Φ : List Lr_formula}
   compare : D.ComesBack R ψ j
 
 set_option maxHeartbeats 1900000 in
-theorem small_factor (hw : M.IsOmega w) (lim : M.IsLimitOrdinal Λ)
+theorem prepared_factor (hw : M.IsOmega w) (lim : M.IsLimitOrdinal Λ)
     (wl : M.mem w Λ) (rank : V_d I Λ V) (cond : Ct_cond_d I w V b)
     (cof : Unbounded C Λ) (ψ : Rt_form_m 4) :
     ∃ R : List Request, ∀ (pack : M.Domain) (extra : List Lr_formula),
       let F := reflectList R (towerQuestions ++ extra)
-      ∃ θ H X Y, V_d I θ H ∧ H_d I θ H ∧ M.mem pack X ∧ M.mem Λ X ∧ M.mem V X ∧
-        Point C w Λ b H X ∧ Bh_elem_d I w H Y ∧ M.CardinalLessOrEqual I Y w ∧
+      ∃ θ H χ L B X Y, Prepared C w Λ V θ H b χ L B X ∧ M.mem pack X ∧ Bh_elem_d I w H Y ∧ M.CardinalLessOrEqual I Y w ∧
         M.MemberSubset X Y ∧ Image C w Λ H X Y ∧
         (∀ γ W t, M.mem γ Λ → M.mem γ X → V_d I γ W → Sp_inter_d W X t → M.mem t Y) ∧
         ∃ D : Collapses C w X Y F, Nonempty (SmallFactor D Λ V b R ψ) := by
@@ -61,7 +60,7 @@ theorem small_factor (hw : M.IsOmega w) (lim : M.IsLimitOrdinal Λ)
   obtain ⟨rfl,rfl⟩ := smem_unique_l I Z.1 m' m
   obtain ⟨D⟩ := collapse_hulls C hw a.layer.rank a.layer.lim a.layer.hi a.layer.her m'
     refl' hx ex hy ey' sub a.numbers.2 a.numbers.1
-  refine ⟨θ,H,X,Y,a.layer.rank,a.layer.her,px,a.lambdaX,a.vX,a.point,ey,small,sub,im,
+  refine ⟨θ,H,χ,L,B,X,Y,a,px,ey,small,sub,im,
     fun _ _ _ gl gx v t => a.image_seed im gl gx v t,D,?_⟩
   have qr : ∀ q ∈ R.map question, q ∈ F :=
     fun q h => List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_append.mpr (.inl h)))
@@ -81,5 +80,23 @@ theorem small_factor (hw : M.IsOmega w) (lim : M.IsLimitOrdinal Λ)
   subst j'
   exact ⟨π,σ,j,left,right,tri,gp,gs,gj,native,G,gw,sel,stages,h,E,fn,read,onto,comp⟩
 
+theorem small_factor (hw : M.IsOmega w) (lim : M.IsLimitOrdinal Λ)
+    (wl : M.mem w Λ) (rank : V_d I Λ V) (cond : Ct_cond_d I w V b)
+    (cof : Unbounded C Λ) (ψ : Rt_form_m 4) :
+    ∃ R : List Request, ∀ (pack : M.Domain) (extra : List Lr_formula),
+      let F := reflectList R (towerQuestions ++ extra)
+      ∃ θ H X Y, V_d I θ H ∧ H_d I θ H ∧ M.mem pack X ∧ M.mem Λ X ∧ M.mem V X ∧
+        Point C w Λ b H X ∧ Bh_elem_d I w H Y ∧ M.CardinalLessOrEqual I Y w ∧
+        M.MemberSubset X Y ∧ Image C w Λ H X Y ∧
+        (∀ γ W t, M.mem γ Λ → M.mem γ X → V_d I γ W → Sp_inter_d W X t → M.mem t Y) ∧
+        ∃ D : Collapses C w X Y F, Nonempty (SmallFactor D Λ V b R ψ) := by
+  obtain ⟨R,build⟩ := prepared_factor C hw lim wl rank cond cof ψ
+  refine ⟨R,?_⟩
+  intro pack extra _
+  obtain ⟨θ,H,χ,L,B,X,Y,a,px,ey,small,sub,im,seed,D,out⟩ := build pack extra
+  exact ⟨θ,H,X,Y,a.layer.rank,a.layer.her,px,a.lambdaX,a.vX,a.point,ey,small,sub,im,
+    seed,D,out⟩
+
+#print axioms prepared_factor
 #print axioms small_factor
 end UltimateL.Intro.WeakCollapse.Steel66

@@ -1,0 +1,4 @@
+'UltimateL.Intro.WeakCollapse.Steel66.bounded_reals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallFactor.exact_reals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

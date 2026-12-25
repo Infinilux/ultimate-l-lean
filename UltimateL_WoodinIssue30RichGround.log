@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.Steel66.Rich.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallFactor.level_rich' depends on axioms: [propext, Classical.choice, Quot.sound]

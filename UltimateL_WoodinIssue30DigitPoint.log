@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.Steel66.GroundRep.read_digit' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.Prepared.write_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.MapOn.decide' depends on axioms: [propext, Quot.sound]
