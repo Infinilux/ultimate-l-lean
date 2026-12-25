@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.issue30_source_name_iff' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_probe_total' depends on axioms: [propext, Classical.choice, Quot.sound]

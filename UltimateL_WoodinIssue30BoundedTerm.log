@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.issue30_bounded_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_bounded_term_truth' depends on axioms: [propext, Classical.choice, Quot.sound]
