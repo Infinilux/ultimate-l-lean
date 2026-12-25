@@ -1988,6 +1988,8 @@ globs = [
   "UltimateL_Woodin44RankSimulation",
   "UltimateL_Woodin44NamedRankReturn",
   "UltimateL_Woodin44SectionNameDomain",
+  "UltimateL_Woodin44SectionRankSlices",
+  "UltimateL_Woodin44SectionFiniteHeight",
 ]
 
 [[lean_lib]]
