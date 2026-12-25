@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_kw_exterior_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_kw_traced_core' depends on axioms: [propext, Classical.choice, Quot.sound]
