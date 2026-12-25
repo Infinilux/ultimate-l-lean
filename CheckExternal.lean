@@ -38,6 +38,9 @@ import UltimateL_WoodinGHSteelMatchedStagePoints
 import UltimateL_WoodinGHSteelAlignedSymmetric
 import UltimateL_WoodinGHSteelSelectedHC
 import UltimateL_WoodinGHSteelSelectedFirstRead
+import UltimateL_WoodinGHSteelFirstStageChoice
+import UltimateL_WoodinGHSteelFirstStageHC
+import UltimateL_WoodinGHSteelStageOrdinalChoice
 import UltimateL_WoodinGHSteelCase1SymmetricQuery
 import UltimateL_WoodinGHSteelCase1NativeQuery
 import UltimateL_WoodinGHSteelMatchedFirstRead
@@ -10523,3 +10526,13 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_steel_fresh_ground_pair
 #check UltimateL.Intro.RankMarker.gh_steel_fresh_measurable
 #print axioms UltimateL.Intro.RankMarker.gh_steel_fresh_measurable
+
+-- Steel DMT 6.4 Case 1: actual first stage, bounded HC truth, ordinal erasure.
+#print axioms UltimateL.Intro.RankMarker.gh_steel_first_stage_exists
+#print axioms UltimateL.Intro.RankMarker.gh_steel_first_stage_of_relative_witness
+#print axioms UltimateL.Intro.RankMarker.gh_steel_hc_stage_sat
+#print axioms UltimateL.Intro.RankMarker.gh_steel_hc_stage_truth
+#print axioms UltimateL.Intro.RankMarker.gh_steel_stage_ordinal_minimum
+#print axioms UltimateL.Intro.RankMarker.gh_steel_stage_tuple_pick
+#print axioms UltimateL.Intro.RankMarker.gh_steel_stage_named_witness_pick
+#print axioms UltimateL.Intro.RankMarker.gh_steel_erase_fixed_ordinal_parameters
