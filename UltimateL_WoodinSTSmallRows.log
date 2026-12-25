@@ -1,0 +1,3 @@
+'UltimateL.Intro.RankMarker.gh_st_shorten_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_shorten_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_lower_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
