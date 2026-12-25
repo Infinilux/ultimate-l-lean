@@ -1,0 +1,3 @@
+'UltimateL.Intro.RankMarker.gh_layer_add_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_ladder_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_ladder_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
