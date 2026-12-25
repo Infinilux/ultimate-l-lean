@@ -20,7 +20,10 @@
 ### 已闭合：固定 Q 二分、类编号与原测试双树回传
 
 * `gh_cj_caseII_quotient_injection` 从 Case I 覆盖的真正否定、固定 Q 交织图的 ∞-Borel 读式及原环境 AD、DC，构出原模型中的集合单射 ℝ→ℝ/Q。没有输入完美集、强迫负性、二分、类编号或树界。
-* `gh_cj_fixed_Q_dichotomy` 合并 Sol 的 Case I 与上述 Case II。任意真实商，要么可良序，要么承接原 ℝ 的单射。竹节为原本的 Q，不改变等价关系。
+* `gh_cj_fixed_Q_dichotomy` 合并 Sol 的 Case I 与上述 Case II。任意真实商，要么可良序，要么承接原 ℝ 的单射。这里的 Q 始终是原等价关系。
 * `gh_cj_ADplus_fixed_equivalence` 在原模型把 Q 编为实数图，只对这个图使用 ∞-Borel 子句；不需要通用反射、标度或 Θ 正则。
 * `gh_cj_item23_original_trees` 对②-2提供的**精确命名等价关系**作应用：实际取原模型中的小编号，并返回同一 E 及其补的普通序数树，公共标签严格低于 Θᴺ，原 x,f,g 的 GhFixedGoal 仍成立。此处不构造 Q；也不把更细 Q 自动当成外模型可良序的商。
 * 本分支逐一严格编译，所列终点只用 Lean 标准的 propext、Classical.choice、Quot.sound。这里的 AD⁺输入明确拆为原模型 AD、DC 和“每个实集有一个序数集参数及普通公式在 L[P,u] 中逐点读取”的子句。`references@79c084f` 上的 `UltimateL_WoodinGHInfinitaryPure.lean` 定义更具体的 `GhLocalInfinityBorel`，其统一读式就是在那里明确定义的 `ghPureBooleanHit_m(P,u)`；该既有开发未批量导入本专题分支。
+
+
+若协作者②-2提供的是**更细**的原生 Q 而不是命名轮廓的精确相等，使用 `gh_cj_item23_refining_Q_trees`：只要求两个有效名字在 Q-等价时轮廓相等，另需给出外模型中真实 ℝ/Q 的良序。它不要求从行相等反推 Q，也没有偷用“较细商自然可良序”。精确相等情形仍用 `gh_cj_item23_original_trees`，无需外加商良序。
