@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_cut_digit_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_pair_cut_successor' depends on axioms: [propext, Classical.choice, Quot.sound]
