@@ -1,0 +1,3 @@
+'UltimateL.Intro.RankMarker.gh_st_same_alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_least_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_largest_of_asymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
