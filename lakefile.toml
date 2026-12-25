@@ -1982,6 +1982,9 @@ globs = [
   "UltimateL_Woodin44FusionBranches",
   "UltimateL_Woodin44FusionFamily",
   "UltimateL_Woodin44FusionGeneric",
+  "UltimateL_Woodin44RankSimulation",
+  "UltimateL_Woodin44NamedRankReturn",
+  "UltimateL_Woodin44SectionNameDomain",
 ]
 
 [[lean_lib]]
