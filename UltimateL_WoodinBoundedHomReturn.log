@@ -1,0 +1,9 @@
+'UltimateL.Intro.WeakCollapse.ProductLevy.bounded_hom_returns_scs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.bounded_hom_fixed_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.gh_marked_scs_of_bounded_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
