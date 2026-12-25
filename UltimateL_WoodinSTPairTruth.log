@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_st_lane_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_lane_test' depends on axioms: [propext, Classical.choice, Quot.sound]

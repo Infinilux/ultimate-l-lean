@@ -1,0 +1,4 @@
+'UltimateL.Intro.RankMarker.gh_st_lane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_lane_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_lane_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_lane_exit' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_st_pair_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_net_constant' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,3 @@
+'UltimateL.Intro.RankMarker.gh_st_pair_kit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_pair_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_pair_build_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
