@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_attract_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_attract_trim' depends on axioms: [propext, Classical.choice, Quot.sound]

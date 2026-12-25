@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_attract_plate_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_attract_prefix_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
