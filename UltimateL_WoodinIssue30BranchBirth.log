@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.ProductLevy.issue30_birth_of_local_readings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
