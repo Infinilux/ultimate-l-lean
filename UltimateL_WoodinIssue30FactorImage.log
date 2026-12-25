@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.Steel66.small_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.Prepared.image_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.captured_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]

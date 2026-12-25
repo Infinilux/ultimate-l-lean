@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.Steel66.GroundRep.actual' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.Prepared.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.Prepared.represented' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.Steel66.OnAtoms.lift' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.OnAtoms.pull' depends on axioms: [propext, Classical.choice, Quot.sound]

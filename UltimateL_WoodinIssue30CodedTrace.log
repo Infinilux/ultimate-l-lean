@@ -1,0 +1,5 @@
+'UltimateL.Intro.WeakCollapse.Steel66.MapOn.seed' depends on axioms: [propext]
+'UltimateL.Intro.WeakCollapse.Steel66.Prepared.trace_directed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.coded_trace' depends on axioms: [propext, Quot.sound]

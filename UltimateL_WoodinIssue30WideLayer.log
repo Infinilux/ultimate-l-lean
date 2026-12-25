@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.Steel66.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.Layer.function' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.Steel66.MapOn.query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.mapped_factors' depends on axioms: [propext, Classical.choice, Quot.sound]

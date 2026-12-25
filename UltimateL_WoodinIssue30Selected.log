@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.Steel66.Selected.up' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.Prepared.selects' depends on axioms: [propext, Classical.choice, Quot.sound]

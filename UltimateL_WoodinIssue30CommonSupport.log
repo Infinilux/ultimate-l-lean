@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.Steel66.Prepared.common_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.Prepared.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
