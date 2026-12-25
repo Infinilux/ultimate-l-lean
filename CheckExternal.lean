@@ -47,6 +47,10 @@ import UltimateL_WoodinGHSteelSmallRelabel
 import UltimateL_WoodinGHSteelPairCoherence
 import UltimateL_WoodinGHSteelBoundedTwoStep
 import UltimateL_WoodinGHSteelFreshCover
+import UltimateL_WoodinGHSteelCase1TauTop
+import UltimateL_WoodinGHSteelNativeChosenSection
+import UltimateL_WoodinGHSteelFreshPair
+import UltimateL_WoodinGHSteelFreshBudget
 import UltimateL_WoodinGHSteelMatchedChosenWitness
 import UltimateL_WoodinGHSteelCase1WoodinTail
 import UBScaleSteelPairProbe
@@ -10499,3 +10503,14 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measured_diagram_below_generator
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.native_marked_query_catalog
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.native_marked_blueprint_in_hom
+
+#check UltimateL.Intro.RankMarker.gh_steel_case1_native_tau_top
+#print axioms UltimateL.Intro.RankMarker.gh_steel_case1_native_tau_top
+#check UltimateL.Intro.RankMarker.gh_steel_case1_tau_fixed_schedule
+#print axioms UltimateL.Intro.RankMarker.gh_steel_case1_tau_fixed_schedule
+#check UltimateL.Intro.RankMarker.gh_steel_native_chosen_section_full_saved
+#print axioms UltimateL.Intro.RankMarker.gh_steel_native_chosen_section_full_saved
+#check UltimateL.Intro.RankMarker.gh_steel_fresh_ground_pair
+#print axioms UltimateL.Intro.RankMarker.gh_steel_fresh_ground_pair
+#check UltimateL.Intro.RankMarker.gh_steel_fresh_measurable
+#print axioms UltimateL.Intro.RankMarker.gh_steel_fresh_measurable
