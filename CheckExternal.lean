@@ -1289,6 +1289,11 @@ import UltimateL_WoodinSteelSharpStretchRank
 import UltimateL_WoodinSteelSharpNativeStretches
 import UltimateL_WoodinSteelSharpMeasuredCut
 import UltimateL_WoodinSteelSharpTypeDescent
+import UltimateL_WoodinSteelSharpArityJoin
+import UltimateL_WoodinSteelSharpWadgeJoin
+import UltimateL_WoodinSteelSharpDiagramCapture
+import UltimateL_WoodinSteelSharpRealCatalog
+import UltimateL_WoodinSteelSharpMarkedHom
 import UltimateL_WoodinGHSteelTrangOldCoincidence
 import UltimateL_WoodinGHSteelTrangOldThreshold
 import UltimateL_WoodinGHPositiveDescent
@@ -10488,3 +10493,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measured_type_slice_native
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measured_real_query_slice
+
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.paste_arity_rows
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.countable_arity_join_reduces
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measured_diagram_below_generator
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.native_marked_query_catalog
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.native_marked_blueprint_in_hom
