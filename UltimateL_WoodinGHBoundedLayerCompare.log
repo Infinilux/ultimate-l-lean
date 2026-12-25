@@ -1,0 +1,5 @@
+'UltimateL.Intro.RankMarker.gh_layer_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_rank_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_index_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_index_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_low_index_hits_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
