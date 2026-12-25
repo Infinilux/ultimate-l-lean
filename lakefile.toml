@@ -1955,6 +1955,11 @@ globs = [
   "UltimateL_WoodinSeedPosetAlignment",
   "UltimateL_WoodinSeedFirstSquare",
   "UltimateL_WoodinWilsonCheckedChart",
+  "UltimateL_Woodin44ConeRankOrder",
+  "UltimateL_Woodin44LocalClassRanks",
+  "UltimateL_Woodin44ConstructibleResponses",
+  "UltimateL_Woodin44ConstructibleHullMeasure",
+  "UltimateL_Woodin44CaseI",
 ]
 
 [[lean_lib]]
