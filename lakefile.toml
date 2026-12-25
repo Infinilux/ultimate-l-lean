@@ -341,6 +341,7 @@ globs = [
   "UltimateL_WoodinRankProfileTree",
   "UltimateL_WoodinRankProfileSource",
   "UltimateL_Woodin44LeftmostProfileTree",
+  "UltimateL_Woodin44TraceProfileTree",
   "UltimateL_WoodinRankProfileOriginalModel",
   "UltimateL_Woodin44ActualProfileTree",
   "UltimateL_WoodinRankProfileRealized",

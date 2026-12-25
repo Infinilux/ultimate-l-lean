@@ -8,6 +8,21 @@
 该引理用钉住的 Lean 4.36.0 严格检查，只依赖
 `propext`、`Classical.choice` 和 `Quot.sound`。没有重证 24f98c1 的回传。
 
+## ①：实际 trace 专门化已通过 Lean
+
+[`gh_trace_leftmost_profile_cover`](src/References/Woodin/UltimateL_Woodin44TraceProfileTree.lean)
+接入同一个 `gh_trace_common_ad_scale_cover`，并返回实际的 `D=L(Γ,ℝ)`、AD、同实数全映射、
+逐集合不变的原 `E`、恒等连续归约、原正树的真实左枝核心、剖面列序数 `α` 与投影恰好为原 `E` 的普通新树。
+同模型接口逐集合保留原参数；这一步没有改写固定测试。
+
+目标分支 `GHTraceScaleJoin` 的 **774/774** 原有项目依赖按精确 Git blob 重放；
+新专门化在 Lean 4.36.0 的 warnings-as-errors 检查中退出 0，公理审计只有 `propext`、`Classical.choice`、`Quot.sound`。
+`source` 是既有 trace 入口的逐项 UB 标度输入，可由下列 `references@79c084f` 已证明的 `gh_ub_scale` 提供；
+未把那 73 项 references-only 源文件合并到此分支，也未声称其混合依赖已重跑。
+
+② 仍需界实际选定源的剖面列，或者从统一分类直接重标。不能对任意同投影原树声称此界；
+仓库的[源依赖记录](Woodin44-ProfileSourceDependence.zh.md)给出一个有明确额外条件的坏源例。
+
 ## 真实 trace/UB 源树的两个模块边界
 
 1. 目标分支上的 `UltimateL_WoodinGHTraceScaleJoin` 中
