@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.issue30_reduce_node' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_complete_column' depends on axioms: [propext, Classical.choice, Quot.sound]

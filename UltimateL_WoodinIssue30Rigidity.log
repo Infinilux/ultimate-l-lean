@@ -1,0 +1,1 @@
+'UltimateL.Intro.WeakCollapse.issue30_alignment_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.issue30_glue_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_glue_words' depends on axioms: [propext, Classical.choice, Quot.sound]

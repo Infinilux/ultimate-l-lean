@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.issue30_no_ground_trail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_ground_fence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_new_labels' depends on axioms: [propext, Classical.choice, Quot.sound]

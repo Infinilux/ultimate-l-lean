@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.issue30_bare_of_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_fenced_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_ground_choice' depends on axioms: [propext, Classical.choice, Quot.sound]

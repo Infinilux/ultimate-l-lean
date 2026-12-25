@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.issue30_extends_trans' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_row_info' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_row_step' depends on axioms: [propext, Quot.sound]

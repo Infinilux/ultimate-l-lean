@@ -1,0 +1,4 @@
+'UltimateL.Intro.WeakCollapse.issue30_no_digit_clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_fence_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_fence_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_fence_position' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.issue30_can_see_of_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_can_see_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
