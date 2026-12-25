@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_st_norm_unique' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_norm_in_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
