@@ -1,0 +1,48 @@
+UltimateL.Intro.WeakCollapse.trace_tests.{u} : UltimateL.Sealing.TraceTests
+'UltimateL.Intro.WeakCollapse.trace_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.RankMarker.gh_martin_relative_scs :
+  UltimateL.Intro.RankMarker.GhForRelative fun {L} D R =>
+    ∀ (w θ : L.Domain),
+      YesMetaZFC.SetTheory.Descriptive.Baire_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w R →
+        YesMetaZFC.SetTheory.Descriptive.AD_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) →
+          YesMetaZFC.SetTheory.Dc_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w →
+            UltimateL.Intro.Theta (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) R θ →
+              ∀ (B : L.Domain),
+                UltimateL.Intro.RankMarker.GhTwoSuslin D w R B → UltimateL.Intro.RankMarker.GhPresented D w R θ B
+'UltimateL.Intro.RankMarker.gh_martin_relative_scs' depends on axioms: [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.RankMarker.gh_separation_of_marked_scs_martin
+  (basis :
+    UltimateL.Intro.RankMarker.GhTraced fun {L} B R =>
+      ∀ (w x f g : L.Domain),
+        YesMetaZFC.SetTheory.Descriptive.Baire_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w R →
+          L.mem x R →
+            YesMetaZFC.SetTheory.Pmax.Kc_index_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w f g →
+              UltimateL.Intro.RankMarker.GhMarkedSCSBasis B w R x f g)
+  (martin :
+    UltimateL.Intro.RankMarker.GhForRelative fun {L} B R =>
+      ∀ (w θ : L.Domain),
+        YesMetaZFC.SetTheory.Descriptive.Baire_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w R →
+          YesMetaZFC.SetTheory.Descriptive.AD_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) →
+            YesMetaZFC.SetTheory.Dc_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w →
+              UltimateL.Intro.Theta (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) R θ →
+                ∀ (E : L.Domain),
+                  UltimateL.Intro.RankMarker.GhTwoSuslin B w R E → UltimateL.Intro.RankMarker.GhPresented B w R θ E) :
+  YesMetaZFC.SetTheory.Definitional.Project.Derives UltimateL.Intro.ultimateZFC
+    (UltimateL.Intro.negative UltimateL.Intro.traceSentence)
+'UltimateL.Intro.RankMarker.gh_separation_of_marked_scs_martin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+UltimateL.Intro.Issue30.countableSeparation_of_negTrace
+  (reflected :
+    YesMetaZFC.SetTheory.Definitional.Project.Derives UltimateL.Intro.ultimateZFC
+      (UltimateL.Intro.negative UltimateL.Intro.traceSentence)) :
+  UltimateL.Intro.CountableSeparation
+'UltimateL.Intro.Issue30.countableSeparation_of_negTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.Issue30.cor38_and_cor39_of_negTrace (tests : UltimateL.Sealing.TraceTests)
+  (reflected :
+    YesMetaZFC.SetTheory.Definitional.Project.Derives UltimateL.Intro.ultimateZFC
+      (UltimateL.Intro.negative UltimateL.Intro.traceSentence)) :
+  UltimateL.Intro.Cor38 ∧
+    (YesMetaZFC.SetTheory.Definitional.Project.Consistent UltimateL.Intro.conjectureTheory →
+      ¬∃ χ, UltimateL.Intro.ProvesCandidate UltimateL.Intro.conjectureTheory χ)
+'UltimateL.Intro.Issue30.cor38_and_cor39_of_negTrace' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,54 @@
+def UltimateL.Intro.RankMarker.GhMarkedSCSBasis : {M : Structure} →
+  M.Models ZF → M.Domain → M.Domain → M.Domain → M.Domain → M.Domain → Prop :=
+fun {M} Z w R x f g =>
+  (∃ E, M.MemberSubset E R ∧ GhFixedGoal x f g E R) → ∃ E, GhFixedGoal x f g E R ∧ GhTwoSuslin Z w R E
+def UltimateL.Intro.RankMarker.GhTraced : ({L : Structure} → L.Models ZF → L.Domain → Prop) → Prop :=
+fun test =>
+  ∀ (V : Structure) (C : V.Models ZFC),
+    (∃ f, Function.Surjective f) →
+      Wd_proper_d (pairs C) →
+        V.SatisfiesSentence traceSentence →
+          ∀ {ω R A S : V.Domain},
+            Baire_d (pairs C) ω R →
+              V.MemberSubset A R →
+                UniversalBaire ω R A →
+                  ∀ (t : Seed A R S),
+                    have D := ⋯;
+                    test ⋯ (Seed.real D t)
+UltimateL.Intro.RankMarker.gh_separation_of_marked_scs_martin
+  (basis :
+    GhTraced fun {L} B R =>
+      ∀ (w x f g : L.Domain),
+        Baire_d (kp_pair_l ⋯) w R → L.mem x R → Kc_index_d (kp_pair_l ⋯) w f g → GhMarkedSCSBasis B w R x f g)
+  (martin :
+    GhForRelative fun {L} B R =>
+      ∀ (w θ : L.Domain),
+        Baire_d (kp_pair_l ⋯) w R →
+          AD_d (kp_pair_l ⋯) →
+            Dc_d (kp_pair_l ⋯) w →
+              Theta (kp_pair_l ⋯) R θ → ∀ (E : L.Domain), GhTwoSuslin B w R E → GhPresented B w R θ E) :
+  Derives ultimateZFC (negative traceSentence)
+UltimateL.Intro.RankMarker.gh_martin_relative_scs :
+  GhForRelative fun {L} D R =>
+    ∀ (w θ : L.Domain),
+      Baire_d (kp_pair_l ⋯) w R →
+        AD_d (kp_pair_l ⋯) →
+          Dc_d (kp_pair_l ⋯) w → Theta (kp_pair_l ⋯) R θ → ∀ (B : L.Domain), GhTwoSuslin D w R B → GhPresented D w R θ B
+UltimateL.Intro.WeakCollapse.trace_tests.{u} : TraceTests
+UltimateL.Intro.Issue30.cor38_and_cor39_of_negTrace (tests : TraceTests)
+  (reflected : Derives ultimateZFC (negative traceSentence)) :
+  Cor38 ∧ (Consistent conjectureTheory → ¬∃ χ, ProvesCandidate conjectureTheory χ)
+UltimateL.Intro.Issue30.strict_fixed_basis_call.{v}
+  (basis :
+    GhTraced fun {L} B R =>
+      ∀ (w x f g : L.Domain),
+        Baire_d (kp_pair_l ⋯) w R → L.mem x R → Kc_index_d (kp_pair_l ⋯) w f g → GhMarkedSCSBasis B w R x f g) :
+  Cor38 ∧ (∀ (M : Structure), ¬Candidate M) ∧ (Consistent conjectureTheory → ¬∃ χ, ProvesCandidate conjectureTheory χ)
+'UltimateL.Intro.RankMarker.gh_separation_of_marked_scs_martin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_martin_relative_scs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.trace_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.«issue30-verify».Issue30CombinedAudit.0.UltimateL.Intro.Issue30.strict_fixed_basis_call' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

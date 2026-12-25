@@ -12,9 +12,9 @@
 | §2.6、§2.8 | [lemma_2_6_all 与 lemma_2_8_all](../src/Paper/Section2/UltimateL_CaptureComplete.lean) | 保留塔数据和局部条件。 |
 | §3.2 | [theorem32_exact](../src/Paper/Section3/UltimateL_TreeComplement.lean) | 对 ZFC 模型中的实数子集，连接拓扑定义与强迫互补树。 |
 | §3.3 | [lemma33_forced_at](../src/Paper/Section3/UltimateL_TopologicalPreservation.lean) | 局部化到单个强迫条件。 |
-| §3.4、注 3.5 | [remark35_wf 与 theorem34_wf](../src/Paper/Section3/UltimateL_WellFoundedSealing.lean) | 正向包含可单独使用。两塔等式的反向需要下表的 Steel 输入。 |
-| §3.7 | [theorem37_wf](../src/Paper/Section3/UltimateL_WellFoundedTrace.lean) | 外部良基版依赖 `WFComparison`，含可数塔反向、匹配和弱封闭。 |
-| §3.8、§3.9 | [cor38_of_pointwise 与 cor39_of_pointwise](../src/Paper/Section3/UltimateL_Intro_TraceCapture.lean) | 需要 `NativeInputs` 和点态捕获。§3.9 还需要相应的一致性前提。 |
+| §3.4、注 3.5 | 专题本地 [remark35_wf 与 theorem34_wf](../src/Paper/Section3/UltimateL_WellFoundedSealing.lean)；原主线 [theorem34_both_sc](https://github.com/Infinilux/ultimate-l-lean/blob/440606c09e73d0a3408f85933baaeb50603e1e02/src/Integration/UltimateL_WeakTowerSteel.lean) | 主线已给出超紧基数及真类 Woodin 基数假设下的两种塔力迫结论；专题本地旧入口仍保留原适用条件。 |
+| §3.7 | 专题本地 [theorem37_wf](../src/Paper/Section3/UltimateL_WellFoundedTrace.lean)；原主线 [poveda37_derivation、trace_tests](https://github.com/Infinilux/ultimate-l-lean/blob/440606c09e73d0a3408f85933baaeb50603e1e02/src/Integration/UltimateL_Woodin49.lean) | 原主线已有任意外部可数模型的 `TraceTests`；见下方独立联合验收。 |
+| §3.8、§3.9 | [Issue30 的否定迹句接口](../UltimateL_WoodinIssue30Downstream.lean) 与 [实际联合验收](../scripts/issue30/Issue30CombinedAudit.lean) | 原主线 `trace_tests` 和 `gh_martin_relative_scs` 已实际接入；只保留固定的 `GhMarkedSCSBasis` 输入。§3.9 不可证性推论仍有 `Consistent conjectureTheory` 前提。 |
 
 **两个范围要分开。** [TraceTests](../src/Paper/Section3/UltimateL_WoodinSealing.lean) 覆盖任意外部可数模型。外部良基模型上的比较结果只覆盖其中一部分。
 
@@ -24,10 +24,19 @@
 
 | 来源 | 论文用到什么 | Lean 中的进度 |
 | --- | --- | --- |
-| [Steel 推论 4.6](https://math.berkeley.edu/~steel/papers/dm.pdf#page=23) | §3.4 的反向，即扩张中的普遍贝尔集属于原集合族的塔像。项目在 [SteelInclusion](../src/Paper/Section3/UltimateL_CountableSealing.lean) 单列这个目标。 | [full_steel](../src/References/Steel/UltimateL_SteelFullProof.lean) 已覆盖给定完整塔呈示及超紧性等假设的情形。[可数塔](../src/References/Steel/UltimateL_SteelCriterion.lean) 仍需完成。 |
-| [Woodin 定理 4.9(2)](https://imsarchives.nus.edu.sg/oldwww2/events/2019/logicss/files/woodin.pdf#page=35) | §3.7 所用的弱封闭结论。 | [theorem37_checked](../src/Paper/Section3/UltimateL_PovedaWeakSealingCitation.lean) 将 `Derives ZFC WeakCollapse.weakSentence` 与塔和匹配条件分开。 |
-| [Woodin 注 4.4](https://imsarchives.nus.edu.sg/oldwww2/events/2019/logicss/files/woodin.pdf#page=33) | §3.8 用到的实数幂集与普遍贝尔集族不相等。 | [cor38_and_cor39_checked](../src/Paper/Section3/UltimateL_PovedaCitation.lean) 从 `WoodinChoice` 和 `TraceTests` 得到条件推论。 [等价归约](../src/References/Woodin/UltimateL_WoodinChoiceGamma.lean) 已把此处的选择公理结论化为实际模型 L(ℝ,Γ) 内从 Γ 到序数的单个注入，尚未从 V = Ultimate-L 构造该注入。 |
+| [Steel 推论 4.6](https://math.berkeley.edu/~steel/papers/dm.pdf#page=23) | §3.4 的反向，即扩张中的普遍贝尔集属于原集合族的塔像。项目在 [SteelInclusion](../src/Paper/Section3/UltimateL_CountableSealing.lean) 单列这个目标。 | [full_steel](../src/References/Steel/UltimateL_SteelFullProof.lean) 已覆盖给定完整塔呈示及超紧性等假设的情形。原主线 [countableTowerSteel](https://github.com/Infinilux/ultimate-l-lean/blob/440606c09e73d0a3408f85933baaeb50603e1e02/src/Integration/UltimateL_WeakTowerSteel.lean) 已给出可数塔反向包含。 |
+| [Woodin 定理 4.9(2)](https://imsarchives.nus.edu.sg/oldwww2/events/2019/logicss/files/woodin.pdf#page=35) | §3.7 所用的弱封闭结论。 | [theorem37_checked](../src/Paper/Section3/UltimateL_PovedaWeakSealingCitation.lean) 将 `Derives ZFC WeakCollapse.weakSentence` 与塔和匹配条件分开；原主线 [woodin49](https://github.com/Infinilux/ultimate-l-lean/blob/440606c09e73d0a3408f85933baaeb50603e1e02/src/Integration/UltimateL_Woodin49.lean) 已给出该导出。 |
+| [Woodin 注 4.4](https://imsarchives.nus.edu.sg/oldwww2/events/2019/logicss/files/woodin.pdf#page=33) | §3.8 只使用实数幂集与普遍贝尔集族不相等。 | [Issue #30](https://github.com/Infinilux/ultimate-l-lean/issues/30) 所需的固定标记 SCS 基础 `GhTraced (... GhMarkedSCSBasis ...)` 仍未证明；[gh_separation_of_marked_scs_martin](../src/References/Woodin/UltimateL_WoodinGHSteelTrangRealHull.lean) 从这个输入和已构造的 Martin 双树表示得到否定迹句。并非注 4.4 的一般 AC 结论已证。 |
 | [Woodin 2019 年讲义，第 29 页，定理 2.7(1)](https://imsarchives.nus.edu.sg/oldwww2/events/2019/logicss/files/woodin.pdf#page=29) | 项目另选的上游证明路线。在 V = Ultimate-L 下，每个实数 x 都有某个可随 x 变化的普遍贝尔参数 A，使 x 属于 HODᴸ⁽ᴬ˒ℝ⁾。 | [目标句](../src/Support/Descriptive/UltimateL_Intro_PointwiseSentence.lean) 与点态捕获等价。[当前路线](../src/References/Woodin/UltimateL_WoodinBridge.lean) 需要 `CodedDescent`。 |
+
+### Issue #30 实际模型与下游验收
+
+[独立验收说明](../scripts/issue30/README.md) 和 [可复验脚本](../scripts/check_issue30.py) 保存了原主线 `440606c0` 与专题 `50cd8fe` 的真实源码闭包：1545/1545 模块严格通过 Lean 4.36.0。两个原参数固定的接口实际组合如下：
+
+1. [gh_martin_relative_scs](../src/References/Woodin/UltimateL_WoodinGHMartinTwoSuslin.lean) 提供 [gh_separation_of_marked_scs_martin](../src/References/Woodin/UltimateL_WoodinGHSteelTrangRealHull.lean) 的双树表示输入。从固定 `GhTraced (... GhMarkedSCSBasis ...)` 得到 `Derives ultimateZFC (negative traceSentence)`。
+2. 原主线 `WeakCollapse.trace_tests` 与该否定迹句交 [cor38_and_cor39_of_negTrace](../UltimateL_WoodinIssue30Downstream.lean)。[组合验收](../scripts/issue30/Issue30CombinedAudit.lean) 实际得到 §3.8、任意 universe 的 `¬ Candidate` 及保留一致性前提的 §3.9；[精确公理检查](../scripts/issue30/CheckExternalIssue30.lean) 拒绝标准三公理以外的任何公理。
+
+这次采用**独立的已核验混合闭包**，尚未将 71 个主线独有源码与 10 个不同版本的共享源码移植进专题，避免影响未重验的备用路线。专题旧的 `lakefile.toml` 和全库 `CheckExternal.lean` 未改变，也未宣称全分支冷编译或 CI 通过。唯一仍需的该接口上游数学输入是固定 SCS 基础；不是整个 Remark 4.4 已证。
 
 ## 三、项目为 Lean 补写的证明
 

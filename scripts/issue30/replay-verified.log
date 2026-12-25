@@ -1,0 +1,275 @@
+Exact blob-audited closure 1545
+Strict reuse/prebuilt 317
+320 1545 UltimateL_WoodinLimit
+330 1545 UltimateL_NamedDecode
+340 1545 UltimateL_CaptureNumeral
+350 1545 UltimateL_FullBoxApplication
+360 1545 UltimateL_QuotientMaximality
+370 1545 UltimateL_WoodinBoundedMeasuredSubtree
+380 1545 UltimateL_Intro_WeakCollapse
+390 1545 UltimateL_WoodinIssue30Downstream
+400 1545 UltimateL_NamedCuts
+410 1545 UltimateL_NamedRead
+420 1545 UltimateL_FullMaximalityInternal
+430 1545 UltimateL_SteelCofinal
+440 1545 UltimateL_SteelCofinalBuild
+450 1545 UltimateL_SteelCriterion
+460 1545 UltimateL_TdComplete
+470 1545 UltimateL_SteelForcingLift
+480 1545 UltimateL_WoodinOrdinaryMeasureCodes
+490 1545 UltimateL_WoodinLevel
+500 1545 UltimateL_WoodinBoundedPairJoin
+510 1545 UltimateL_WoodinLocalAbsolute
+520 1545 UltimateL_WoodinProbeBudget
+530 1545 UltimateL_WoodinRealizedPrefixOrder
+540 1545 UltimateL_WoodinRemark44RealHull
+550 1545 UltimateL_RQWordRanks
+560 1545 UltimateL_WoodinHCJensenInterpret
+570 1545 UltimateL_WoodinTailRow
+580 1545 UltimateL_WoodinADTransfer
+590 1545 UltimateL_WoodinPersistentForcingCover
+600 1545 UltimateL_RealizeAbsorption
+retry one heavy module alone UltimateL_WoodinHCAnchorODSyntax
+610 1545 UltimateL_WoodinHomStarUnion
+620 1545 UltimateL_WoodinHODMeasureCoherence
+630 1545 UltimateL_WoodinNativeCoverDescent
+640 1545 UltimateL_SeedRead
+650 1545 UltimateL_WoodinGHFullBranchLift
+660 1545 UltimateL_OpenCollapse
+670 1545 UltimateL_WoodinGHFullReals
+680 1545 UltimateL_WoodinGHRelativeCode
+690 1545 UltimateL_WoodinGHPairMap
+700 1545 UltimateL_WoodinGHMinimumDown
+703 1545 UltimateL_Woodin49
+710 1545 UltimateL_WoodinGHSectionScale
+720 1545 UltimateL_WoodinGHDelayedStrategy
+730 1545 UltimateL_WoodinGHSelectedDelays
+740 1545 UltimateL_WoodinGHMinimumOfClosure
+retry one heavy module alone UltimateL_WoodinGHRealRowSyntax
+750 1545 UltimateL_WoodinGHChainSyntax
+retry one heavy module alone UltimateL_WoodinGHMarkSyntax
+retry one heavy module alone UltimateL_WoodinGHRootSyntax
+760 1545 UltimateL_WoodinGHTraceStrict
+770 1545 UltimateL_WoodinGHThinRows
+780 1545 UltimateL_WoodinGHCanonicalOmission
+790 1545 UltimateL_WoodinGHLocalPiece
+800 1545 UltimateL_WoodinGHTaggedSeed
+810 1545 UltimateL_WoodinGHConeOperations
+820 1545 UltimateL_WoodinGHConeHulls
+retry one heavy module alone UltimateL_WoodinGHRealParameter
+830 1545 UltimateL_WoodinGHRealParameter
+840 1545 UltimateL_WoodinGHCommonProfile
+850 1545 UltimateL_WoodinGHPrefixReflection
+860 1545 UltimateL_WoodinGHScottOrder
+870 1545 UltimateL_WoodinGHWordSlots
+880 1545 UltimateL_WoodinGHBatchWords
+890 1545 UltimateL_WoodinGHPackedExtension
+900 1545 UltimateL_WoodinGHImageCoding
+910 1545 UltimateL_WoodinGHFamilyRange
+920 1545 UltimateL_WoodinGHProjectionTable
+930 1545 UltimateL_WoodinGHTailDigits
+940 1545 UltimateL_WoodinGHDigitNames
+retry one heavy module alone UltimateL_WoodinGHSplitNames
+950 1545 UltimateL_WoodinGHTemplateTests
+960 1545 UltimateL_WoodinGHClosedFamily
+970 1545 UltimateL_WoodinGHGuardedFlip
+980 1545 UltimateL_WoodinGHCommonBound
+990 1545 UltimateL_WoodinGHTrialActive
+1000 1545 UltimateL_WoodinGHPlayPush
+1010 1545 UltimateL_WoodinGHPlayDescent
+1020 1545 UltimateL_WoodinGHVoteChoice
+1030 1545 UltimateL_WoodinGHVoteSolution
+1040 1545 UltimateL_WoodinGHResponseRows
+1050 1545 UltimateL_WoodinGHColumnGap
+1060 1545 UltimateL_WoodinGHRelativeProjective
+1070 1545 UltimateL_WoodinGHPresentedAdjunction
+1080 1545 UltimateL_WoodinGHAnchorRelative
+1090 1545 UltimateL_WoodinGHReadyResponses
+1100 1545 UltimateL_WoodinGHStarStamp
+1110 1545 UltimateL_WoodinGHCutFiber
+1120 1545 UltimateL_WoodinGHCutChart
+1130 1545 UltimateL_WoodinGHVoteTreeTable
+1140 1545 UltimateL_WoodinGHFirstCells
+1150 1545 UltimateL_WoodinGHFirstUnion
+1160 1545 UltimateL_WoodinGHDiagonalLimit
+1170 1545 UltimateL_WoodinGHVoteAnswerProfile
+1180 1545 UltimateL_WoodinGHClubCover
+1190 1545 UltimateL_WoodinGHVoteUnmixed
+1200 1545 UltimateL_WoodinGHDiagonalTable
+1210 1545 UltimateL_WoodinGHClubLayerRank
+1220 1545 UltimateL_WoodinGHPositiveCarrierDigits
+1230 1545 UltimateL_WoodinGHClubWords
+1240 1545 UltimateL_WoodinGHNamedOriginalRoot
+1250 1545 UltimateL_WoodinGHClubDerivation
+1260 1545 UltimateL_WoodinGHShortCutMatrix
+1270 1545 UltimateL_WoodinGHHfEncode
+1280 1545 UltimateL_WoodinGHCutExact
+1290 1545 UltimateL_WoodinGHSeedPointIff
+1300 1545 UltimateL_WoodinGHVoteTransport
+1310 1545 UltimateL_WoodinGHPrefixBase
+1320 1545 UltimateL_WoodinGHLevelBoundary
+1330 1545 UltimateL_WoodinGHOriginalDecoderFromHigherJensen
+1340 1545 UltimateL_WoodinGHReadyRootSpectrum
+retry one heavy module alone UltimateL_WoodinGHReadyRealRank
+retry one heavy module alone UltimateL_WoodinGHReadyPairRank
+retry one heavy module alone UltimateL_WoodinGHSCSCarrierSeparation
+1350 1545 UltimateL_WoodinGHReadyPairRank
+retry one heavy module alone UltimateL_WoodinGHFlatStageTranslation
+retry one heavy module alone UltimateL_WoodinGHReadyMeetUnion
+1355 1545 UltimateL_WoodinGHSteelTrangRealHull
+1360 1545 UltimateL_WoodinGHReadyNativeCode
+retry one heavy module alone UltimateL_WoodinGHFlatTermAlgebra
+retry one heavy module alone UltimateL_WoodinGHJumpSeries
+1370 1545 UltimateL_WoodinGHFlatRudTranslation
+retry one heavy module alone UltimateL_WoodinGHFlatStepTranslation
+retry one heavy module alone UltimateL_WoodinGHJumpRoot
+1380 1545 UltimateL_WoodinGHFlatApproximation
+retry one heavy module alone UltimateL_WoodinGHFlatFiniteEvaluation
+1390 1545 UltimateL_WoodinGHFlatTotalCarrier
+retry one heavy module alone UltimateL_WoodinGHNormLabels
+1400 1545 UltimateL_WoodinGHNormLimit
+retry one heavy module alone UltimateL_WoodinGHIndexedUnion
+retry one heavy module alone UltimateL_WoodinGHOriginalExitEscape
+retry one heavy module alone UltimateL_WoodinGHLeastOriginalModel
+1410 1545 UltimateL_WoodinGHLeastOriginalModel
+retry one heavy module alone UltimateL_WoodinGHIndexedTheta
+retry one heavy module alone UltimateL_WoodinGHOriginalExitMinimum
+retry one heavy module alone UltimateL_WoodinGHLeastOriginalEscape
+retry one heavy module alone UltimateL_WoodinGHCutDecodeRead
+retry one heavy module alone UltimateL_WoodinGHPackGraph
+retry one heavy module alone UltimateL_WoodinGHShortTruth
+retry one heavy module alone UltimateL_WoodinGHExitUnionModel
+retry one heavy module alone UltimateL_WoodinGHCutTransfer
+retry one heavy module alone UltimateL_WoodinGHPackRows
+1420 1545 UltimateL_WoodinGHExitUnionModel
+retry one heavy module alone UltimateL_WoodinGHSignedExitDecoder
+retry one heavy module alone UltimateL_WoodinGHPackCollect
+retry one heavy module alone UltimateL_WoodinGHRankFromCover
+retry one heavy module alone UltimateL_WoodinGHExitCommonModel
+retry one heavy module alone UltimateL_WoodinGHLowLimitRank
+retry one heavy module alone UltimateL_WoodinGHExitModelBarrier
+retry one heavy module alone UltimateL_WoodinGHWitnessRankPrefixes
+retry one heavy module alone UltimateL_WoodinGHShortPositive
+1430 1545 UltimateL_WoodinGHExitModelBarrier
+retry one heavy module alone UltimateL_WoodinGHShortLocal
+retry one heavy module alone UltimateL_WoodinGHPackPrevious
+retry one heavy module alone UltimateL_WoodinGHPrincipalThreshold
+retry one heavy module alone UltimateL_WoodinGHWitnessPowerTest
+retry one heavy module alone UltimateL_WoodinGHPrincipalCoincidence
+retry one heavy module alone UltimateL_WoodinGHShortFormula
+retry one heavy module alone UltimateL_WoodinGHPackLimit
+retry one heavy module alone UltimateL_WoodinGHLeastHitHeight
+1440 1545 UltimateL_WoodinGHLeastHitHeight
+retry one heavy module alone UltimateL_WoodinGHPackSuccessor
+retry one heavy module alone UltimateL_WoodinGHPrincipalLimit
+retry one heavy module alone UltimateL_WoodinGHShortNativeLocal
+retry one heavy module alone UltimateL_WoodinGHPrincipalTheta
+retry one heavy module alone UltimateL_WoodinGHShortCarry
+retry one heavy module alone UltimateL_WoodinGHShortNativeUnique
+retry one heavy module alone UltimateL_WoodinGHOmissionTheta
+retry one heavy module alone UltimateL_WoodinGHShortTape
+1450 1545 UltimateL_WoodinGHShortTape
+retry one heavy module alone UltimateL_WoodinGHShortClub
+retry one heavy module alone UltimateL_WoodinGHDecoderWidth
+retry one heavy module alone UltimateL_WoodinGHOmissionClosure
+retry one heavy module alone UltimateL_WoodinGHShortExit
+retry one heavy module alone UltimateL_WoodinGHLeastExitBound
+retry one heavy module alone UltimateL_WoodinGHShortRead
+retry one heavy module alone UltimateL_WoodinGHExitSolutionLimit
+retry one heavy module alone UltimateL_WoodinGHShortDerivation
+1460 1545 UltimateL_WoodinGHShortDerivation
+retry one heavy module alone UltimateL_WoodinGHUniformExitLimit
+retry one heavy module alone UltimateL_WoodinGHExitRankCapture
+retry one heavy module alone UltimateL_WoodinGHExitPointInterval
+retry one heavy module alone UltimateL_WoodinGHPrincipalRankExclusion
+retry one heavy module alone UltimateL_WoodinGHHighRankFootprint
+retry one heavy module alone UltimateL_WoodinGHRealHitHeight
+retry one heavy module alone UltimateL_WoodinGHHfRank
+retry one heavy module alone UltimateL_WoodinGHHfHeight
+retry one heavy module alone UltimateL_WoodinGHHfDerivation
+retry one heavy module alone UltimateL_WoodinGHHfCriterion
+1470 1545 UltimateL_WoodinGHHfCriterion
+retry one heavy module alone UltimateL_WoodinGHFoldGraph
+retry one heavy module alone UltimateL_WoodinGHFoldExact
+retry one heavy module alone UltimateL_WoodinGHFoldBound
+retry one heavy module alone UltimateL_WoodinGHFoldExtend
+retry one heavy module alone UltimateL_WoodinGHFoldTotal
+retry one heavy module alone UltimateL_WoodinGHFoldCounted
+retry one heavy module alone UltimateL_WoodinGHFoldDerivation
+retry one heavy module alone UltimateL_WoodinGHHullCount
+retry one heavy module alone UltimateL_WoodinGHHullAnswers
+retry one heavy module alone UltimateL_WoodinGHHullStep
+1480 1545 UltimateL_WoodinGHHullStep
+retry one heavy module alone UltimateL_WoodinGHHullChain
+retry one heavy module alone UltimateL_WoodinGHPathSequence
+retry one heavy module alone UltimateL_WoodinGHPathUnion
+retry one heavy module alone UltimateL_WoodinGHPathCount
+retry one heavy module alone UltimateL_WoodinGHPathPair
+retry one heavy module alone UltimateL_WoodinGHMartinStarComplement
+retry one heavy module alone UltimateL_WoodinGHMartinLexAlphabet
+retry one heavy module alone UltimateL_WoodinGHMartinScoredTower
+retry one heavy module alone UltimateL_WoodinGHMartinLexDual
+retry one heavy module alone UltimateL_WoodinGHMartinGameRow
+1490 1545 UltimateL_WoodinGHMartinGameRow
+retry one heavy module alone UltimateL_WoodinGHMartinResponseStrategy
+retry one heavy module alone UltimateL_WoodinGHMartinStrategyThread
+retry one heavy module alone UltimateL_WoodinGHMartinStemTransport
+retry one heavy module alone UltimateL_WoodinGHMartinBallotTower
+retry one heavy module alone UltimateL_WoodinGHMartinNormValues
+retry one heavy module alone UltimateL_WoodinGHMartinDomainGate
+retry one heavy module alone UltimateL_WoodinGHMartinNormDescent
+retry one heavy module alone UltimateL_WoodinGHMartinChildTails
+retry one heavy module alone UltimateL_WoodinGHMartinMonotoneNumbering
+retry one heavy module alone UltimateL_WoodinGHMartinChildShift
+retry one heavy module alone UltimateL_WoodinGHMartinNormPreorder
+1500 1545 UltimateL_WoodinGHMartinChildShift
+retry one heavy module alone UltimateL_WoodinGHMartinNestedExit
+retry one heavy module alone UltimateL_WoodinGHMartinNormRank
+retry one heavy module alone UltimateL_WoodinGHMartinActualChildNorm
+retry one heavy module alone UltimateL_WoodinGHMartinNestedRealMap
+retry one heavy module alone UltimateL_WoodinGHMartinBinaryAmalgam
+retry one heavy module alone UltimateL_WoodinGHMartinCommonPayoffRank
+retry one heavy module alone UltimateL_WoodinGHMartinStrategyFeedback
+retry one heavy module alone UltimateL_WoodinGHMartinCommonScoreVectors
+retry one heavy module alone UltimateL_WoodinGHMartinWeave
+1510 1545 UltimateL_WoodinGHMartinWeave
+retry one heavy module alone UltimateL_WoodinGHMartinBallotLoops
+retry one heavy module alone UltimateL_WoodinGHMartinScoreApproximants
+retry one heavy module alone UltimateL_WoodinGHMartinBallotRuns
+retry one heavy module alone UltimateL_WoodinGHMartinScoreThread
+retry one heavy module alone UltimateL_WoodinGHMartinCutOrder
+retry one heavy module alone UltimateL_WoodinGHMartinActualLanes
+retry one heavy module alone UltimateL_WoodinGHMartinScoreScale
+retry one heavy module alone UltimateL_WoodinGHMartinCutMinimum
+retry one heavy module alone UltimateL_WoodinGHMartinScoreMerge
+retry one heavy module alone UltimateL_WoodinGHMartinNestedRange
+1520 1545 UltimateL_WoodinGHMartinNestedRange
+retry one heavy module alone UltimateL_WoodinGHMartinRoutedCut
+retry one heavy module alone UltimateL_WoodinGHMartinNestedCode
+retry one heavy module alone UltimateL_WoodinGHMartinMergeGood
+retry one heavy module alone UltimateL_WoodinGHMartinBallotMeasure
+retry one heavy module alone UltimateL_WoodinGHMartinWeaveGood
+retry one heavy module alone UltimateL_WoodinGHMartinProfileShorten
+retry one heavy module alone UltimateL_WoodinGHMartinWeaveBad
+retry one heavy module alone UltimateL_WoodinGHMartinNestedBadCut
+retry one heavy module alone UltimateL_WoodinGHMartinActualNode
+retry one heavy module alone UltimateL_WoodinGHMartinNestedBadScore
+retry one heavy module alone UltimateL_WoodinGHMartinProjectionBoundary
+retry one heavy module alone UltimateL_WoodinGHMartinRowComplete
+1530 1545 UltimateL_WoodinGHMartinNestedBadScore
+retry one heavy module alone UltimateL_WoodinGHMartinActualBallots
+retry one heavy module alone UltimateL_WoodinGHMartinLiveTower
+retry one heavy module alone UltimateL_WoodinGHMartinProjectionInduction
+retry one heavy module alone UltimateL_WoodinGHMartinZeroRow
+retry one heavy module alone UltimateL_WoodinGHMartinConstantPullback
+retry one heavy module alone UltimateL_WoodinGHMartinProjectionScores
+retry one heavy module alone UltimateL_WoodinGHMartinScoreTree
+retry one heavy module alone UltimateL_WoodinGHMartinProjectionResponse
+1540 1545 UltimateL_WoodinGHMartinProjectionResponse
+retry one heavy module alone UltimateL_WoodinGHMartinProjectionBallot
+retry one heavy module alone UltimateL_WoodinGHMartinScoreSection
+retry one heavy module alone UltimateL_WoodinGHMartinRawAssembly
+retry one heavy module alone UltimateL_WoodinGHMartinPositiveProjection
+retry one heavy module alone UltimateL_WoodinGHMartinTwoSuslin
+1545 1545 UltimateL_WoodinGHMartinTwoSuslin
+Union closure compiled strict 1545
