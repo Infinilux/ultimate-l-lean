@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.issue30_bad_set' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Issue30Probe.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Issue30Probe.pair' depends on axioms: [propext, Classical.choice, Quot.sound]

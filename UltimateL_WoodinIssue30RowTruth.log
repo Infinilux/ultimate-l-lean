@@ -1,0 +1,1 @@
+'UltimateL.Intro.WeakCollapse.issue30_hit_truth' depends on axioms: [propext, Classical.choice, Quot.sound]
