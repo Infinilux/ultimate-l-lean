@@ -10566,3 +10566,12 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_steel_collapse_drop_first
 #check UltimateL.Intro.RankMarker.gh_steel_tail_prefix_map
 #print axioms UltimateL.Intro.RankMarker.gh_steel_tail_prefix_map
+
+#check UltimateL.Intro.RankMarker.gh_steel_tail_prefix_names
+#print axioms UltimateL.Intro.RankMarker.gh_steel_tail_prefix_names
+#check UltimateL.Intro.RankMarker.gh_steel_collapse_tail_symmetric_reals
+#print axioms UltimateL.Intro.RankMarker.gh_steel_collapse_tail_symmetric_reals
+#check UltimateL.Intro.RankMarker.gh_steel_checked_top_drop_first
+#print axioms UltimateL.Intro.RankMarker.gh_steel_checked_top_drop_first
+#check UltimateL.Intro.RankMarker.gh_steel_choose_finite_tail
+#print axioms UltimateL.Intro.RankMarker.gh_steel_choose_finite_tail
