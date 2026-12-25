@@ -1,0 +1,5 @@
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.restart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.same_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.fixed_restart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

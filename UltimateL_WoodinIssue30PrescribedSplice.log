@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.prescribed_splice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,5 @@
+'UltimateL.Intro.WeakCollapse.Steel66.image_accept' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.image_function' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.image_exact' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.seed_restrict' depends on axioms: [propext]
+'UltimateL.Intro.WeakCollapse.Steel66.seed_value' depends on axioms: [propext, Quot.sound]

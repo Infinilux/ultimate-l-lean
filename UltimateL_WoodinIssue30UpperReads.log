@@ -1,0 +1,6 @@
+'UltimateL.Intro.WeakCollapse.Steel66.TowerView.cut_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.TowerView.factor_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.TowerView.read_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.TowerView.table_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

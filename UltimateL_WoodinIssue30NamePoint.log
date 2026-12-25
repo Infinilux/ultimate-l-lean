@@ -1,0 +1,5 @@
+'UltimateL.Intro.WeakCollapse.Steel66.total_eq_of_sub' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.TwinGround.pair_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.TwinGround.same_name_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

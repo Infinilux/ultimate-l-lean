@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.Steel66.sample_with_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.lift_ladders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.selected_ground' depends on axioms: [propext, Classical.choice, Quot.sound]

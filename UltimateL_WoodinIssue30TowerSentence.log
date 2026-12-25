@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.Steel66.condition_at_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.no_fault' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.tower_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]

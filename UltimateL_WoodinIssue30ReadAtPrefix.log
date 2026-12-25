@@ -1,0 +1,5 @@
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.size_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.prefix_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.read_at_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

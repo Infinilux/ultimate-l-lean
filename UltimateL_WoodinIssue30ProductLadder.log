@@ -1,0 +1,9 @@
+'UltimateL.Intro.WeakCollapse.FiniteShell.Ultra.total_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.FiniteShell.Ultra.stage_generic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.FiniteShell.Ultra.stage_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.FiniteShell.Ultra.stage_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.FiniteShell.Ultra.row_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
