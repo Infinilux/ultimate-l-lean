@@ -33,13 +33,13 @@ theorem gh_cj_product_filter_set {A B : M.Domain}
   · rintro ⟨c,⟨i,j,cp,af,bh⟩,rfl⟩
     exact ⟨e.map i,af,e.map j,bh,image_kpair_l e.map e.full cp⟩
 
-theorem gh_cj_named_pair_truth
+theorem gh_cj_named_pair_truth_with_names
     (ord : ∀ α, M.IsOrdinal α → ∃ v, e.map v=α)
     {P S J₂ S₂ b p w : N.Domain} (pr : Prod_d W P S P S J₂ S₂)
     (O : Cond_order_d N J₂ S₂ J₂) (hb : N.mem b J₂)
     {R Q : M.Domain} (real : Baire_d J (e.map w) R) {φ : Formula 1 2} (cl : φ.FreeClosed)
     (rep : GhCjRepresents Z (e.map w) R (e.map p) Q φ) (X D : N.Domain) :
-    ∃ ρ : Env N 4, ∀ (A B : N.Domain → Prop),
+    ∃ ρ : Env N 4, (∀ t : Term 4, Name_d N J₂ (t.eval ρ)) ∧ ∀ (A B : N.Domain → Prop),
       (∀ i, A i → N.mem i P) → (∀ i, B i → N.mem i P) →
       ∀ (_g : Generic_d N J₂ S₂ J₂ (GhCjPairFilter A B)), GhCjPairFilter A B b →
       ∀ H, (∀ y, M.mem y H ↔ ∃ a, GhCjPairFilter A B a ∧ e.map a=y) →
@@ -51,8 +51,12 @@ theorem gh_cj_named_pair_truth
   obtain ⟨c,nc,cr⟩ := gh_cj_right_name (M:=M) W pr hb X D
   obtain ⟨P₀,ckp,np,_⟩ := zf_check_l N W hb p
   obtain ⟨W₀,ckw,nw,_⟩ := zf_check_l N W hb w
-  let ρ : Env N 4 := ⟨fun i => [P₀,W₀,a,c].get i,fun _ => b⟩
-  refine ⟨ρ,?_⟩
+  let ρ : Env N 4 := ⟨fun i => [P₀,W₀,a,c].get i,fun _ => P₀⟩
+  refine ⟨ρ,?_,?_⟩
+  · intro t
+    cases t with
+    | free _ => exact np
+    | bound i => exact Fin.cases np (Fin.cases nw (Fin.cases na (Fin.cases nc (fun i => i.elim0)))) i
   intro A B pa pb g gb H actual
   let G := GhCjPairFilter A B
   let E := extension_l N W J₂ S₂ J₂ G
@@ -67,6 +71,24 @@ theorem gh_cj_named_pair_truth
   exact ⟨j.map u₂,j.map u₃,ar O g gb pa pb e j old _ ha,cr O g gb pa pb e j old _ hc,
     read ρ η vals ⟨b,P₀,gb,ckp,hu⟩ ⟨b,W₀,gb,ckw,hv⟩⟩
 
+theorem gh_cj_named_pair_truth
+    (ord : ∀ α, M.IsOrdinal α → ∃ v, e.map v=α)
+    {P S J₂ S₂ b p w : N.Domain} (pr : Prod_d W P S P S J₂ S₂)
+    (O : Cond_order_d N J₂ S₂ J₂) (hb : N.mem b J₂)
+    {R Q : M.Domain} (real : Baire_d J (e.map w) R) {φ : Formula 1 2} (cl : φ.FreeClosed)
+    (rep : GhCjRepresents Z (e.map w) R (e.map p) Q φ) (X D : N.Domain) :
+    ∃ ρ : Env N 4, ∀ (A B : N.Domain → Prop),
+      (∀ i, A i → N.mem i P) → (∀ i, B i → N.mem i P) →
+      ∀ (_g : Generic_d N J₂ S₂ J₂ (GhCjPairFilter A B)), GhCjPairFilter A B b →
+      ∀ H, (∀ y, M.mem y H ↔ ∃ a, GhCjPairFilter A B a ∧ e.map a=y) →
+      ∃ a c, GhCjActivated e X D A a ∧ GhCjActivated e X D B c ∧
+        ((∃ q, GhCjPairFilter A B q ∧ Forces_d N J₂ S₂ J₂
+          (ghCjPairQuery_m (ghCjReadSchema φ cl) (.bound 0) (.bound 1) (.bound 2) (.bound 3)) ρ q) ↔
+          M.mem a R ∧ M.mem c R ∧ Rd_entry_d a c Q) := by
+  obtain ⟨ρ,_,rd⟩ := gh_cj_named_pair_truth_with_names W Z e ord pr O hb real cl rep X D
+  exact ⟨ρ,rd⟩
+
 #print axioms gh_cj_product_filter_set
 #print axioms gh_cj_named_pair_truth
 end UltimateL.Intro.RankMarker
+

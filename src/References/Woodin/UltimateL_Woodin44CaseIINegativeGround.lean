@@ -28,7 +28,7 @@ def GhCjNegativeGround (w R Q p : M.Domain) (φ : Formula 1 4) : Prop :=
       Cond_order_d L I₀ S I₀ ∧ M.CardinalLessOrEqual J I₀.val w ∧
       ∃ F : GhCjHodFrame W p' v X I₀ hi, ∃ u : V.Domain, L.mem u.val I₀ ∧ ∃ b : V.Domain,
       KPair_d V b u u ∧ ∃ ρ : Env V 4, GhCjFrameRead W (ghCjSeedMap Z s) F R Q φ ρ ∧
-      Forces_d V F.J₂ F.S₂ F.J₂ (.neg φ) ρ b
+      Forces_d V F.J₂ F.S₂ F.J₂ (.neg φ) ρ b ∧ ∀ t : Term 4, Name_d V F.J₂ (t.eval ρ)
 
 include Z
 theorem gh_cj_caseII_negative_ground {w R p Q : M.Domain}
@@ -59,7 +59,7 @@ theorem gh_cj_caseII_negative_ground {w R p Q : M.Domain}
   obtain ⟨U,u,_,au,ux,_,ui,un⟩ := gh_cj_actual_bad_condition W Z e oc real real' aR cl represented bad codes
   have pp a (ap : L.mem a p') := (KP.kp_ord_image_l (ZF.modelsKP W) (ZF.modelsKP Z) e.map e.inj e.full).mpr (po _ ap)
   obtain ⟨F⟩ := gh_cj_frame_exists W hi pp real ⟨a,ux _ au⟩ codes
-  obtain ⟨ρ,rd⟩ := gh_cj_frame_read_exists W Z e F oc real' cl represented
+  obtain ⟨ρ,nm,rd⟩ := gh_cj_frame_read_with_names W Z e F oc real' cl represented
   let u' : (GhCjH W p').Domain := ⟨u,ha_trans_l hi ui⟩
   obtain ⟨b,bp⟩ := (kp_pair_l (ZF.modelsKP (ghCjWH W p'))).total u' u'
   have no := gh_cj_bad_forces_negative W Z e F real codes shared eqv rd ui un bp
@@ -69,8 +69,9 @@ theorem gh_cj_caseII_negative_ground {w R p Q : M.Domain}
     obtain ⟨x,hx,rfl⟩ := (e.full X y).mp yX
     exact (real'.2 _).mpr (image_function_l (hEN:=Z.1) (hPN:=KP.exists_pair (ZF.modelsKP Z)) e.map e.inj e.full ((real.2 x).mp hx))
   obtain ⟨_,_,_,_,_,small,_,_⟩ := gh_vopenka_countable_product_denses Z CL e amb ad dc up codes
-  exact ⟨d,dR,T,s,CL,v,X,I₀,S,vw,real,hi,codes,edge,O,small,F,u',ui,b,bp,ρ,rd,no⟩
+  exact ⟨d,dR,T,s,CL,v,X,I₀,S,vw,real,hi,codes,edge,O,small,F,u',ui,b,bp,ρ,rd,no,nm⟩
 
 #print axioms gh_cj_caseII_negative_ground
 end UltimateL.Intro.RankMarker
+
 

@@ -38,12 +38,12 @@ def GhCjFrameRead {p w X I₀ : N.Domain} {hi : Hb_d p I₀} (fr : GhCjHodFrame 
         M.mem x R ∧ M.mem y R ∧ Rd_entry_d x y Q)
 
 include W Z
-theorem gh_cj_frame_read_exists {p w X I₀ : N.Domain} {hi : Hb_d p I₀}
+theorem gh_cj_frame_read_with_names {p w X I₀ : N.Domain} {hi : Hb_d p I₀}
     (fr : GhCjHodFrame W p w X I₀ hi)
     (ord : ∀ α, M.IsOrdinal α → ∃ v, e.map v=α)
     {R Q : M.Domain} (amb : Baire_d J (e.map w) R) {φ : Formula 1 2} (cl : φ.FreeClosed)
     (rep : GhCjRepresents Z (e.map w) R (e.map p) Q φ) :
-    ∃ ρ : Env (GhCjH W p) 4, GhCjFrameRead W e fr R Q (ghCjPairFormula φ cl) ρ := by
+    ∃ ρ : Env (GhCjH W p) 4, (∀ t : Term 4, Name_d (GhCjH W p) fr.J₂ (t.eval ρ)) ∧ GhCjFrameRead W e fr R Q (ghCjPairFormula φ cl) ρ := by
   let i := ghCjHodMap W p
   let f := i.composed e
   have fo : ∀ α, M.IsOrdinal α → ∃ v, f.map v=α := by
@@ -53,9 +53,9 @@ theorem gh_cj_frame_read_exists {p w X I₀ : N.Domain} {hi : Hb_d p I₀}
     exact ⟨⟨a,ha_ordinal_l W false p ao⟩,rfl⟩
   have ow : f.map fr.omega=e.map w := congrArg e.map fr.omega_eq
   have op : f.map fr.packet=e.map p := congrArg e.map fr.packet_eq
-  obtain ⟨ρ,rd⟩ := gh_cj_named_pair_truth (ghCjWH W p) Z f (p:=fr.packet) (w:=fr.omega) (Q:=Q) fo fr.prod fr.order fr.baseGood
+  obtain ⟨ρ,nm,rd⟩ := gh_cj_named_pair_truth_with_names (ghCjWH W p) Z f (p:=fr.packet) (w:=fr.omega) (Q:=Q) fo fr.prod fr.order fr.baseGood
     (ow.symm ▸ amb) cl (by simpa only [ow,op] using rep) fr.Y fr.D
-  refine ⟨ρ,?_⟩
+  refine ⟨ρ,nm,?_⟩
   dsimp only [GhCjFrameRead]
   intro A B as bs g gb
   have sub {Y : M.Domain} (s : M.MemberSubset Y (e.map I₀)) {k} (yk : M.mem (f.map k) Y) :
@@ -69,5 +69,15 @@ theorem gh_cj_frame_read_exists {p w X I₀ : N.Domain} {hi : Hb_d p I₀}
   obtain ⟨H,actual⟩ := gh_cj_product_filter_set (ghCjWH W p) Z f (covered as) (covered bs)
   exact rd _ _ (fun _ => sub as) (fun _ => sub bs) g gb H actual
 
+theorem gh_cj_frame_read_exists {p w X I₀ : N.Domain} {hi : Hb_d p I₀}
+    (fr : GhCjHodFrame W p w X I₀ hi)
+    (ord : ∀ α, M.IsOrdinal α → ∃ v, e.map v=α)
+    {R Q : M.Domain} (amb : Baire_d J (e.map w) R) {φ : Formula 1 2} (cl : φ.FreeClosed)
+    (rep : GhCjRepresents Z (e.map w) R (e.map p) Q φ) :
+    ∃ ρ : Env (GhCjH W p) 4, GhCjFrameRead W e fr R Q (ghCjPairFormula φ cl) ρ := by
+  obtain ⟨ρ,_,rd⟩ := gh_cj_frame_read_with_names W Z e fr ord amb cl rep
+  exact ⟨ρ,rd⟩
+
 #print axioms gh_cj_frame_read_exists
 end UltimateL.Intro.RankMarker
+
