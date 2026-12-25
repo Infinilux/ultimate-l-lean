@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.issue30_read_seek' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_read_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_witness_down' depends on axioms: [propext, Classical.choice, Quot.sound]

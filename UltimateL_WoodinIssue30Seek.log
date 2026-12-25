@@ -1,0 +1,1 @@
+'UltimateL.Intro.WeakCollapse.issue30_seek_step_pull' depends on axioms: [propext, Quot.sound]

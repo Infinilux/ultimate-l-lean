@@ -1,0 +1,4 @@
+'UltimateL.Intro.WeakCollapse.issue30_rank_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_rank_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_old_label_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_presented_rank_down' depends on axioms: [propext, Classical.choice, Quot.sound]

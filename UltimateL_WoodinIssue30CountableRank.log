@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.issue30_least_occurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_present_ordinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_countable_rank_down' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.issue30_denied_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_denied_of_no_stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_evidence_avoids_denial' depends on axioms: [propext, Classical.choice, Quot.sound]
