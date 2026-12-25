@@ -1,0 +1,4 @@
+'UltimateL.Intro.RankMarker.gh_kw_hc_ordinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_kw_height_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_kw_height_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_kw_height_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
