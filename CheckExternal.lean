@@ -1283,6 +1283,7 @@ import UltimateL_WoodinSteelSharpNativeBlueprint
 import UltimateL_WoodinSteelSharpStretchSupport
 import UltimateL_WoodinSteelSharpStretchRank
 import UltimateL_WoodinSteelSharpNativeStretches
+import UltimateL_WoodinSteelSharpMeasuredCut
 import UltimateL_WoodinGHSteelTrangOldCoincidence
 import UltimateL_WoodinGHSteelTrangOldThreshold
 import UltimateL_WoodinGHPositiveDescent
@@ -10462,3 +10463,5 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 -- Woodin 1.63: source-exact local Boolean and product proof stages.
 #print axioms UltimateL.Intro.RankMarker.gh_kw_hod_ordinal_seed
 #print axioms UltimateL.Intro.RankMarker.gh_kw_traced_exterior
+
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measured_limit_ordinal_cut
