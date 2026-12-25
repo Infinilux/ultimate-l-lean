@@ -1,0 +1,6 @@
+'UltimateL.Intro.RankMarker.gh_st_down_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_down_truth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_trace_marked_of_st_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_separation_of_st_fixed_instance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
