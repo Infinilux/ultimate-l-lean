@@ -1,0 +1,3 @@
+'UltimateL.Intro.RankMarker.gh_st_unary_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_suslin_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
