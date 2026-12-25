@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_st_regular_collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_regular_cut' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'UltimateL.Intro.RankMarker.gh_st_regular_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_bounded_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_trace_bounded_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
