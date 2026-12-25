@@ -1,0 +1,9 @@
+'UltimateL.Intro.WeakCollapse.ProductLevy.hc_born_from_alignment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.aligned_height_not_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.aligned_height_hartogs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
