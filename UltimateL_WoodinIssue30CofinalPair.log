@@ -1,0 +1,4 @@
+'UltimateL.Intro.WeakCollapse.issue30_collect_support' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_cofinal_small_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
