@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_st_component_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_catalogue_closed_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]

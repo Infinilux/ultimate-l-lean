@@ -1,0 +1,4 @@
+'UltimateL.Intro.RankMarker.gh_st_sum_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_sum_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_sound_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_join_projection' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'UltimateL.Intro.RankMarker.gh_st_part_test' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_part_value' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_part_confined' depends on axioms: [propext, Quot.sound]
