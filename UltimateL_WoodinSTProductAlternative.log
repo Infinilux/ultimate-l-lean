@@ -1,0 +1,3 @@
+'UltimateL.Intro.RankMarker.gh_st_wide_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_wide_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_trace_product_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
