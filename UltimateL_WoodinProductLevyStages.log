@@ -1,0 +1,5 @@
+'UltimateL.Intro.WeakCollapse.ProductLevy.levy_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.raise_born' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.cut_marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.slice_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.slice_match' depends on axioms: [propext, Classical.choice, Quot.sound]

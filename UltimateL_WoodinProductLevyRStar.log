@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.ProductLevy.rp_iff_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.product_levy_rstar' depends on axioms: [propext, Classical.choice, Quot.sound]
