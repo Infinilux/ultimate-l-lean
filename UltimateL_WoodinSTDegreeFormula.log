@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.ghSTCoordGraph_sat_l' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.ghSTGood_sat_l' depends on axioms: [propext, Classical.choice, Quot.sound]

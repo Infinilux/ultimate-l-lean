@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_st_clean_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_decode_unique' depends on axioms: [propext, Quot.sound]

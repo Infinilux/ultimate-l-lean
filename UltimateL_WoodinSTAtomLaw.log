@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_st_atom_chart' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_atom_agree' does not depend on any axioms
