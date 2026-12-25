@@ -1,10 +1,10 @@
 # Woodin 注 4.4 正面路线①：同一原模型和已知的源树入口
 
-**严格核验的同模型接口。** `UltimateL_WoodinRankProfileOriginalModel.lean` 的
-`gh_rank_profile_same_original_model` 以原种子、外层种子和 (A\in D) 为输入。
-它在 (D) 里重新构造 (mathrm{TC}(\{A,\mathbb R\}))，证明展开后正是原种子，
-并构造 (N) 到 (D) 内部该 Jensen 类的双射。这个双射逐集合保持原值，保持成员关系，
-并把原实数对象送到同一个实数对象。因此固定的 (x,f,g,E) 没有被换成另一个模型或另一个见证。
+**严格核验的同模型接口。** [`UltimateL_WoodinRankProfileOriginalModel.lean`](src/References/Woodin/UltimateL_WoodinRankProfileOriginalModel.lean) 的
+`gh_rank_profile_same_original_model` 以原种子、外层种子和 A ∈ D 为输入。
+它在 D 里重新构造 TC({A, ℝ})，证明展开后正是原种子，
+并构造 N 到 D 内部该 Jensen 类的双射。这个双射逐集合保持原值，保持成员关系，
+并把原实数对象送到同一个实数对象。因此固定的 (x, f, g, E) 没有被换成另一个模型或另一个见证。
 该引理用钉住的 Lean 4.36.0 严格检查，只依赖
 `propext`、`Classical.choice` 和 `Quot.sound`。没有重证 24f98c1 的回传。
 
@@ -12,12 +12,12 @@
 
 1. 目标分支上的 `UltimateL_WoodinGHTraceScaleJoin` 中
    `gh_trace_common_ad_scale_cover` 以实际 `Trace`、`TopGamma` 和 UB 种子为输入，
-   取同一个 (D=L(\Gamma,\mathbb R))。结论有 (D\models\mathrm{AD})、
-   全且逐集合恒等的 (N\longrightarrow D)、同一个真实实数对象，
-   以及对原 (E) 精确的普通序数树。该引理的
+   取同一个 D = L(Γ, ℝ)。结论有 D ⊨ AD、
+   全且逐集合恒等的 N → D、同一个真实实数对象，
+   以及对原 E 精确的普通序数树。该引理的
    `source` 参数要求 ambient UB 集具有 `GhIndividuallyUBScale`，
-   不要求该旧树的字母表小于原 (Theta^N)。
-   对单个固定 (E)，也可在同一个 (D) 内用 `gh_trace_suslin_of_ub_scale)。
+   不要求该旧树的字母表小于原 Θᴺ。
+   对单个固定 E，也可在同一个 D 内用 `gh_trace_suslin_of_ub_scale`。
 2. 这个 `source` 的已证实现是
    [`gh_ub_scale`，references@79c084f](https://github.com/Infinilux/ultimate-l-lean/blob/79c084f9df3ff5845f623b4f91df620f3caba0c9/src/References/Woodin/UltimateL_WoodinGHTracedScaleSource.lean)。
    它用的是同一个 ambient ZFC 的 `count`、真类 Woodin `pc`、实际 Baire `real`、
@@ -28,14 +28,14 @@
 
 ## 交给②的数据
 
-候选 (B) 是 (D) 里字面同一个 (E)，连续归约就是实数上的恒等映射。
+候选 B 是 D 里字面同一个 E，连续归约就是实数上的恒等映射。
 新的普通树只写每个有限实数前缀处、实际负实数截面秩剖面的局部类号。
 相邻节点可以来自不同原来枝；唯一跨层检验是对仍匹配的负实数秩严格下降。
 由原枝的实际局部类号给正向，负向由模型内实际秩值集的 Foundation 给出。
 详见 [秩剖面树](Woodin44-RankProfileTree.zh.md) 和
 `gh_rank_profile_tree_from_source`、`gh_rank_profile_source_tables`。
-②要界的是该实际编号的值域序数 (alpha)（每个固定实数前缀的剖面列序型之并），
-证明 (alpha<Theta^N)。旧树字母表、原树所有标签的并与读取出来的秩值范围 (eta)
+②要界的是该实际编号的值域序数 α（每个固定实数前缀的剖面列序型之并），
+证明 α < Θᴺ。旧树字母表、原树所有标签的并与读取出来的秩值范围 η
 均不是新树的字母表，毋须界它们。这里不声称这个严格界已证。
 
 ## 依赖清单（未批量导入）

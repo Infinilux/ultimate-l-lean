@@ -1,6 +1,6 @@
 # ①：负实数截面秩剖面树（B = 原见证 E）
 
-**状态**：同一 D 中的数学构造，给出精确的②输入；**没有证明字母界，也没有证明 Woodin 注 4.4**。本构造不使用 Woodin Σ₁ 见证反射。分别列出已验接口和当前接线缺口。
+**范围**：这份交接只覆盖正面路线①的候选与树。**没有证明字母界，也没有证明 Woodin 注 4.4**。本构造不使用 Woodin Σ₁ 见证反射。分别列出已验接口和当前接线缺口。
 
 ## 同一模型、同一个投影
 
@@ -19,11 +19,11 @@ F_{s,u} : C_s → Ord,   F_{s,u}(y)=r_y((s,u)).
 ```
 y extends s precisely when this same paired node belongs to K_y. 当 C_s 为空，若有任何合法节点，则所有行是同一个空函数；若没有合法节点，行族为空。这一点防止空负截面凭空制造阳性输入。
 
-固定 s，只保留不同的函数 F（逐点相等）。把它们按「实现 F 的最小 u」排序；同长度序数字的有限串按字典序良序。记 λ_s 为该良序的序型，row(s,i) 为第 i 行。也可先固定一个对有限节点的序数单射，再按最小节点编号排序；抽象算法相同，但不同排序可能产生不同序型，评估②时必须固定一个。所有定义只用 D 中的集合与替代。**高度值和标签是不同的东西**：可选任意足够高的 η 容纳读出的高度，不要求 η<Θᴺ。
+固定 D 中一个原有限词空间到任意序数的单射 j。固定 s，只保留不同的函数 F（逐点相等），按「实现 (s,F) 的最小 j 编号」递增排列；记 λ_s 为该良序的序型，row(s,i) 为第 i 行。不同的 j 可能产生不同序型，评估②时必须固定一个。所有定义只用 D 中的集合与替代。**高度值和标签是不同的东西**：可选任意足够高的 η 容纳读出的高度，不要求 η<Θᴺ。
 
 ## 新树为什么可以拼接彼此无关的源节点
 
-设 α=sup{λ_s: s 是非空有限数字串}。新树普通节点是等长的 (s,t)∈ωⁿ×αⁿ，满足：
+设 α=sup{λ_s: s 是有限数字串}（包括空串，与 Lean 的实际标号表一致；新枝只读取非空前缀）。新树普通节点是等长的 (s,t)∈ωⁿ×αⁿ，满足：
 
 1. 对每个 k<n，t(k)<λ_{s↾(k+1)}。
 2. 对每个 k+1<n 和所有 y∈C_{s↾(k+2)}，
@@ -38,8 +38,12 @@ y extends s precisely when this same paired node belongs to K_y. 当 C_s 为空�
 
 固定上述 K 和排序。证明 **sup_s λ_s < Θᴺ** 就足够，毋须限制原 T 的序数、所有原子节点数、各 r_y 的值域或容纳高度的 η。可直接取一枚 ξ<Θᴺ 使所有 λ_s≤ξ；只证明每列单独 <Θᴺ 而不知道 D 是否保持 cf(Θᴺ)>ω，不够。从左枝实数可在 D 中给 α 一个满射（用一个自然数指定前缀长度；无效输入返回默认值；α=0 单列处理）。这只控制 **Θᴰ**，不能偷换成 Θᴺ。满足②且 D 中具有此树后方可用 [单侧回传](UltimateL_WoodinOneSignMinimumReturn.lean)。
 
-## Lean 审计边界
 
-- [本次实际高度与行表](UltimateL_Woodin44SectionProfiles.lean)：`section_height_table` 将每个负截面的任意存在的下降秩证书变成一张**内部、规范**的真实高度函数表，不作不可数选择；`source_node_profiles` 对全部源节点构造行函数，其定义域是负实数中该节点出现的截面；`height_strict` 给出同一负截面中真实子边的严格下降。这三个定理在 4.36.0、`-DwarningAsError=true` 已验，仅标准公理依赖。
-- 截面秩证书是 [`gh_wellordered_tree_rank`](src/References/Woodin/UltimateL_WoodinGHWellorderedTree.lean) 的已验推论：普通序数树的有限节点可注入一个序数，截面无枝时不需 D 满足全 DC。原负截面、分支及普通打包词的转换见 [`gh_ordinal_tree_projection_absolute`](src/References/Woodin/UltimateL_WoodinGHOrdinalTreeTrace.lean) 的证明；其本身不是这里的宽度界。
-- 从实际源树一次生成 K、各 s 的代表序型、把所选行号沿真实正枝打包，经行表喂入普通树构造的**整条对象语言实例**，不能仅凭数学构造或分别验过的组件计为 Lean 已闭合。
+## 已核验的接口
+
+- [负截面真高度与行](src/References/Woodin/UltimateL_Woodin44SectionProfiles.lean)：`section_height_table`、`source_node_profiles`。负截面的规范高度表在 D 内构造。
+- [逐列压缩](src/References/Woodin/UltimateL_Woodin44GlobalRowChart.lean) 和 [真实前缀标号](src/References/Woodin/UltimateL_Woodin44SourceRowLabels.lean)：`ActualRowOrdinal` 明确给出同列最小代表的序关系、规范高度以及满射的实际值域 α。
+- [普通树和真实源枝](src/References/Woodin/UltimateL_WoodinRankProfileTree.lean)、[分支标签函数](src/References/Woodin/UltimateL_WoodinRankProfileSource.lean)、[行读表](src/References/Woodin/UltimateL_WoodinRankProfileRealized.lean) 和 [集合论组合](src/References/Woodin/UltimateL_Woodin44ActualProfileTree.lean)：具体产生新树而非假设存在解。
+- [源树完整入口](src/References/Woodin/UltimateL_Woodin44LeftmostProfileTree.lean)：`gh_actual_leftmost_profile_tree` 在任意 ZF、给定原普通正树的情况下构造左支核心、字母 α、新树和精确投影；不用加入无枝有秩、DC、列枚举或小序数假设。指定源节点编号 j 时可用 `gh_actual_profile_at_word_code`。
+- 专题分支 `gh_trace_common_ad_scale_cover` 提供上面的相同实数、相同 E 的原树接口。源树实例已过严格核验，专门的 trace→最终树整体入口仍在编译，本段不替代那个核验。
+- **没有任何 α<Θᴺ 结论**。②需要界住的是 `GhActualProfileWidth` 中满射的那个 α；穷尽同一列的不同函数后才计算序型，而不是按对应秩值的大小计数。
