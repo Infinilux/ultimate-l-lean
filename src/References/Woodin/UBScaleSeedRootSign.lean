@@ -34,13 +34,14 @@ include WN C O gen gbig e ec π h hw transT OQ qT qrT wT power dT aP aσ transB 
 /-- Canonical actual seed collapse makes EVERY witness with the same
 source hull use the same copied ground shell. The name/root sign
 consequently cannot be wrong in the ambient generic extension. -/
-theorem seed_rooted_sign_with_quotient
+theorem seed_rooted_sign_with_checks
     (oκ : M.IsOrdinal κbig) (size : M.CardinalLessOrEqual I Pbig κbig)
     (sign : Bool)
     (wit : RootedShellWitness (signedQueryForce_m φ sign) s (j Q) (j Qr) (j w) (j a₀) x)
     (absolute : ∀ H : N.Domain,
       let L := extension_l M Z Q Qr Q (fun q => E.mem (e.map q) (π.map H))
       ∀ (small : Generic_d M Q Qr Q (fun q => E.mem (e.map q) (π.map H))) (k' : CheckedMap M L) (l : CheckedMap L E),
+      (∀ a, Gval_d M Q Qr Q (fun q => E.mem (e.map q) (π.map H)) a (k'.map a)) →
       (∀ a, l.map (k'.map a)=e.map a) →
         NativeShellFactor (preserves_zf_l OQ Z small) (k'.map κbig) l → ∀ r,
       Fn0_d (k'.map w) (k'.map w) r →
@@ -73,10 +74,30 @@ theorem seed_rooted_sign_with_quotient
       ∃ t, N.mem t H ∧ shellSat B shellRow_m (fun l=>[k Q,k Qr,β',τ',i,j₀,t].get l) := by
     rw [eqQ,eqT]
     exact rows i j₀ (eqw ▸ iw) (eqw ▸ jw) ij
-  exact copied_rooted_sign_with_quotient C WN O gen gbig e ec π h hw transT copy k copies
+  exact copied_rooted_sign_with_checks C WN O gen gbig e ec π h hw transT copy k copies
     (Q:=Q) (Qr:=Qr) (D:=D) (a₀:=a₀) (a:=a) OQ qT qrT wT power dT aP aσ
     (H:=H) (x:=x) (β':=β') (p':=p') (τ':=τ') filt' hb hp tB xf'
     oκ size sign root' named' rows' (absolute H)
+
+include WN C O gen gbig e ec π h hw transT OQ qT qrT wT power dT aP aσ transB iso copy fixed xf in
+theorem seed_rooted_sign_with_quotient
+    (oκ : M.IsOrdinal κbig) (size : M.CardinalLessOrEqual I Pbig κbig)
+    (sign : Bool)
+    (wit : RootedShellWitness (signedQueryForce_m φ sign) s (j Q) (j Qr) (j w) (j a₀) x)
+    (absolute : ∀ H : N.Domain,
+      let L := extension_l M Z Q Qr Q (fun q => E.mem (e.map q) (π.map H))
+      ∀ (small : Generic_d M Q Qr Q (fun q => E.mem (e.map q) (π.map H))) (k' : CheckedMap M L) (l : CheckedMap L E),
+      (∀ a, l.map (k'.map a)=e.map a) →
+        NativeShellFactor (preserves_zf_l OQ Z small) (k'.map κbig) l → ∀ r,
+      Fn0_d (k'.map w) (k'.map w) r →
+      (Formula.satisfies (⟨fun i => [k'.map w,k'.map a,r].get i,fun _ => k'.map w⟩ : Env L 3) φ ↔
+        Formula.satisfies (⟨fun i => [e.map w,e.map a,l.map r].get i,fun _ => e.map w⟩ : Env E 3) φ)) :
+    if sign then Formula.satisfies (⟨fun i => [e.map w,e.map a,π.map x].get i,fun _ => e.map w⟩ : Env E 3) φ
+      else ¬ Formula.satisfies ⟨fun i => [e.map w,e.map a,π.map x].get i,fun _ => e.map w⟩ φ := by
+  exact seed_rooted_sign_with_checks
+    C WN O gen gbig e ec π h hw transT OQ qT qrT wT power dT aP aσ
+      j transB iso copy fixed xf oκ size sign wit
+      (fun H g k l _ base factor => absolute H g k l base factor)
 
 include WN C O gen gbig e ec π h hw transT OQ qT qrT wT power dT aP aσ transB iso copy fixed xf in
 theorem seed_rooted_sign
@@ -96,6 +117,7 @@ theorem seed_rooted_sign
   exact seed_rooted_sign_with_quotient C WN O gen gbig e ec π h hw transT OQ qT qrT wT power dT aP aσ
     j transB iso copy fixed xf oκ size sign wit (fun H g k l base _ => absolute H g k l base)
 
+#print axioms seed_rooted_sign_with_checks
 #print axioms seed_rooted_sign_with_quotient
 #print axioms seed_rooted_sign
 end UltimateL.HODSeat.UBScaleSource

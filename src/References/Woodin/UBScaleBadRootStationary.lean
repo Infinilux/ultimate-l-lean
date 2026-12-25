@@ -27,7 +27,7 @@ include C h hw transT OQ qT qrT wT power dT aP aσ woodin rank carrier order in
 /-- The genuine fixed bad-root set is nonstationary. The only semantic
 hypotheses are the two generic comparison correctness assertions of
 Steel 4.2, not a new shell soundness or branch-totality premise. -/
-theorem bad_root_nonstationary_with_quotient (host : Nat → M.Domain) (onto : Function.Surjective host)
+theorem bad_root_nonstationary_with_checks (host : Nat → M.Domain) (onto : Function.Surjective host)
     (oκ : M.IsOrdinal κbig) (size : M.CardinalLessOrEqual I Pbig κbig)
     (sign : Bool) {A : M.Domain} (aV : M.mem A Vδ)
     (bad : ∀ s, M.mem s A → ∃ x, Fn0_d w w x ∧
@@ -37,10 +37,12 @@ theorem bad_root_nonstationary_with_quotient (host : Nat → M.Domain) (onto : F
     (absolute : ∀ {G : M.Domain → Prop} (g : Generic_d M Pbig Rbig Pbig G),
       let E := extension_l M Z Pbig Rbig Pbig G
       let N := ft_structure_l Z order g
-      ∀ (e : CheckedMap M E) (π : CheckedMap N E) (H : N.Domain),
+      ∀ (e : CheckedMap M E) (π : CheckedMap N E),
+        (∀ a, Gval_d M Pbig Rbig Pbig G a (e.map a)) → ∀ (H : N.Domain),
         let F := fun q => E.mem (e.map q) (π.map H)
         let L := extension_l M Z Q Qr Q F
         ∀ (small : Generic_d M Q Qr Q F) (k' : CheckedMap M L) (l : CheckedMap L E),
+        (∀ a, Gval_d M Q Qr Q F a (k'.map a)) →
         (∀ a, l.map (k'.map a)=e.map a) →
         NativeShellFactor (preserves_zf_l OQ Z small) (k'.map κbig) l → ∀ r,
         Fn0_d (k'.map w) (k'.map w) r →
@@ -79,12 +81,48 @@ theorem bad_root_nonstationary_with_quotient (host : Nat → M.Domain) (onto : F
   obtain ⟨k,kc,_,_⟩ := check_map_l Obig Z g ga
   have ek : k=e.map := funext (fun a=>(gval_check_map_l Obig Z g ga k kc a (e.map a)).mp (ground a))
   have ec : ∀ a t, Check_d M A a t → Qval_d M Pbig Rbig Pbig G t (e.map a) := ek ▸ kc
-  have trueSign := seed_rooted_sign_with_quotient C ZN Obig g ga e ec π h hw transT OQ qT qrT wT power dT aP aσ
-    j bt iso eq fixed' xf oκ size sign wit (absolute g e π)
+  have trueSign := seed_rooted_sign_with_checks C ZN Obig g ga e ec π h hw transT OQ qT qrT wT power dT aP aσ
+    j bt iso eq fixed' xf oκ size sign wit (absolute g e π ground)
   have cmp := towerCorrect g e π j ground copies images x xf
   cases sign
   · exact trueSign (cmp.mpr wrong)
   · exact wrong (cmp.mp trueSign)
+
+include C h hw transT OQ qT qrT wT power dT aP aσ woodin rank carrier order in
+theorem bad_root_nonstationary_with_quotient (host : Nat → M.Domain) (onto : Function.Surjective host)
+    (oκ : M.IsOrdinal κbig) (size : M.CardinalLessOrEqual I Pbig κbig)
+    (sign : Bool) {A : M.Domain} (aV : M.mem A Vδ)
+    (bad : ∀ s, M.mem s A → ∃ x, Fn0_d w w x ∧
+      RootedShellWitness (signedQueryForce_m φ sign) s Q Qr w a₀ x ∧
+      (if sign then ¬ Formula.satisfies (⟨fun i=>[w,a,x].get i,fun _=>w⟩ : Env M 3) φ
+        else Formula.satisfies (⟨fun i=>[w,a,x].get i,fun _=>w⟩ : Env M 3) φ))
+    (absolute : ∀ {G : M.Domain → Prop} (g : Generic_d M Pbig Rbig Pbig G),
+      let E := extension_l M Z Pbig Rbig Pbig G
+      let N := ft_structure_l Z order g
+      ∀ (e : CheckedMap M E) (π : CheckedMap N E) (H : N.Domain),
+        let F := fun q => E.mem (e.map q) (π.map H)
+        let L := extension_l M Z Q Qr Q F
+        ∀ (small : Generic_d M Q Qr Q F) (k' : CheckedMap M L) (l : CheckedMap L E),
+        (∀ a, l.map (k'.map a)=e.map a) →
+        NativeShellFactor (preserves_zf_l OQ Z small) (k'.map κbig) l → ∀ r,
+        Fn0_d (k'.map w) (k'.map w) r →
+        (Formula.satisfies (⟨fun i => [k'.map w,k'.map a,r].get i,fun _ => k'.map w⟩ : Env L 3) φ ↔
+          Formula.satisfies (⟨fun i => [e.map w,e.map a,l.map r].get i,fun _ => e.map w⟩ : Env E 3) φ))
+    (towerCorrect : ∀ {G : M.Domain → Prop} (g : Generic_d M Pbig Rbig Pbig G),
+      let E := extension_l M Z Pbig Rbig Pbig G
+      let N := ft_structure_l Z order g
+      ∀ (e : CheckedMap M E) (π : CheckedMap N E) (j : M.Domain → N.Domain),
+      (∀ a, Gval_d M Pbig Rbig Pbig G a (e.map a)) →
+      (∀ p, Ct_copy_d C order g e.map p (π.map p)) →
+      (∀ a, Ft_image_d Z order g a (j a)) →
+      ∀ x, Fn0_d (j w) (j w) x →
+      (Formula.satisfies (⟨fun i=>[e.map w,e.map a,π.map x].get i,fun _=>e.map w⟩ : Env E 3) φ ↔
+        Formula.satisfies (⟨fun i=>[j w,j a,x].get i,fun _=>j w⟩ : Env N 3) φ)) :
+    ∀ U, ¬ Cs_stationary_d I w P U A := by
+  exact bad_root_nonstationary_with_checks
+    C h hw transT OQ qT qrT wT power dT aP aσ woodin rank carrier order
+      host onto oκ size sign aV bad (fun g e π _ H s k l _ base factor =>
+        absolute g e π H s k l base factor) towerCorrect
 
 include C h hw transT OQ qT qrT wT power dT aP aσ woodin rank carrier order in
 theorem bad_root_nonstationary (host : Nat → M.Domain) (onto : Function.Surjective host)
@@ -120,6 +158,7 @@ theorem bad_root_nonstationary (host : Nat → M.Domain) (onto : Function.Surjec
     carrier order host onto oκ size sign aV bad (fun g e π H s k l base _ => absolute g e π H s k l base)
     towerCorrect
 
+#print axioms bad_root_nonstationary_with_checks
 #print axioms bad_root_nonstationary_with_quotient
 #print axioms bad_root_nonstationary
 end UltimateL.HODSeat.UBScaleSource

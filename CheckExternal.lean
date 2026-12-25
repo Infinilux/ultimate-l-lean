@@ -10550,3 +10550,14 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.consecutive_cut_placement
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.extend_finite_cut
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.sharp_stretch_cut_is_old
+
+#check UltimateL.HODSeat.UBScaleSource.steel_native_pair_probe_with_checks_l
+#print axioms UltimateL.HODSeat.UBScaleSource.steel_native_pair_probe_with_checks_l
+#check UltimateL.Intro.RankMarker.gh_steel_case1_tau_in_fresh_ground
+#print axioms UltimateL.Intro.RankMarker.gh_steel_case1_tau_in_fresh_ground
+#check UltimateL.Intro.RankMarker.gh_steel_case1_shell_tau
+#print axioms UltimateL.Intro.RankMarker.gh_steel_case1_shell_tau
+#check UltimateL.Intro.RankMarker.gh_steel_collapse_drop_first
+#print axioms UltimateL.Intro.RankMarker.gh_steel_collapse_drop_first
+#check UltimateL.Intro.RankMarker.gh_steel_tail_prefix_map
+#print axioms UltimateL.Intro.RankMarker.gh_steel_tail_prefix_map

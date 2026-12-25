@@ -39,7 +39,7 @@ theorem force_cover_from_actual_generics_l {Q Qr w A F T S : M.Domain}
   exact (cr_tree_total_sat_l ZE η).mpr (eq.symm ▸ row)
 
 set_option maxHeartbeats 2800000 in
-theorem signed_native_pair_probe_l {Q Qr w H₀ H₁ Y₀ Y₁ F₀ F₁ T₀ T₁ : M.Domain}
+theorem signed_native_pair_probe_with_images_l {Q Qr w H₀ H₁ Y₀ Y₁ F₀ F₁ T₀ T₁ : M.Domain}
     (O : Cond_order_d M Q Qr Q) (hw : M.IsOmega w)
     (host : Nat → M.Domain) (onto : Function.Surjective host)
     (positive : ∃ b, M.mem b Q ∧ b≠Q)
@@ -61,7 +61,12 @@ theorem signed_native_pair_probe_l {Q Qr w H₀ H₁ Y₀ Y₁ F₀ F₁ T₀ T�
       Tree_d F S₀ ∧ Tree_d F S₁ ∧
       (∀ x, Fn0_d w w x → (Tp_projection_d I w w A F S₀ x ↔ M.mem x A₀) ∧
         (Tp_projection_d I w w A F S₁ x ↔ ¬ M.mem x A₀)) ∧
-      Cr_force_cover_d (M:=M) Q Qr w A F S₀ S₁ := by
+      Cr_force_cover_d (M:=M) Q Qr w A F S₀ S₁ ∧
+      ∀ (N : Structure.{u}) (W : N.Models ZF) (e : CheckedMap M N) (_hw' : N.IsOmega (e.map w)),
+        ∀ x, (Tp_projection_d (kp_pair_l (ZF.modelsKP W)) (e.map w) (e.map w) (e.map A) (e.map F) (e.map S₀) x ↔
+          Tp_projection_d (kp_pair_l (ZF.modelsKP W)) (e.map w) (e.map w) (e.map Y₀) (e.map F₀) (e.map T₀) x) ∧
+        (Tp_projection_d (kp_pair_l (ZF.modelsKP W)) (e.map w) (e.map w) (e.map A) (e.map F) (e.map S₁) x ↔
+          Tp_projection_d (kp_pair_l (ZF.modelsKP W)) (e.map w) (e.map w) (e.map Y₁) (e.map F₁) (e.map T₁) x) := by
   obtain ⟨Λ,A,F,S₀,S₁,oΛ,pair,fs,pos,neg,ground,image⟩ :=
     common_ordinal_tree_pair_l C hw ne₀ ne₁ p₀ p₁ sp₀ sp₁ tr₀ tr₁
   have positiveSound x (hit : Tp_projection_d I w w A F S₀ x) := ground₀ x ((ground x).1.mp hit)
@@ -93,10 +98,39 @@ theorem signed_native_pair_probe_l {Q Qr w H₀ H₁ Y₀ Y₁ F₀ F₁ T₀ T�
     · exact .inl (tp_projection_reflect_l Z ZE k ki kf hw hw' (ZFC.dc_l I C hw) pair fs pos (fn0_function_l (ZF.modelsKP Z) fx) hp)
     · exact .inr (tp_projection_reflect_l Z ZE k ki kf hw hw' (ZFC.dc_l I C hw) pair fs neg (fn0_function_l (ZF.modelsKP Z) fx) hn)
   refine ⟨Λ,A,F,S₀,S₁,oΛ,pair,fs,pos,neg,fun x fx=>?_,
-    force_cover_from_actual_generics_l C O host onto newCover⟩
+    force_cover_from_actual_generics_l C O host onto newCover,image⟩
   exact ⟨⟨positiveSound x,fun yes=>(groundCover x fx).resolve_right (fun no=>negativeSound x no yes)⟩,
     ⟨negativeSound x,fun no=>(groundCover x fx).resolve_left (fun yes=>no (positiveSound x yes))⟩⟩
 
+theorem signed_native_pair_probe_l {Q Qr w H₀ H₁ Y₀ Y₁ F₀ F₁ T₀ T₁ : M.Domain}
+    (O : Cond_order_d M Q Qr Q) (hw : M.IsOmega w)
+    (host : Nat → M.Domain) (onto : Function.Surjective host)
+    (positive : ∃ b, M.mem b Q ∧ b≠Q)
+    (ne₀ : ∃ h, M.mem h H₀) (ne₁ : ∃ h, M.mem h H₁)
+    (p₀ : M.IsCartesianProduct I Y₀ w H₀) (p₁ : M.IsCartesianProduct I Y₁ w H₁)
+    (sp₀ : Fseq_space_d I w Y₀ F₀) (sp₁ : Fseq_space_d I w Y₁ F₁)
+    (tr₀ : Tree_d F₀ T₀) (tr₁ : Tree_d F₁ T₁)
+    {A₀ : M.Domain}
+    (ground₀ : ∀ x, Tp_projection_d I w w Y₀ F₀ T₀ x → M.mem x A₀)
+    (ground₁ : ∀ x, Tp_projection_d I w w Y₁ F₁ T₁ x → ¬ M.mem x A₀)
+    (cover : ∀ {G : M.Domain → Prop} (g : Generic_d M Q Qr Q G) {b : M.Domain} (_gb : G b),
+      let E := extension_l M Z Q Qr Q G
+      let ZE := ZFC.models_zf_l (preserves_zfc_l O C g)
+      ∀ (e : CheckedMap M E), (∀ a t, Check_d M b a t → Qval_d M Q Qr Q G t (e.map a)) →
+        ∀ x, Fn0_d (e.map w) (e.map w) x →
+          Tp_projection_d (kp_pair_l (ZF.modelsKP ZE)) (e.map w) (e.map w) (e.map Y₀) (e.map F₀) (e.map T₀) x ∨
+          Tp_projection_d (kp_pair_l (ZF.modelsKP ZE)) (e.map w) (e.map w) (e.map Y₁) (e.map F₁) (e.map T₁) x) :
+    ∃ Λ A F S₀ S₁, M.IsOrdinal Λ ∧ M.IsCartesianProduct I A w Λ ∧ Fseq_space_d I w A F ∧
+      Tree_d F S₀ ∧ Tree_d F S₁ ∧
+      (∀ x, Fn0_d w w x → (Tp_projection_d I w w A F S₀ x ↔ M.mem x A₀) ∧
+        (Tp_projection_d I w w A F S₁ x ↔ ¬ M.mem x A₀)) ∧
+      Cr_force_cover_d (M:=M) Q Qr w A F S₀ S₁ := by
+  obtain ⟨Λ,A,F,S₀,S₁,o,pair,fs,pos,neg,rd,cov,_⟩ :=
+    signed_native_pair_probe_with_images_l C O hw host onto positive ne₀ ne₁ p₀ p₁ sp₀ sp₁ tr₀ tr₁
+      ground₀ ground₁ cover
+  exact ⟨Λ,A,F,S₀,S₁,o,pair,fs,pos,neg,rd,cov⟩
+
 #print axioms force_cover_from_actual_generics_l
+#print axioms signed_native_pair_probe_with_images_l
 #print axioms signed_native_pair_probe_l
 end UltimateL.HODSeat.UBScaleSource
