@@ -1,0 +1,4 @@
+'UltimateL.Intro.WeakCollapse.ProductLevy.ground_decisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.bounded_subset_return' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
