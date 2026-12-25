@@ -36,3 +36,30 @@ for the chosen Case 1 payoff, nor its HC truth witness.
 `steel_symmetric_prefix_size` also proves the actual finite-prefix size
 bound used by the symmetric collapse, including at a countable-cofinal
 cutoff with cofinal infinite cardinals.
+
+## Arbitrary grounds and actual stage unions
+
+`steel_all_small_pairs` proves the exact absolute-complement clause over
+an arbitrary ZFC ground. Both the premise and conclusion are closed
+first-order formulas over the given parameters. Taking an equivalent
+countable environment is only used in the verification of forcing
+truth; the resulting pair is in the original model.
+
+`steel_uniform_pair_cofinal_raw_union` identifies the fixed payoff's
+constant image and its complement on the actual raw cofinal reals
+with the literal bounded-stage projections of this same pair. Each
+bounded tower has an actual injection of its conditions into its
+height, which is below the cutoff. No witness set changes with the
+bounded stage.
+
+`steel_uniform_pair_symmetric_signed_union` constructs the actual
+positive set by Separation from the literal value of the prescribed
+symmetric real name. The two signs are exactly the unions of
+projections from actual finite prefixes, with each real carried by
+the same name in its prefix and full extension. The original ground
+trace is preserved. The prefix size bound is proved from the cofinal
+Woodins; there is no external countability premise.
+
+These endpoints take one fixed ground payoff with the individual probe
+pairs. The remaining Case 1 work is to produce those probes uniformly
+for the actual chosen payoff and finish the HC truth transfer.
