@@ -1971,6 +1971,12 @@ globs = [
   "UltimateL_Woodin44ConstructibleResponses",
   "UltimateL_Woodin44ConstructibleHullMeasure",
   "UltimateL_Woodin44CaseI",
+  "UltimateL_Woodin44FusionFinite",
+  "UltimateL_Woodin44FusionStage",
+  "UltimateL_Woodin44FusionMaster",
+  "UltimateL_Woodin44FusionBranches",
+  "UltimateL_Woodin44FusionFamily",
+  "UltimateL_Woodin44FusionGeneric",
 ]
 
 [[lean_lib]]
