@@ -1,0 +1,7 @@
+'UltimateL.Intro.WeakCollapse.Steel66.Symmetric.common_extension_truth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.Symmetric.cofinal_of_woodins' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.Symmetric.bounded_truth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
