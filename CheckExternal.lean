@@ -44,6 +44,8 @@ import UltimateL_WoodinGHSteelMatchedFirstRead
 import UltimateL_WoodinGHSteelFreshQueryTransport
 import UltimateL_WoodinGHSteelDenseQueryTransport
 import UltimateL_WoodinGHSteelSmallRelabel
+import UltimateL_WoodinGHSteelBoundedTwoStep
+import UltimateL_WoodinGHSteelFreshCover
 import UltimateL_WoodinGHSteelMatchedChosenWitness
 import UltimateL_WoodinGHSteelCase1WoodinTail
 import UBScaleSteelPairProbe
@@ -10472,3 +10474,10 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_steel_relabel_small_l
 #print axioms UltimateL.Intro.RankMarker.gh_steel_relabel_small_data
 #print axioms UltimateL.Intro.RankMarker.gh_steel_relabel_small_bounded
+
+#check UltimateL.Intro.RankMarker.steel_bounded_two_step_dense
+#print axioms UltimateL.Intro.RankMarker.steel_bounded_two_step_dense
+#check UltimateL.Intro.RankMarker.steel_two_step_extension_over_small_l
+#print axioms UltimateL.Intro.RankMarker.steel_two_step_extension_over_small_l
+#check UltimateL.Intro.RankMarker.gh_steel_cover_after_small
+#print axioms UltimateL.Intro.RankMarker.gh_steel_cover_after_small
