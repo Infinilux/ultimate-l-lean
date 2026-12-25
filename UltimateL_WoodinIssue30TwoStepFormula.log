@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.issue30Stable_closed' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30Stable_sat_l' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.issue30_probes_at_woodin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_pair_at_woodin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_pair_at_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
