@@ -1,0 +1,4 @@
+'UltimateL.Intro.RankMarker.gh_layer_table_surjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_hard_surjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_hard_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_flexible_graph' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_layer_row_dispatch_delta' does not depend on any axioms
+'UltimateL.Intro.RankMarker.gh_layer_table_surjection' depends on axioms: [propext, Classical.choice, Quot.sound]
