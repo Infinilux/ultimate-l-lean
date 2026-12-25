@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.issue30_common_views' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_common_above' depends on axioms: [propext, Classical.choice, Quot.sound]

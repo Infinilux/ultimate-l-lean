@@ -1,0 +1,1 @@
+'UltimateL.Intro.WeakCollapse.issue30_lift_image' depends on axioms: [propext, Quot.sound]

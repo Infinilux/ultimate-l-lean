@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.issue30_span_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_fixed_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_span_win' depends on axioms: [propext, Classical.choice, Quot.sound]

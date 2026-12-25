@@ -1,0 +1,96 @@
+Lean 4.36.0 -DwarningAsError=true --root=astra44 -o <file>.olean <file>.lean
+Prefix: UltimateL_WoodinIssue30
+=== PairHulls
+'UltimateL.Intro.WeakCollapse.issue30_closed_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_skolem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_pair_hulls' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== CaptureLabel
+'UltimateL.Intro.WeakCollapse.issue30_label_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Virtual
+'UltimateL.Intro.WeakCollapse.issue30_virtual_denote' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_virtual_iff_of_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Genuine
+'UltimateL.Intro.WeakCollapse.issue30_virtual_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== VirtualCapture
+'UltimateL.Intro.WeakCollapse.issue30_virtual_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== VirtualSegment
+'UltimateL.Intro.WeakCollapse.issue30_rank_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_capture_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== VirtualWin
+'UltimateL.Intro.WeakCollapse.issue30_virtual_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== MatchedForce
+'UltimateL.Intro.WeakCollapse.issue30_force_win_from_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== VirtualPsi
+'UltimateL.Intro.WeakCollapse.issue30_virtual_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_dual_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== LetterLift
+'UltimateL.Intro.WeakCollapse.issue30_lift_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_lift_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== CommonNatural
+'UltimateL.Intro.WeakCollapse.issue30_common_naturals' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== CommonPlate
+'UltimateL.Intro.WeakCollapse.issue30_common_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_common_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_common_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== ElementaryLift
+'UltimateL.Intro.WeakCollapse.issue30_support_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_lift_of_elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TrueOrdinal
+'UltimateL.Intro.WeakCollapse.issue30_large_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_true_ordinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== FencePull
+'UltimateL.Intro.WeakCollapse.issue30_bad_step_image' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_fence_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TypedPull
+'UltimateL.Intro.WeakCollapse.issue30_typed_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_closed_pull' depends on axioms: [propext, Quot.sound]
+=== TreeBase
+'UltimateL.Intro.WeakCollapse.issue30_tree_base_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_tree_base_elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== ZipperLabel
+'UltimateL.Intro.WeakCollapse.issue30_zipper_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_zipper_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== SmallDiagram
+'UltimateL.Intro.WeakCollapse.issue30_small_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== RunImage
+'UltimateL.Intro.WeakCollapse.issue30_bit_image' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_output_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== TreeCopy
+'UltimateL.Intro.WeakCollapse.issue30_pointed_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== PointedOrders
+'UltimateL.Intro.WeakCollapse.issue30_pointed_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_pointed_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== FilterPath
+'UltimateL.Intro.WeakCollapse.issue30_unique_above_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== View
+'UltimateL.Intro.WeakCollapse.issue30_make_view' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_view_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Overlap
+'UltimateL.Intro.WeakCollapse.issue30_common_views' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_common_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Reseparate
+'UltimateL.Intro.WeakCollapse.issue30_may_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_may_intro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_reseparate' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Paired
+'UltimateL.Intro.WeakCollapse.issue30_paired_obs' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_paired_position' depends on axioms: [propext, Quot.sound]
+=== LiftImage
+'UltimateL.Intro.WeakCollapse.issue30_lift_image' depends on axioms: [propext, Quot.sound]
+=== OverlapPair
+'UltimateL.Intro.WeakCollapse.issue30_pair_from_zipper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_overlap_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== SpanForward
+'UltimateL.Intro.WeakCollapse.issue30_span_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_span_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== RepeatPosition
+'UltimateL.Intro.WeakCollapse.issue30_repeat_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== SpanBackward
+'UltimateL.Intro.WeakCollapse.issue30_span_backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== SpanForce
+'UltimateL.Intro.WeakCollapse.issue30_span_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_fixed_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_span_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== CrossCountable
+'UltimateL.Intro.WeakCollapse.issue30_cross_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL_PASS

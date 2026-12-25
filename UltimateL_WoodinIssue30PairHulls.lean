@@ -16,7 +16,7 @@ open UltimateL.Sealing
 section
 open YesMetaZFC.Logic YesMetaZFC.Logic.FirstOrder Automation.RelationalTranslation Automation.ModelClosure
 
-private theorem issue30_closed_hull (P : Logic.FirstOrder.Structure.{0,0,0,0} ℒ)
+theorem issue30_closed_hull (P : Logic.FirstOrder.Structure.{0,0,0,0} ℒ)
     (A : Substructure_m P) (T : Nat → Nat → P.Carrier .set)
     (inside : ∀ x, A.carrier .set x → ∃ m n, T m n = x)
     (next : ∀ m n, ∃ j, T (m+1) j = T m n)
@@ -60,7 +60,7 @@ private theorem issue30_closed_hull (P : Logic.FirstOrder.Structure.{0,0,0,0} �
   have hit : ∃ x, query_holds_l P c (T m) x := by simpa only [query_holds_l,c,henv] using hex
   simpa only [query_holds_l,c,henv] using witness c m hit
 
-private theorem issue30_skolem (P : Logic.FirstOrder.Structure.{0,0,0,0} ℒ)
+theorem issue30_skolem (P : Logic.FirstOrder.Structure.{0,0,0,0} ℒ)
     (base : P.Carrier .set) :
     ∃ W : Query_code_l → (Nat → P.Carrier .set) → P.Carrier .set,
     ∀ c g, (∃ x, query_holds_l P c g x) → query_holds_l P c g (W c g) := by
@@ -153,5 +153,7 @@ theorem issue30_pair_hulls {M N : Structure.{0}} (C : M.Models ZFC) (ZN : N.Mode
   exact ⟨Logic.FirstOrder.NatPairing.pair m n,Subtype.ext (by
     simp only [enum,Logic.FirstOrder.NatPairing.first_pair,Logic.FirstOrder.NatPairing.second_pair,h])⟩
 
+#print axioms issue30_closed_hull
+#print axioms issue30_skolem
 #print axioms issue30_pair_hulls
 end UltimateL.Intro.WeakCollapse

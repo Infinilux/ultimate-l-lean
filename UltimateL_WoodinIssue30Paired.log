@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.issue30_paired_obs' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_paired_position' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,1 @@
+'UltimateL.Intro.WeakCollapse.issue30_unique_above_filter' depends on axioms: [propext, Classical.choice, Quot.sound]

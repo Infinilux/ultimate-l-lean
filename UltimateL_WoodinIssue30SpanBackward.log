@@ -1,0 +1,1 @@
+'UltimateL.Intro.WeakCollapse.issue30_span_backward' depends on axioms: [propext, Classical.choice, Quot.sound]

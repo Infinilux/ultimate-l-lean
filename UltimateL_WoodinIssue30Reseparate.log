@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.issue30_may_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_may_intro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_reseparate' depends on axioms: [propext, Classical.choice, Quot.sound]

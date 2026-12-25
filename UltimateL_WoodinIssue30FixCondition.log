@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.issue30_fix_word_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_fix_old_real' depends on axioms: [propext, Classical.choice, Quot.sound]

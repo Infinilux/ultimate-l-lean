@@ -1,0 +1,1 @@
+'UltimateL.Intro.WeakCollapse.issue30_cross_model' depends on axioms: [propext, Classical.choice, Quot.sound]

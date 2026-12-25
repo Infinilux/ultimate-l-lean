@@ -1,1 +1,3 @@
+'UltimateL.Intro.WeakCollapse.issue30_closed_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_skolem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UltimateL.Intro.WeakCollapse.issue30_pair_hulls' depends on axioms: [propext, Classical.choice, Quot.sound]
