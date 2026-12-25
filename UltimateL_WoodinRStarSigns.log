@@ -1,0 +1,7 @@
+'UltimateL.Intro.WeakCollapse.ProductLevy.complement_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.projections_complement_on_rstar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.signed_union_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
