@@ -1,0 +1,3 @@
+'UltimateL.Intro.RankMarker.GhLayerCharts.flip' does not depend on any axioms
+'UltimateL.Intro.RankMarker.gh_layer_common_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_product_charts' depends on axioms: [propext, Classical.choice, Quot.sound]

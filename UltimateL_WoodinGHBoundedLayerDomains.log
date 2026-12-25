@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_layer_common_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_low_domains' depends on axioms: [propext, Classical.choice, Quot.sound]

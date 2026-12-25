@@ -1,0 +1,4 @@
+'UltimateL.Intro.RankMarker.gh_layer_hf_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_true_previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_word_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_hf_read' depends on axioms: [propext, Classical.choice, Quot.sound]
