@@ -87,7 +87,7 @@ local_alias "Gsmall" => (fun q : M.Domain => E.mem (e.map q) H)
 local_alias "L" => extension_l M ZC Q T Q Gsmall
 
 include CM O gen OQ gb e ec in
-theorem accepted_positive_query_with_quotient
+theorem accepted_positive_query_with_checks
     (oκ : M.IsOrdinal κ) (size : M.CardinalLessOrEqual IC P κ)
     (small : Generic_d M Q T Q Gsmall) (sub : E.MemberSubset H (e.map Q))
     {β p : M.Domain} (hb : Gsmall β) (hp : Gsmall p)
@@ -99,6 +99,7 @@ theorem accepted_positive_query_with_quotient
     (rows : ∀ i j, M.mem i w → M.mem j w →
       (Rd_entry_d (e.map i) (e.map j) x → ∃ p, Gsmall p ∧ Nentry_d Q T Q β τ i j p))
     (absolute : ∀ (k : CheckedMap M L) (l : CheckedMap L E),
+      (∀ a, Gval_d M Q T Q Gsmall a (k.map a)) →
       (∀ a, l.map (k.map a)=e.map a) →
       NativeShellFactor (preserves_zf_l OQ ZC small) (k.map κ) l → ∀ r,
       Fn0_d (k.map w) (k.map w) r →
@@ -142,10 +143,34 @@ theorem accepted_positive_query_with_quotient
       fun eq => (fi eq).symm ▸ lg a⟩
   have factor : NativeShellFactor ZL (km.map κ) lm :=
     ⟨D,U,t,A,J,OU,jgen,jt,top,dense,sz,lowerIso⟩
-  have truth := absolute km lm base factor r rf
+  have truth := absolute km lm kg base factor r rf
   cases sign
   · exact eq.symm ▸ (not_congr truth).mp ans
   · exact eq.symm ▸ truth.mp ans
+
+include CM O gen OQ gb e ec in
+theorem accepted_positive_query_with_quotient
+    (oκ : M.IsOrdinal κ) (size : M.CardinalLessOrEqual IC P κ)
+    (small : Generic_d M Q T Q Gsmall) (sub : E.MemberSubset H (e.map Q))
+    {β p : M.Domain} (hb : Gsmall β) (hp : Gsmall p)
+    (φ : Formula 1 3) (closed : φ.FreeClosed) (sign : Bool)
+    (force : Formula.satisfies (⟨fun i => [Q,T,w,a,β,τ,p].get i,fun _ => β⟩ : Env M 7)
+      (signedQueryForce_m φ sign))
+    (nameτ : Name_d M Q τ)
+    (xf : Fn0_d (e.map w) (e.map w) x)
+    (rows : ∀ i j, M.mem i w → M.mem j w →
+      (Rd_entry_d (e.map i) (e.map j) x → ∃ p, Gsmall p ∧ Nentry_d Q T Q β τ i j p))
+    (absolute : ∀ (k : CheckedMap M L) (l : CheckedMap L E),
+      (∀ a, l.map (k.map a)=e.map a) →
+      NativeShellFactor (preserves_zf_l OQ ZC small) (k.map κ) l → ∀ r,
+      Fn0_d (k.map w) (k.map w) r →
+      (Formula.satisfies (⟨fun i => [k.map w,k.map a,r].get i,fun _ => k.map w⟩ : Env L 3) φ ↔
+        Formula.satisfies (⟨fun i => [e.map w,e.map a,l.map r].get i,fun _ => e.map w⟩ : Env E 3) φ)) :
+    if sign then Formula.satisfies (⟨fun i => [e.map w,e.map a,x].get i,fun _ => e.map w⟩ : Env E 3) φ
+      else ¬ Formula.satisfies ⟨fun i => [e.map w,e.map a,x].get i,fun _ => e.map w⟩ φ := by
+  exact accepted_positive_query_with_checks
+    CM O gen OQ gb e ec oκ size small sub hb hp φ closed sign
+      force nameτ xf rows (fun k l _ base factor => absolute k l base factor)
 
 include CM O gen OQ gb e ec in
 theorem accepted_positive_query_in_same_ambient
@@ -169,6 +194,7 @@ theorem accepted_positive_query_in_same_ambient
   exact accepted_positive_query_with_quotient CM O gen OQ gb e ec oκ size small sub hb hp φ closed sign
     force nameτ xf rows (fun k l base _ => absolute k l base)
 
+#print axioms accepted_positive_query_with_checks
 #print axioms accepted_positive_query_with_quotient
 #print axioms accepted_positive_query_in_same_ambient
 end Factor

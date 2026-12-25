@@ -42,6 +42,30 @@ include WN C O gen gbig e ec π h hw transT copy copies OQ qT qrT wT power dT bQ
 and full row reading cannot give an erroneous sign in the ambient
 generic extension. The finite reflected shell is not assumed to satisfy
 ZFC, and the actual small forcing factors through the same extension. -/
+theorem finite_shell_positive_with_checks
+    (oκ : M.IsOrdinal κbig) (size : M.CardinalLessOrEqual I Pbig κbig)
+    (sign : Bool)
+    (accepted : shellSat B (signedQueryForce_m φ sign)
+      (fun i => [k Q,k Qr,k w,k a₀,k β,k τ₀,k p].get i))
+    (named : shellSat B shellName_m (fun i => [k Q,k τ₀].get i))
+    (rows : ∀ i j, M.mem i w → M.mem j w →
+      (Rd_entry_d (k i) (k j) x → ∃ t, N.mem t H ∧ shellSat B shellRow_m
+        (fun l => [k Q,k Qr,k β,k τ₀,k i,k j,t].get l)))
+    (absolute : ∀ (small : Generic_d M Q Qr Q Gs) (k' : CheckedMap M L) (l : CheckedMap L E),
+      (∀ a, Gval_d M Q Qr Q Gs a (k'.map a)) →
+      (∀ a, l.map (k'.map a)=e.map a) →
+      NativeShellFactor (preserves_zf_l OQ Z small) (k'.map κbig) l → ∀ r,
+      Fn0_d (k'.map w) (k'.map w) r →
+      (Formula.satisfies (⟨fun i => [k'.map w,k'.map a,r].get i,fun _ => k'.map w⟩ : Env L 3) φ ↔
+        Formula.satisfies (⟨fun i => [e.map w,e.map a,l.map r].get i,fun _ => e.map w⟩ : Env E 3) φ)) :
+    if sign then Formula.satisfies (⟨fun i => [e.map w,e.map a,π.map x].get i,fun _ => e.map w⟩ : Env E 3) φ
+      else ¬ Formula.satisfies ⟨fun i => [e.map w,e.map a,π.map x].get i,fun _ => e.map w⟩ φ := by
+  obtain ⟨small,sub,gb,gp,force,nameτ,rx,readRows⟩ := finite_shell_positive_data C WN ZE e π h hw transT copy k copies
+    OQ qT qrT wT power dT bQ pQ aP tP aσ tσ gset hb hp xf sign accepted named rows
+  exact accepted_positive_query_with_checks C O gen OQ gbig e ec oκ size small sub gb gp φ hc sign
+    force nameτ rx readRows (absolute small)
+
+include WN C O gen gbig e ec π h hw transT copy copies OQ qT qrT wT power dT bQ pQ aP tP aσ tσ gset hb hp xf in
 theorem finite_shell_positive_with_quotient
     (oκ : M.IsOrdinal κbig) (size : M.CardinalLessOrEqual I Pbig κbig)
     (sign : Bool)
@@ -59,10 +83,10 @@ theorem finite_shell_positive_with_quotient
         Formula.satisfies (⟨fun i => [e.map w,e.map a,l.map r].get i,fun _ => e.map w⟩ : Env E 3) φ)) :
     if sign then Formula.satisfies (⟨fun i => [e.map w,e.map a,π.map x].get i,fun _ => e.map w⟩ : Env E 3) φ
       else ¬ Formula.satisfies ⟨fun i => [e.map w,e.map a,π.map x].get i,fun _ => e.map w⟩ φ := by
-  obtain ⟨small,sub,gb,gp,force,nameτ,rx,readRows⟩ := finite_shell_positive_data C WN ZE e π h hw transT copy k copies
-    OQ qT qrT wT power dT bQ pQ aP tP aσ tσ gset hb hp xf sign accepted named rows
-  exact accepted_positive_query_with_quotient C O gen OQ gbig e ec oκ size small sub gb gp φ hc sign
-    force nameτ rx readRows (absolute small)
+  exact finite_shell_positive_with_checks
+    C WN O gen gbig e ec π h hw transT copy k copies OQ qT qrT wT
+      power dT bQ pQ aP tP aσ tσ gset hb hp xf oκ size sign accepted named rows
+      (fun g k l _ base factor => absolute g k l base factor)
 
 include WN C O gen gbig e ec π h hw transT copy k copies OQ qT qrT wT power dT bQ pQ aP tP aσ tσ gset hb hp xf in
 theorem finite_shell_positive_accepted_sign
@@ -85,6 +109,7 @@ theorem finite_shell_positive_accepted_sign
     OQ qT qrT wT power dT bQ pQ aP tP aσ tσ gset hb hp xf oκ size sign accepted named rows
     (fun _ k l base _ => absolute k l base)
 
+#print axioms finite_shell_positive_with_checks
 #print axioms finite_shell_positive_with_quotient
 #print axioms finite_shell_positive_accepted_sign
 end UltimateL.HODSeat.UBScaleSource
