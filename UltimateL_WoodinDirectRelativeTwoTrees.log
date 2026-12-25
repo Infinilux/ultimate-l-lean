@@ -1,0 +1,8 @@
+'UltimateL.Intro.RankMarker.gh_direct_supported_projection_recode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_direct_partition_two_trees_return' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_direct_strict_tree_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_direct_two_trees_fixed_return' depends on axioms: [propext, Classical.choice, Quot.sound]
