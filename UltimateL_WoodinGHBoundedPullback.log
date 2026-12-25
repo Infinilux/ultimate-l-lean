@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_bounded_lift_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_positive_tree_of_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]

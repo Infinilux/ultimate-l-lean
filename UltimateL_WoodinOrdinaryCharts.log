@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.ProductLevy.ordinary_table_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

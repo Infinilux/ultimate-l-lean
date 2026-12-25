@@ -1,0 +1,4 @@
+'UltimateL.Intro.WeakCollapse.ProductLevy.fold_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.fold_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.fold_graph_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.fold_blocks' depends on axioms: [propext, Quot.sound]

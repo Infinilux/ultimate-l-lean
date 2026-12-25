@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.ProductLevy.Ladder.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.Ladder.next' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.Ladder.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
