@@ -1,0 +1,4 @@
+'UltimateL.Intro.WeakCollapse.ProductLevy.relabel_of_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.cut_pull' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.born_iff_relabel' depends on axioms: [propext, Quot.sound]
