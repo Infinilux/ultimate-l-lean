@@ -1,0 +1,16 @@
+Lean 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+2d64bd5ffd5bbf9c7a7d3434cedb357dc61405fc60f52b681f7ca6ffe6d13b9a  UltimateL_WoodinIssue30ScopeAudit.lean
+lean -DwarningAsError=true UltimateL_WoodinIssue30ScopeAudit.lean
+Existing dependency oleans from woodin44-item4-marked-scs snapshot and YesMetaZFC.
+Exit status: 0
+'UltimateL.Intro.RankMarker.Issue30Audit.zfad_derivation_iff_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.Issue30Audit.body_delta' depends on axioms: [propext]
+'UltimateL.Intro.RankMarker.Issue30Audit.body_closed' depends on axioms: [propext]
+'UltimateL.Intro.RankMarker.Issue30Audit.matrix_iff' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.RankMarker.Issue30Audit.one_realset_iff' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.RankMarker.Issue30Audit.fixed_format' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.Issue30Audit.fixed_goal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.Issue30Audit.fixed_graph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.Issue30Audit.traced_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
