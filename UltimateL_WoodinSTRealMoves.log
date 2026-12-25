@@ -1,0 +1,4 @@
+'UltimateL.Intro.RankMarker.gh_st_real_game_uniformizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_real_det_uniformizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_generated_not_real_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_trace_not_real_det' depends on axioms: [propext, Classical.choice, Quot.sound]
