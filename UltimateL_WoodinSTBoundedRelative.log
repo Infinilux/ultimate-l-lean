@@ -1,0 +1,4 @@
+'UltimateL.Intro.RankMarker.gh_st_inside_seed_delta' does not depend on any axioms
+'UltimateL.Intro.RankMarker.gh_st_in_test_delta' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_inside_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_bounded_relative' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_st_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_delta_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]

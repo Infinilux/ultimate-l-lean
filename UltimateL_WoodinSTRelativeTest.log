@@ -1,0 +1,3 @@
+'UltimateL.Intro.RankMarker.gh_st_real_hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_atlas_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_relative_test' depends on axioms: [propext, Classical.choice, Quot.sound]
