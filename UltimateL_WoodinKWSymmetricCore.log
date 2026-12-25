@@ -1,0 +1,3 @@
+'UltimateL.Intro.RankMarker.gh_kw_checked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_kw_core_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_kw_core_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
