@@ -52,3 +52,12 @@
 **仍缺必要性与全商。** 双向候选锥包含是充分而非必要。候选图可能不同而父标签相同；真正决定它的是所有 active child 在对应 chart 中的最小父阈值（使实际 lift 严格超过 child 最小值的标签）。异 measure type 的要求可能互相支配，故普通无类型秩模拟或只读取有限 ready 层不能直接判定全部比较。无限下降要求可在每个有限部分满足，不代表有完整标签解。原 N 中这项较细等价可能有不可良序的实数多类；在独立证明其 D 可良序之前不能作为②-3 的 Q。若要得到更粗良好商，须进一步证明跨 chart 的最低阈值主导比较可按原 N 信息精确读取。
 
 新增六模块及原表扩展全部固定 Lean 4.36.0、warningAsError=true 严格检查，标准三公理，不含 sorry 或额外数学公理。
+
+
+## 文献复核与停点（纸面，不是新 Lean 证明）
+
+1. **原实际 RK 图的拼合并没有现成的原模型回传引理。** `references@79c084f` 的 `UBScaleGhAdapter.gh_source_certificate`、`UBScaleSourcePool.measured_complement_inaccessible` 以 proper-class Woodins、真实 UB、可数完备测度池为源；所得 chart 是每一测度各自的序数商及相干投影的 lift，不是一个已给定的共同迭代策略。即使两个子测度有同一个向下投影，把它们作普通张量积通常也不能使两条父坐标相等。真正需要的是在公共纤维积上保持该投影的充分完备测度，还要让其产生的阈值比较统一可在 N 读出。生成一个兼容的过滤子并不等于获得满足完备性的极大过滤子。Goldberg 的 [On products of ultrafilters](https://arxiv.org/abs/2102.04677) 区分积与拼合，其交换/唯一性有额外条件；[The Rudin–Frolik order and the Ultrapower Axiom](https://arxiv.org/abs/1810.04288) 的比较结构又依赖 UA 等前提。没有找到能从这里的实际源前提出发、提供上述**两项**结论的可引用证明。仓库 `GHMartinBinaryAmalgam` 拼合的是连续策略的有限实数词道，不是这个 RK 图的测度。不能拿普通产品、UA、强紧致性或全 chart 的额外原模型编码作默认前提。
+
+2. **真实的备选源，而非高 chart 的下降定理。** Schlutzenberg–Steel, [Stationary tower free homogeneously Suslin scales](https://arxiv.org/pdf/2406.02727)（2024），Corollary 1.6 假定四个递增 Woodin 且 E 有最高者的后继级 UB。Lemma 2.3 对应给出可数 coarse premouse、具 strong hull condensation 的 decent 迭代策略及其 HC 部分的低于第三个 Woodin 的 homogeneously Suslin 表示。其 Claims 8–11 通过共同 terminal inflation 比较真正局部词，并得到以该 HC 策略为参数的 Δ¹₂ 尺度关系。这是避免 stationary tower 的另一项环境尺度构造，不是从现有高 MS chart 直接读出 N 比较。若确实在 ambient 复现此构造，并额外证明 **整张 HC 策略的真实实数码（或能令该码由原 N 的实数集连续还原的一个固定归约）进入同一个原 N**，则在相同真实实数上读统一尺度关系可避免现有 ②-2 的高 chart 标签问题，甚至直接接原 N 的尺度→树接口。当前源码没有这一策略捕获证明；ambient 的 Hom/UB 只足以进入较大的 trace D，不保证在 N。四 Woodin 及相应 UB 树可在 ambient 源条件中研究，但这里未形式化新构造。尤其硬分支假定 N 无 E 正树时，该捕获命题正是需要排除困难情形的实质步骤，不能当作免费前提。原 Steel [The Derived Model Theorem](https://math.berkeley.edu/~steel/papers/dm.pdf) §4.3 的原树尺度论证也只取得 UB，未解决这个同源 N 的返回。
+
+3. **停点。** 已验的候选图回传、最小标签、源归一化和充分比较不需要重做；真正尚缺的是任意（可含无限坏候选塔）高 chart 最低阈值的必要比较，或在选定实际源上构造符合 `ker(真实节点名字) ⊆ Q ⊆ ker(真实剖面)` 的原 N 关系（见 [RelativePrefixSandwich](Woodin44-RelativePrefixSandwich.zh.md)）。后者可不直接恢复秩值。此次文献复核没有找到弥补此缺口的现成定理，不增加假定此结论的包装引理，不声称 ②-2 或 Remark 4.4 已完成。
