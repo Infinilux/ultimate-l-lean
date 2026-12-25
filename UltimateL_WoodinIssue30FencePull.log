@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.issue30_bad_step_image' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_fence_pull' depends on axioms: [propext, Classical.choice, Quot.sound]

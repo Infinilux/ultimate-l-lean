@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.issue30_tree_base_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_tree_base_elementary' depends on axioms: [propext, Classical.choice, Quot.sound]

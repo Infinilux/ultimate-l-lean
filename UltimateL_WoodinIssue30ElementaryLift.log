@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.issue30_support_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_lift_of_elementary' depends on axioms: [propext, Classical.choice, Quot.sound]

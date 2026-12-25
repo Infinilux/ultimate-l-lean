@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.issue30_typed_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_closed_pull' depends on axioms: [propext, Quot.sound]

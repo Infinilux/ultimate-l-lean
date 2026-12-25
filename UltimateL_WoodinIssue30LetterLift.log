@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.issue30_lift_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_lift_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

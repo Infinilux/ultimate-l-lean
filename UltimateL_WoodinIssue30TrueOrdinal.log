@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.issue30_large_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_true_ordinal' depends on axioms: [propext, Classical.choice, Quot.sound]

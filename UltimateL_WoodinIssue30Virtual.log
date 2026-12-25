@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.issue30_virtual_denote' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_virtual_iff_of_digits' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1 @@
+'UltimateL.Intro.WeakCollapse.issue30_small_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
