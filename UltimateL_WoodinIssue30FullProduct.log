@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.FiniteShell.Ultra.product_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.FiniteShell.Ultra.productFull' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.FiniteShell.collapse_hulls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.FiniteShell.Collapses.factors' depends on axioms: [propext, Classical.choice, Quot.sound]

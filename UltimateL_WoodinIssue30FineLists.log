@@ -1,0 +1,1 @@
+'UltimateL.Intro.WeakCollapse.FiniteShell.fine_lists' depends on axioms: [propext, Classical.choice, Quot.sound]

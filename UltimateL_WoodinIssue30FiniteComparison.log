@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.FiniteShell.finite_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.FiniteShell.join_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.FiniteShell.join_output' depends on axioms: [propext, Classical.choice, Quot.sound]
