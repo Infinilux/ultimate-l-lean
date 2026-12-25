@@ -69,10 +69,8 @@ theorem block_address (hw : M.IsOmega w) (b : OrdinaryBlocks Z w δ F α row)
 
 /-- Cell truncation follows from the *unrestricted* union formula for
 the dense map. No separate formula for any prefix graph is used. -/
-theorem readsCuts_of_blocks (hw : M.IsOmega w) (b : OrdinaryBlocks Z w δ F α row) :
-    ReadsCuts Z w A δ F := by
-  intro n nw
-  refine ⟨α n,b.bound n nw,?_⟩
+theorem readsCut_of_blocks (hw : M.IsOmega w) (b : OrdinaryBlocks Z w δ F α row)
+    (n : M.Domain) (nw : M.mem n w) : ReadsCut Z w A F n (α n) := by
   intro m mw p fp s _ cut y z py sz γ k x a cx
   constructor
   · rintro ⟨v,cv,vz⟩
@@ -86,6 +84,10 @@ theorem readsCuts_of_blocks (hw : M.IsOmega w) (b : OrdinaryBlocks Z w δ F α r
     have iw := (hw.isOrdinal (ZF.modelsKP Z)).transitive m mw i ((fp.domain i).mpr ⟨u,iu⟩)
     have lt := (block_address cm hw b nw iw ut cx cv vt).mp gn
     exact ⟨v,cv,(b.graph s z sz v).mpr ⟨i,u,t,(cut.2 i u).mpr ⟨lt,iu⟩,ut,vt⟩⟩
+
+theorem readsCuts_of_blocks (hw : M.IsOmega w) (b : OrdinaryBlocks Z w δ F α row) :
+    ReadsCuts Z w A δ F := by
+  exact fun n nw => ⟨α n,b.bound n nw,readsCut_of_blocks cm hw b n nw⟩
 
 theorem product_levy_rstar_of_blocks (hw : M.IsOmega w) (od : M.IsOrdinal δ)
     (fa : M.IsSetFunctionFromTo I A w U) (prod : Fp_product_d Z w A P R)
@@ -102,7 +104,9 @@ theorem product_levy_rstar_of_blocks (hw : M.IsOmega w) (od : M.IsOrdinal δ)
   product_levy_rstar_of_cells cm hw od fa prod hi dense (readsCuts_of_blocks cm hw b) gg
 
 #print axioms block_address
+#print axioms readsCut_of_blocks
 #print axioms readsCuts_of_blocks
 #print axioms product_levy_rstar_of_blocks
 
 end UltimateL.Intro.WeakCollapse.ProductLevy
+

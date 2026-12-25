@@ -118,12 +118,14 @@ private theorem restricted_graph (F C : M.Domain) :
   · rintro ⟨pc,a,ca,af⟩
     exact ⟨a,ca,(rel a).mpr ⟨af,p,pc,q,ca⟩⟩
 
-theorem sliced_of_cells (hw : M.IsOmega w) (od : M.IsOrdinal δ)
+/-- Retaining the chosen cut height matters at the empty prefix: the
+collapses of heights zero and one there cannot be distinguished by
+their condition sets. No uniqueness inference from density is used. -/
+theorem slice_at_cut (hw : M.IsOmega w) (od : M.IsOrdinal δ)
     (fa : M.IsSetFunctionFromTo I A w U) (prod : Fp_product_d Z w A P R)
     (hi : Levy Z w δ K Q S) (dense : Dmap_d P R P Q S Q F)
-    (cuts : ReadsCuts Z w A δ F) : Sliced Z w A δ F := by
-  intro n hn C T pre
-  obtain ⟨α,ad,cut⟩ := cuts n hn
+    (hn : M.mem n w) (pre : Fp_prefix_d Z w A n C T) (ad : M.mem α δ)
+    (cut : ReadsCut Z w A F n α) : ∃ s : Slice Z w δ F C T, s.α = α := by
   have oa := od.mem ad
   have le := od.transitive.memberSubset ad
   obtain ⟨K₀,D,V,lo⟩ := levy_exists Z w α
@@ -134,7 +136,7 @@ theorem sliced_of_cells (hw : M.IsOmega w) (od : M.IsOrdinal δ)
       ((pre.conditions p).mp ((graph p x).mp px).1) ((graph p x).mp px).2
   obtain ⟨_,left,il⟩ := pre.regular_l Z prod hn
   obtain ⟨_,right,ir⟩ := initial_embedding cm lo hi oa le hw
-  refine ⟨⟨α,ad,K₀,D,V,B,?_,?_,graph⟩⟩
+  refine ⟨⟨α,ad,K₀,D,V,B,?_,?_,graph⟩,rfl⟩
   · exact lo
   refine ⟨?_,?_,?_,?_,?_,?_⟩
   · intro p pc _
@@ -159,6 +161,15 @@ theorem sliced_of_cells (hw : M.IsOmega w) (od : M.IsOrdinal δ)
     obtain ⟨s,z,fs,sz,zq⟩ := dense_at_cut cm hw fa prod hi lo oa le dense hn cut qd
     exact ⟨s,z,(graph s z).mpr ⟨(pre.conditions s).mpr fs,sz⟩,zq⟩
 
+theorem sliced_of_cells (hw : M.IsOmega w) (od : M.IsOrdinal δ)
+    (fa : M.IsSetFunctionFromTo I A w U) (prod : Fp_product_d Z w A P R)
+    (hi : Levy Z w δ K Q S) (dense : Dmap_d P R P Q S Q F)
+    (cuts : ReadsCuts Z w A δ F) : Sliced Z w A δ F := by
+  intro n hn C T pre
+  obtain ⟨α,ad,cut⟩ := cuts n hn
+  obtain ⟨s,_⟩ := slice_at_cut cm hw od fa prod hi dense hn pre ad cut
+  exact ⟨s⟩
+
 /-- The only extra input beyond the global dense graph is the equality
 of its finite cells under truncation. There is no target-side generic,
 cofinality, bound on reals, extension square or union equality input. -/
@@ -176,8 +187,10 @@ theorem product_levy_rstar_of_cells (hw : M.IsOmega w) (od : M.IsOrdinal δ)
           ∀ y, E.mem y (f X) ↔ StandardRStar Z w δ Q S H y :=
   product_levy_rstar cm hw od fa prod hi dense (sliced_of_cells cm hw od fa prod hi dense cuts) gg
 
+#print axioms slice_at_cut
 #print axioms sliced_of_cells
 #print axioms product_levy_rstar_of_cells
 
 end UltimateL.Intro.WeakCollapse.ProductLevy
+
 
