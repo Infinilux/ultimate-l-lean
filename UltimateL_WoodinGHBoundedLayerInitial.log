@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_layer_product_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_omega_initial' depends on axioms: [propext, Classical.choice, Quot.sound]

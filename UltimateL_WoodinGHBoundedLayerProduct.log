@@ -1,0 +1,9 @@
+'UltimateL.Intro.RankMarker.gh_layer_add_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_product_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_product_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_product_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.RankMarker.gh_layer_ready_at_initial_omega {M : Structure} (Z : M.Models ZF) {S U β A R w κ : M.Domain}
+  (hw : M.IsOmega w) (wk : M.mem w κ) (card : Structure.IsCardinal (kp_pair_l ⋯) κ)
+  (prod : Structure.IsOrdinalMultiplication (kp_pair_l ⋯) β κ w) (real : Baire_d (kp_pair_l ⋯) w R)
+  (ar : M.MemberSubset A R) (seed : Seed A R S) (lev : Ja_d S β U) : ∃ su, GhReadyAt S U su
+'UltimateL.Intro.RankMarker.gh_layer_ready_at_initial_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
