@@ -1,0 +1,9 @@
+'UltimateL.Intro.WeakCollapse.ProductLevy.hc_star_eq_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.hc_star_original_truth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.marked_hc_star_parameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,3 +1,6 @@
+'UltimateL.Intro.WeakCollapse.ProductLevy.hc_return_of_single_root_code' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'UltimateL.Intro.WeakCollapse.ProductLevy.hc_born_from_alignment' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

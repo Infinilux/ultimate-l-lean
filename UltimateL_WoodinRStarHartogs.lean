@@ -41,7 +41,7 @@ private theorem counted_iff {L : Structure.{u}} (W : L.Models ZF) {w α : L.Doma
 
 /-- One particular HC code suffices. The target need not contain all
 reals of the background in which the rooted comparison is made. -/
-private theorem decode_here {L : Structure.{u}} {V : Structure.{z}}
+theorem hc_return_of_single_root_code {L : Structure.{u}} {V : Structure.{z}}
     (W : L.Models ZF) (WV : V.Models ZF) (u : FullMap L V)
     {w f g b : L.Domain} {D T F x a : V.Domain}
     (hw : L.IsOmega w) (dc : Dc_d (kp_pair_l (ZF.modelsKP W)) w)
@@ -130,7 +130,7 @@ theorem hc_born_from_alignment (hw : M.IsOmega w) (od : M.IsOrdinal δ)
   let W := ZFC.models_zf_l t.zfc
   have tw := image_omega_kp_l t.j.map t.j.inj t.j.full Z (ZF.modelsKP W) hw
   have dc' := ZFC.dc_l (kp_pair_l (ZF.modelsKP W)) t.zfc tw
-  exact ⟨t,decode_here W ZV u tw dc' (idx.image_l Z W t.j.map t.j.inj t.j.full hw) fb empty up⟩
+  exact ⟨t,hc_return_of_single_root_code W ZV u tw dc' (idx.image_l Z W t.j.map t.j.inj t.j.full hw) fb empty up⟩
 
 /-- An internal countable enumeration of the height in N is impossible. -/
 theorem aligned_height_not_countable (hw : M.IsOmega w) (card : M.IsUncountableCardinal I w δ) :
@@ -157,6 +157,7 @@ theorem aligned_height_not_countable (hw : M.IsOmega w) (card : M.IsUncountableC
       card.2 ⟨d,inj⟩ id
   exact strict.2 (ZF.equinumerous_of_cardinalLessOrEqual W J strict.1 back)
 
+#print axioms hc_return_of_single_root_code
 #print axioms hc_born_from_alignment
 #print axioms aligned_height_not_countable
 
