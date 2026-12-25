@@ -146,5 +146,14 @@ theorem gh_vopenka_hod_coded_filters {p X : M.Domain} (ox : Ob_d p X) :
   obtain ⟨j,jd,bj⟩ := (law B).mp ba
   exact ⟨j,(fr j).mpr ⟨dI j jd,B,bj,((g B).mp bg).2⟩,jd⟩
 
+
+/-- API for subsequent genuine cylinder conditions. -/
+theorem gh_cj_od_minimum {p A : M.Domain} (h : Ob_d p A) :
+    ∃ i, GhCjODMin Z p A i := cj_min_exists Z h
+
+theorem gh_cj_od_minimum_unique {p A i j : M.Domain}
+    (h : GhCjODMin Z p A i) (g : GhCjODMin Z p A j) : i=j :=
+  cj_min_unique Z h g
+
 #print axioms gh_vopenka_hod_coded_filters
 end UltimateL.Intro.RankMarker
