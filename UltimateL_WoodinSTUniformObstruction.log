@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_st_native_hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_uniform_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
