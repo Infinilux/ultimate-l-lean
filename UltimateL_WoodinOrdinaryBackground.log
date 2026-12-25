@@ -1,0 +1,4 @@
+'UltimateL.Intro.WeakCollapse.ProductLevy.push_background' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.ordinary_background' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,81 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Expected YesMetaZFC pin: fdf328e5e071457225cbe981b98f7091b7e341b5
+Cold project modules: 375
+Audited modules: 15
+Command per module: lean -j1 -DwarningAsError=true -R MODULE_DIR -o MODULE.olean MODULE.lean
+No prebuilt project modules used; precompiled YesMetaZFC dependencies only.
+Axioms audited on 44 declarations.
+
+UltimateL_WoodinOrdinaryCharts.lean SHA256 e83e1d2dbd711d368672511023bc5aeb6b107f4ac2d373be3fee0babf755ca0d
+UltimateL.Intro.WeakCollapse.ProductLevy.ordinary_table_exists : [propext, Classical.choice, Quot.sound]
+
+UltimateL_WoodinOrdinaryCompatibility.lean SHA256 fd929263d4f7719fc131578e793eb328254d4e50a16f556cb2ea5e57abe7f8a0
+UltimateL.Intro.WeakCollapse.ProductLevy.interval_restrict : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.fold_compat : [propext, Classical.choice, Quot.sound]
+
+UltimateL_WoodinOrdinaryDensity.lean SHA256 dd5cf3113e2e6c3518237a059805a892103a6f3b654b996321a576e1a05c92e9
+UltimateL.Intro.WeakCollapse.ProductLevy.support_bound : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.fold_dense : [propext, Classical.choice, Quot.sound]
+
+UltimateL_WoodinOrdinaryIntervals.lean SHA256 56ed605a1712d79c660573ce70694692a3990566a7fd095751819b88589e5b55
+UltimateL.Intro.WeakCollapse.ProductLevy.Ladder.cuts : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.Ladder.next : [propext, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.Ladder.locate : [propext, Classical.choice, Quot.sound]
+
+UltimateL_WoodinOrdinaryMap.lean SHA256 96c6b806c026a4da24b2b3ded351bc058005934e141643dcf509bc1629713b13
+UltimateL.Intro.WeakCollapse.ProductLevy.fold_total : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.fold_mono : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.fold_graph_exists : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.fold_blocks : [propext, Quot.sound]
+
+UltimateL_WoodinOrdinaryRStar.lean SHA256 2c48eb20baf68578b8d7fe604d52a67ef080f37e9d7ffaaa54856a6755849167
+UltimateL.Intro.WeakCollapse.ProductLevy.fold_dmap : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.ordinary_dense_system : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.ordinary_rstar_of_ladder : [propext, Classical.choice, Quot.sound]
+
+UltimateL_WoodinOrdinaryRealization.lean SHA256 c2aecd3ac9cfb758eb5ce3151c1ee07d52e70117f06da4d1e8f3e87b967bff49
+UltimateL.Intro.WeakCollapse.ProductLevy.ordinary_realization : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.standard_rstar_name : [propext, Classical.choice, Quot.sound]
+
+UltimateL_WoodinOrdinarySignedRealization.lean SHA256 c8fe54e59071bd63d1983b220d76de6bb2185b51cd186ca6f07b1368188b8d35
+UltimateL.Intro.WeakCollapse.ProductLevy.Ladder.limit_cardinal : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.birth_ground_pair : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.realize_bounded_pair : [propext, Classical.choice, Quot.sound]
+
+UltimateL_WoodinProductLevyBlocks.lean SHA256 15c6d5fb3dd9099535990263aed3781f19aa0a8887e2ae1f0f297c426687eb86
+UltimateL.Intro.WeakCollapse.ProductLevy.block_address : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.readsCut_of_blocks : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.readsCuts_of_blocks : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.product_levy_rstar_of_blocks : [propext, Classical.choice, Quot.sound]
+
+UltimateL_WoodinProductLevyCells.lean SHA256 1654ccd35b98b3648559b3f537205b8f9c61f08c63eaffbf4a6580d56ae05c11
+UltimateL.Intro.WeakCollapse.ProductLevy.slice_at_cut : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.sliced_of_cells : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.product_levy_rstar_of_cells : [propext, Classical.choice, Quot.sound]
+
+UltimateL_WoodinProductLevyRStar.lean SHA256 855a348e90dc2d8c740e6cbe62a5de1dcb3b07203eb2ed6b35554b438f570094
+UltimateL.Intro.WeakCollapse.ProductLevy.rp_iff_standard : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.product_levy_rstar : [propext, Classical.choice, Quot.sound]
+
+UltimateL_WoodinProductLevySquare.lean SHA256 178888c5846155e0764a6ab3bcc52f20f5b099f1b1b95f3a53c765f823e2d263
+UltimateL.Intro.WeakCollapse.ProductLevy.relabel_of_pull : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.cut_pull : [propext, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.commute : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.born_iff_relabel : [propext, Quot.sound]
+
+UltimateL_WoodinProductLevyStages.lean SHA256 3113800e2c266f55e3dfad3a64b4b7c629f210df0a3ba56dc1cefe132c42ae74
+UltimateL.Intro.WeakCollapse.ProductLevy.levy_step : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.raise_born : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.cut_marker : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.slice_cofinal : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.slice_match : [propext, Classical.choice, Quot.sound]
+
+UltimateL_WoodinRStarProjection.lean SHA256 3f756f833132738dfdc6f0f2eed439fd469ed0ef4d2a88bbbb78a413aa4f306b
+UltimateL.Intro.WeakCollapse.ProductLevy.standard_of_stage : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.standard_after_iff : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.stage_projection_eq_rstar : [propext, Classical.choice, Quot.sound]
+
+UltimateL_WoodinRStarSigns.lean SHA256 fd41327ba65fcd42ae0d3258facb6667513611dc1fc690a71263fa353796c73a
+UltimateL.Intro.WeakCollapse.ProductLevy.complement_between : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.projections_complement_on_rstar : [propext, Classical.choice, Quot.sound]
+UltimateL.Intro.WeakCollapse.ProductLevy.signed_union_exists : [propext, Classical.choice, Quot.sound]
