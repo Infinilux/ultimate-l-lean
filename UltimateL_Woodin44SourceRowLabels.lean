@@ -74,6 +74,17 @@ private theorem row_key_tables {Dom Rows S Tbl Col : M.Domain} (r : M.IsSetFunct
     exact kpair_unique_l M Z.1 p p'
   exact ⟨P,Keys,fn,read⟩
 
+/-- The literal ordinal used by the compiler: each least original node
+code represents one (real prefix, entire rank row) pair. Heights are
+computed only among least codes having the same first coordinate. -/
+def ActualRowOrdinal (Dom j Col Tbl α : M.Domain) : Prop :=
+  ∃ j' Keys V D F,
+    (∀ h c, Rd_entry_d h c j' ↔ M.mem h Dom ∧ Rd_entry_d h c j) ∧
+    (∀ h k, Rd_entry_d h k Keys ↔ M.mem h Dom ∧ RowKey (M:=M) Col Tbl h k) ∧
+    (∀ c, M.mem c V ↔ ∃ k, First (M:=M) Dom j' Keys k c) ∧
+    (∀ a b, Rd_entry_d a b D ↔ M.mem a V ∧ M.mem b V ∧ (M.mem a b ∧ SameColumn (M:=M) j' Col a b)) ∧
+    Wr_d I V D F ∧ M.IsSetFunctionFromTo I F V α ∧ M.IsSetSurjectiveOnto I F V α
+
 set_option maxHeartbeats 2500000 in
 theorem label_real_prefix_rows {w κ Q Space K₀ Rows Tbl j γ : M.Domain}
     (pair : M.IsCartesianProduct I Q w κ) (words : Fseq_space_d I w Q Space)
@@ -81,7 +92,7 @@ theorem label_real_prefix_rows {w κ Q Space K₀ Rows Tbl j γ : M.Domain}
     (rows : M.IsSetFunctionFromTo I Tbl K₀ Rows) :
     ∃ S Col α Lab, M.IsSetFunctionFromTo I Col K₀ S ∧
       (∀ h s, Rd_entry_d h s Col ↔ M.mem h K₀ ∧ RealPrefix Z w Q h s) ∧ M.IsOrdinal α ∧
-      M.IsSetFunctionFromTo I Lab K₀ α ∧ M.IsSetSurjectiveOnto I Lab K₀ α ∧
+      ActualRowOrdinal Z K₀ j Col Tbl α ∧ M.IsSetFunctionFromTo I Lab K₀ α ∧ M.IsSetSurjectiveOnto I Lab K₀ α ∧
       ∀ h t a b L L' s, Rd_entry_d h s Col → Rd_entry_d t s Col → Rd_entry_d h a Lab →
         Rd_entry_d t b Lab → Rd_entry_d h L Tbl → Rd_entry_d t L' Tbl → (a=b ↔ L=L') := by
   obtain ⟨S,Col,cf,cp⟩ := prefix_table Z pair words sub
@@ -99,8 +110,13 @@ theorem label_real_prefix_rows {w κ Q Space K₀ Rows Tbl j γ : M.Domain}
     obtain ⟨_,s,L,hs,_,sp⟩ := (kr h k).mp hk
     obtain ⟨_,v,X,tv,_,vp⟩ := (kr t k).mp tk
     exact (cf.1.2 _ _ _ ha hs).trans (((kpair_injective_l M sp vp).1).trans (cf.1.2 _ _ _ tv tb))
-  obtain ⟨_,_,α,_,Lab,_,_,_,_,ord,_,fn,onto,_,same⟩ := all_prefix_chart Z hc (fun _ => id) inj kf cf tag
-  refine ⟨S,Col,α,Lab,cf,cp,ord,fn,onto,?_⟩
+  obtain ⟨V,D,α,F,Lab,_,vc,de,wr,ord,f,fn,onto,le,same⟩ := all_prefix_chart Z hc (fun _ => id) inj kf cf tag
+  have fo : M.IsSetSurjectiveOnto I F V α := by
+    intro a aα
+    obtain ⟨h,_,ha⟩ := onto a aα
+    obtain ⟨_,_,c,_,_,ca⟩ := (le h a).mp ha
+    exact ⟨c,f.input_mem_of_pairMember ca,ca⟩
+  refine ⟨S,Col,α,Lab,cf,cp,ord,⟨j',Keys,V,D,F,je,kr,vc,de,wr,f,fo⟩,fn,onto,?_⟩
   intro h t a b L L' s hs ts ha tb hL tL
   obtain ⟨k,_,hk⟩ := kf.2.2 h (rows.input_mem_of_pairMember hL)
   obtain ⟨k',_,tk'⟩ := kf.2.2 t (rows.input_mem_of_pairMember tL)
