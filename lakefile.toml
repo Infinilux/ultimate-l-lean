@@ -340,6 +340,8 @@ globs = [
   "UltimateL_WoodinGHOrdinalTreeTrace",
   "UltimateL_WoodinRankProfileTree",
   "UltimateL_WoodinRankProfileSource",
+  "UltimateL_Woodin44NativeFiniteCompare",
+  "UltimateL_Woodin44ConeSupportCut",
   "UltimateL_Woodin44SupportMenu",
   "UltimateL_Woodin44NamedSupportReturn",
   "UltimateL_Woodin44MaximalCylinderTable",
