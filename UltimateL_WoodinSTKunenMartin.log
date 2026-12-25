@@ -1,0 +1,4 @@
+'UltimateL.Intro.RankMarker.gh_st_kunen_martin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_kunen_martin_hartogs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_attained_of_suslin_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_width_above_scs_cut' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'UltimateL.Intro.RankMarker.gh_km_realization' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_km_row_word' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_km_limit_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_km_limit_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
