@@ -121,6 +121,49 @@ theorem actual_ms_candidate_edges_original {w R : N.Domain}
       t,number.1.input_mem_of_pairMember ti,u,number.1.input_mem_of_pairMember uj,ti,uj,st⟩
     exact ⟨p,ip,e.mem.mp (eq.symm ▸ pa')⟩
 
+set_predicate CandidatePrefixBit / candidatePrefixBit_m (w L h p) in M :=
+  ⟪∃ i ∈ w, ∃ j ∈ w, kpair0_sat_l(p,i,j) ∧
+    ∃ t ∈ L, ∃ u ∈ L, rd_entry0_sat_l(t,i,h) ∧ rd_entry0_sat_l(u,j,h) ∧ t ⊆ u⟫
+
+/-- The entire full prefix table of the countable candidate word
+menu belongs to the original model. This table is independent of the
+input x; filter both endpoints by NativeCandidate to obtain each
+actual concentration graph. -/
+theorem actual_ms_candidate_prefix_original {w R : N.Domain}
+    (real : Baire_d I w R) (upper : Baire_d J (e.map w) (e.map R))
+    {L h : M.Domain} (number : M.IsSetInjectionFromTo J h L (e.map w)) :
+    ∃ A : N.Domain, ∀ i j : N.Domain, ∀ t u,
+      Rd_entry_d t (e.map i) h → Rd_entry_d u (e.map j) h →
+      (Rd_entry_d i j A ↔ M.MemberSubset t u) := by
+  obtain ⟨id,bi,_⟩ := ZF.exists_identityBijection W I w
+  have wc : N.CardinalLessOrEqual I w w := ⟨id,bi⟩
+  obtain ⟨X,prod⟩ := ZF.exists_cartesianProduct W I w w
+  have xc := ZF.countable_product_l I W real.1 wc wc prod
+  let w' := e.map w
+  let X' := e.map X
+  obtainₛ A',rd := ⟪p ∈ X' | CandidatePrefixBit(w',L,h,p)⟫ 
+  obtain ⟨_,_,A,eq⟩ := gh_subset_of_countable_same_reals W Z e real upper xc
+    (show M.MemberSubset A' X' from fun p pc => ((rd p).mp pc).1)
+  refine ⟨A,fun i j t u ti uj => ⟨?_,?_⟩⟩
+  · rintro ⟨p,ip,pa⟩
+    have pa' : M.mem (e.map p) A' := eq ▸ e.mem.mpr pa
+    obtain ⟨_,i',iw,j',jw,ip',t',tL,u',uL,ti',uj',st⟩ := (rd _).mp pa'
+    obtain ⟨ei,ej⟩ := J.injective ip' (image_kpair_l e.map e.full ip)
+    subst i' j'
+    obtain rfl := number.2 t' t _ ti' ti
+    obtain rfl := number.2 u' u _ uj' uj
+    exact st
+  · intro st
+    have iw := e.mem.mp (number.1.output_mem_of_pairMember ti)
+    have jw := e.mem.mp (number.1.output_mem_of_pairMember uj)
+    obtain ⟨p,ip⟩ := I.total i j
+    have pa' : M.mem (e.map p) A' := (rd _).mpr
+      ⟨e.mem.mpr ((prod p).mpr ⟨i,iw,j,jw,ip⟩),
+      e.map i,e.mem.mpr iw,e.map j,e.mem.mpr jw,image_kpair_l e.map e.full ip,
+      t,number.1.input_mem_of_pairMember ti,u,number.1.input_mem_of_pairMember uj,ti,uj,st⟩
+    exact ⟨p,ip,e.mem.mp (eq.symm ▸ pa')⟩
+
+#print axioms actual_ms_candidate_prefix_original
 #print axioms actual_ms_candidate_edges_original
 #print axioms actual_ms_candidate_table_original
 end UltimateL.Woodin44.MSCandidate

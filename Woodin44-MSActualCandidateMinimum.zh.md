@@ -35,3 +35,20 @@
 3. 从已回 N 的统一候选图，证明固定高商系统各最小值如何比较/何时相同。这一步仍未证；高商 chart 不是实数码，仅仅只调用可数多个商嵌入也不保证其完整序数图可回传。
 
 以上两个新增模块以固定 Lean 4.36.0、warningAsError=true 严格核验，只依赖标准 propext, Classical.choice, Quot.sound；无 sorry、新数学公理。
+
+## 实际 MS 最小标签和归一化接口（已严格接通）
+
+- `UltimateL_Woodin44MSExactSourceBranch.lean`：`ms_zip_branch_exact` 把**同一条**成对完整源枝逐点连接到实际完整 Rq_checks 标签解，而非只证明投影存在；`actual_ms_leftmost_coordinates` 证明实际旧树 GhChartLeftmost 的右坐标恰是完整解的各坐标全局最小值。
+- `UltimateL_Woodin44CrossNormImages.lean`：保存真实 AnchorWords 和 GhNormTree 的满映射像，任意下层真正完整枝映到上层真正完整枝；上层真实最左性反射到下层。无假设一般初等性。
+- `UltimateL_Woodin44CrossNormCompiler.lean`：输入同一 ambient M 的实际旧最左枝锚及其真实 UB 范数向量，D 为实际 trace 满嵌入子模型，joined comparison code 来自选定源的真实比较。 `actual_cross_norm_compiler` 用原 `gh_native_norm_ranks` 和同样的实际编译词图构造 D 树及两边同列精确相等、严格序比较。 `actual_cross_norm_leftmost` 使用同列反演把任何真实 D 枝提升至 M 并还原真正旧枝，故 D 编译图中分配给 x 的词就是它真实的最左枝（精确 p[T]=原 B）。不需要额外引入一般完整尺度极限不等式。 `actual_cross_prefix_equality` 得真实 D 规范枝的有限前缀字面相等 iff 对应原 M 的规范枝前缀相等。只要选择实际原 MS source，就有精确的跨模型来源；不是只对任意同投影树声称这项性质。
+
+## 任意高标签的真实原 N 充分比较（已严格）
+
+- 增补 `UltimateL_Woodin44MSCandidateReturn.lean` 的 `actual_ms_candidate_prefix_original`：整个 countable L 词菜单的全部前缀关系（不仅直接后继）一次实际原 N 回传。
+- `UltimateL_Woodin44MSConeDominance.lean`：`ms_cone_hybrid` 和 `ms_cone_minimum_le`。对一个实际候选词 t₀，若 x 的所有后继 active 候选在 y 上也 active，取 x,y 的实际完整最小解 f,g。仅在 t₀ 的后继锥内，取 f、g 对应坐标的最小，锥外保持 f。父取 f 时子不会变大；父取 g 时子必也在锥内、两端在 y active，故它的值仍不超过 g。实际 chart 的严格下降保持。构造的同一内部完整解合法，所以 x 根的真实全局最小≤y 根真实全局最小。无需锥良基。允许两边无限坏候选塔。
+- `UltimateL_Woodin44MSNativeDominance.lean`：`ms_inactive_minimum_zero` 对任何未 active 编号（包括空候选和未分配编号）证明实际最小值是零。若该编号不出现在检查中，替换为零仍是实际完整解。 `actual_ms_native_dominance_table` 不假定候选表在 N，而是实际构造 N 中整张候选表及前缀表；原 N 纯 `NativeConeLe` 读取两张表，给出任意实际高最小值的充分顺序关系，双向给真相等。未分配编号也处理（无实际候选中的该编号则两边最小值为零）。
+- `UltimateL_Woodin44MSNativePrefixEq.lean`：`actual_ms_native_prefix_equality` 给统一原 N 表：若两个原正实在 n 之前的原实数字一致、每个 i<n 原候选锥包含双向成立，则对应的原 M 真实规范左枝长度 n 整个节点字面相等。结合上一跨模型定理，这一下传到实际 D 归一化源的真实节点。这里不把高序数值或目标比较图 C 输入原 N；使用真实 MS 源、原实数、可数菜单表、真实完整检查及最小解。
+
+**仍缺必要性与全商。** 双向候选锥包含是充分而非必要。候选图可能不同而父标签相同；真正决定它的是所有 active child 在对应 chart 中的最小父阈值（使实际 lift 严格超过 child 最小值的标签）。异 measure type 的要求可能互相支配，故普通无类型秩模拟或只读取有限 ready 层不能直接判定全部比较。无限下降要求可在每个有限部分满足，不代表有完整标签解。原 N 中这项较细等价可能有不可良序的实数多类；在独立证明其 D 可良序之前不能作为②-3 的 Q。若要得到更粗良好商，须进一步证明跨 chart 的最低阈值主导比较可按原 N 信息精确读取。
+
+新增六模块及原表扩展全部固定 Lean 4.36.0、warningAsError=true 严格检查，标准三公理，不含 sorry 或额外数学公理。

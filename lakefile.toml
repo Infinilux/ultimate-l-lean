@@ -2008,6 +2008,12 @@ globs = [
   "UltimateL_Woodin44FixedTagRankSplit",
   "UltimateL_Woodin44MSCandidateReturn",
   "UltimateL_Woodin44MSMinimumLabels",
+  "UltimateL_Woodin44CrossNormImages",
+  "UltimateL_Woodin44CrossNormCompiler",
+  "UltimateL_Woodin44MSExactSourceBranch",
+  "UltimateL_Woodin44MSConeDominance",
+  "UltimateL_Woodin44MSNativeDominance",
+  "UltimateL_Woodin44MSNativePrefixEq",
 ]
 
 [[lean_lib]]
