@@ -1307,6 +1307,9 @@ import UltimateL_WoodinSteelSharpWadgeJoin
 import UltimateL_WoodinSteelSharpDiagramCapture
 import UltimateL_WoodinSteelSharpRealCatalog
 import UltimateL_WoodinSteelSharpMarkedHom
+import UltimateL_WoodinSteelSharpClassCoherence
+import UltimateL_WoodinSteelSharpFinitePlacement
+import UltimateL_WoodinSteelSharpStretchCut
 import UltimateL_WoodinGHSteelTrangOldCoincidence
 import UltimateL_WoodinGHSteelTrangOldThreshold
 import UltimateL_WoodinGHPositiveDescent
@@ -10542,3 +10545,8 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_steel_stage_tuple_pick
 #print axioms UltimateL.Intro.RankMarker.gh_steel_stage_named_witness_pick
 #print axioms UltimateL.Intro.RankMarker.gh_steel_erase_fixed_ordinal_parameters
+
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.sharp_stretch_morphism
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.consecutive_cut_placement
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.extend_finite_cut
+#print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.sharp_stretch_cut_is_old
