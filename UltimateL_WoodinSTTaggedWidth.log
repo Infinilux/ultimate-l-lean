@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_st_cons_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_tagged_width' depends on axioms: [propext, Classical.choice, Quot.sound]

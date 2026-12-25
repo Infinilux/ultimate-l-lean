@@ -1,0 +1,5 @@
+'UltimateL.Intro.RankMarker.gh_st_presented_of_unattained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_unattained_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_unattained_sequence_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_attained_of_short_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_unattained_cofinality' depends on axioms: [propext, Classical.choice, Quot.sound]

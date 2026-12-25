@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_st_digit_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_width_above_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
