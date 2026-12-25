@@ -1,0 +1,4 @@
+'UltimateL.Intro.RankMarker.gh_layer_power_iff' does not depend on any axioms
+'UltimateL.Intro.RankMarker.gh_layer_index_delta' does not depend on any axioms
+'UltimateL.Intro.RankMarker.gh_layer_index_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_index_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
