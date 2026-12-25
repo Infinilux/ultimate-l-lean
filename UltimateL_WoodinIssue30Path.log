@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.issue30_stem_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_generic_path' depends on axioms: [propext, Classical.choice, Quot.sound]

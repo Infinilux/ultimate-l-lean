@@ -1,0 +1,4 @@
+'UltimateL.Intro.WeakCollapse.issue30_finite_read' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_run_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_uniform_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_old_addresses' depends on axioms: [propext, Classical.choice, Quot.sound]

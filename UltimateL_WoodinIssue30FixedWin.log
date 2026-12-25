@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.issue30Win_denote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30Win_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30Order_unique' depends on axioms: [propext]

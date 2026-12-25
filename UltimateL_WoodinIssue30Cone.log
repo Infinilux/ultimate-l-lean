@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.issue30_pointed_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_branch_stem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_dense_stem' depends on axioms: [propext, Classical.choice, Quot.sound]

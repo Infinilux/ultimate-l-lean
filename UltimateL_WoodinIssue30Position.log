@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.issue30Position_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30Position_iff_mark' depends on axioms: [propext]
+'UltimateL.Intro.WeakCollapse.issue30Position_win' depends on axioms: [propext, Classical.choice, Quot.sound]

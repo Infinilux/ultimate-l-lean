@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.issue30_mark_denote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_index_order' depends on axioms: [propext, Classical.choice, Quot.sound]

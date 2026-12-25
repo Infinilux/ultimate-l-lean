@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.issue30_can_of_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_can_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_chart_decides_position' depends on axioms: [propext, Classical.choice, Quot.sound]

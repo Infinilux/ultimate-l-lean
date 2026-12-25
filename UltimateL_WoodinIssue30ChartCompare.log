@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.issue30_initial_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_label_coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_position_from_chart' depends on axioms: [propext, Classical.choice, Quot.sound]

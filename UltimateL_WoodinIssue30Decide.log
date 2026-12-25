@@ -1,0 +1,4 @@
+'UltimateL.Intro.WeakCollapse.issue30_rebase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_decide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_names_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.issue30_least_position' depends on axioms: [propext, Classical.choice, Quot.sound]
