@@ -1,0 +1,7 @@
+'UltimateL.Intro.WeakCollapse.ProductLevy.block_address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.readsCuts_of_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.product_levy_rstar_of_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
