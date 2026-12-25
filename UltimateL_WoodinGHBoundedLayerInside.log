@@ -1,0 +1,4 @@
+'UltimateL.Intro.RankMarker.gh_layer_table_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_power_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_rank_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_index_inside' depends on axioms: [propext, Classical.choice, Quot.sound]

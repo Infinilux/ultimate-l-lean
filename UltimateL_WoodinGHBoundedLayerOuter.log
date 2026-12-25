@@ -1,0 +1,3 @@
+'UltimateL.Intro.RankMarker.gh_layer_larger_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_realize_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_layer_ready_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
