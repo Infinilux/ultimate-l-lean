@@ -1,0 +1,5 @@
+'UltimateL.Intro.RankMarker.gh_st_kunen_martin_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_attained_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_cell_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_cell_norm' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_attained_of_cell_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
