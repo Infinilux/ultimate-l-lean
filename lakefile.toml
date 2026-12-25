@@ -2001,6 +2001,8 @@ globs = [
   "UltimateL_Woodin44FixedTagClock",
   "UltimateL_Woodin44FixedTagBuild",
   "UltimateL_Woodin44FixedTagRankSplit",
+  "UltimateL_Woodin44MSCandidateReturn",
+  "UltimateL_Woodin44MSMinimumLabels",
 ]
 
 [[lean_lib]]
