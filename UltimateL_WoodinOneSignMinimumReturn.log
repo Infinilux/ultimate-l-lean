@@ -1,0 +1,10 @@
+'UltimateL.Intro.RankMarker.gh_direct_high_projection_one_sign_return' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_direct_pullback_same_cardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_direct_both_from_one_native_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_direct_fixed_minimum_one_sign_return' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
