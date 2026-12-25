@@ -1,0 +1,7 @@
+'UltimateL.Intro.WeakCollapse.ProductLevy.fold_dmap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.ordinary_dense_system' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.ordinary_rstar_of_ladder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
