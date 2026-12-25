@@ -456,6 +456,7 @@ globs = [
   "UltimateL_WoodinGHSteelFreshQueryTransport",
   "UltimateL_WoodinGHSteelDenseQueryTransport",
   "UltimateL_WoodinGHSteelSmallRelabel",
+  "UltimateL_WoodinGHSteelPairCoherence",
   "UltimateL_WoodinGHSteelBoundedTwoStep",
   "UltimateL_WoodinGHSteelFreshCover",
   "UltimateL_WoodinGHSteelMatchedChosenWitness",
