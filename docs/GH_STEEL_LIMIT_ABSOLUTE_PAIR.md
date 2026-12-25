@@ -63,3 +63,21 @@ Woodins; there is no external countability premise.
 These endpoints take one fixed ground payoff with the individual probe
 pairs. The remaining Case 1 work is to produce those probes uniformly
 for the actual chosen payoff and finish the HC truth transfer.
+
+## Identifying the chosen Case 1 payoff
+
+`steel_selected_chosen_absolute_pair` applies the fixed pair to the
+specified chosen set itself. For each actual finite prefix, the
+hypothesis `SteelChosenPrefixRead` uses the same evaluated name in
+that prefix and the prescribed full generic. The local pair's two
+literal reads over that name must agree with membership and
+nonmembership in the chosen set. Exact two-sign agreement transfers
+those reads to the fixed pair, hence its positive full projection
+intersected with the symmetric reals is that same set. No external
+accessibility of the new alphabet or trees is required.
+
+For the separate original-ground lowering, the stationary-tower
+continuity theorem `steel_ct_image_cofinal_above_height` proves actual
+cofinality of the old ordinal images when the cutoff's cofinality
+exceeds the tower height. This is not the upgrade from weak to strong
+homogeneous measures or the full source lowering for arbitrary cutoffs.
