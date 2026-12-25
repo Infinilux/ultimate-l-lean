@@ -465,6 +465,8 @@ globs = [
   "UltimateL_WoodinGHSteelAllSmallPairs",
   "UltimateL_WoodinGHSteelLimitRawRead",
   "UltimateL_WoodinGHSteelLimitSymmetricRead",
+  "UltimateL_WoodinGHSteelLimitChosen",
+  "UltimateL_WoodinGHSteelTowerContinuity",
   "UltimateL_WoodinGHSteelSymmetricPrefixSize",
   "UltimateL_WoodinGHSteelBoundedTwoStep",
   "UltimateL_WoodinGHSteelFreshCover",
