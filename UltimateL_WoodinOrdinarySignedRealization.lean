@@ -46,7 +46,7 @@ local notation "Stage" => OrdinaryHCStage (w:=w) (δ:=δ) C e
 original signs already agree there. To recover complementarity at the
 birth stage we split that stage over itself; its literal-name endomap
 is identity on the *entire* stage, by name uniqueness. -/
-theorem birth_ground_pair (a : Ladder Z w δ A) (s : Stage)
+theorem birth_ground_pair (hw₀ : M.IsOmega w) (card : M.IsUncountableCardinal I w δ) (s : Stage)
     {Ω Q F T S : s.model.Domain}
     (cart : s.model.IsCartesianProduct (kp_pair_l (ZF.modelsKP (ZFC.models_zf_l s.zfc)))
       Q (s.j.map w) Ω)
@@ -55,8 +55,7 @@ theorem birth_ground_pair (a : Ladder Z w δ A) (s : Stage)
     (all : SmallComplement (ZFC.models_zf_l s.zfc) (s.j.map δ) (s.j.map w) Q F T S) :
     ∃ R₀ X, s.model.MemberSubset X R₀ ∧
       GroundPair (ZFC.models_zf_l s.zfc) (s.j.map w) R₀ X Ω Q F T S := by
-  have card := Ladder.limit_cardinal C a
-  obtain ⟨i,names,comp⟩ := complement_between C a.omega card.2 card.1 s s (fun _ h => h) all
+  obtain ⟨i,names,comp⟩ := complement_between C hw₀ card.2 card.1 s s (fun _ h => h) all
   have id (x : s.model.Domain) : i.map x = x := by
     obtain ⟨τ,_,tx⟩ := value_name_l x
     exact qval_unique_l (names.2 x τ tx) tx
@@ -66,7 +65,7 @@ theorem birth_ground_pair (a : Ladder Z w δ A) (s : Stage)
   let W := ZFC.models_zf_l s.zfc
   let J := kp_pair_l (ZF.modelsKP W)
   let b := s.j.map w
-  have hw := image_omega_kp_l s.j.map s.j.inj s.j.full Z (ZF.modelsKP W) a.omega
+  have hw := image_omega_kp_l s.j.map s.j.inj s.j.full Z (ZF.modelsKP W) hw₀
   obtain ⟨R₀,real⟩ := baire_exists_l J W hw
   obtainₛ X,read := ⟪x ∈ R₀ | Tp_projection_d(b,b,Q,F,T,x)⟫ using J
   refine ⟨R₀,X,fun x hx => ((read x).mp hx).1,real,cart,words,tr,op,?_⟩
@@ -81,7 +80,7 @@ include hi g eg in
 /-- The two endpoint sets are specified uniquely by the stage unions.
 The lower truth set, its bound, and the exact answers on old reals are
 produced along with them. -/
-theorem realize_bounded_pair (a : Ladder Z w δ A)
+theorem realize_bounded_pair (hw₀ : M.IsOmega w) (card : M.IsUncountableCardinal I w δ)
     {R : E.Domain} (star : ∀ x, E.mem x R ↔ StandardRStar Z w δ P U G x) (s : Stage)
     {Ω Q F T S : s.model.Domain} (ord : s.model.IsOrdinal Ω)
     (cart : s.model.IsCartesianProduct (kp_pair_l (ZF.modelsKP (ZFC.models_zf_l s.zfc)))
@@ -95,9 +94,8 @@ theorem realize_bounded_pair (a : Ladder Z w δ A)
         (∀ y, Fn0_d (s.j.map w) (s.j.map w) y →
           (E.mem (s.i.map y) B ↔ s.model.mem y X) ∧ (E.mem (s.i.map y) D ↔ ¬ s.model.mem y X)) ∧
         ∀ B' D', SignedUnion C s Q F T S R B' D' → B' = B ∧ D' = D := by
-  obtain ⟨R₀,X,sub,pair⟩ := birth_ground_pair C a s cart words tr op all
-  have card := Ladder.limit_cardinal C a
-  obtain ⟨B,D,law,old⟩ := signed_union_exists C hi g eg a.omega card.2 card.1 star s ord pair all
+  obtain ⟨R₀,X,sub,pair⟩ := birth_ground_pair C hw₀ card s cart words tr op all
+  obtain ⟨B,D,law,old⟩ := signed_union_exists C hi g eg hw₀ card.2 card.1 star s ord pair all
   refine ⟨R₀,X,sub,pair,B,D,law,old,fun B' D' law' => ?_⟩
   exact ⟨ZE.1.eq_of_same_members B' B (fun x => (law'.pos x).trans (law.pos x).symm),
     ZE.1.eq_of_same_members D' D (fun x => (law'.neg x).trans (law.neg x).symm)⟩

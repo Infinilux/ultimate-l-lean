@@ -53,7 +53,8 @@ end Decisions
 
 variable {M : Structure.{u}} (C : M.Models ZFC)
 local_alias "Z" => ZFC.models_zf_l C
-variable {w δ A K P U : M.Domain} {G : M.Domain → Prop}
+local_alias "I" => kp_pair_l (ZF.modelsKP Z)
+variable {w δ K P U : M.Domain} {G : M.Domain → Prop}
     (hi : Levy Z w δ K P U) (g : Generic_d M P U P G)
 local_alias "E" => extension_l M Z P U P G
 variable {e : FullMap M E} (eg : ∀ z, Gval_d M P U P G z (e.map z))
@@ -69,10 +70,10 @@ include hi g eg ZV square real dc reach
 
 /-- The same bounded-stage object, not merely an isomorphic copy
 or an approximation with the same old-real answers. -/
-theorem bounded_subset_return (a : Ladder Z w δ A) (s : Stage)
+theorem bounded_subset_return (hw : M.IsOmega w) (card : M.IsUncountableCardinal I w δ) (s : Stage)
     {B : M.Domain} {T : s.model.Domain} (sub : s.model.MemberSubset T (s.j.map B)) :
     ∃ Y, N.MemberSubset Y (k.map B) ∧ j.map Y = i.map (s.i.map T) := by
-  obtain ⟨H,bound,filter⟩ := bounded_filter_return C hi g eg ZN ZV k i j square real dc reach a s
+  obtain ⟨H,bound,filter⟩ := bounded_filter_return C hi g eg ZN ZV k i j square real dc reach hw card s
   obtain ⟨D,graph⟩ := ground_decisions Z (Levy.poset Z s.low) s.gen s.j s.ground B T
   let X := k.map B
   let L := k.map D
@@ -106,4 +107,3 @@ theorem bounded_subset_return (a : Ladder Z w δ A) (s : Stage)
 #print axioms ground_decisions
 #print axioms bounded_subset_return
 end UltimateL.Intro.WeakCollapse.ProductLevy
-

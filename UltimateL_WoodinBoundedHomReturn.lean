@@ -20,7 +20,7 @@ universe u
 variable {M : Structure.{u}} (C : M.Models ZFC)
 local_alias "Z" => ZFC.models_zf_l C
 local_alias "I" => kp_pair_l (ZF.modelsKP Z)
-variable {w δ A K P U : M.Domain} {G : M.Domain → Prop}
+variable {w δ K P U : M.Domain} {G : M.Domain → Prop}
     (hi : Levy Z w δ K P U) (g : Generic_d M P U P G)
 local_alias "E" => extension_l M Z P U P G
 local_alias "ZE" => preserves_zf_l (Levy.poset Z hi) Z g
@@ -52,34 +52,34 @@ include hi g eg ZV square real dc star align
 set_option maxHeartbeats 1000000 in
 /-- Both trees, both sets and their common ordinal alphabet return.
 The original collapse may have countable cofinality. -/
-theorem bounded_hom_returns_scs (a : Ladder Z w δ A)
+theorem bounded_hom_returns_scs (hw : M.IsOmega w) (card : M.IsUncountableCardinal I w δ)
     {X : E.Domain} (birth : RStarHomBirth C hi g (e:=e) X) :
     ∃ D, j.map D = i.map X ∧ GhTwoSuslin ZN (k.map w) R D := by
   obtain ⟨s,Ω,Q,F,T,S,ord,cart,words,tr,op,all,read⟩ := birth
   obtain ⟨Ω₀,oo,rfl⟩ := every_ordinal_old Z (Levy.poset Z s.low) s.gen s.j s.ground ord
   let W := ZFC.models_zf_l s.zfc
   obtain ⟨Q₀,q⟩ := ZF.exists_cartesianProduct Z I w Ω₀
-  obtain ⟨F₀,fs⟩ := ZF.fseq_space_exists_l I Z a.omega Q₀
+  obtain ⟨F₀,fs⟩ := ZF.fseq_space_exists_l I Z hw Q₀
   have q' := image_product_l (hEN:=W.1) (hPN:=KP.exists_pair (ZF.modelsKP W))
     s.j.map s.j.inj s.j.full q
   obtain rfl : Q = s.j.map Q₀ := W.1.eq_of_same_members _ _ (fun x => (cart x).trans (q' x).symm)
-  have ws := image_omega_kp_l s.j.map s.j.inj s.j.full Z (ZF.modelsKP W) a.omega
-  have fs' := image_fseq_l Z W s.j.map s.j.inj s.j.full a.omega ws fs
+  have ws := image_omega_kp_l s.j.map s.j.inj s.j.full Z (ZF.modelsKP W) hw
+  have fs' := image_fseq_l Z W s.j.map s.j.inj s.j.full hw ws fs
   obtain rfl : F = s.j.map F₀ := W.1.eq_of_same_members _ _ (fun x => (words x).trans (fs' x).symm)
-  obtain ⟨_,_,_,_,B,L,signs,_,_⟩ := realize_bounded_pair C hi g eg a star s ord cart words tr op all
+  obtain ⟨_,_,_,_,B,L,signs,_,_⟩ := realize_bounded_pair C hi g eg hw card star s ord cart words tr op all
   have bx : B = X := ZE.1.eq_of_same_members B X fun x => by
     rw [signs.pos,read,s.square,s.square]
-    exact stage_projection_eq_rstar C hi g eg a.omega a.height s q fs tr x
+    exact stage_projection_eq_rstar C hi g eg hw card.1.1 s q fs tr x
   subst B
   obtain ⟨Y,D,yt,_,sub,dx,dy⟩ :=
-    bounded_projection_return C hi g eg ZN ZV k i j square real dc a s star align q fs tr signs.pos
+    bounded_projection_return C hi g eg ZN ZV k i j square real dc hw card s star align q fs tr signs.pos
   obtain ⟨Y',D',yt',_,_,dl,dy'⟩ :=
-    bounded_projection_return C hi g eg ZN ZV k i j square real dc a s star align q fs op signs.neg
+    bounded_projection_return C hi g eg ZN ZV k i j square real dc hw card s star align q fs op signs.neg
   have ordn := image_ordinal_l k.map k.inj k.full Z.1
     (fun _ => KP.mem_minimal_exists_d (ZF.modelsKP ZN)) oo
   have qn := image_product_l (hEN:=ZN.1) (hPN:=KP.exists_pair (ZF.modelsKP ZN))
     k.map k.inj k.full q
-  have fn := image_fseq_l Z ZN k.map k.inj k.full a.omega real.1 fs
+  have fn := image_fseq_l Z ZN k.map k.inj k.full hw real.1 fs
   refine ⟨D,dx,sub,D',k.map Ω₀,k.map Ω₀,?_,ordn,⟨k.map Q₀,k.map F₀,Y,qn,fn,yt,dy⟩,
     ordn,k.map Q₀,k.map F₀,Y',qn,fn,yt',dy'⟩
   intro y
@@ -101,11 +101,11 @@ theorem bounded_hom_returns_scs (a : Ladder Z w δ A)
 /-- Exact fixed parameters. The upper test is evaluated on the image
 of ℝ*, not on the Baire set of V. Its witness need not equal the one
 originally witnessing nonemptiness in N. -/
-theorem bounded_hom_fixed_witness (a : Ladder Z w δ A) {x f h : N.Domain}
+theorem bounded_hom_fixed_witness (hw : M.IsOmega w) (card : M.IsUncountableCardinal I w δ) {x f h : N.Domain}
     {X : E.Domain} (birth : RStarHomBirth C hi g (e:=e) X)
     (pass : GhFixedGoal (M:=V) (j.map x) (j.map f) (j.map h) (i.map X) (i.map Rₑ)) :
     ∃ D, j.map D = i.map X ∧ GhFixedGoal (M:=N) x f h D R ∧ GhTwoSuslin ZN (k.map w) R D := by
-  obtain ⟨D,eq,trees⟩ := bounded_hom_returns_scs C hi g eg ZN ZV k i j square real dc star align a birth
+  obtain ⟨D,eq,trees⟩ := bounded_hom_returns_scs C hi g eg ZN ZV k i j square real dc star align hw card birth
   rw [align,← eq] at pass
   refine ⟨D,eq,?_,trees⟩
   unfold GhFixedGoal at pass ⊢
@@ -118,7 +118,7 @@ theorem bounded_hom_fixed_witness (a : Ladder Z w δ A) {x f h : N.Domain}
 
 /-- The remaining birth implication has a single positive-test target.
 It is not supplied by the existence of the extension comparison. -/
-theorem gh_marked_scs_of_bounded_hom (a : Ladder Z w δ A) (x f h : N.Domain)
+theorem gh_marked_scs_of_bounded_hom (hw : M.IsOmega w) (card : M.IsUncountableCardinal I w δ) (x f h : N.Domain)
     (locate : (∃ D, N.MemberSubset D R ∧ GhFixedGoal (M:=N) x f h D R) →
       ∃ X, RStarHomBirth C hi g (e:=e) X ∧
         GhFixedGoal (M:=V) (j.map x) (j.map f) (j.map h) (i.map X) (i.map Rₑ)) :
@@ -126,7 +126,7 @@ theorem gh_marked_scs_of_bounded_hom (a : Ladder Z w δ A) (x f h : N.Domain)
   intro start
   obtain ⟨X,birth,pass⟩ := locate start
   obtain ⟨D,_,goal,trees⟩ :=
-    bounded_hom_fixed_witness C hi g eg ZN ZV k i j square real dc star align a birth pass
+    bounded_hom_fixed_witness C hi g eg ZN ZV k i j square real dc star align hw card birth pass
   exact ⟨D,goal,trees⟩
 
 #print axioms bounded_hom_fixed_witness
