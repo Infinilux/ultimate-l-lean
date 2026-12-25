@@ -10,6 +10,8 @@
 * `birth_of_five` 输出真正的 `ProductLevy.RStarHomBirth` 以及原 x,f,g 测试在 E、ℝ* 上的成功。`signed_birth_of_five` 额外在同一真实有界阶段给出正、负树的 `StageProjectionUnion`，分别恰为 E 和 ℝ*∖E。未假定 Λ 正则或 cf Λ>ω。这里不能将 ℝ*∖E 换成所有终模型实数对 E 的补；没有声称当前定义需要后一条件的更强版本。
 * `returns_of_five`：若有 ZF 模型 N、V₀ 和 FullMap h:M→N、i:T→V₀、r:N→V₀，满足所有地面参数的 i∘j=r∘h，且 i(ℝ*)=r(ℝᴺ)，N 有所需 DC，则在 N 有 Y，r(Y)=i(E)，Y 通过 h(x),h(f),h(g) 的原测试并有双树。`marked_of_five` 因而给出原有 `GhMarkedSCSBasis`。特别地，若 D 自身包含这个地面且检查映射相合，则 `same_set_of_five` 在 D 直接给出原第九槽 m₉ 的双树；无需假设有另一个成功集。
 
+* `strict_return_of_five`：若再给出目标 N 自己的 Θ，则结论可加强为 **同一个** α<Θᴺ、同一个 ω×α 和同一有限词空间上的两棵树。`GhTwoSuslin` 的定义只要任意序数树；`common_small` 先在 N 里对正负两树分别调用 `gh_small_suslin_projection`（仅枚举规范最左枝实际使用的标签），再取两个新序数中的较大者，用内部包含单射作坐标重编码。不是对旧字母表、外部 Θ 或 N[G] 的 Θ 作估计。
+
 ## 新实数为何也正确
 
 1. 在共同模型中限制小因子图，得到对原树字母表的内部单射。逐坐标证明旧有限词经重编码恰为小因子像，对所有内部自然数成立。重编码的树只是小因子树的子树，足以单向传递有枝性。用投影反射回因子模型，不把外部良基性当输入。
@@ -40,3 +42,4 @@ Lean 4.36.0，`-DwarningAsError=true`。声明只用标准公理 propext、Class
 11. `TrueBirth`
 12. `FiveBirth`
 13. `ReturnFive`
+14. `StrictReturn`
