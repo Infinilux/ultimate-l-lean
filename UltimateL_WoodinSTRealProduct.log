@@ -1,0 +1,3 @@
+'UltimateL.Intro.RankMarker.gh_st_hits_preserve' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_read_agree' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_real_product' depends on axioms: [propext, Classical.choice, Quot.sound]

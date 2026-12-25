@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_st_pool_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_fibre_order' depends on axioms: [propext, Classical.choice, Quot.sound]

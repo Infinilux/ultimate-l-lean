@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_st_cone_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_product_order' depends on axioms: [propext, Classical.choice, Quot.sound]

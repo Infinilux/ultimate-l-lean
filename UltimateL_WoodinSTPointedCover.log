@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_st_cofinal_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_pointed_cover' depends on axioms: [propext, Classical.choice, Quot.sound]

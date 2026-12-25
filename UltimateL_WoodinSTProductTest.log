@@ -1,0 +1,3 @@
+'UltimateL.Intro.RankMarker.gh_st_pool_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_lower_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_cone_test' depends on axioms: [propext, Classical.choice, Quot.sound]

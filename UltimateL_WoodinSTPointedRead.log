@@ -1,0 +1,3 @@
+'UltimateL.Intro.RankMarker.gh_st_follows_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_subsequence_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_pointed_test' depends on axioms: [propext, Classical.choice, Quot.sound]
