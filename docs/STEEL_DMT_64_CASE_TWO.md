@@ -230,3 +230,9 @@ This is the all-ordinal-length part of a marked EM sharp in the AD-side
 ground. It does not identify a proper-class stretch with all of L(C,ℝ),
 prove the required stabilization of old values under end extensions, or
 establish generic absoluteness / Hom* membership.
+
+## Exact ordinal cut in the measured chart
+
+`measured_limit_ordinal_cut` proves an equality, not just support lowering. Fix the actual normal-measure-positive sequence enumerated by g, retaining every base constant. At every limit β below κ, the ordinals of the full term hull below g(β) are exactly the ordinals below κ evaluated by terms using only g[β]. For the reverse inclusion choose a fresh measured mark above the old value and g(β); moving the last coordinate back to g(β), while keeping all supports and named parameters fixed, preserves the membership atom. The forward inclusion uses the pinned regressive-tail theorem `bp_sh30_l`. No well-order of the real names is required.
+
+This is an exact cut in the measured chart, not yet a class club of indiscernibles for L(C,ℝ), an identification with C♯, or a proof of C♯ ∈ Hom*. The next passage must transport predecessor bounds through all ordinal stretches and establish the full transitive class collapse.
