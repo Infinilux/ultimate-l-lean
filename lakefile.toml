@@ -1990,6 +1990,7 @@ globs = [
   "UltimateL_Woodin44SectionNameDomain",
   "UltimateL_Woodin44SectionRankSlices",
   "UltimateL_Woodin44SectionFiniteHeight",
+  "UltimateL_Woodin44FiniteConeRanks",
 ]
 
 [[lean_lib]]
