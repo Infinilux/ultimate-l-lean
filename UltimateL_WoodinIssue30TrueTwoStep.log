@@ -1,0 +1,4 @@
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.two_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.stable_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,4 @@
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.prefix_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.push_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.common_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.absorb_top' depends on axioms: [propext, Classical.choice, Quot.sound]

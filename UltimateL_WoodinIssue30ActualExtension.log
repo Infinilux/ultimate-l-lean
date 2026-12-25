@@ -1,0 +1,5 @@
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.check_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.realized_image' depends on axioms: [propext]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.represented' depends on axioms: [propext, Classical.choice, Quot.sound]

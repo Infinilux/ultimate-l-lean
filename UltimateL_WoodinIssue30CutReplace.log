@@ -1,0 +1,4 @@
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.cut_replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.cut_front' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.cut_tail' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.cut_recover' depends on axioms: [propext, Classical.choice, Quot.sound]

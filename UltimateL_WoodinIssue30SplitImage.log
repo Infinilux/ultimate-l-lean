@@ -1,0 +1,2 @@
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.tail_image' depends on axioms: [propext, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.split_pull' depends on axioms: [propext]

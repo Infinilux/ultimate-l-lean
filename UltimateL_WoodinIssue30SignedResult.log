@@ -1,0 +1,5 @@
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.signed_result' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.retarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.at_generic' depends on axioms: [propext, Classical.choice, Quot.sound]

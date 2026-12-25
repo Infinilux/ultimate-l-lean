@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]

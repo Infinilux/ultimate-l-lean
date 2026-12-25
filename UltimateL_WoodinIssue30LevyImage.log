@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.pull_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.pull_fn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel66.SmallStep.levy_image' depends on axioms: [propext, Classical.choice, Quot.sound]
