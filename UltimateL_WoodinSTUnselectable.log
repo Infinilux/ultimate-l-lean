@@ -1,0 +1,4 @@
+'UltimateL.Intro.RankMarker.gh_st_ob_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_baire_uncountable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_avoid_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_st_trace_unselectable' depends on axioms: [propext, Classical.choice, Quot.sound]
