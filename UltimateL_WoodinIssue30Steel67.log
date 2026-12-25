@@ -1,0 +1,3 @@
+'UltimateL.Intro.WeakCollapse.Steel67.capture_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel67.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.Steel67.steel_6_7' depends on axioms: [propext, Classical.choice, Quot.sound]
