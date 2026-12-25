@@ -43,6 +43,7 @@ import UltimateL_WoodinGHSteelCase1NativeQuery
 import UltimateL_WoodinGHSteelMatchedFirstRead
 import UltimateL_WoodinGHSteelFreshQueryTransport
 import UltimateL_WoodinGHSteelDenseQueryTransport
+import UltimateL_WoodinGHSteelSmallRelabel
 import UltimateL_WoodinGHSteelMatchedChosenWitness
 import UltimateL_WoodinGHSteelCase1WoodinTail
 import UBScaleSteelPairProbe
@@ -10465,3 +10466,9 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_kw_traced_exterior
 
 #print axioms UltimateL.Intro.RankMarker.SteelCaseTwo.measured_limit_ordinal_cut
+
+-- Steel DMT 6.4 Case 1: native checked-ordinal forcing relabeling.
+#print axioms UltimateL.Intro.RankMarker.gh_steel_relabel_small_values
+#print axioms UltimateL.Intro.RankMarker.gh_steel_relabel_small_l
+#print axioms UltimateL.Intro.RankMarker.gh_steel_relabel_small_data
+#print axioms UltimateL.Intro.RankMarker.gh_steel_relabel_small_bounded

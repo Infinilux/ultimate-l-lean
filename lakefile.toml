@@ -455,6 +455,7 @@ globs = [
   "UltimateL_WoodinGHSteelCase1RawTheta",
   "UltimateL_WoodinGHSteelFreshQueryTransport",
   "UltimateL_WoodinGHSteelDenseQueryTransport",
+  "UltimateL_WoodinGHSteelSmallRelabel",
   "UltimateL_WoodinGHSteelMatchedChosenWitness",
   "UltimateL_WoodinGHSteelCase1WoodinTail",
   "UltimateL_WoodinGHJoinedEscape",
