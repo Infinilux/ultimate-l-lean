@@ -338,6 +338,8 @@ globs = [
   "UltimateL_WoodinGHVoteRootCoherence",
   "UltimateL_WoodinGHWellorderedTree",
   "UltimateL_WoodinGHOrdinalTreeTrace",
+  "UltimateL_WoodinRankProfileTree",
+  "UltimateL_WoodinRankProfileSource",
   "UltimateL_WoodinGHProjectiveSeed",
   "UltimateL_WoodinGHCountableOrdinalNorm",
   "UltimateL_WoodinGHSigmaRankSeed",
