@@ -1,0 +1,4 @@
+'UltimateL.Intro.RankMarker.gh_s_sequence_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_s_cone_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_s_cone_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_s_cone_ultrafilter' depends on axioms: [propext, Classical.choice, Quot.sound]

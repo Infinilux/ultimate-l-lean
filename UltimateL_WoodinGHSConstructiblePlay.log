@@ -1,0 +1,2 @@
+'UltimateL.Intro.RankMarker.gh_s_pointed_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_s_degree_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]

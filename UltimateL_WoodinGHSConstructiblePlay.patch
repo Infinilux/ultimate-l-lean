@@ -1,0 +1,105 @@
+--- a/src/References/Woodin/UltimateL_WoodinGHSConstructiblePlay.lean
++++ b/src/References/Woodin/UltimateL_WoodinGHSConstructiblePlay.lean
+@@ -168,8 +168,9 @@
+     (g : SConeGame (la_model_zf_l B Z base.transitive) w T E V L H)
+     (real : Baire_d J w.val R) (cr : M.mem c R) (yr : M.mem y R)
+     (cy : GhSIn S y c) (p : Bool) :
+-    ∃ r, M.mem r R ∧ GhSIn S y r ∧ GhSIn S r y ∧
+-      Gs_follows_d p w.val T.val E.val V.val c r := by
++    ∃ r, M.mem r R ∧ GhSIn S y r ∧ Gs_follows_d p w.val T.val E.val V.val c r ∧
++      GhSIn S r y ∧
++      Re_d J (if p then H.val else L.val) r y := by
+   obtain ⟨A,a⟩ := seed_exists Z S y
+   let ZA := la_model_zf_l A Z a.transitive
+   let W := la_model_zf_l B Z base.transitive
+@@ -198,7 +199,7 @@
+     have h := s_coded_follows_image Z ZA e p follows
+     change Gs_follows_d p (f.map w).val (f.map T).val (f.map E).val (f.map V).val c r.val at h
+     simpa only [comm w,comm T,comm E,comm V] using h
+-  refine ⟨r.val,(real.2 r.val).mpr rf',(gh_s_in_iff Z a).mpr r.property,?_,follows'⟩
++  refine ⟨r.val,(real.2 r.val).mpr rf',(gh_s_in_iff Z a).mpr r.property,follows',?_⟩
+   cases p with
+   | true =>
+     have re := s_re_image Z ZA e gv.turns.right.1 rf yf recover
+@@ -207,7 +208,7 @@
+     change M.IsSetFunctionFromTo J (f.map H).val (f.map w).val (f.map w).val at ef
+     rw [comm H] at re
+     rw [comm H,comm w] at ef
+-    exact gh_s_subsequence Z base real.1 H.property ef rf' re
++    exact ⟨gh_s_subsequence Z base real.1 H.property ef rf' re,re⟩
+   | false =>
+     have re := s_re_image Z ZA e gv.turns.left.1 rf yf recover
+     have ef := image_function_l (hEN:=Z.1) (hPN:=KP.exists_pair K) e.map e.inj e.full gv.turns.left.1
+@@ -215,7 +216,7 @@
+     change M.IsSetFunctionFromTo J (f.map L).val (f.map w).val (f.map w).val at ef
+     rw [comm L] at re
+     rw [comm L,comm w] at ef
+-    exact gh_s_subsequence Z base real.1 L.property ef rf' re
++    exact ⟨gh_s_subsequence Z base real.1 L.property ef rf' re,re⟩
+ 
+ /-- AD decides any payoff that depends only on the actual relative
+ constructibility degree: it or its complement contains a true S-cone. -/
+@@ -239,7 +240,7 @@
+       ∀ X, M.mem X D → M.mem c X → (if p then M.mem X A else ¬ M.mem X A) := by
+     intro X xd cx
+     obtain ⟨y,yr,hx⟩ := (deg X).mp xd
+-    obtain ⟨r,rr,ry,yr',follows⟩ := s_actual_play Z base g real' cr yr ((hx c).mp cx).2 p
++    obtain ⟨r,rr,ry,follows,yr',_⟩ := s_actual_play Z base g real' cr yr ((hx c).mp cx).2 p
+     have outcome := win r rr follows
+     have payoff : M.mem r P ↔ M.mem X A := by
+       constructor
+@@ -256,5 +257,54 @@
+   · exact ⟨c,cr,True,fun X xd cx => iff_true_intro (run true cr h X xd cx)⟩
+   · exact ⟨c,cr,False,fun X xd cx => iff_false_intro (run false cr h X xd cx)⟩
+ 
++set_option maxHeartbeats 2000000 in
++/-- One fixed, real-indexed family of strategy ranges refines every
++S-cofinal set of reals. On a cone each such selected range contains
++a representative of each S-degree; no uniform choice of those
++representatives or of winning strategies is used. -/
++theorem gh_s_pointed_ranges {w R : M.Domain} (real : Baire_d J w R)
++    (ad : AD_d J) (S : M.Domain) :
++    ∃ T E V L, Fseq_space_d J w w T ∧ Gs_number_d J w T E ∧
++      M.IsSetFunctionFromTo J L w w ∧
++      ∀ A, M.MemberSubset A R →
++        (∀ c, M.mem c R → ∃ x, M.mem x A ∧ GhSIn S x c) →
++        ∃ c, M.mem c R ∧
++          (∀ r, M.mem r R → Gs_follows_d true w T E V c r →
++            ∀ x, Re_d J L r x → M.mem x A) ∧
++          ∀ y, M.mem y R → GhSIn S y c →
++            ∃ r x, M.mem r R ∧ Gs_follows_d true w T E V c r ∧
++              Re_d J L r x ∧ M.mem x R ∧ GhSIn S x y ∧ GhSIn S y x := by
++  obtain ⟨B,base⟩ := seed_exists Z S S
++  let W := la_model_zf_l B Z base.transitive
++  let j := la_inner_l Z base.transitive
++  let e : FullMap (relativeModel Z B) M := ⟨Subtype.val,j.inj,j.full⟩
++  obtain ⟨ω,hw⟩ := ZF.exists_omega W
++  have eq : ω.val = w := KP.kp_omega_image_eq_l (ZF.modelsKP W) K e.map e.inj e.full hw real.1
++  have real' : Baire_d J ω.val R := eq.symm ▸ real
++  obtain ⟨T,E,V,L,H,g⟩ := s_game_exists W hw
++  have outer := s_game_image Z W e g
++  subst w
++  refine ⟨T.val,E.val,V.val,L.val,outer.finite,outer.numbers,outer.turns.left.1,?_⟩
++  intro A sub pos
++  obtainₛ P,read := ⟪r ∈ R | ∃ x ∈ A, Re_d(L.val,r,x) ∧ GhSIn(S,x,r)⟫ using J
++  have native := (ad_iff_l J Z.1 real' outer.finite).mp ad P (fun r rp => ((read r).mp rp).1)
++  have clock := (gs_parity_iff_l Z real'.1).mp outer.parity
++  have coded := (gs_det_iff_l Z real' outer.finite outer.numbers.function clock).mp native
++  rcases coded with ⟨c,cr,win⟩ | ⟨c,cr,win⟩
++  · refine ⟨c,cr,?_,?_⟩
++    · intro r rr play x rx
++      obtain ⟨_,u,ua,ru,_⟩ := (read r).mp (win r rr play)
++      exact re_unique_l J Z.1 ru rx ▸ ua
++    intro y yr cy
++    obtain ⟨r,rr,ry,play,yr',_⟩ := s_actual_play Z base g real' cr yr cy true
++    obtain ⟨_,x,xa,rx,xr⟩ := (read r).mp (win r rr play)
++    have lower := gh_s_subsequence Z base real'.1 L.property outer.turns.left.1
++      ((real'.2 r).mp rr) rx
++    exact ⟨r,x,rr,play,rx,sub _ xa,gh_s_in_trans Z yr' xr,gh_s_in_trans Z lower ry⟩
++  obtain ⟨x,xa,cx⟩ := pos c cr
++  obtain ⟨r,rr,rx,play,_,left⟩ := s_actual_play Z base g real' cr (sub _ xa) cx false
++  exact (win r rr play ((read r).mpr ⟨rr,x,xa,left,rx⟩)).elim
++
++#print axioms gh_s_pointed_ranges
+ #print axioms gh_s_degree_dichotomy
+ end UltimateL.Intro.RankMarker
