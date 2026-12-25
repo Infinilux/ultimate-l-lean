@@ -1,0 +1,7 @@
+'UltimateL.Intro.WeakCollapse.ProductLevy.singleton_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.singleton_small_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.ProductLevy.rstar_singleton_birth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
