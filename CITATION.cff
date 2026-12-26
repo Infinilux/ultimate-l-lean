@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this Lean formalization, cite the software and the original mathematical paper."
+type: software
+title: "Ultimate-L in Lean 4: formalization of The Failure of the Ultimate-L Conjecture"
+authors:
+  - name: "Infinilux/ultimate-l-lean contributors"
+contact:
+  - family-names: Ye
+    given-names: Haoxuan
+    alias: EgoFakeFantasy
+    orcid: "https://orcid.org/0009-0008-9573-5099"
+repository-code: "https://github.com/Infinilux/ultimate-l-lean"
+url: "https://github.com/Infinilux/ultimate-l-lean/tree/06e6783e9a88055f7b6e9bf021636a9c04424922"
+commit: "06e6783e9a88055f7b6e9bf021636a9c04424922"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - set theory
+  - large cardinals
+  - Ultimate-L
+  - Tower Sealing
+  - formal verification
+  - ZFC
+  - arXiv:2612.36019
+references:
+  - type: article
+    title: "The Failure of the Ultimate-L Conjecture"
+    authors:
+      - family-names: Poveda
+        given-names: Alejandro
+    year: 2026
+    url: "https://arxiv.org/abs/2612.36019"

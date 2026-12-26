@@ -1,5 +1,7 @@
 # Ultimate-L in Lean 4 / Ultimate-L 的 Lean 4 形式化
 
+Lean 4 formalization of Alejandro Poveda’s [*The Failure of the Ultimate-L Conjecture* (arXiv:2612.36019)](https://arxiv.org/abs/2612.36019). The mathematical theorem is Poveda’s; the AI-assisted Lean implementation is by the [repository contributors](https://github.com/Infinilux/ultimate-l-lean/graphs/contributors). Contributor contact: [EgoFakeFantasy](https://github.com/EgoFakeFantasy) ([ORCID](https://orcid.org/0009-0008-9573-5099)). See [CITATION.cff](CITATION.cff), [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
 **Verified release: Poveda §§3.7–3.9.** This branch combines the paper-side derivation and the fixed-model Woodin trace-separation result in a single Lean environment.
 
 本发布分支在同一个 Lean 工程中接通 Poveda 的 §3.7 和推论 3.8、3.9。原主种子模型、固定测试参数和读取方式均保留；§3.9 明确保留原论文的一致性前提。本结果不是无条件宣称 Ultimate-L 公理矛盾，也不声称完整形式化 Woodin 讲义的所有结论。
@@ -22,9 +24,11 @@ poveda39_final (con : Consistent conjectureTheory) :
   ¬ ∃ χ : UnarySchema 1, ProvesCandidate conjectureTheory χ
 ```
 
-**Independent cloud verification (2026-12-26):** all four strict checks passed; the build of `ExternalProofs` completed 18,678 jobs with zero warnings and errors. All 4,794 printed axiom-dependency entries were subsets of `propext`, `Classical.choice`, and `Quot.sound`; no `sorryAx` occurred in the check output. An independent reviewer also replayed the final source and checked all four final declaration types. See [verification details](verification/FINAL_RELEASE.md) and [proof map](docs/PROOF_MAP.md).
+**Independent cloud verification (2026-12-26):** all four strict checks passed; the build of `ExternalProofs` completed 18,678 jobs with zero warnings and errors. All 4,794 printed axiom-dependency entries were subsets of `propext`, `Classical.choice`, and `Quot.sound`; no `sorryAx` occurred in the check output. An independent reviewer also replayed the final source and checked all four final declaration types. See [verification details](https://github.com/Infinilux/ultimate-l-lean/blob/06e6783e9a88055f7b6e9bf021636a9c04424922/verification/FINAL_RELEASE.md) for the exact previously replayed commit and [proof map](docs/PROOF_MAP.md).
 
-The [main branch](https://github.com/Infinilux/ultimate-l-lean/tree/main) retains original paper-side development; [references](https://github.com/Infinilux/ultimate-l-lean/tree/references) retains cited results. This release branch joins only the needed dependency closure through additive modules, not by replacing or merging those two branches wholesale.
+The original independent verification is pinned at [06e6783](https://github.com/Infinilux/ultimate-l-lean/tree/06e6783e9a88055f7b6e9bf021636a9c04424922). The pre-integration paper-side main history remains available at [a191ccd](https://github.com/Infinilux/ultimate-l-lean/tree/a191ccdbadf6bf6634fc0827e5a9469e717b42cc). The [references branch](https://github.com/Infinilux/ultimate-l-lean/tree/references) retains cited results. New integration revisions must be verified separately; the pinned release log is not an automatic assertion about the new head.
+
+For a full project-origin declaration audit after both Lake build targets have completed, run `python3 scripts/check_all_axioms.py`. The audit selects every registered module by exact module origin and recursively checks all declaration axiom dependencies, including definitions and instances; it fails on missing imports or nonstandard axioms. This is a separate reproducible audit, not a GitHub Actions status claim.
 
 ## Historical references guide
 
