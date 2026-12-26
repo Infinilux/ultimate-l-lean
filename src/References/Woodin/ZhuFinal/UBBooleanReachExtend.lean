@@ -24,6 +24,8 @@ theorem reach_extend {w μ U E root z P q t i : M.Domain}
     (reach : ReachCode Z w μ U E root z P q)
     (tu : M.mem t U) (iμ : M.mem i μ) (idx : ChildIndex Z U E q t i) :
     ∃ P', ReachCode Z w μ U E root z P' t := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := zw
   obtain ⟨n,nw,H,pf,m,mw,suc,hf,zr,nq,walk⟩ := reach
   obtain ⟨m',P',m'w,pp,j,k,endP⟩ := ZF.fseq_end_exists_l I Z hw nw (fn0_function_l K pf) iμ
   have eqk := endP.prefix_sequence.2.2.2.eq Z.1 (fn0_function_l K pf).2.1

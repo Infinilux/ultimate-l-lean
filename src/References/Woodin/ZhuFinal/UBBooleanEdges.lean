@@ -39,6 +39,8 @@ theorem bool_edge_relation {w Y h τ F a b c d κ k H T U : M.Domain}
     (states : ∀ p, M.mem p U ↔ BoolState Z h k H T p) :
     ∃ E, Wf_rel_d U E ∧
       ∀ q p, Rd_entry_d q p E ↔ M.mem q U ∧ M.mem p U ∧ BoolEdge Z w Y h a b c d q p := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := κ
   obtainₛ P,prod := ⟪U × U⟫ using I
   obtainₛ E,cut := ⟪v ∈ P | ∃ q ∈ U, ∃ p ∈ U, kpair0_sat_l(v,q,p) ∧ BoolEdge(w,Y,h,a,b,c,d,q,p)⟫
   have read q p : Rd_entry_d q p E ↔ M.mem q U ∧ M.mem p U ∧ BoolEdge Z w Y h a b c d q p := by

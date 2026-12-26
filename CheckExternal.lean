@@ -10595,3 +10595,15 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.zhu_cor38_of_trace_derivation
 #check UltimateL.Intro.zhu_cor39_of_trace_derivation
 #print axioms UltimateL.Intro.zhu_cor39_of_trace_derivation
+
+/-! Auditing the independent renamed copies used by the final Zhu route. -/
+#check UltimateL.Intro.RankMarker.GhClosedPrewellBelow_zhu
+#check UltimateL.Intro.RankMarker.GhClosedRankBelow_zhu
+#print axioms UltimateL.Intro.RankMarker.gh_larson_name_full_pull_valid
+#print axioms UltimateL.Intro.RankMarker.gh_local_delta_bound_zhu
+#print axioms UltimateL.Intro.RankMarker.gh_local_prewellorder_bound_zhu
+#print axioms UltimateL.Intro.RankMarker.gh_local_prewellorder_code_carrier_zhu
+#print axioms UltimateL.Intro.RankMarker.gh_presented_norm_cardinal_bound_zhu
+#print axioms UltimateL.Intro.RankMarker.gh_presented_norm_quotient_zhu
+#print axioms UltimateL.Intro.RankMarker.gh_uniform_preorder_bound_zhu
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_last_coordinate_countable_zhu

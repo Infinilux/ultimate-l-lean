@@ -63,7 +63,7 @@ theorem vp_bounded_stage_function_capture (hw:W.IsOmega w)(ol:W.IsOrdinal lam)
   let KT:=ZF.modelsKP ZT
   let JT:=kp_pair_l KT
   obtain ⟨z,_,zw⟩:=hw.1.1
-  obtain ⟨inj,ji⟩:=ordinary_last_coordinate_countable CW t.low hw (eq.symm ▸ oγ) (eq.symm ▸ sg)
+  obtain ⟨inj,ji⟩:=ordinary_last_coordinate_countable_zhu CW t.low hw (eq.symm ▸ oγ) (eq.symm ▸ sg)
     ⟨z,(ol.mem κl).transitive w wκ z zw⟩ t.gen t.j t.ground
   have wT:=image_omega_kp_l t.j.map t.j.inj t.j.full Z KT hw
   have oκT: t.model.IsOrdinal (t.j.map κ):=(KP.kp_ord_image_l K KT t.j.map t.j.inj t.j.full).mp (ol.mem κl)

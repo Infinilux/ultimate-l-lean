@@ -31,6 +31,8 @@ theorem vp_induced_output_pullback {a b l z E T c B L z' E' T' cut Q P v y : M.D
     (bottom : ∀ i,M.mem i a → Rd_entry_d i z l → i=z)
     (out : VpGameOutput c B L z' E' T' P y) :
     VpIndexOutput a b l z E T y := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := zc
   obtain ⟨H,filter,hits,output⟩ := out
   obtainₛ F,fl := ⟪i ∈ a | ∃ q ∈ H,rd_entry0_sat_l(i,q,v)⟫
   have fs : M.MemberSubset F a := fun i fi=>((fl i).mp fi).1

@@ -29,6 +29,8 @@ theorem vp_common_hod_hc (e : FullMap M E) {w R : M.Domain} {T x : E.Domain}
         G b∧(∀ q,W.mem q Q→Entry_d W q b L)∧
         ∃ j : FullMap (extension_l W ZW Q L Q G) E,
           (∃ y,j.map y=x)∧∀ p y,Gval_d W Q L Q G p y→j.map y=p.val := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := real
   intro W ZW
   obtain ⟨o,oe,ow⟩ := real'.1.1.1
   obtain ⟨f,g,idx⟩ := kc_index_exists_l ZE real'.1

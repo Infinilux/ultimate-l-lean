@@ -31,6 +31,10 @@ theorem vp_frame_sub_transfer {w R L H N m n a t t' r r' x x' y y' : M.Domain}
     (rp : Rp_d J N y x t) (rp' : Rp_d J N y' x' t')
     (same : ∀ i,M.mem i n → ∀ q,Rd_entry_d i q r ↔ Rd_entry_d i q r')
     (at' : M.MemberSubset a t) : M.MemberSubset a t' := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := clock
+  have _ := np
+  have _ := real
   intro p pa
   obtain ⟨i,im,v,vw,ip⟩ := (fn0_of_function_l K af).1 p pa
   have pv : Rd_entry_d i v t := ⟨p,ip,at' p pa⟩

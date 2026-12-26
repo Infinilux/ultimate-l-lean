@@ -33,6 +33,8 @@ include hw ok index in
 theorem gh_unrestricted_sources :
     ∃ B L, Fn0_d I₀ B L ∧
       ∀ s X, Rd_entry_d s X L ↔ M.mem s I₀ ∧ GhSourceOf (M := M) ω P Q T κ s X := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := ok
   let φ : BinarySchema 5 := ⟨closedₛ ghSourceOf_m (.bound 2) (.bound 3) (.bound 4)
     (.bound 5) (.bound 6) (.bound 1) .newest⟩
   let ρ : Env M 5 := ⟨fun i => [ω,P,Q,T,κ].get i,fun _ => ω⟩
@@ -52,6 +54,8 @@ include hw wk ok index tab alpha in
 theorem gh_unrestricted_maps :
     ∃ B D, Fn0_d I₀ B D ∧
       ∀ s f, Rd_entry_d s f D ↔ M.mem s I₀ ∧ GhMapOf (M := M) ω P Q T κ F p s f := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := ok
   let φ : BinarySchema 7 := ⟨closedₛ ghMapOf_m (.bound 2) (.bound 3) (.bound 4)
     (.bound 5) (.bound 6) (.bound 7) (.bound 8) (.bound 1) .newest⟩
   let ρ : Env M 7 := ⟨fun i => [ω,P,Q,T,κ,F,p].get i,fun _ => ω⟩

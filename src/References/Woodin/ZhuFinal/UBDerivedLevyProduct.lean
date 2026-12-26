@@ -53,6 +53,8 @@ include CW in
 theorem vp_levy_decode_bound {T V i D B L b F R Γ:W.Domain}
     (tc:Tc_d T V) (h:VpLevyDecode T i D B L b F R Γ) :
     W.mem B V∧W.mem F V := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := CW
   obtain ⟨t,a₁,a₂,a₃,a₄,a₅,it,p₀,p₁,p₂,p₃,p₄,p₅⟩ := h
   obtain ⟨a,pa,aT⟩ := it
   have av := tc.1 T tc.2.1 a aT

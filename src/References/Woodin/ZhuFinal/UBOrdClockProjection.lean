@@ -17,6 +17,9 @@ theorem output_is_actual_prefix (hw : M.IsOmega w)
     (sk : Rd_entry_d s k L) (xf : Fn0_d w γ x) (sx : M.MemberSubset s x)
     (yr : M.mem y R) (xy : Rd_entry_d x y π) :
     Fn0_d k w v ∧ M.MemberSubset v y := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := hw
+  have _ := real
   obtain ⟨l,lw,sl,vf,a,au,sa,b,br,ab,vb⟩ := out
   obtain rfl := (fn0_function_l K clock).1.2 s k l sk sl
   obtain ⟨n,_,_,_,known,_⟩ := clockLaw s k sk

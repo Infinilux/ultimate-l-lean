@@ -106,6 +106,8 @@ theorem vp_strong_rank_contradiction {w D U F V X G P R B H z : M.Domain}
       ∃ p',M.mem p' P ∧ ∃ A,M.mem A U ∧
         ∀ d,M.mem d A → ∀ i,Rd_entry_d d i s → VpHere B d p i →
           ∃ a b,VpHere R d p a ∧ VpHere R d p' b ∧ M.mem b a) : False := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := oH
   obtain ⟨Prod,prod⟩ := KP.kprod_exists_l K D H
   obtainₛ W,wr := ⟪f ∈ 𝒫(Prod) | ∃ p ∈ P,VpRankFunction(D,H,R,p,z,f)⟫
   have rf p (pp : M.mem p P) : ∃ f,M.mem f W ∧ VpRankFunction D H R p z f := by

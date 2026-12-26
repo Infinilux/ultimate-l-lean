@@ -13,6 +13,8 @@ set_predicate HomPred / homPred_m (w s t) in M using Z, J, Z.1 :=
 include Z in
 theorem hom_predecessor (hw : M.IsOmega w) (finite : Fseq_space_d J w γ F) :
     ∃ B, Wf_rel_d F B ∧ ∀ s t,Rd_entry_d s t B ↔ M.mem s F ∧ M.mem t F ∧ HomPred Z w s t := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := hw
   obtainₛ B,_rel,br := ⟪s,t ∈ F | HomPred(w,s,t)⟫ using J
   obtainₛ (point) K₀,kf,kr := ⟪s ∈ F ↦ n ∈ w | Fn0_d(n,γ,s)⟫ using J
   case value =>

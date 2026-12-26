@@ -43,6 +43,8 @@ theorem hod_support_quotient {B R z A : (N).Domain} {G0 : M.Domain}
     (generic : Generic_d N B R z (fun p => M.mem p.val G0))
     (supp : Supp_d N B A) (Gsub : M.MemberSubset G0 B.val) :
     ∃ F Q L,HodSupportQuot Z S B R z A G0 F Q L := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := Gsub
   let G : (N).Domain → Prop := fun p => M.mem p.val G0
   let e : FullMap N M := ⟨Subtype.val,fun _ _ h => Subtype.ext h,
     fun a y => ⟨fun h => ⟨⟨y,ha_trans_l a.property h⟩,h,rfl⟩,

@@ -46,6 +46,9 @@ theorem hom_request_large {s v μ X C D n a ρ : M.Domain}
     (vote : ∀ s a,Rd_entry_d s a ρ → HomVoteChoice (M:=M) w γ p q L O T e Q τ Utab d s a)
     (follow : Gm_turn_d J false w n → Rd_entry_d s a ρ) :
     M.mem D μ := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := clock
+  have _ := isUltra
   classical
   by_cases own : Gm_turn_d J false w n
   · obtain ⟨c,cg,vc⟩ := hom_vote_from_large Z arena sf row vu fn sub ultra complete γk cu good

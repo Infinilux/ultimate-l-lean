@@ -94,7 +94,7 @@ theorem vp_pointed_positive_iff {w R S F B : M.Domain}
     (real : Baire_d J w R) (ad : AD_d J) (dc : Dc_d J w)
     (sord : ∀ q,M.mem q S → M.IsOrdinal q) (space : Fseq_space_d J w w F) :
     RelPositive R S B ↔ ∃ T,VpPointedPerfect (M:=M) R S F B T :=
-  ⟨vp_actual_pointed_perfect_tree Z real ad sord space,fun ⟨T,pointed⟩=>vp_pointed_tree_positive Z real dc space pointed⟩
+  ⟨vp_actual_pointed_perfect_tree Z real ad sord space,fun ⟨_T,pointed⟩=>vp_pointed_tree_positive Z real dc space pointed⟩
 
 #print axioms vp_pointed_positive_iff
 end UltimateL.HODSeat.RelativeDegree.Vopenka.Strong

@@ -37,7 +37,7 @@ private theorem countable_dense {P R Q U F X w} (O : Cond_order_d M P R P)
 
 /-- The check of any nonempty ordinal κ is countable on the *actual*
 κ-row at height κ+1; no regularity or cardinal assumption on κ. -/
-theorem ordinary_last_coordinate_countable {w κ β K P U : M.Domain}
+theorem ordinary_last_coordinate_countable_zhu {w κ β K P U : M.Domain}
     (high : Levy Z w β K P U) (hw : M.IsOmega w) (ob : M.IsOrdinal β)
     (succ : M.SuccessorOf β κ) (inh : ∃ t, M.mem t κ)
     {G : M.Domain → Prop} (g : Generic_d M P U P G) (e : FullMap M (extension_l M Z P U P G))
@@ -67,5 +67,5 @@ theorem ordinary_last_coordinate_countable {w κ β K P U : M.Domain}
   exact ⟨k,hk⟩
 
 
-#print axioms ordinary_last_coordinate_countable
+#print axioms ordinary_last_coordinate_countable_zhu
 end UltimateL.Intro.WeakCollapse.OrdinaryMeasures

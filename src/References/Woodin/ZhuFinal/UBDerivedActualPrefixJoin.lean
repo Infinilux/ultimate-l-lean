@@ -43,6 +43,9 @@ theorem vp_actual_prefix_join (j : FullMap W E)
           ∀ x : (extension_l (extension_l W ZW C R C H)
             (preserves_zf_l (short.order_l ZW) ZW small) (k.map D) (k.map U) (k.map D) G).Domain,
               ∃ y,s.map y=r.map x := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := d
+  have _ := hb
   let W' := extension_l W ZW C R C H
   let Z' := preserves_zf_l (short.order_l ZW) ZW small
   let Q := extension_l W' Z' (k.map D) (k.map U) (k.map D) G

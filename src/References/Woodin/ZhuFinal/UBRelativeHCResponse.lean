@@ -57,6 +57,9 @@ theorem vp_hc_response_positive {w o f g R S L H D s: M.Domain}
     (loc:∀ y,M.mem y R→∀ d,RelDegree R S y d→
       ∃ a b,Entry_d M d a s∧M.mem b R∧RelLe S b y∧HCDecoded (M:=M) w o f g b a) :
     ∃ B,M.MemberSubset B R∧RelPositive R S B∧∀ t,M.mem t B↔M.mem t R∧VpHCResponse Z w o f g R S L H s t := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := sf
+  have _ := space
   obtainₛ B,br := ⟪t∈R | VpHCResponse(w,o,f,g,R,S,L,H,s,t)⟫
   refine ⟨B,fun t tb=>((br t).mp tb).1,?_,br⟩
   intro y yr

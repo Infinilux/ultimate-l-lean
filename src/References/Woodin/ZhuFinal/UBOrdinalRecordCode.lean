@@ -71,6 +71,9 @@ theorem actual_record_decode (e : FullMap N M) {A C X : N.Domain} {T : M.Domain}
     (total : ∀ t, N.mem t X → ∃ c, R₀ t c)
     (inj : ∀ t s c, R t c → R s c → t=s)
     (uniq : ∀ t c d, R t c → R t d → c=d) : e.map A=T := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := W
+  have _ := uniq
   refine Z.1.eq_of_same_members _ _ fun p=>⟨?_,?_⟩
   · intro pa
     obtain ⟨t,ta,rfl⟩ := (e.full A p).mp pa

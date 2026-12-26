@@ -79,8 +79,8 @@ theorem vp_flat_exists {ω lam:W.Domain} (hw:W.IsOmega ω) (ol:W.IsOrdinal lam) 
 include CW in
 theorem vp_flat_order {ω lam Q S:W.Domain} (flat:VpFlatLevy CW ω lam Q S) : Cond_order_d W Q S Q :=
   ⟨fun p hp=>(flat.order p p).mpr ⟨hp,hp,Fp_le_d.refl_l J p⟩,
-    fun p q r hp hq hr pq qr=>(flat.order p r).mpr ⟨hp,hr,((flat.order p q).mp pq).2.2.trans_l J ((flat.order q r).mp qr).2.2⟩,
-    fun p hp h=>(KP.mem_irrefl_d K Q ((flat.order p Q).mp h).2.1).elim⟩
+    fun p q r hp _hq hr pq qr=>(flat.order p r).mpr ⟨hp,hr,((flat.order p q).mp pq).2.2.trans_l J ((flat.order q r).mp qr).2.2⟩,
+    fun p _hp h=>(KP.mem_irrefl_d K Q ((flat.order p Q).mp h).2.1).elim⟩
 
 set_predicate VpFlatten / vp_flatten_m (p q) in W :=
   ⟪∀ a,a∈q↔∃ i t,entry_sat_l(i,t,p)∧a∈t⟫
@@ -88,6 +88,8 @@ set_predicate VpFlatten / vp_flatten_m (p q) in W :=
 include CW in
 theorem vp_flatten_entry {p q ξ s:W.Domain} (h:VpFlatten p q) :
     Entry_d W ξ s q↔∃ i t,Entry_d W i t p∧Entry_d W ξ s t := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := CW
   constructor
   · rintro ⟨a,pair,aq⟩
     obtain ⟨i,t,it,aT⟩ := (h a).mp aq

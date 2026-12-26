@@ -21,6 +21,8 @@ set_predicate VpPointedNode / vpPointedNode_m (w R L H σ z N a) in M using Z,Z.
 theorem vp_pointed_frame_tree {w R L H σ z N F : M.Domain}
     (fs : Fseq_space_d J w w F) :
     ∃ U,Tree_d F U ∧ ∀ a,M.mem a U ↔ M.mem a F ∧ VpPointedNode Z w R L H σ z N a := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := fs
   obtainₛ U,law := ⟪a ∈ F | VpPointedNode(w,R,L,H,σ,z,N,a)⟫
   refine ⟨U,⟨fun a ha=>((law a).mp ha).1,fun a ha b bf sub=>?_⟩,law⟩
   obtain ⟨_,r,x,y,t,frame,rp,at'⟩ := (law a).mp ha
@@ -40,6 +42,9 @@ theorem vp_paired_prefix_matches {w R L H N b k t t' r r' x x' y y' : M.Domain}
     (∀ i,M.mem i k → ∀ a,Rd_entry_d i a x ↔ Rd_entry_d i a x') ∧
     (∀ i,M.mem i k → ∀ a,Rd_entry_d i a y ↔ Rd_entry_d i a y') ∧
     (∀ i,M.mem i k → ∀ a,Rd_entry_d i a r ↔ Rd_entry_d i a r') := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := rr
+  have _ := rr'
   obtain ⟨u,v,uf,vf,uv⟩ := rp_decode_l J Z np bf
   obtain ⟨uy,vx⟩ := (rp_subset_l J np uf vf uv qt).mp bt
   obtain ⟨uy',vx'⟩ := (rp_subset_l J np uf vf uv qt').mp bt'

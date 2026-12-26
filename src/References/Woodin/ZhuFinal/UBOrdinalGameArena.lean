@@ -18,6 +18,9 @@ theorem make_ordinal_arena {w X F J T : M.Domain}
       (∀ s t, Rd_entry_d s t E ↔ M.mem s F ∧ M.mem t F ∧ OrdArenaEdge Z w X s t) ∧
       (∀ s, M.mem s B ↔ M.mem s F ∧ ¬ M.mem s T) ∧
       (∀ s, M.mem s U ↔ M.mem s F ∧ OrdOpenTurn (M:=M) w X J s) := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := hw
+  have _ := space
   obtainₛ E,rel,er := ⟪s,t ∈ F | OrdArenaEdge(w,X,s,t)⟫ using I
   obtainₛ B,br := ⟪s ∈ F | s ∉ T⟫
   obtainₛ U,ur := ⟪s ∈ F | OrdOpenTurn(w,X,J,s)⟫
@@ -30,6 +33,9 @@ theorem arena_turn {w X F J s n U : M.Domain}
     (ur : ∀ s, M.mem s U ↔ M.mem s F ∧ OrdOpenTurn (M:=M) w X J s)
     (nw : M.mem n w) (sF : M.mem s F) (sf : M.IsSetFunctionFromTo I s n X) :
     M.mem s U ↔ ¬ M.mem n J := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := hw
+  have _ := space
   constructor
   · intro su
     obtain ⟨_,m,mw,mf,mj⟩ := (ur s).mp su

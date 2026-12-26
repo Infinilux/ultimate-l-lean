@@ -28,11 +28,11 @@ theorem vp_actual_aux_symmetric_reals_ord (e : FullMap M E) {w R : M.Domain} {T 
     (supply : VpHODCollapseSupply Z ZE e T w ω A A₀ P L) :
     let W := hb_model_l ZE T
     let ZW := hb_model_zf_l ZE T
-    let j : FullMap W E := ⟨Subtype.val,fun _ _ h=>Subtype.ext h,fun a y=>⟨fun h=>⟨⟨y,ha_trans_l a.property h⟩,h,rfl⟩,fun ⟨b,h,eq⟩=>eq ▸ h⟩⟩
+    let j : FullMap W E := ⟨Subtype.val,fun _ _ h=>Subtype.ext h,fun a y=>⟨fun h=>⟨⟨y,ha_trans_l a.property h⟩,h,rfl⟩,fun ⟨_b,h,eq⟩=>eq ▸ h⟩⟩
     ∃ Q U, (∃ p,E.mem p Q)∧∃ O : Cond_order_d E Q U Q,
       ∀ (G : E.Domain→Prop),(gen : Generic_d E Q U Q G)→
         let X := extension_l E ZE Q U Q G
-        let ZX := preserves_zf_l O ZE gen
+        let _ZX := preserves_zf_l O ZE gen
         ∃ k : FullMap E X,(∀ a,X.IsOrdinal a→∃ i,k.map i=a)∧∃ F : X.Domain,
           X.MemberSubset F (k.map P.val)∧
           ∃ (_ : Generic_d W P L P (fun q=>X.mem (k.map q.val) F)),

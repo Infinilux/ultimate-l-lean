@@ -39,6 +39,8 @@ theorem vp_canonical_real_support (j : FullMap W E) {ω : W.Domain} {P L : W.Dom
     (ground : ∀ a y,Gval_d W P L P (fun q=>E.mem (j.map q) H) a y→r.map y=j.map a)
     (xin : ∃ y,r.map y=x) :
     ∃ V τ : W.Domain,W.mem τ V∧Supp_d W P V∧Nv_value_d (M:=E) H (j.map V) (j.map τ) x := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := hw
   let B := extension_l W ZW P L P (fun q=>E.mem (j.map q) H)
   obtain ⟨b,bg⟩ := gen.inhabited
   obtain ⟨k₀,checks,kfull,ki⟩ := check_map_l O ZW gen bg

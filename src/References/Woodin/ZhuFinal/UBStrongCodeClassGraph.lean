@@ -16,6 +16,9 @@ theorem vp_class_map {D F V U X Q : M.Domain}
     ∃ π,M.IsSetFunctionFromTo J π X Q ∧
       (∀ f q,Rd_entry_d f q π ↔ M.mem f X ∧ RelClass U X f q) ∧
       M.IsSetSurjectiveOnto J π X Q := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := filter
+  have _ := secs
   let φ : BinarySchema 2 := ⟨closedₛ relClass_m (.bound 2) (.bound 3) (.bound 1) .newest⟩
   let ρ : Env M 2 := ⟨fun i=>[U,X].get i,fun _=>U⟩
   have read f q : φ.denote ρ f q ↔ RelClass U X f q := by
@@ -38,6 +41,8 @@ theorem vp_class_map_eq {D F V U X Q π f g q r : M.Domain}
     (law : ∀ f q,Rd_entry_d f q π ↔ M.mem f X ∧ RelClass U X f q)
     (fq : Rd_entry_d f q π) (gr : Rd_entry_d g r π) :
     q=r ↔ RelEq U f g := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := Q
   obtain ⟨fx,cf⟩ := (law f q).mp fq
   obtain ⟨gx,cg⟩ := (law g r).mp gr
   exact ⟨fun eq => (cf g).mp (eq.symm ▸ class_contains Z filter secs gx cg) |>.2,

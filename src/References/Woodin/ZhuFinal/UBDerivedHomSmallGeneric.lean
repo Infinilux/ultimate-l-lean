@@ -117,7 +117,7 @@ theorem vp_native_small_generic_after (hw:W.IsOmega w)(ol:W.IsOrdinal lam)
   let ZT:=ZFC.models_zf_l t.zfc
   let JT:=kp_pair_l (ZF.modelsKP ZT)
   obtain ⟨z,_,zw⟩:=hw.1.1
-  have counted:=ordinary_last_coordinate_countable CW t.low hw (eq.symm ▸ oγ) (eq.symm ▸ sg)
+  have counted:=ordinary_last_coordinate_countable_zhu CW t.low hw (eq.symm ▸ oγ) (eq.symm ▸ sg)
     ⟨z,(ol.mem δl).transitive w wδ z zw⟩ t.gen t.j t.ground
   obtain ⟨u,ui⟩:=boundS
   have sizeT:=image_injection_l (hEN:=ZT.1) (hPN:=KP.exists_pair (ZF.modelsKP ZT)) k.map k.inj k.full ui

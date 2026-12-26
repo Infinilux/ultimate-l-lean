@@ -124,6 +124,8 @@ theorem vp_generic_invariant_rep {w R S P L F I γ f : M.Domain} {G : M.Domain �
     (inv : ∀ h,M.mem h I ↔ M.mem h F ∧ VpInvariant (M:=M) S h)
     (ord : M.IsOrdinal γ) (ne : ∃ o,M.mem o γ) (ff : M.mem f F) :
     ∃ h,M.mem h I ∧ ∃ p,G p ∧ GroundEqOn f h p := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := w
   obtainₛ D,dr := ⟪p ∈ P | ∃ h ∈ I,∀ x ∈ p,∃ a,rd_entry0_sat_l(x,a,f) ∧ rd_entry0_sat_l(x,a,h)⟫
   obtain ⟨b,bg⟩ := gen.inhabited
   obtain ⟨o,og⟩ := ne

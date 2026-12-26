@@ -53,6 +53,8 @@ theorem vp_actual_collapse_retarget (j : FullMap W E)
         ∃ h : FullMap (extension_l W ZW Q T Q (fun q=>E.mem (j.map q) H)) E,
           (∀ a y,Gval_d W Q T Q (fun q=>E.mem (j.map q) H) a y→h.map y=j.map a)∧
           ∀ x : (extension_l W ZW P L P G).Domain,∃ y,h.map y=r.map x := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := LO
   have nz : a≠Q := fun eq=>KP.mem_irrefl_d KW Q (eq ▸ ha)
   obtain ⟨b,T₀,w,f,hb,ab,hT,hw',name⟩ := coll.name_l CW O ha nz
   obtain ⟨C,F,S,Γ,cone,ordC,fs,so,ordF,map⟩ := kripke_map_l CW O hw big sz name hb ab hT hw'

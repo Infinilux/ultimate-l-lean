@@ -28,6 +28,8 @@ theorem section_positive_digit {w R S T D U F G E Y g V : M.Domain}
     (sectionLaw : ∀ d v a,Rd_entry_d d v g → Rd_entry_d d a F → M.mem v a) :
     ∃ n,M.mem n w ∧ ∃ B,RelPositive R S B ∧
       ∀ x,M.mem x B ↔ M.mem x R ∧ RelDigit R S E g x n := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := ff
   have ultra := relative_martin_maximal Z real ad space law
   obtainₛ A,sa := ⟪d ∈ D | ∃ x ∈ G,RelDegree(R,S,x,d)⟫
   obtainₛ C,sc := ⟪d ∈ D | d ∉ A⟫
@@ -116,6 +118,9 @@ theorem section_code_unique_mod {w R S D U E T idx L H n c g h : M.Domain}
     (gfn : M.IsSetFunction J g) (hfn : M.IsSetFunction J h)
     (enum_fn : ∀ x e,Rd_entry_d x e E → M.IsSetFunction J e) :
     RelEq U g h := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := gfn
+  have _ := hfn
   obtain ⟨σ,dec⟩ := gs_decode_l J Z num.function.1 ((real.2 c).mp cr)
   obtain ⟨σ',eq,gw⟩ := gcode
   obtain rfl := re_unique_l J Z.1 eq (gs_decode_re Z num dec)

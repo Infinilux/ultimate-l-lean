@@ -29,7 +29,7 @@ theorem vp_mixed_subset_bounded_l {ω A P R W r S D:M.Domain}
     (sub:∀ y,(extension_l M hZF P R P G).mem y x→
       (extension_l M hZF P R P G).mem y (j D)) :
     ∃ n C L b,M.mem n ω∧Fp_stage_d hZF ω A n C L b∧
-      ∃ sg:Generic_d M C L C (fun p=>M.mem p C∧G p),
+      ∃ _sg:Generic_d M C L C (fun p=>M.mem p C∧G p),
       ∃ e:FullMap (extension_l M hZF C L C (fun p=>M.mem p C∧G p))
         (extension_l M hZF P R P G),
         (∀ a y,Gval_d M C L C (fun p=>M.mem p C∧G p) a y→e.map y=j a)∧

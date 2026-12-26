@@ -27,6 +27,9 @@ theorem vp_aux_union_generic (j : FullMap W E) {ω A A₀ P L F B : W.Domain} {Q
     (gen : Generic_d E Q U Q G)
     (hits : ∀ D,Dense_set_d W P L P D→∃ z n H a,G z∧KPair_d E z (j.map n) H∧E.mem (j.map a) H∧W.mem a D) :
     Generic_d W P L P (VpAuxUnion ZW j P G) := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := fa
+  have _ := hw
   have state z (gz : G z) := (vp_aux_state_read ZW ZE j prod table rows).mp ((qs z).mp (gen.proper z gz).1)
   have each {z n H q} (gz : G z) (pair : KPair_d E z (j.map n) H) (qh : E.mem (j.map q) H) : W.mem q P := by
     obtain ⟨n',H',C,S,hn,pt,stage,hs,g⟩ := state z gz
@@ -82,6 +85,8 @@ theorem vp_aux_union_projection (j : FullMap W E) {ω A A₀ P L n C S : W.Domai
     (gz : G z) (pair : KPair_d E z (j.map n) H) (small : Generic_d W C S C (fun q=>E.mem (j.map q) H))
     (gen : Generic_d W P L P (VpAuxUnion ZW j P G)) :
     ∀ p,W.mem p C→(E.mem (j.map p) H↔Fp_project_d J C (VpAuxUnion ZW j P G) p) := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := ZE
   have projected := prod.project_generic_l ZW hw hn fa stage gen
   have sub p (hp : E.mem (j.map p) H) : Fp_project_d J C (VpAuxUnion ZW j P G) p := by
     have pc := (small.proper p hp).1

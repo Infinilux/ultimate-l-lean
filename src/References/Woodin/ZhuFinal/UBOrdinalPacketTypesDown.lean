@@ -51,6 +51,9 @@ include Z W in
 theorem single_down (e : FullMap N M) {T : N.Domain} {p : M.Domain}
     (single : ∀ q, M.mem q (e.map T) ↔ q=p) :
     ∃ p₀, e.map p₀=p ∧ ∀ q, N.mem q T ↔ q=p₀ := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := W
+  have _ := Z
   obtain ⟨p₀,pt,ep⟩ := (e.full T p).mp ((single p).mpr rfl)
   exact ⟨p₀,ep,fun q=>⟨fun qt=>e.inj (((single _).mp (e.mem.mpr qt)).trans ep.symm),fun eq=>eq.symm ▸ pt⟩⟩
 

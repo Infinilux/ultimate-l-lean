@@ -39,6 +39,9 @@ theorem closed_empty_witness
     (br : ∀ s t,Rd_entry_d s t B₀ ↔ M.mem s F ∧ M.mem t F ∧ HomPred Z w s t)
     (law : ∀ t c,Rd_entry_d t c M₀ → HomWitnessStep (M:=M) V e o σ B₀ M₀ t c)
     {b : M.Domain} (eb : Rd_entry_d e b M₀) : b=e := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := ev
+  have _ := hw
   rcases law e b eb with ⟨s,u,se,su,pend⟩|h
   · obtain ⟨_,ef,a,n,m,end'⟩ := (br s e).mp se
     obtain ⟨k,kw,fn⟩ := (finite e).mp ef

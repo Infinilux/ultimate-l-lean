@@ -62,6 +62,9 @@ theorem weighted_name_actual_value {B R z b D τ : (N).Domain} {H : M.Domain}
     {x} {a : M.Domain} (tx : Qval_d N B R z (fun p => M.mem p.val H) τ x)
     (va : HodVal Z S B H τ a) :
     ∀ k,M.mem k a ↔ ∃ q,M.mem q H ∧ Rd_entry_d q k D.val := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := order
+  have _ := tx
   let e : FullMap N M := ⟨Subtype.val,fun _ _ h => Subtype.ext h,
     fun a y => ⟨fun h => ⟨⟨y,ha_trans_l a.property h⟩,h,rfl⟩,
       fun ⟨b,h,eq⟩ => eq ▸ h⟩⟩

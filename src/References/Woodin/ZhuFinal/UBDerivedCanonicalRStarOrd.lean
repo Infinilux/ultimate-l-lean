@@ -25,10 +25,10 @@ theorem vp_actual_inverse_rstar_ord (e : FullMap M E) {w R : M.Domain} {T : E.Do
     ∃ Q U,(∃ p,E.mem p Q)∧∃ O : Cond_order_d E Q U Q,
       ∀ (G : E.Domain→Prop),(gen : Generic_d E Q U Q G)→
         let X := extension_l E ZE Q U Q G
-        let ZX := preserves_zf_l O ZE gen
+        let _ZX := preserves_zf_l O ZE gen
         ∃ k : FullMap E X,(∀ a,X.IsOrdinal a→∃ i,k.map i=a)∧∃ F : X.Domain,
           X.MemberSubset F (k.map P.val)∧
-          ∃ g : Generic_d W P L P (fun q=>X.mem (k.map q.val) F),
+          ∃ _g : Generic_d W P L P (fun q=>X.mem (k.map q.val) F),
             ∃ r : FullMap (extension_l W ZW P L P (fun q=>X.mem (k.map q.val) F)) X,
               (∀ a y,Gval_d W P L P (fun q=>X.mem (k.map q.val) F) a y→r.map y=k.map a.val)∧
               ∃ σ Z₀,Rp_name_d ZW ω A P σ∧Qval_d W P L P (fun q=>X.mem (k.map q.val) F) σ Z₀∧
