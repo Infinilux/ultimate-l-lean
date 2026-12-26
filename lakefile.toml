@@ -20,6 +20,7 @@ globs = ["ExternalProofs"]
 name = "Integration"
 srcDir = "src/Integration"
 globs = [
+  "UltimateL_CofinalSteel",
   "UltimateL_DownstreamExtRep",
   "UltimateL_DownstreamGroundSound",
   "UltimateL_DownstreamMaster",
@@ -83,6 +84,11 @@ globs = [
 name = "PaperSection2"
 srcDir = "src/Paper/Section2"
 globs = [
+  "UltimateL_PiTwoTower",
+  "UltimateL_PiTwoSyntax",
+  "UltimateL_PiTwoNormal",
+  "UltimateL_PiTwoForcing",
+  "UltimateL_PiTwoBounds",
   "UltimateL_CaptureComplete",
   "UltimateL_CaptureModel",
   "UltimateL_Maximality",
@@ -3232,6 +3238,7 @@ globs = [
 name = "SupportMeasuredTrees"
 srcDir = "src/Support/MeasuredTrees"
 globs = [
+  "UltimateL_RQMarkedSystem",
   "UltimateL_TdBaseHit",
   "UltimateL_TdCoherence",
   "UltimateL_TdComplete",
