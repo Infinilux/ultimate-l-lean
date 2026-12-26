@@ -1,37 +1,35 @@
-# Ultimate-L 的 Lean 4 形式化
+# 通过种子截面检验迹分离
 
-本项目形式化 Alejandro Poveda 的 *The Failure of the Ultimate-L Conjecture*。**主结论仍有未证前提。** [证明路线](docs/PROOF_MAP.md) 逐项区分论文中的推导、引用的结果与本项目为 Lean 补写的证明。
+[论文主线](https://github.com/Infinilux/ultimate-l-lean/tree/main) · [引用证明](https://github.com/Infinilux/ultimate-l-lean/tree/references) · [固定模型与迹分离](https://github.com/Infinilux/ultimate-l-lean/tree/dot/woodin44-final-20261226) · [分支索引](https://github.com/Infinilux/ultimate-l-lean/blob/main/docs/BRANCHES.md)
 
-## 两条工作分支
+本分支是 Woodin 注 4.4 的一条备选路线，证明版本为 [15fe1baa](https://github.com/Infinilux/ultimate-l-lean/commit/15fe1baaa342b2b397a6718112b8eab46a6ddd09)。它把一个局部问题缩小到双重编码的像上。在指定的截面上，能否找到一个普遍 Baire 集，与原标记集合逐点给出相同答案？
 
-- [main](https://github.com/Infinilux/ultimate-l-lean/tree/main) 维护 Poveda 原文的推理，引用结果以显式前提接入。参见 [§3.7](src/Paper/Section3/UltimateL_PovedaWeakSealingCitation.lean) 和 [§3.8–3.9](src/Paper/Section3/UltimateL_PovedaCitation.lean)。
-- [references](https://github.com/Infinilux/ultimate-l-lean/tree/references) 补证 Steel、Woodin 等引用结果。[查看待接入的改动](https://github.com/Infinilux/ultimate-l-lean/compare/main...references)。
+## 已有的归约
 
-两条分支共享基础库和已接入的证明。协作者继续向 `main` 提交 PR。
+[GHFiniteStrict](src/References/Woodin/UltimateL_WoodinGHFiniteStrict.lean) 从有限基条件出发构造 HOD 中的标记图。`gh_finite_hod_graph` 只用到三项额外条件中的 `GhFiniteBasis`。后文通过 `include systems` 引入 `GhCodeSystems`。
 
-## 从哪里读
+[GHTraceStrict](src/References/Woodin/UltimateL_WoodinGHTraceStrict.lean) 给出三个相互关联的结论。
 
-| 要看什么 | 源码入口 | 证明范围 |
-| --- | --- | --- |
-| Poveda 的论文主线 | [第 2 节](src/Paper/Section2) · [第 3 节](src/Paper/Section3) | 定态塔、正向包含、比较及条件推论 |
-| Steel 反向包含 | [完整塔](src/References/Steel/UltimateL_SteelFullProof.lean) · [可数塔](src/References/Steel/UltimateL_SteelCriterion.lean) | 完整塔有独立证明，可数塔仍有缺口 |
-| Woodin 点态捕获 | [定理 2.7(1)](src/References/Woodin/UltimateL_WoodinBridge.lean) | 已接通条件推导，仍需证明下降条件 |
-| 项目补证 | [测度系统](src/Support/MeasureSystems) · [测度树](src/Support/MeasuredTrees) | 有限轨道、测度池、截面及下降见证 |
-| 各部分如何连接 | [下游组装](src/Integration/UltimateL_DownstreamMaster.lean) · [接口检查](CheckExternal.lean) | 显式列出保留的前提和模型范围 |
+| 定理 | 作用 |
+| --- | --- |
+| `gh_gamma_test_ub` | 在 `TopGamma` 和 `Trace` 等假设下，把限定于 Γ 的实数测试表示成普遍 Baire 集。 |
+| `gh_section_ub_of_match` | 若普遍 Baire 集 `C` 在 `y ↦ ((y, f), b)` 的编码像上与 `E` 一致，就能推出相应种子截面 `B` 具有普遍 Baire 性。 |
+| `gh_separation_of_no_escape` | 在 `GhFiniteBasis` 和 `¬ GhEscapingSection` 下推出 `Derives ultimateZFC (negative traceSentence)`。 |
 
-**正在协作** · [BaseHit 接口](src/Support/MeasuredTrees/UltimateL_TdBaseHit.lean) · [任务交接](docs/HANDOFF.md) · [提交 PR](CONTRIBUTING.md) · [目录索引](docs/MODULES.md)
+## 哪一步仍需证明
 
-## 构建与复验
+第二条定理中的 `agree` 是逐点一致的前提。第一条定理给出的集合还要满足这个前提，才能应用第二条。文件末尾的 `gh_trace_separation` 和 `gh_trace_strict` 仍接收 `GhFiniteBasis` 与 `GhCodeSystems`。沿固定标记双树路线得到的分离见 [PR #31](https://github.com/Infinilux/ultimate-l-lean/pull/31)。
 
-使用 [Lean 4.36.0](lean-toolchain) 和 [YesMetaZFC 固定版本](https://github.com/lanxinge/YesMetaZFC/tree/fdf328e5e071457225cbe981b98f7091b7e341b5)。在项目根目录执行
+## 在本分支复验
+
+在仓库根目录使用 Python 3.11+、[Lean 4.36.0](lean-toolchain) 和[锁定的 YesMetaZFC](lake-manifest.json)。
 
 ```sh
+python3 scripts/check_layout.py
 lake update
 lake --wfail build
 lake --wfail build ExternalProofs
 lake env lean -DwarningAsError=true CheckExternal.lean
 ```
 
-[默认入口](UltimateL.lean) 和[外部证明入口](ExternalProofs.lean) 保留原模块名。定理类型中的显式前提不会出现在 `#print axioms` 的输出中，复核时请同时查看二者。
-
-[历史记录](docs/history) · [v10 导入提交](https://github.com/Infinilux/ultimate-l-lean/commit/38f98151262541df5eb6a050cfecc90652de3d4d) · [构建流程](.github/workflows/lean-ci.yml)
+第一条命令检查模块登记和本地链接。两个构建目标分别对应 [UltimateL.lean](UltimateL.lean) 和 [ExternalProofs.lean](ExternalProofs.lean)。在 [CheckExternal.lean](CheckExternal.lean) 中同时看定理类型和 `#print axioms`，定理参数中的假设只在类型里显示。
