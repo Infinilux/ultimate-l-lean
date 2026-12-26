@@ -1,37 +1,33 @@
-# Ultimate-L 的 Lean 4 形式化
+# Martin–Steel 策略与固定真值路径
 
-本项目形式化 Alejandro Poveda 的 *The Failure of the Ultimate-L Conjecture*。**主结论仍有未证前提。** [证明路线](docs/PROOF_MAP.md) 逐项区分论文中的推导、引用的结果与本项目为 Lean 补写的证明。
+[论文主线](https://github.com/Infinilux/ultimate-l-lean/tree/main) · [引用证明](https://github.com/Infinilux/ultimate-l-lean/tree/references) · [固定模型与迹分离](https://github.com/Infinilux/ultimate-l-lean/tree/dot/woodin44-final-20261226) · [分支索引](https://github.com/Infinilux/ultimate-l-lean/blob/main/docs/BRANCHES.md)
 
-## 两条工作分支
+本分支保存 2026 年 12 月 23 日的证明版本 [ed99cf7f](https://github.com/Infinilux/ultimate-l-lean/commit/ed99cf7fb88300efdffb280c2030b21f36ef2de2)。两组结果分别处理测度塔上的可数相容性，以及带符号真值分歧在固定赋值空间里的下降。
 
-- [main](https://github.com/Infinilux/ultimate-l-lean/tree/main) 维护 Poveda 原文的推理，引用结果以显式前提接入。参见 [§3.7](src/Paper/Section3/UltimateL_PovedaWeakSealingCitation.lean) 和 [§3.8–3.9](src/Paper/Section3/UltimateL_PovedaCitation.lean)。
-- [references](https://github.com/Infinilux/ultimate-l-lean/tree/references) 补证 Steel、Woodin 等引用结果。[查看待接入的改动](https://github.com/Infinilux/ultimate-l-lean/compare/main...references)。
+## 从获胜策略得到一条分支
 
-两条分支共享基础库和已接入的证明。协作者继续向 `main` 提交 PR。
+[gh_martin_winning_strategies_thread](src/References/Woodin/UltimateL_WoodinGHMartinStrategyThread.lean) 从按层选定的获胜策略出发，构造一条函数 `b`。每个指定层的集合都含有 `b` 的一个相应长度的初段。接着读 [gh_martin_ballot_tower_complete](src/References/Woodin/UltimateL_WoodinGHMartinBallotTower.lean)，查看树、时钟、可数选择和比较数据如何进入塔完备性的证明。
 
-## 从哪里读
+若要直接使用从 Suslin 与余 Suslin 树到同质呈示的推论，见 `references` 中的[gh_martin_two_suslin](https://github.com/Infinilux/ultimate-l-lean/blob/79c084f9df3ff5845f623b4f91df620f3caba0c9/src/References/Woodin/UltimateL_WoodinGHMartinTwoSuslin.lean)。
 
-| 要看什么 | 源码入口 | 证明范围 |
-| --- | --- | --- |
-| Poveda 的论文主线 | [第 2 节](src/Paper/Section2) · [第 3 节](src/Paper/Section3) | 定态塔、正向包含、比较及条件推论 |
-| Steel 反向包含 | [完整塔](src/References/Steel/UltimateL_SteelFullProof.lean) · [可数塔](src/References/Steel/UltimateL_SteelCriterion.lean) | 完整塔有独立证明，可数塔仍有缺口 |
-| Woodin 点态捕获 | [定理 2.7(1)](src/References/Woodin/UltimateL_WoodinBridge.lean) | 已接通条件推导，仍需证明下降条件 |
-| 项目补证 | [测度系统](src/Support/MeasureSystems) · [测度树](src/Support/MeasuredTrees) | 有限轨道、测度池、截面及下降见证 |
-| 各部分如何连接 | [下游组装](src/Integration/UltimateL_DownstreamMaster.lean) · [接口检查](CheckExternal.lean) | 显式列出保留的前提和模型范围 |
+## 从真实分歧得到极小状态
 
-**正在协作** · [BaseHit 接口](src/Support/MeasuredTrees/UltimateL_TdBaseHit.lean) · [任务交接](docs/HANDOFF.md) · [提交 PR](CONTRIBUTING.md) · [目录索引](docs/MODULES.md)
+- [GHFixedTruthMinimum](src/References/Woodin/UltimateL_WoodinGHFixedTruthMinimum.lean) 定义 `GhFixedTruthState` 和 `GhFixedTruthMinimum`。限制的是路径离开指定赋值空间之前的部分，两个原真值表保持不变。
+- [GHFixedMinimumTransfer](src/References/Woodin/UltimateL_WoodinGHFixedMinimumTransfer.lean) 的 `gh_fixed_minimum_transfer` 分别使用两侧旧赋值上的 `GhTruthRows`，把同一个极小状态传至新的表。
+- [GHMovingPinnedTest](src/References/Woodin/UltimateL_WoodinGHMovingPinnedTest.lean) 给出移动编码中固定测试的读法。共同输入和带名极小元的后续分析见 [dot/4.4-verified-2026-12-23-batch8](https://github.com/Infinilux/ultimate-l-lean/tree/dot/4.4-verified-2026-12-23-batch8)。
 
-## 构建与复验
+比较版本时可先查 [GHMartinStemTransport](src/References/Woodin/UltimateL_WoodinGHMartinStemTransport.lean)。这个文件与[引用分支的版本](https://github.com/Infinilux/ultimate-l-lean/blob/79c084f9df3ff5845f623b4f91df620f3caba0c9/src/References/Woodin/UltimateL_WoodinGHMartinStemTransport.lean)有差异。
 
-使用 [Lean 4.36.0](lean-toolchain) 和 [YesMetaZFC 固定版本](https://github.com/lanxinge/YesMetaZFC/tree/fdf328e5e071457225cbe981b98f7091b7e341b5)。在项目根目录执行
+## 在本分支复验
+
+在仓库根目录使用 Python 3.11+、[Lean 4.36.0](lean-toolchain) 和[锁定的 YesMetaZFC](lake-manifest.json)。
 
 ```sh
+python3 scripts/check_layout.py
 lake update
 lake --wfail build
 lake --wfail build ExternalProofs
 lake env lean -DwarningAsError=true CheckExternal.lean
 ```
 
-[默认入口](UltimateL.lean) 和[外部证明入口](ExternalProofs.lean) 保留原模块名。定理类型中的显式前提不会出现在 `#print axioms` 的输出中，复核时请同时查看二者。
-
-[历史记录](docs/history) · [v10 导入提交](https://github.com/Infinilux/ultimate-l-lean/commit/38f98151262541df5eb6a050cfecc90652de3d4d) · [构建流程](.github/workflows/lean-ci.yml)
+第一条命令检查模块登记和本地链接。两个构建目标分别对应 [UltimateL.lean](UltimateL.lean) 和 [ExternalProofs.lean](ExternalProofs.lean)。在 [CheckExternal.lean](CheckExternal.lean) 中同时看定理类型和 `#print axioms`，定理参数中的假设只在类型里显示。
