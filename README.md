@@ -1,5 +1,9 @@
 # Ultimate-L 的 Lean 4 形式化
 
+> **Verified integrated release (2026-12-26):** [Poveda §§3.7–3.9 in one Lean 4 project](https://github.com/Infinilux/ultimate-l-lean/tree/06e6783e9a88055f7b6e9bf021636a9c04424922). The final Corollaries 3.8 and 3.9 are checked, with the original consistency premise retained for 3.9. [Independent verification and reproduction instructions](https://github.com/Infinilux/ultimate-l-lean/blob/06e6783e9a88055f7b6e9bf021636a9c04424922/verification/FINAL_RELEASE.md).
+>
+> **已验证的完整发布版：** [同一 Lean 工程中的 §3.7–3.9](https://github.com/Infinilux/ultimate-l-lean/tree/06e6783e9a88055f7b6e9bf021636a9c04424922)；四项严格云端检查及独立复验通过。PR #31 已合并到 `references`。以下保留本分支原有阅读路线；涉及分支间输入的旧说明不代表发布版仍有缺口。
+
 本项目用 Lean 4 形式化 Alejandro Poveda 的 [*The Failure of the Ultimate-L Conjecture*](https://alejandropovedaruzafa.com/wp-content/uploads/2026/12/Arxiv.pdf)。
 
 **本页对应 `main`，按 Poveda 的论文顺序组织。** [§3.7](src/Integration/UltimateL_Woodin49.lean) 已给出迹句的形式推导。§3.8 所需的反方向推导见 [PR #31](https://github.com/Infinilux/ultimate-l-lean/pull/31)，目标分支为 `references`。下表区分两个分支各自的结论。
