@@ -25,6 +25,10 @@ theorem vp_native_stage_commute {ω lam α β X P R Y₀ C S Y₁ D V:W.Domain}
         (extension_l W Z D V D (fun p=>W.mem p D∧g p)),
       (∀ τ y,Qval_d W C S C (fun p=>W.mem p C∧g p) τ y→Qval_d W D V D (fun p=>W.mem p D∧g p) τ (k.map y))∧
       ∀ y,j.map (k.map y)=i.map y := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := full
+  have _ := generic
+  have _ := ol
   have eq : (fun p=>W.mem p C∧W.mem p D∧g p)=(fun p=>W.mem p C∧g p) :=
     funext fun p=>propext ⟨fun h=>⟨h.1,h.2.2⟩,fun h=>⟨h.1,vp_levy_sub_condition CW sub large small h.1,h.2⟩⟩
   have data := vp_native_stage_extension CW hw oa sub large small lg
@@ -49,7 +53,7 @@ theorem vp_native_common_stage {ω lam α β X P R Y₀ C S Y₁ D V:W.Domain}
     ∃ γ Y₂ B L,W.mem γ lam∧Levy Z ω γ Y₂ B L∧
       let H := fun p=>W.mem p B∧g p
       let Z₀ := extension_l W Z B L B H
-      ∃ bg:Generic_d W B L B H,∃ s:FullMap Z₀ (extension_l W Z P R P g),
+      ∃ _bg:Generic_d W B L B H,∃ s:FullMap Z₀ (extension_l W Z P R P g),
         ∃ k:FullMap (extension_l W Z C S C (fun p=>W.mem p C∧g p)) Z₀,
           ∃ l:FullMap (extension_l W Z D V D (fun p=>W.mem p D∧g p)) Z₀,
             (∀ a,s.map (k.map a)=i.map a)∧(∀ a,s.map (l.map a)=j.map a) := by

@@ -24,6 +24,8 @@ include Z in
 theorem clock_monotone (a : OrdClockChoice (M:=M) w γ R U π s k)
     (b : OrdClockChoice (M:=M) w γ R U π t l) (kw : M.mem k w)
     (st : M.MemberSubset s t) : M.MemberSubset k l := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := Z
   obtain ⟨n,nw,sf,kn,kknown,_⟩ := a
   obtain ⟨m,mw,tf,_,_,max⟩ := b
   have nm : M.MemberSubset n m := by
@@ -40,6 +42,8 @@ theorem continuous_prefix_known {p : M.Domain}
     (pf : Fn0_d w γ p) (nw : M.mem n w) :
     ∃ m, M.mem m w ∧ M.MemberSubset n m ∧ ∃ s, Fn0_d m γ s ∧ M.MemberSubset s p ∧
       OrdKnown (M:=M) w R U π s n := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := real
   have pu := (runs p).mpr (fn0_function_l K pf)
   obtain ⟨k,kw,same⟩ := cont p pu n nw
   have ow := hw.isOrdinal K

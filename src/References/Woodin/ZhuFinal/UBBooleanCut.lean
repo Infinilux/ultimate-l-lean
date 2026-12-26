@@ -13,6 +13,9 @@ include Z in
 theorem nonwide_small {κ U E σ p q i : M.Domain} (oκ : M.IsOrdinal κ)
     (uκ : M.MemberSubset U κ) (oσ : M.IsOrdinal σ) (no : ¬ WideGate Z U E σ p)
     (idx : ChildIndex Z U E p q i) : M.mem i σ := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := oκ
+  have _ := uκ
   obtain ⟨S,R,α,F,ch,qi⟩ := idx
   obtain ⟨ss,rel,rr,oα,ff,wr,onto⟩ := ch
   have iα := (ff.bound_l qi).2

@@ -20,7 +20,7 @@ theorem vp_native_stage_extension {ω lam α X P R Y C S:W.Domain}
     let h := fun p=>W.mem p C∧g p
     let D := extension_l W Z C S C h
     let E := extension_l W Z P R P g
-    ∃ gl:Generic_d W C S C h,∃ i:FullMap D E,
+    ∃ _gl:Generic_d W C S C h,∃ i:FullMap D E,
       (∀ τ y,Qval_d W C S C h τ y→Qval_d W P R P g τ (i.map y))∧
       ∀ a y,Gval_d W C S C h a y→Gval_d W P R P g a (i.map y) := by
   intro h D E

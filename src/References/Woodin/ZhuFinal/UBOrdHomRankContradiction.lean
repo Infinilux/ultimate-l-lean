@@ -29,6 +29,8 @@ theorem hom_thread_rank_contradiction
     (hf : Fn0_d w p h)
     (thread : ∀ n k C,Rd_entry_d n k K₀ → Rd_entry_d n C D →
       ∃ b,M.mem b C ∧ Fn0_d k p b ∧ M.MemberSubset b h) : False := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := kf
   have ctx n (nw : M.mem n w) :
       ∃ s k b a z i,Fn0_d n γ s ∧ M.MemberSubset s x ∧ M.mem s F ∧
         Rd_entry_d s k L ∧ Fn0_d k p b ∧ M.MemberSubset b h ∧ M.mem b V ∧ Rd_entry_d n a x ∧

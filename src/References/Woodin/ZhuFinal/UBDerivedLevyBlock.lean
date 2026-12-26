@@ -29,14 +29,16 @@ structure VpLevyBlock (ω D κ B L : W.Domain) : Prop where
 include Z in
 theorem vp_levy_block_order {ω D κ B L : W.Domain} (block : VpLevyBlock Z ω D κ B L) : Cond_order_d W B L B :=
   ⟨fun p hp=>(block.order p p).mpr ⟨hp,hp,Fp_le_d.refl_l J p⟩,
-    fun p q r hp hq hr pq qr=>(block.order p r).mpr ⟨hp,hr,((block.order p q).mp pq).2.2.trans_l J ((block.order q r).mp qr).2.2⟩,
-    fun p hp h=>(KP.mem_irrefl_d K B ((block.order p B).mp h).2.1).elim⟩
+    fun p q r hp _hq hr pq qr=>(block.order p r).mpr ⟨hp,hr,((block.order p q).mp pq).2.2.trans_l J ((block.order q r).mp qr).2.2⟩,
+    fun p _hp h=>(KP.mem_irrefl_d K B ((block.order p B).mp h).2.1).elim⟩
 
 include Z in
 theorem vp_levy_block_exists {ω D κ a : W.Domain} (hw : W.IsOmega ω) (κD : W.mem κ D)
     (κcard : W.IsUncountableCardinal J ω κ) (suc : W.SuccessorOf a κ)
     (bound : W.MemberSubset D a) :
     ∃ B L,VpLevyBlock Z ω D κ B L∧W.CardinalLessOrEqual J B κ := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := κD
   obtain ⟨S,rows⟩ := ZF.fseq_space_exists_l J Z hw κ
   obtain ⟨X,prod⟩ := ZF.exists_cartesianProduct Z J D S
   obtain ⟨Y,pow⟩ := ZF.exists_powerSet Z X

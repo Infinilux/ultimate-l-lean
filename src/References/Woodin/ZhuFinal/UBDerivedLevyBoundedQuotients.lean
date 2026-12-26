@@ -14,6 +14,8 @@ set_option maxHeartbeats 7000000
 include ZX in
 theorem vp_full_compose {A B:Structure.{0}} (f:FullMap A B) (g:FullMap B X) :
     ∃ h:FullMap A X,∀ a,h.map a=g.map (f.map a) := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := ZX
   exact ⟨⟨g.map ∘ f.map,g.inj.comp f.inj,fun a y=>⟨fun hy=>by
     obtain ⟨b,ba,by₀⟩ := (g.full (f.map a) y).mp hy
     obtain ⟨c,ca,cb⟩ := (f.full a b).mp ba
@@ -32,7 +34,7 @@ theorem vp_native_bounded_quotient_iff (j:FullMap W X) {ω lam Y P R:W.Domain} {
       ∃ α Y₀ C S,W.mem α lam∧Levy Z ω α Y₀ C S∧
         let h := fun p=>W.mem p C∧X.mem (j.map p) f
         let D := extension_l W Z C S C h
-        ∃ gl:Generic_d W C S C h,∃ i:FullMap D (extension_l W Z P R P (fun p=>X.mem (j.map p) f)),
+        ∃ _gl:Generic_d W C S C h,∃ i:FullMap D (extension_l W Z P R P (fun p=>X.mem (j.map p) f)),
           (∀ τ y,Qval_d W C S C h τ y→Qval_d W P R P (fun p=>X.mem (j.map p) f) τ (i.map y))∧
           (∀ a y,Gval_d W C S C h a y→Gval_d W P R P (fun p=>X.mem (j.map p) f) a (i.map y))∧
           ∃ y,r.map (i.map y)=x := by

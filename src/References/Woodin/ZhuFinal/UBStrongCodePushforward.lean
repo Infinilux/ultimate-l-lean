@@ -29,6 +29,8 @@ theorem vp_induced_output_pushforward {a b l z E T c B L z' E' T' cut Q P v y : 
     (digit : ∀ i q k,Rd_entry_d i q v → M.mem i a → (Rd_entry_d i k T ↔ Rd_entry_d q k T'))
     (out : VpIndexOutput a b l z E T y) :
     VpGameOutput c B L z' E' T' P y := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := sb
   obtain ⟨H,filter,hits,output⟩ := out
   obtainₛ F,fl := ⟪q ∈ Q | ∃ i ∈ H,rd_entry0_sat_l(i,q,v)⟫
   have read i q (iq : Rd_entry_d i q v) : M.mem i H ↔ M.mem q F := by

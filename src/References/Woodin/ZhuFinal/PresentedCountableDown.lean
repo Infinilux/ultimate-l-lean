@@ -18,7 +18,7 @@ variable {w R θ η β L : M.Domain}
 
 include real ad dc th in
 set_option maxHeartbeats 2000000 in
-theorem gh_presented_norm_quotient (ord : M.IsOrdinal η)
+theorem gh_presented_norm_quotient_zhu (ord : M.IsOrdinal η)
     (norm : GhPresentedNorm Z w R θ η) (hf : M.IsSetFunctionFromTo J L η β)
     (ho : M.IsSetSurjectiveOnto J L η β) (nonempty : ∃ j, M.mem j β) :
     GhPresentedNorm Z w R θ β := by
@@ -56,7 +56,7 @@ theorem gh_presented_norm_quotient (ord : M.IsOrdinal η)
 
 include real ad dc th in
 set_option maxHeartbeats 2000000 in
-theorem gh_presented_norm_cardinal_bound (ord : M.IsOrdinal η)
+theorem gh_presented_norm_cardinal_bound_zhu (ord : M.IsOrdinal η)
     (norm : GhPresentedNorm Z w R θ η) (bound : M.CardinalLessOrEqual J β η)
     (nonempty : ∃ j, M.mem j β) : GhPresentedNorm Z w R θ β := by
   obtain ⟨H,fn,inj⟩ := bound
@@ -75,12 +75,12 @@ theorem gh_presented_norm_cardinal_bound (ord : M.IsOrdinal η)
     rintro k (hi|⟨eq,_⟩)
     · exact (hit ⟨k,hi⟩).elim
     exact eq.symm
-  apply gh_presented_norm_quotient Z real ad dc th ord norm lf _ ⟨o,ob⟩
+  apply gh_presented_norm_quotient_zhu Z real ad dc th ord norm lf _ ⟨o,ob⟩
   intro j jb
   obtain ⟨i,ih,ji⟩ := fn.2.2 j jb
   exact ⟨i,ih,(read _ _).mpr ⟨ih,.inl ⟨jb,ji⟩⟩⟩
 
 
-#print axioms gh_presented_norm_quotient
-#print axioms gh_presented_norm_cardinal_bound
+#print axioms gh_presented_norm_quotient_zhu
+#print axioms gh_presented_norm_cardinal_bound_zhu
 end UltimateL.Intro.RankMarker

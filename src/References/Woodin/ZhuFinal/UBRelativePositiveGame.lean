@@ -22,6 +22,8 @@ theorem relative_play_split {S w R T E σ c x L H : M.Domain}
     (b : Bool) :
     ∃ r,M.mem r R ∧ RelLe S r x ∧ Gm_follows_d J b w σ r ∧
       Re_d J (if b then H else L) r x := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := clock
   obtain ⟨A,seed⟩ := seed_exists Z S x
   let U := la_model_zf_l A Z seed.transitive
   let I := kp_pair_l (ZF.modelsKP U)

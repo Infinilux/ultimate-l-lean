@@ -36,7 +36,7 @@ theorem vp_actual_pair_collapse (j : FullMap W E)
     (generic : Generic_d (extension_l W ZW Q T Q H) (k.map P) (k.map L) (k.map P)
       (fun q=>E.mem (i.map q) G)) :
     ∃ F,E.MemberSubset F (j.map P)∧
-      ∃ gen : Generic_d W P L P (fun q=>E.mem (j.map q) F),
+      ∃ _gen : Generic_d W P L P (fun q=>E.mem (j.map q) F),
       ∃ r : FullMap (extension_l W ZW P L P (fun q=>E.mem (j.map q) F)) E,
         (∀ a y,Gval_d W P L P (fun q=>E.mem (j.map q) F) a y→r.map y=j.map a)∧
         ∀ x : (extension_l W ZW Q T Q H).Domain,∃ y,r.map y=i.map x := by

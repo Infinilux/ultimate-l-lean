@@ -28,6 +28,8 @@ theorem vp_body_containment {R F T U B C : M.Domain}
     (t : VpPerfectTree (M:=M) R F T) (u : VpPerfectTree (M:=M) R F U)
     (body : VpBody (M:=M) R F T B) (body' : VpBody (M:=M) R F U C) :
     M.MemberSubset T U ↔ M.MemberSubset B C := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := u
   constructor
   · intro tu x xb
     obtain ⟨xr,br⟩ := (body x).mp xb

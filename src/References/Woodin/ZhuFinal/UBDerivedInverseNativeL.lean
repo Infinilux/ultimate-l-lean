@@ -34,7 +34,7 @@ theorem vp_actual_inverse_native_L (e : FullMap M E) {w R S U₀ : M.Domain} {T 
       ∃ Qₐ Uₐ,(∃ p,E.mem p Qₐ)∧∃ O : Cond_order_d E Qₐ Uₐ Qₐ,
         ∀ (G : E.Domain→Prop),(gen : Generic_d E Qₐ Uₐ Qₐ G)→
           let X := extension_l E ZE Qₐ Uₐ Qₐ G
-          let ZX := preserves_zf_l O ZE gen
+          let _ZX := preserves_zf_l O ZE gen
           ∃ k : FullMap E X,
             let j' : FullMap W X := ⟨fun a=>k.map a.val,fun _ _ h=>Subtype.ext (k.inj h),
               fun a y=>⟨fun h=>by obtain ⟨b,ba,rfl⟩ := (k.full a.val y).mp h; exact ⟨⟨b,ha_trans_l a.property ba⟩,ba,rfl⟩,

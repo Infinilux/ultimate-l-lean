@@ -16,6 +16,8 @@ theorem vp_index_filter_equiv {a b C L z F T f g l z' E U H H' : M.Domain}
     (sub : M.MemberSubset H a) (sub' : M.MemberSubset H' C)
     (read : ∀ i p,Rd_entry_d i p f → (M.mem i H ↔ M.mem p H')) :
     VpFilter a l z' H ↔ VpFilter C L z H' := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := gg
   have total i ia : ∃ p,Rd_entry_d i p f := (ff.1.1.2.2 i ia).imp fun _ h => h.2
   have onto p pc : ∃ i,Rd_entry_d i p f := (ff.2 p pc).imp fun _ h => h.2
   have edge i j p q (ip : Rd_entry_d i p f) (jq : Rd_entry_d j q f) :
@@ -68,6 +70,8 @@ theorem vp_index_hits_equiv {a b C L z F T f g l z' E U H H' : M.Domain}
     (read : ∀ i p,Rd_entry_d i p f → (M.mem i H ↔ M.mem p H')) :
     (∀ i,M.mem i b → ∃ j,M.mem j H ∧ Rd_entry_d i j E) ↔
     (∀ D,M.mem D F → ∃ q,M.mem q H' ∧ M.mem q D) := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := sub
   constructor
   · intro hits D dF
     obtain ⟨i,ib,iD⟩ := gg.2 D dF

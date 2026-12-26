@@ -29,6 +29,8 @@ theorem vp_actual_dense_push_both (j : FullMap W E)
           (∀ a y,Gval_d W Q S w (fun q=>E.mem (j.map q) G) a y→s.map y=j.map a)∧
           (∀ x : (extension_l W ZW P R z H).Domain,∃ y,s.map y=r.map x)∧
           ∀ y : (extension_l W ZW Q S w (fun q=>E.mem (j.map q) G)).Domain,∃ x,r.map x=s.map y := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := ZE
   obtain ⟨g,iso⟩ := map.push_extension_l ZW O L ha top gen
   let A := extension_l W ZW P R z H
   let K := Push_generic_d Q S F H

@@ -31,7 +31,7 @@ theorem vp_actual_inverse_L (e : FullMap M E) {w R S U₀ : M.Domain} {T g : E.D
     ∃ Q U,(∃ p,E.mem p Q)∧∃ O : Cond_order_d E Q U Q,
       ∀ (G : E.Domain→Prop),(gen : Generic_d E Q U Q G)→
         let X := extension_l E ZE Q U Q G
-        let ZX := preserves_zf_l O ZE gen
+        let _ZX := preserves_zf_l O ZE gen
         ∃ k : FullMap E X,∃ F : X.Domain,
           X.MemberSubset F (k.map P.val)∧
           ∃ gg : Generic_d W P L P (fun q=>X.mem (k.map q.val) F),

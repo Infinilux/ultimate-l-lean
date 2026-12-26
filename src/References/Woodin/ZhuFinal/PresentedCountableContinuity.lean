@@ -54,7 +54,7 @@ theorem presented_countable_cofinal {w R θ κ S:M.Domain}
     GhPresentedNorm Z w R θ κ := by
   obtain ⟨h,B,E,H,ho,_,norm,su,hr⟩:=countable_sum_norm Z real ad dc th ord sf each
   obtain ⟨G,inj⟩:=sum_cofinal_injection Z real.1 sf cofinal su
-  exact gh_presented_norm_cardinal_bound Z real ad dc th ho norm
+  exact gh_presented_norm_cardinal_bound_zhu Z real ad dc th ho norm
     (ZF.exists_compositionInjection Z J inj hr.bij.1) ne
 
 #print axioms sum_cofinal_injection

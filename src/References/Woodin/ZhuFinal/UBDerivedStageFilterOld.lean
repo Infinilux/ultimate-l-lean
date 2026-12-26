@@ -89,7 +89,7 @@ theorem vp_bounded_stage_filter_old
   let JT := kp_pair_l KT
   have wt := image_omega_kp_l t.j.map t.j.inj t.j.full Z KT hw
   obtain ⟨z,_,zw⟩ := hw.1.1
-  obtain ⟨b,bi⟩ := ordinary_last_coordinate_countable CW t.low hw (te.symm ▸ oγ) (te.symm ▸ sg)
+  obtain ⟨b,bi⟩ := ordinary_last_coordinate_countable_zhu CW t.low hw (te.symm ▸ oγ) (te.symm ▸ sg)
     ⟨z,(ol.mem κl).transitive w wκ z zw⟩ t.gen t.j t.ground
   have inj₀ : t.model.IsSetInjectionFromTo JT (t.j.map F') (t.j.map V) (t.j.map κ) :=
     image_injection_l (hEN:=ZT.1) (hPN:=KP.exists_pair KT) t.j.map t.j.inj t.j.full fj'

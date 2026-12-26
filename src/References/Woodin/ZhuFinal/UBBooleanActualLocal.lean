@@ -22,7 +22,7 @@ theorem local_strict_carrier (e : FullMap N M) (inner : Im_d e.map)
       (∀ C, M.MemberSubset C (e.map μ) → ∃ c, e.map c=C) ∧
       (∀ α, GhClosedRankBelow Z (e.map R) (e.map Q) (e.map D) α → M.MemberSubset α (e.map σ)) := by
   have wordsM := image_fseq_l W Z e.map e.inj e.full real.1 upper.1 words
-  obtain ⟨σ,sθ,bound⟩ := gh_local_delta_bound Z W e inner real th upper wordsM (B:=B) (D:=D)
+  obtain ⟨σ,sθ,bound⟩ := gh_local_delta_bound_zhu Z W e inner real th upper wordsM (B:=B) (D:=D)
   obtain ⟨ν,vθ,sv⟩ := (gh_theta_limit W real th).2.2 σ sθ
   obtain ⟨μ,f,mo,wle,vle,fn,onto⟩ := gh_seed_norm W real th vθ
   have sμ : N.mem σ μ := vle.elim (fun eq=>eq ▸ sv) (fun vμ=>mo.transitive ν vμ σ sv)

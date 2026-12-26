@@ -47,6 +47,8 @@ theorem vp_native_common_tree_projection {ω lam α β X P R Y₀ C S Y₁ D V:W
             (∀ a,s.map (k.map a)=i.map a)∧(∀ a,s.map (l.map a)=j.map a)∧
             (Tp_projection_d JE (i.map w) (i.map w) (i.map Γ) (i.map F) (i.map T) (j.map y)↔
              Tp_projection_d JB (k.map w) (k.map w) (k.map Γ) (k.map F) (k.map T) (l.map y)) := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := og
   intro E ZE JE
   let D₀ := extension_l W Z C S C (fun p=>W.mem p C∧g p)
   let ZD := preserves_zf_l (Levy.poset Z small) Z sg

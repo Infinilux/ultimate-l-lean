@@ -48,6 +48,8 @@ theorem vp_supply_hartogs_exact (e:FullMap M E) {w h:M.Domain} {T:E.Domain}
       ∃ i κ,(hb_model_l ZE T).mem i ω∧Entry_d (hb_model_l ZE T) i κ A∧(hb_model_l ZE T).mem ξ κ)
     (ol:(hb_model_l ZE T).IsOrdinal lam) :
     lam.val=e.map h := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := ol
   let W := hb_model_l ZE T
   let ZW := hb_model_zf_l ZE T
   let KW := ZF.modelsKP ZW

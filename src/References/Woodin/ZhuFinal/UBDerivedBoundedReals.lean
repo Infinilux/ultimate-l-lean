@@ -65,6 +65,8 @@ theorem vp_bounded_reals_equal (e : FullMap M E) (j : FullMap W E) (k : FullMap 
     (hits : ∀ x,M.mem x R→∃ z,G z∧VpAuxHasReal (j.map ω) (j.map Ftab) T z (e.map x))
     (Fread : ∀ p,X.mem (k.map (j.map p)) F↔VpAuxUnion ZW j P G p) :
     ∀ x,X.mem x (k.map (e.map R))↔VpBoundedReal ZW j k ω A F x := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := real
   have we := (image_omega_kp_l j.map j.inj j.full ZW KE hw).eq_l ZE.1 real'.1
   intro x
   constructor

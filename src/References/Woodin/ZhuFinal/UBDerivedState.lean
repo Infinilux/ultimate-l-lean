@@ -45,6 +45,8 @@ theorem vp_aux_state_read (e : FullMap W E) {ω A P L F B : W.Domain} {p : E.Dom
     VpAuxState (e.map ω) (e.map F) p ↔
       ∃ n H C S,W.mem n ω∧KPair_d E p (e.map n) H∧Fp_prefix_d ZW ω A n C S∧
         E.MemberSubset H (e.map C)∧Generic_d W C S C (fun q=>E.mem (e.map q) H) := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := prod
   constructor
   · rintro ⟨n,nw,H,t,C,S,D,b,pt,nt,tc,bsd,gset⟩
     obtain ⟨n₀,tn,nt₀,en,et⟩ := image_entry_pull_l KW ZE.1 e.map e.inj e.full nt

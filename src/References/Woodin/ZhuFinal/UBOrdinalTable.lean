@@ -19,6 +19,8 @@ theorem ordinal_table_exists {n bnd H : M.Domain} (on : M.IsOrdinal n) (obnd : M
     (fn : M.IsSetFunction I H) (dom : M.IsDomainOf I n H)
     (row : ∀ i A, Rd_entry_d i A H → M.MemberSubset A bnd) :
     ∃ C, (∀ c, M.mem c C → M.IsOrdinal c) ∧ OrdinalTable Z H C := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := fn
   obtainₛ P,prod := ⟪n × bnd⟫ using I
   obtainₛ T,cut := ⟪p ∈ P | ∃ i ∈ n, ∃ a ∈ bnd, kpair0_sat_l(p,i,a) ∧
     ∃ A, rd_entry0_sat_l(i,A,H) ∧ a ∈ A⟫

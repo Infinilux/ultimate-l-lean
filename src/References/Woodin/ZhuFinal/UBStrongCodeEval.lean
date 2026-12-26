@@ -19,6 +19,8 @@ theorem vp_at_exists {w D F V U X Q p π d a n : M.Domain}
     (pf : M.IsSetFunctionFromTo J p w X) (πf : M.IsSetFunctionFromTo J π X Q)
     (dd : M.mem d D) (da : Rd_entry_d d a F) (nw : M.mem n w) :
     ∃ i q,M.mem i a ∧ M.mem q Q ∧ VpAt p π d n i q := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := U
   obtain ⟨f,fx,nf⟩ := pf.2.2 n nw
   obtain ⟨i,_,di⟩ := (fn0_function_l K ((secs f).mp fx).1).2.2 d dd
   obtain ⟨q,qq,fq⟩ := πf.2.2 f fx

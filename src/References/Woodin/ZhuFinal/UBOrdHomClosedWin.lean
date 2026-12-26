@@ -27,6 +27,8 @@ theorem hom_closed_win
     (digit : ∀ x c,Rd_entry_d x c τ → HomDigitChoice Z w γ F V e o σ d x c)
     (τfn : Fn0_d S γ τ) :
     ∃ ρ,OrdWinner Z true w γ F ρ (PullPay π P) := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := words
   obtain ⟨B₀,M₀,mf,br,law⟩ := closed_witness_table (o:=o) Z hw finite ev sig
   obtain ⟨ρ,st,read⟩ := closed_projected_strategy Z arena mf τfn
   refine ⟨ρ,st,fun x xf follow=>?_⟩

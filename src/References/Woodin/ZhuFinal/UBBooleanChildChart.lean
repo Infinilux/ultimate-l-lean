@@ -36,6 +36,9 @@ theorem child_chart_function_unique {κ U E p S R α F S' R' β G : M.Domain}
     (oκ : M.IsOrdinal κ) (uκ : M.MemberSubset U κ)
     (ch : ChildChart Z U E p S R α F) (ch' : ChildChart Z U E p S' R' β G) :
     F=G := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := oκ
+  have _ := uκ
   obtain ⟨ss,rel,rr,oα,ff,wr,onto⟩ := ch
   obtain ⟨ss',rel',rr',oβ,gg,wr',onto'⟩ := ch'
   obtain rfl := Z.1.eq_of_same_members S S' fun q=>(ss q).trans (ss' q).symm

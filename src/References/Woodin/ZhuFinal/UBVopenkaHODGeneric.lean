@@ -17,7 +17,7 @@ theorem vp_actual_hod_generic {S A x C L z O : M.Domain}
     (carrier : VpCarrier Z S A C) (law : VpOrder Z S A C L)
     (bottom : VpCode Z S A z O) (empty : ∀ y,¬ M.mem y O) :
     let H := hb_model_l Z S
-    let HZ := hb_model_zf_l Z S
+    let _HZ := hb_model_zf_l Z S
     ∃ (C' L' z' : H.Domain),C'.val=C ∧ L'.val=L ∧ z'.val=z ∧
       Cond_order_d H C' L' z' ∧
       Generic_d H C' L' z' (fun q => VpPoint Z S A C x q.val) := by

@@ -34,7 +34,7 @@ theorem vp_fixed_generic_absorption (j : FullMap W E)
     let A := extension_l W ZW Q T z Hs
     let ZA := preserves_zf_l smallO ZW small
     let I := kp_pair_l (ZF.modelsKP ZA)
-    let ZB := preserves_zf_l largeO ZW large
+    let _ZB := preserves_zf_l largeO ZW large
     ∃ k : FullMap W A,∃ i : FullMap A E,
       (∀ a,i.map (k.map a)=j.map a)∧
       (∀ b,Hs b→∀ a t,Check_d W b a t→Qval_d W Q T z Hs t (k.map a))∧
@@ -48,6 +48,8 @@ theorem vp_fixed_generic_absorption (j : FullMap W E)
             (∀ a y,Gval_d A P U P (fun q=>E.mem (i.map q) G) a y→f.map y=i.map a)∧
             ∀ x : (extension_l W ZW B L B (fun q=>E.mem (j.map q) F)).Domain,
               ∃ y,f.map y=r.map x := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := ZE
   let B' := extension_l W ZW B L B (fun q=>E.mem (j.map q) F)
   obtain ⟨b,bF⟩ := large.inhabited
   obtain ⟨k₀,checks,kfull,kinj⟩ := check_map_l largeO ZW large bF

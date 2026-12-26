@@ -18,6 +18,9 @@ theorem vp_overwrite_prefix {w n p f : M.Domain}
     ∃ g,M.IsSetFunctionFromTo J g w w ∧
       ∀ i a,Rd_entry_d i a g ↔ M.mem i w ∧
         ((M.mem i n ∧ Rd_entry_d i a p) ∨ (¬ M.mem i n ∧ Rd_entry_d i a f)) := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := hw
+  have _ := nw
   obtainₛ (point) g,gf,gr := ⟪i ∈ w ↦ a ∈ w |
     (i ∈ n ∧ rd_entry0_sat_l(i,a,p)) ∨ (i ∉ n ∧ rd_entry0_sat_l(i,a,f))⟫ using J
   case value =>

@@ -38,6 +38,8 @@ theorem vp_positive_generic_fixed_rank (e : FullMap M E)
       ∀ f g a b,Rd_entry_d (e.map f) a Q → Rd_entry_d (e.map g) b Q →
         (a=b ↔ ∃ p,E.mem (e.map p) H ∧ GroundEqOn f g p) ∧
         (E.mem a b ↔ ∃ p,E.mem (e.map p) H ∧ GroundMemOn f g p) := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := dc
   obtain ⟨o,og⟩ := ne
   obtain ⟨f0,ff0,_⟩ := fn0_constant_l K (A:=R) og
   obtain ⟨P0,C,T,quo⟩ := positive_factor_quotient Z ZE e real pc order hsub gen

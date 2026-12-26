@@ -19,6 +19,9 @@ theorem record_decode_read (e : FullMap N M) {A C X : N.Domain} {T : M.Domain}
     (total : ∀ t, N.mem t X → ∃ c, R₀ t c)
     (uniq : ∀ t c d, R t c → R t d → c=d) :
     ∀ c, N.mem c C ↔ ∃ t, N.mem t A ∧ R₀ t c := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := W
+  have _ := Z
   intro c
   constructor
   · intro cc

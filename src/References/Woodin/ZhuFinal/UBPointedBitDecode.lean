@@ -41,6 +41,8 @@ include Z W in
 theorem vp_leftbit_image (e : FullMap N M) {w U L C n : N.Domain}
     (cf : N.IsSetFunctionFromTo I C w U) (nw : N.mem n w) :
     VpLeftBit (M:=N) L C n ↔ VpLeftBit (M:=M) (e.map L) (e.map C) (e.map n) := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := nw
   have ent i a f : Rd_entry_d i a f ↔ Rd_entry_d (e.map i) (e.map a) (e.map f) :=
     image_entry_iff_l e.map e.inj e.full (KP.exists_pair K0) Z.1 i a f
   constructor

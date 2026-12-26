@@ -20,6 +20,10 @@ theorem ordinal_policy {w X F J E B U Q H r a : M.Domain}
     (attr : RankedAttractor Z F E B U Q H r)
     (er : ∀ s t, Rd_entry_d s t E ↔ M.mem s F ∧ M.mem t F ∧ OrdArenaEdge Z w X s t) :
     ∃ σ, Fn0_d F X σ ∧ ∀ s x, Rd_entry_d s x σ → AttrMove Z w X F U B Q r s x := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := J
+  have _ := hw
+  have _ := space
   classical
   have total s (sF : M.mem s F) : ∃ x, M.mem x X ∧ AttrMove Z w X F U B Q r s x := by
     by_cases sQ : M.mem s Q

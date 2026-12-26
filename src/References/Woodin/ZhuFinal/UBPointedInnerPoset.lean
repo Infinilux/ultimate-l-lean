@@ -18,9 +18,9 @@ theorem vp_subset_cond_order {P L : M.Domain}
     (law : ∀ p q,Rd_entry_d p q L ↔ M.mem p P ∧ M.mem q P ∧ M.MemberSubset p q) :
     Cond_order_d M P L P :=
   ⟨fun p pp=>(law p p).mpr ⟨pp,pp,fun _ h=>h⟩,
-    fun p q r pp qq rr pq qr=>(law p r).mpr ⟨pp,rr,
+    fun p q r pp _qq rr pq qr=>(law p r).mpr ⟨pp,rr,
       fun x xp=>((law q r).mp qr).2.2 x (((law p q).mp pq).2.2 x xp)⟩,
-    fun p pp pq=>(KP.mem_irrefl_d K P ((law p P).mp pq).2.1).elim⟩
+    fun p _pp pq=>(KP.mem_irrefl_d K P ((law p P).mp pq).2.1).elim⟩
 
 include W in
 /-- Construct the pointed-tree poset inside the actual same-real

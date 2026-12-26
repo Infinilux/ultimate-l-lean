@@ -23,7 +23,7 @@ theorem vp_aux_hits_all (e : FullMap M E) {w R : M.Domain} {T Q U : E.Domain} {G
     (order : ∀ q p,Entry_d E q p U↔E.mem q Q∧E.mem p Q∧VpAuxLower ZE q p)
     (gen : Generic_d E Q U Q G) :
     let W := hb_model_l ZE T
-    let ZW := hb_model_zf_l ZE T
+    let _ZW := hb_model_zf_l ZE T
     (∀ D,Dense_set_d W P L P D→∃ (z : E.Domain) (n : W.Domain) (H : E.Domain) (a : W.Domain),G z∧KPair_d E z n.val H∧E.mem a.val H∧W.mem a D)∧
     (∀ x,M.mem x R→∃ z,G z∧VpAuxHasReal ω.val F.val T z (e.map x)) := by
   intro W ZW

@@ -49,6 +49,8 @@ theorem vp_finite_split_down (e : FullMap N M) {w R F T : N.Domain} {R' : M.Doma
     (perfect : VpPerfectTree (M:=M) R' (e.map F) (e.map T)) :
     ∀ a,N.mem a T → ∃ b c,N.mem b T ∧ N.mem c T ∧
       N.MemberSubset a b ∧ N.MemberSubset a c ∧ Inc_d I b c := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := R
   intro a at'
   obtain ⟨b,c,bt,ct,ab,ac,inc⟩ := vp_perfect_finite_split Z real
     (finite_natural_space_image Z W e hw space) perfect (e.map a) (e.mem.mpr at')

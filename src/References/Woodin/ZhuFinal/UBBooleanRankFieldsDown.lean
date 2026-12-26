@@ -23,6 +23,10 @@ theorem rank_fields_down (e : FullMap N M) (inner : Im_d e.map)
       Wf_rel_d a e' ∧ (∀ p, N.mem p O → ∃ s j, KPair_d N p s j ∧ (∃ n, N.mem n w ∧ Fn0_d n w s) ∧ ∃ i v, N.mem i w ∧ N.mem v w ∧ KPair_d N j i v) ∧
       ∀ x y, M.mem x R → M.mem y R → Rd_entry_d x y F →
         ∀ i v, Rd_entry_d i v y ↔ ReadResponse (e.map O) x i v := by
+  -- Keep the existing public parameter for compatibility.
+  have _ := B
+  have _ := P
+  have _ := g
   obtain ⟨a,e',c,d,ea,ee,ec,ed,wf⟩ := small_diagram_fields_down Z W e hw oμ wμ words powers diag
   obtain ⟨δ',eδ⟩ := inner.ord δ oδ
   obtain ⟨z',z'δ,ez⟩ := (e.full δ' z).mp (eδ.symm ▸ zδ)
