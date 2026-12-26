@@ -1,0 +1,39 @@
+import ColumnHCDecodeUnique
+namespace UltimateL.RouteCol
+open YesMetaZFC.SetTheory Definitional.Project InnerModel InnerModel.Relative Descriptive Internal Pmax LargeCardinal FilterZF
+open YesMetaZFC.Model.Forcing.Internal UltimateL.Sealing
+variable {W Q M : Structure.{0}} (T : W.Models ZF) (V : Q.Models ZF) (Z : M.Models ZF)
+local_alias "I" => kp_pair_l (ZF.modelsKP T)
+local_alias "J" => kp_pair_l (ZF.modelsKP Z)
+local_alias "L" => kp_pair_l (ZF.modelsKP V)
+
+include T V Z in
+theorem hc_capture_actual_code (e : FullMap W M) (j : FullMap Q M)
+    {w : W.Domain} {v p f' g' : Q.Domain} (hw : W.IsOmega w) (hv : Q.IsOmega v)
+    (pe : ∀ x,¬ Q.mem x p) (idx' : Kc_index_d L v f' g')
+    (capture : ∀ b,Fn0_d w w b → ∃ c,j.map c=e.map b)
+    {x : W.Domain} (hc : HCActual (M:=W) w x) :
+    ∃ b c a,Fn0_d w w b ∧ j.map c=e.map b ∧ HCDecoded (M:=Q) v p f' g' c a ∧ j.map a=e.map x := by
+  obtain ⟨o,oe,ow⟩ := hw.1.1
+  obtain ⟨f,g,idx⟩ := kc_index_exists_l T hw
+  obtain ⟨S,h,cover⟩ := hc
+  obtain ⟨b,D,F,bb,code⟩ := kc_object_encode_l T hw ow idx cover
+  obtain ⟨c,ce⟩ := capture b bb.1
+  have ew := image_omega_kp_l e.map e.inj e.full T (ZF.modelsKP Z) hw
+  have jw := image_omega_kp_l j.map j.inj j.full V (ZF.modelsKP Z) hv
+  have we : e.map w=j.map v := ew.eq_l Z.1 jw
+  have oe' : e.map o=j.map p := by
+    apply Z.1.eq_of_same_members
+    intro a
+    exact ⟨fun h=>by obtain ⟨u,uo,_⟩:=(e.full o a).mp h; exact (oe u uo).elim,
+      fun h=>by obtain ⟨u,up,_⟩:=(j.full p a).mp h; exact (pe u up).elim⟩
+  have ix := Kc_index_d.image_l T Z e.map e.inj e.full hw idx
+  have jx := Kc_index_d.image_l V Z j.map j.inj j.full hv idx'
+  obtain ⟨fe,ge⟩ := kc_index_unique Z (we ▸ ix) jx
+  have carry := Kc_iso_d.image_l T Z e.map e.inj e.full code
+  rw [we,oe',fe,ge,←ce] at carry
+  have cb : Fn0_d v v c := (rq_fn_image_l V Z j.map j.inj j.full v v c).mpr (we ▸ ce.symm ▸ (rq_fn_image_l T Z e.map e.inj e.full w w b).mp bb.1)
+  obtain ⟨a,S,Y,G,cert,eq⟩ := hc_pull_code_cert V Z j hv idx' cb carry
+  exact ⟨b,c,a,bb.1,ce,⟨S,Y,G,cert⟩,eq⟩
+#print axioms hc_capture_actual_code
+end UltimateL.RouteCol
