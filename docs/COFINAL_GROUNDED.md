@@ -56,7 +56,7 @@
 
 关键是到第二个扩张 $E[K]$ 中取并。`stage_union_common_ambient` 在那里构造真正的 Lévy 滤子 $H$，并给出 $E$ 与 $M[H]$ 在旧序数上对齐的嵌入。这样无需假设外部选取的链在 $E$ 中成集。`LocalCapture.alignedCuts` 将共同外模型与双向读取合并。
 
-[matchingUB 和 countable_matching](../src/Integration/UltimateL_MatchingUB.lean) 分别给出原定义的良基版本和任意外部可数模型的匹配。`towerAndMatching` 将后者与极大性、可数塔 Steel 反向包含组装。[woodin49](../src/Integration/UltimateL_Woodin49.lean) 给出 `Derives ZFC WeakCollapse.weakSentence`，`poveda37_derivation` 给出 `Derives (withWoodins supercompactSentence) traceSentence`。第 3.8、3.9 节还需要 `WoodinChoice`，不可证性推论保留一致性前提。
+[matchingUB 和 countable_matching](../src/Integration/UltimateL_MatchingUB.lean) 分别给出原定义的良基版本和任意外部可数模型的匹配。`towerAndMatching` 将后者与极大性、可数塔 Steel 反向包含组装。[woodin49](../src/Integration/UltimateL_Woodin49.lean) 给出 `Derives ZFC WeakCollapse.weakSentence`，`poveda37_derivation` 给出 `Derives (withWoodins supercompactSentence) traceSentence`。第 3.8、3.9 节还需分离结论。`WoodinChoice` 是充分条件之一，其他路线见[交接表](HANDOFF.md)。不可证性推论保留一致性前提。
 
 ## 另一条较强的表示路线
 

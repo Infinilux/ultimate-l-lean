@@ -1,6 +1,8 @@
-# Ultimate-L：两个开放接口的原文对照
+# Steel 与 Woodin 的原文出处
 
-核对日期：2026-12-22。Poveda 的[作者出版目录第 35 项](https://alejandropovedaruzafa.com/publications/)标为 Submitted (2026)，链接到 [18 页手稿](https://alejandropovedaruzafa.com/wp-content/uploads/2026/12/Arxiv.pdf)。以下页码和编号对应这份手稿。本文只核对出处和形式化接口，不主张填补了任何证明缺口。
+本文保留核对时的文献页码。当前进度见[证明路线](PROOF_MAP.md)，可数塔反向包含的独立证明见[可数塔与基模型恢复](COFINAL_GROUNDED.md)。
+
+2026-12-22 核对时，Poveda 的[作者出版目录第 35 项](https://alejandropovedaruzafa.com/publications/)标为 Submitted (2026)，链接到 [18 页手稿](https://alejandropovedaruzafa.com/wp-content/uploads/2026/12/Arxiv.pdf)。以下页码和编号对应这份手稿。
 
 ## §3.4 可数塔的反向包含
 
