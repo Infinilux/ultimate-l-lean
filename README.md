@@ -1,4 +1,34 @@
-# Ultimate-L 引用证明 · Steel 与 Woodin
+# Ultimate-L in Lean 4 / Ultimate-L 的 Lean 4 形式化
+
+**Verified release: Poveda §§3.7–3.9.** This branch combines the paper-side derivation and the fixed-model Woodin trace-separation result in a single Lean environment.
+
+本发布分支在同一个 Lean 工程中接通 Poveda 的 §3.7 和推论 3.8、3.9。原主种子模型、固定测试参数和读取方式均保留；§3.9 明确保留原论文的一致性前提。本结果不是无条件宣称 Ultimate-L 公理矛盾，也不声称完整形式化 Woodin 讲义的所有结论。
+
+| Result | Lean entry point |
+| --- | --- |
+| §3.7 trace derivation | [`poveda37_derivation`](src/Integration/UltimateL_Woodin49.lean) |
+| Fixed-model SCS witness | [`zhu_actual_fixed_scs_reflection`](src/References/Woodin/ZhuFinal/ColumnZhuActualFixedEndpoint.lean) |
+| Woodin trace separation | [`zhu_ultimate_trace_separation`](src/References/Woodin/ZhuFinal/ColumnZhuUltimateTraceSeparation.lean) |
+| Corollary 3.8 | [`poveda38_final`](src/Integration/UltimateL_PovedaFinal.lean) |
+| Corollary 3.9 | [`poveda39_final`](src/Integration/UltimateL_PovedaFinal.lean) |
+
+The final types are:
+
+```lean
+poveda37_derivation : Derives (withWoodins supercompactSentence) traceSentence
+zhu_ultimate_trace_separation : Derives ultimateZFC (negative traceSentence)
+poveda38_final : Cor38
+poveda39_final (con : Consistent conjectureTheory) :
+  ¬ ∃ χ : UnarySchema 1, ProvesCandidate conjectureTheory χ
+```
+
+**Independent cloud verification (2026-12-26):** all four strict checks passed; the build of `ExternalProofs` completed 18,678 jobs with zero warnings and errors. All 4,794 printed axiom-dependency entries were subsets of `propext`, `Classical.choice`, and `Quot.sound`; no `sorryAx` occurred in the check output. An independent reviewer also replayed the final source and checked all four final declaration types. See [verification details](verification/FINAL_RELEASE.md) and [proof map](docs/PROOF_MAP.md).
+
+The [main branch](https://github.com/Infinilux/ultimate-l-lean/tree/main) retains original paper-side development; [references](https://github.com/Infinilux/ultimate-l-lean/tree/references) retains cited results. This release branch joins only the needed dependency closure through additive modules, not by replacing or merging those two branches wholesale.
+
+## Historical references guide
+
+The following section preserves the collaborators' earlier branch-specific reading guide. Its statements about pre-release or draft status refer to the historical revisions linked there, not to the verified release endpoints above.
 
 **阅读范围**　[references](https://github.com/Infinilux/ultimate-l-lean/tree/references) 汇集 Steel 与 Woodin 的引用证明。[main](https://github.com/Infinilux/ultimate-l-lean/tree/main) 给出 Poveda 原文的推导。[PR #31](https://github.com/Infinilux/ultimate-l-lean/pull/31) 将固定标记见证用于迹分离，目标为 `references`。下文分别标出各段证明所在的版本。
 
