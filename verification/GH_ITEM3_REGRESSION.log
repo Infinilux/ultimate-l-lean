@@ -1,0 +1,27 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+YesMetaZFC: fdf328e5e071457225cbe981b98f7091b7e341b5, binary archive checked against release SHA256SUMS
+YesMetaZFC-x86_64-unknown-linux-gnu.tar.gz: OK
+Per-module invocation: lean -j2 -DwarningAsError=true -o <output>.olean <module>.lean, in dependency order.
+Targets: ExternalProofs, CheckExternal. Existing unchanged dependencies reused.
+Checked 2301 Lean modules and 272 local links.
+Default entry point: lean -j2 -DwarningAsError=true UltimateL.lean; exit 0.
+Baseline: references 1053760 + 21 attachment source modules + 52 new modules
+Existing Lean proof body preserved: public visibility for OrdinaryMeasures.absorbed_pair only
+Registration: additive only (ExternalProofs.lean, CheckExternal.lean, lakefile.toml)
+Verified complete Lean source set and configuration (byte-for-byte): 2304 Lean files
+SHA256 of sorted complete Lean source + configuration hashes: 85ea96fe1a2608991472dbcf48af6d0737009c024981beabea29694074fbf3fa
+Strict dependency regression: 2304 nodes; 1506 rebuilt; 798 cached; 0 failed/blocked.
+Strict entry points: ExternalProofs, CheckExternal; compiled objects present for every project source.
+Re-ran six declaration types and axiom audits: byte-for-byte equal to GH_ITEM3_CHECKED.log.
+CheckExternal: parsed 3872 axiom lists and 108 axiom-free reports.
+Axioms appearing in these lists: Classical.choice, Quot.sound, propext
+SHA256 of raw CheckExternal stdout: 7a66ec703b26d898d0a6228b6d8bd975937cc0c6b27e55baf1da4a80515f3d0b
+Source manifest: 53/53 verified against compiled sources.
+Source manifest: 53/53 verified against staged sources.
+Axiom audit (Item3Audit.lean):
+'UltimateL.Intro.RankMarker.gh_ub_fixed_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_ub_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_traced_scale_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_traced_rank_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_traced_infinity_borel_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_traced_local_ad_plus_checked' depends on axioms: [propext, Classical.choice, Quot.sound]

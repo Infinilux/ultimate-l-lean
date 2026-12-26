@@ -1,0 +1,73 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lean -j2 -DwarningAsError=true Item3Audit.lean
+UltimateL.Intro.RankMarker.gh_ub_fixed_presentation {M : YesMetaZFC.SetTheory.Structure}
+  (C : M.Models YesMetaZFC.SetTheory.ZFC)
+  (pc : YesMetaZFC.SetTheory.LargeCardinal.Wd_proper_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯))
+  {w R B δ V : M.Domain}
+  (real : YesMetaZFC.SetTheory.Descriptive.Baire_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w R)
+  (sub : M.MemberSubset B R) (ub : UniversalBaire w R B)
+  (wd : YesMetaZFC.SetTheory.LargeCardinal.Woodin_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) δ)
+  (rank : YesMetaZFC.SetTheory.V_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) δ V) : GhUBFixedPresentation C w V B
+UltimateL.Intro.RankMarker.gh_ub_scale {M : YesMetaZFC.SetTheory.Structure} (C : M.Models YesMetaZFC.SetTheory.ZFC)
+  (count : ∃ g, Function.Surjective g)
+  (pc : YesMetaZFC.SetTheory.LargeCardinal.Wd_proper_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯)) {w R B : M.Domain}
+  (real : YesMetaZFC.SetTheory.Descriptive.Baire_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) w R)
+  (sub : M.MemberSubset B R) (ub : UniversalBaire w R B) : GhIndividuallyUBScale C w R B
+UltimateL.Intro.RankMarker.gh_traced_scale_source : GhTracedScaleSource
+UltimateL.Intro.RankMarker.gh_traced_rank_source : GhTracedRankSource
+UltimateL.Intro.RankMarker.gh_traced_infinity_borel_checked :
+  GhTraced fun {L} Z R => ∀ (B : L.Domain), L.MemberSubset B R → GhLocalInfinityBorel Z R B
+UltimateL.Intro.RankMarker.gh_traced_local_ad_plus_checked : GhTraced fun {L} Z R => GhLocalADPlus Z R
+def UltimateL.Intro.RankMarker.GhTracedScaleSource : Prop :=
+∀ (M : YesMetaZFC.SetTheory.Structure) (C : M.Models YesMetaZFC.SetTheory.ZFC),
+  (∃ f, Function.Surjective f) →
+    YesMetaZFC.SetTheory.LargeCardinal.Wd_proper_d (pairs C) →
+      M.SatisfiesSentence traceSentence →
+        ∀ {w R A S : M.Domain},
+          YesMetaZFC.SetTheory.Descriptive.Baire_d (pairs C) w R →
+            M.MemberSubset A R → UniversalBaire w R A → Seed A R S → GhLocalScaleSource C w R S
+def UltimateL.Intro.RankMarker.GhTracedRankSource : Prop :=
+∀ (M : YesMetaZFC.SetTheory.Structure) (C : M.Models YesMetaZFC.SetTheory.ZFC),
+  (∃ f, Function.Surjective f) →
+    YesMetaZFC.SetTheory.LargeCardinal.Wd_proper_d (pairs C) →
+      ∀ {w R Γ T : M.Domain},
+        YesMetaZFC.SetTheory.Descriptive.Baire_d (pairs C) w R →
+          TopGamma w R Γ →
+            Sealing.Trace R Γ →
+              ∀ (big : Seed Γ R T),
+                have Z := ⋯;
+                have WD := ⋯;
+                have P := YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯;
+                ∀ (v θ : (YesMetaZFC.SetTheory.InnerModel.Relative.la_model_l T ⋯).Domain),
+                  YesMetaZFC.SetTheory.Descriptive.Baire_d P v (Seed.real Z big) →
+                    Theta P (Seed.real Z big) θ → GhOrdinalRankTest WD v (Seed.real Z big) θ
+def UltimateL.Intro.RankMarker.GhTraced : ({L : YesMetaZFC.SetTheory.Structure} →
+    L.Models YesMetaZFC.SetTheory.ZF → L.Domain → Prop) →
+  Prop :=
+fun test =>
+  ∀ (V : YesMetaZFC.SetTheory.Structure) (C : V.Models YesMetaZFC.SetTheory.ZFC),
+    (∃ f, Function.Surjective f) →
+      YesMetaZFC.SetTheory.LargeCardinal.Wd_proper_d (pairs C) →
+        V.SatisfiesSentence traceSentence →
+          ∀ {ω R A S : V.Domain},
+            YesMetaZFC.SetTheory.Descriptive.Baire_d (pairs C) ω R →
+              V.MemberSubset A R →
+                UniversalBaire ω R A →
+                  ∀ (t : Seed A R S),
+                    have D := ⋯;
+                    test ⋯ (Seed.real D t)
+def UltimateL.Intro.RankMarker.GhLocalADPlus : {M : YesMetaZFC.SetTheory.Structure} →
+  M.Models YesMetaZFC.SetTheory.ZF → M.Domain → Prop :=
+fun {M} Z R =>
+  YesMetaZFC.SetTheory.Descriptive.AD_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) ∧
+    (∀ (B : M.Domain), M.MemberSubset B R → GhLocalInfinityBorel Z R B) ∧
+      ∃ v θ,
+        YesMetaZFC.SetTheory.Descriptive.Baire_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) v R ∧
+          Theta (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) R θ ∧
+            YesMetaZFC.SetTheory.Dc_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯) v ∧ GhOrdinalDeterminacy Z v R θ
+'UltimateL.Intro.RankMarker.gh_ub_fixed_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_ub_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_traced_scale_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_traced_rank_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_traced_infinity_borel_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_traced_local_ad_plus_checked' depends on axioms: [propext, Classical.choice, Quot.sound]

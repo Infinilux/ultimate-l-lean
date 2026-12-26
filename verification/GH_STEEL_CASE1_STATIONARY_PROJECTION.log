@@ -1,0 +1,15 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Strict Lean (warnings as errors): UltimateL_WoodinDerivedHCFirstRead.lean
+'UltimateL.Intro.WeakCollapse.hc_first_read_full_same_reals_ordinals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.WeakCollapse.hc_first_read_of_aligned_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strict Lean (warnings as errors): UltimateL_WoodinGHSteelStationaryProjection.lean
+'UltimateL.Intro.RankMarker.gh_steel_ct_first_read_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_steel_ct_case1_stationary_read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_steel_ct_pair_projection_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_steel_ct_pair_parameter_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 2861 Lean modules and 346 local links.
+Whole-repository Lean was not rerun for this targeted integration.

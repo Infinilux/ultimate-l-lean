@@ -1,0 +1,8 @@
+lean 4.36.0 -DwarningAsError=true UltimateL_WoodinSteelInitialSegmentRecovery.lean
+'UltimateL.Intro.RankMarker.SteelCaseTwo.initial_segment_carried' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean 4.36.0 -DwarningAsError=true UltimateL_WoodinSteelProperGenerator.lean
+'UltimateL.Intro.RankMarker.SteelCaseTwo.outside_single_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean 4.36.0 -DwarningAsError=true UltimateL_WoodinSteelCaseTwoGenerator.lean
+'UltimateL.Intro.RankMarker.SteelCaseTwo.higher_generator' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,35 +1,38 @@
-# §3.8–3.9 证明交接
+# 当前交接
 
-[首页](../README.md) · [证明路线](PROOF_MAP.md) · [提交 PR](../CONTRIBUTING.md) · [接口检查](../CheckExternal.lean)
+[证明路线](PROOF_MAP.md) · [提交 PR](../CONTRIBUTING.md) · [早期记录](history)
 
-## 从主线结论反查前提
+[§§3.8–3.9 标记迹交接：两个输入、四项待办及已排除的路线](GH_MARKED_TRACE_HANDOFF.md)
 
-先看 [UltimateL.Intro](../src/Paper/Section3/UltimateL_Intro_Main.lean) 的两个定理。它们共用 `NativeInputs.{0}` 和 `CountableSeparation`。
+## 分支
 
-- §3.8 的 `native_cor38` 给出 `Derives ultimateZFC (negative supercompactSentence)`。
-- §3.9 的 `native_no_definable_candidate` 再用 `Consistent conjectureTheory`，得到 `¬ ∃ χ : UnarySchema 1, ProvesCandidate conjectureTheory χ`。
+原文推理在 [main](https://github.com/Infinilux/ultimate-l-lean/tree/main) 上维护，引用定理在 [references](https://github.com/Infinilux/ultimate-l-lean/tree/references) 上补证。协作者的 PR 仍以 `main` 为目标。参考[原文出处](collab-source-map.md)和[两条分支的差异](https://github.com/Infinilux/ultimate-l-lean/compare/main...references)。
 
-[WeakCollapse.trace_tests](../src/Integration/UltimateL_Woodin49.lean) 经 [TraceTests.inputs](../src/Paper/Section3/UltimateL_WoodinSealing.lean) 已提供第一项。**直接路线剩下的输入是 `CountableSeparation`**。它要求对每个外部可数、满足相应 Ultimate 条件的 ZFC 模型，在给定实数空间和 `TopGamma` 时推出 `¬ Trace`。这里不能加上外部良基性。
+## BaseHit 协作入口
 
-## 新证明能接到哪一步
+从 [TdBaseHit](../src/Support/MeasuredTrees/UltimateL_TdBaseHit.lean) 的 `InternalRealTower.sections_iff_buildTdTower_base_preimage` 开始。相关构造见 [TdSections](../src/Support/MeasuredTrees/UltimateL_TdSections.lean) 和 [TdTowerBuild](../src/Support/MeasuredTrees/UltimateL_TdTowerBuild.lean)。
 
-下表按 PR 实际导出的结论选择入口。各行给出可选路线，无需同时证明所有条件。
+- 已有 `base_tag_preimage_exists` 构造原像集合。等价引理把截面条件转为这个集合属于相应测度。
+- 仍需对实际构造的树证明每个内部自然数对应的原像有测度一。任意给定的树可能没有节点，证明必须用到所选树与测度的联系。
+- 请保留原有定义，给出核心定理的完整类型和 `#print axioms` 结果。若定理仍接收测度一命中作为参数，请标为条件归约。
 
-| 新证明提供什么 | 在哪里使用 | 复核要点 |
-| --- | --- | --- |
-| `CountableSeparation` | [§3.8 和 §3.9](../src/Paper/Section3/UltimateL_Intro_Main.lean) | 与 `WeakCollapse.trace_tests.inputs` 一起传给上述两个定理。 |
-| `Derives ultimateZFC (negative traceSentence)` | [references 的标记迹路线](https://github.com/Infinilux/ultimate-l-lean/blob/references/docs/GH_MARKED_TRACE_HANDOFF.md) | 检查导出定理是否仍需局部下降、反射或见证等参数。用 Lean 展示如何从否定迹句推出主线的分离结论或最终推论。 |
-| `WoodinFree` 或 `WoodinChoice` | [选择、自由超滤与分离](../src/Support/Descriptive/UltimateL_Intro_Separation.lean) | `WoodinChoice.free` 将选择公理化为自由超滤的存在性。若已证明 `WoodinFree`，可直接用 `WoodinFree.separation` 得到分离。 |
-| `CodedDescentAtGap` 或 `UniformCodedBuilder` | [点态捕获及下游组装](../src/Integration/UltimateL_DownstreamMaster.lean) | `MinimalObligations.all_main_results` 使用前者。`CodedBuilderObligations.toMinimal` 把后者转为前者。完整的 [CodedDescent](../src/References/Woodin/UltimateL_WoodinBridge.lean) 也是充分条件。 |
+## 本分支的接入点
 
-## 已接入的工作
+- [TdMeasuredPresentation](../src/Support/MeasuredTrees/UltimateL_TdMeasuredPresentation.lean) 中的 `SupportedBaseHit` 写明所用树、测度表和轨道递归。给出这一命题的证明后，`groundSound_of_supported_base_hit` 可以接出 `GroundSound`。
+- [SteelOldSupport](../src/Support/Normalization/UltimateL_SteelOldSupport.lean) 已证明 `normalized_iff_represents`。扩张中可使用任意支撑和编号。[SteelExtensionReduction](../src/Support/Normalization/UltimateL_SteelExtensionReduction.lean) 的 `recover_of_represents` 从所有完备度的表示恢复同一个塔内集合。
+- 同一文件的 `extensionRepresentation_iff_tree_cardinals` 把剩余目标等价地化成扩张里的问题。给定满足 `TreeBaire` 的实数集和任意内部基数 κ，构造 `Represents`。此等价没有给出所求测度。
+- [可数标签路线](../src/References/Steel/UltimateL_SteelPullback.lean) 已证明 `countable_tree_pair_preimages`，适用于商模型中至多可数的标签集。一般标签仍缺证明，见 [OneLocalTest](../src/References/Steel/UltimateL_SteelOneTest.lean)。
 
-- [可数塔与坍缩匹配](COFINAL_GROUNDED.md)给出 `countableTowerSteel` 和 `countable_matching`。[towerAndMatching](../src/Integration/UltimateL_MatchingUB.lean) 把它们与极大性合在一起。
-- [Woodin 4.9(2) 和 §3.7](../src/Integration/UltimateL_Woodin49.lean) 分别给出 `woodin49` 和 `poveda37_derivation`。后者的类型为 `Derives (withWoodins supercompactSentence) traceSentence`。
-- [BaseHit 证明](BASE_HIT.md)经 [exists_base_hit](../src/Support/MeasuredTrees/UltimateL_TdHitProjection.lean)、[measured_tree](../src/Support/MeasuredTrees/UltimateL_TdMeasuredRepresentation.lean) 得到 [groundSound](../src/Support/MeasuredTrees/UltimateL_TdGroundSound.lean)。[steel_of_systems](../src/References/Steel/UltimateL_SteelCriterion.lean) 仍使用 `ExtensionRepresentation`。主线的可数塔证明走独立路线，已绕开这个输入。
+## 原文等待的引用证明
 
-## 从 references 接入 main
+| 原文入口 | 本分支需要提供的输入 |
+| --- | --- |
+| [§3.7](../src/Paper/Section3/UltimateL_PovedaWeakSealingCitation.lean) | Woodin 4.9(2) 对应 `Derives ZFC WeakCollapse.weakSentence`。塔反向包含、极大性和匹配另列在 `TowerAndMatching`。 |
+| [§3.8–3.9](../src/Paper/Section3/UltimateL_PovedaCitation.lean) | Woodin 注 4.4 的选择结论 `WoodinChoice`。原文的推理还使用 `TraceTests`。 |
 
-先核对[分支差异](https://github.com/Infinilux/ultimate-l-lean/compare/main...references)和新定理的依赖。两个分支各有独立进展，尤其要保留 `main` 上的 §2.1、§3.7 和下游组装。合并共享文件时逐项核对模块、导入和接口测试，避免整份覆盖。具体操作见[贡献指南](../CONTRIBUTING.md)。
+## 相关证明路线
 
-[历史交接](history/HANDOFF.md)和 [v10 日志](../verification)记录旧版本。复核新证明时请使用对应提交的构建结果。
+1. [扩张侧测度表示](../src/References/Steel/UltimateL_SteelCriterion.lean) 需要从普遍贝尔性得到所需完备度的相干测度系统。补完 BaseHit 后，此问题仍需解决。
+2. [Woodin 点态捕获](../src/References/Woodin/UltimateL_WoodinBridge.lean) 的最终目标为 `Derives ultimateZFC pointwiseSentence`。当前路线需要 `CodedDescent`，不能附加外部良基性。
+
+[下游组装](../src/Integration/UltimateL_DownstreamMaster.lean) 另外列出了比较和主结论需要的输入。[旧日志](../verification) 记录的是导入版本。当下的验证以对应提交的 CI 为准。

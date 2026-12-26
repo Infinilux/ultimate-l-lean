@@ -1,0 +1,30 @@
+'UltimateL.Intro.RankMarker.gh_larson_actual_arithmetic_measure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_larson_actual_omega_two_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_larson_read_numbered_degree_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_larson_exact_of_actual_low_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_larson_direct_row_exact_of_low_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_larson_9_4_of_strong_ordinal_code' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_larson_original_payoff_direct_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_larson_native_source_of_comparison_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_larson_comparison_row_exact_of_low_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_larson_original_payoff_comparison_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

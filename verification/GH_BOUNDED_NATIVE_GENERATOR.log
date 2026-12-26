@@ -1,0 +1,20 @@
+Lean 4.36.0 Windows; strict targeted replay (prebuilt dependencies)
+Checking UltimateL_WoodinGHBoundedGeneratorCode.lean
+'UltimateL.Intro.RankMarker.gh_compressed_boolean_bounded_pure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_bounded_infinity_borel_of_diagram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_bounded_infinity_borel_of_suslin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_traced_bounded_infinity_borel_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Checking UltimateL_WoodinGHBoundedGeneratorPowerset.lean
+'UltimateL.Intro.RankMarker.gh_bounded_generator_powerset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_traced_bounded_native_powerset_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,8 @@
+verified standard-axioms whitelist: UltimateL.Intro.WeakCollapse.poveda37_derivation
+verified standard-axioms whitelist: UltimateL.RouteCol.zhu_ultimate_trace_separation
+verified standard-axioms whitelist: UltimateL.Intro.poveda38_final
+verified standard-axioms whitelist: UltimateL.Intro.poveda39_final
+'UltimateL.Intro.WeakCollapse.poveda37_derivation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.RouteCol.zhu_ultimate_trace_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.poveda38_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.poveda39_final' depends on axioms: [propext, Classical.choice, Quot.sound]
