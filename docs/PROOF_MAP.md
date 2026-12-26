@@ -1,10 +1,10 @@
 # 论文推理与外部依赖
 
-[首页](../README.md) · [交接](HANDOFF.md) · [目录](MODULES.md)
+[首页](../README.md) · [分支索引](BRANCHES.md) · [交接](HANDOFF.md) · [目录](MODULES.md)
 
 这里按一条结果在证明中承担的任务分类。章节编号对应 [Poveda 手稿](https://alejandropovedaruzafa.com/wp-content/uploads/2026/12/Arxiv.pdf#page=15)，外部文献见[出处对照](collab-source-map.md)。一个模块可能同时含有论文命题和辅助引理，目录名不表示每行证明都出自同一作者。
 
-## 一、Poveda 论文里的推导
+## 原论文推理路径
 
 | 位置 | 项目中的入口 | 读证明时需核对的条件 |
 | --- | --- | --- |
@@ -21,7 +21,7 @@
 
 [匹配的构造](COFINAL_GROUNDED.md)通过小商吸收和塔内初段力迫给出 `countable_matching`，可直接用于任意模型版的 `TraceTests`。
 
-## 二、论文调用的外部结果
+## 引用部分推理路径
 
 | 来源 | 论文用到什么 | Lean 中的进度 |
 | --- | --- | --- |
@@ -30,7 +30,9 @@
 | [Woodin 注 4.4](https://imsarchives.nus.edu.sg/oldwww2/events/2019/logicss/files/woodin.pdf#page=33) | §3.8 用到的实数幂集与普遍贝尔集族不相等。 | [cor38_and_cor39_checked](../src/Paper/Section3/UltimateL_PovedaCitation.lean) 从 `WoodinChoice` 和 `TraceTests` 得到条件推论。[更弱的充分条件](../src/Support/Descriptive/UltimateL_Intro_Separation.lean)是 `WoodinFree`。 |
 | [Woodin 2019 年讲义，第 29 页，定理 2.7(1)](https://imsarchives.nus.edu.sg/oldwww2/events/2019/logicss/files/woodin.pdf#page=29) | 项目另选的上游证明路线。在 V = Ultimate-L 下，每个实数 x 都有某个可随 x 变化的普遍贝尔参数 A，使 x 属于 HODᴸ⁽ᴬ˒ℝ⁾。 | [目标句](../src/Support/Descriptive/UltimateL_Intro_PointwiseSentence.lean) 与点态捕获等价。[pointwise_of_coded_descent](../src/References/Woodin/UltimateL_WoodinBridge.lean) 使用 `CodedDescent`。[下游组装](../src/Integration/UltimateL_DownstreamMaster.lean) 只要求 `CodedDescentAtGap`。 |
 
-## 三、项目为 Lean 补写的证明
+## 其他
+
+以下是项目为 Lean 形式化补写的辅助证明。
 
 [测度比较](../src/References/Steel/UltimateL_SteelComparison.lean)、[轨道递归](../src/Support/MeasureSystems/UltimateL_SteelInternalOrbit.lean)、[测度池](../src/Support/MeasureSystems/UltimateL_SteelOrbitPoolBuild.lean) 和 [BaseHit 证明](BASE_HIT.md) 服务于可数塔反向。[`Measure.groundSound`](../src/Support/MeasuredTrees/UltimateL_TdGroundSound.lean) 消去了基模型这一侧的前提，`steel_of_systems` 的扩张侧输入为 `ExtensionRepresentation`。独立的 `countableTowerSteel` 通过弱齐次表示和塔内投影得到结论。这里记录本仓库采用的证明方法，不将具体编码或中间引理归为 Poveda 或 Steel 原文中的步骤。
 

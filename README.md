@@ -6,6 +6,14 @@
 
 [证明路线](docs/PROOF_MAP.md) · [源码目录](docs/MODULES.md) · [证明交接](docs/HANDOFF.md) · [提交 PR](CONTRIBUTING.md) · [构建记录](https://github.com/Infinilux/ultimate-l-lean/actions/workflows/lean-ci.yml?query=branch%3Amain)
 
+## 分支导航
+
+| 分类 | 入口 | 阅读重点 |
+| --- | --- | --- |
+| [原论文推理路径](docs/BRANCHES.md#原论文推理路径) | [main](https://github.com/Infinilux/ultimate-l-lean/tree/main) | Poveda 原文从定态塔到 §3.8–3.9 的推导 |
+| [引用部分推理路径](docs/BRANCHES.md#引用部分推理路径) | [references](https://github.com/Infinilux/ultimate-l-lean/tree/references) | Steel 和 Woodin 的引用证明，包括 [Woodin 注 4.4](https://github.com/Infinilux/ultimate-l-lean/blob/references/docs/GH_MARKED_TRACE_HANDOFF.md) |
+| [其他](docs/BRANCHES.md#其他) | [备选构造](https://github.com/Infinilux/ultimate-l-lean/tree/proof/seed-without-measures) · [验证归档](https://github.com/Infinilux/ultimate-l-lean/tree/woodin44-item3-infinity-borel) | 种子截面路线与 ∞-Borel 分阶段验证材料 |
+
 ## 按论文读源码
 
 | 位置 | Lean 入口 | 证明范围 |
@@ -14,13 +22,6 @@
 | §3.4、注 3.5 | [完整塔](src/References/Steel/UltimateL_SteelFullProof.lean) · [可数塔与两塔结论](src/Integration/UltimateL_WeakTowerSteel.lean) | `theorem34_both_sc` 在超紧基数和真类 Woodin 基数假设下给出两种塔的强迫结论。 |
 | §3.7 | [坍缩匹配](src/Integration/UltimateL_MatchingUB.lean) · [Woodin 4.9(2) 与迹句](src/Integration/UltimateL_Woodin49.lean) | `countable_matching` 允许外部非良基的可数模型。最终推导见 `poveda37_derivation`。 |
 | §3.8–3.9 | [分离与推论](src/Paper/Section3/UltimateL_Intro_Main.lean) · [引用 Woodin 注 4.4](src/Paper/Section3/UltimateL_PovedaCitation.lean) | `native_cor38` 和 `native_no_definable_candidate` 使用 `CountableSeparation`。不同证明路线见[交接表](docs/HANDOFF.md)。 |
-
-## 合作与分支
-
-[分支索引](docs/BRANCHES.md)列出各分支的用途、核对版本、关联 PR 和合并情况。
-
-- [main](https://github.com/Infinilux/ultimate-l-lean/tree/main) 汇集论文推导和已接入的引用证明。向主线提交 PR 时从最新的 `origin/main` 建分支。
-- [references](https://github.com/Infinilux/ultimate-l-lean/tree/references) 单独推进引用结果。Woodin 注 4.4 的工作见[标记迹交接](https://github.com/Infinilux/ultimate-l-lean/blob/references/docs/GH_MARKED_TRACE_HANDOFF.md)。[比较分支](https://github.com/Infinilux/ultimate-l-lean/compare/main...references)可查看待接入的改动。
 
 ## 构建与复验
 
