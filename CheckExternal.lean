@@ -10596,6 +10596,14 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #check UltimateL.Intro.zhu_cor39_of_trace_derivation
 #print axioms UltimateL.Intro.zhu_cor39_of_trace_derivation
 
+-- Same-workspace final Poveda endpoints.
+#check UltimateL.Intro.WeakCollapse.poveda37_derivation
+#print axioms UltimateL.Intro.WeakCollapse.poveda37_derivation
+#check UltimateL.Intro.poveda38_final
+#print axioms UltimateL.Intro.poveda38_final
+#check UltimateL.Intro.poveda39_final
+#print axioms UltimateL.Intro.poveda39_final
+
 /-! Auditing the independent renamed copies used by the final Zhu route. -/
 #check UltimateL.Intro.RankMarker.GhClosedPrewellBelow_zhu
 #check UltimateL.Intro.RankMarker.GhClosedRankBelow_zhu
@@ -10607,3 +10615,6 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_presented_norm_quotient_zhu
 #print axioms UltimateL.Intro.RankMarker.gh_uniform_preorder_bound_zhu
 #print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_last_coordinate_countable_zhu
+
+#print axioms UltimateL.Sealing.Levy.carrier_mem_rank
+#print axioms UltimateL.Sealing.forced_sealing_scoped

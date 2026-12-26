@@ -1,4 +1,12 @@
-# 论文推理与外部依赖
+# 论文推理与外部依赖 · 最终发布路径
+
+## 已验证的同工程最终接线
+
+[§3.7 实际推导](../src/Integration/UltimateL_Woodin49.lean) → [Woodin 原模型迹分离](../src/References/Woodin/ZhuFinal/ColumnZhuUltimateTraceSeparation.lean) → [Poveda 推论 3.8/3.9](../src/Integration/UltimateL_PovedaFinal.lean)。最终聚合 `poveda38_final` 不假设待证的反射/尺度回调；`poveda39_final` 保留 `Consistent conjectureTheory`。四个最终入口已经由独立严格构建与第二核实际重放验证，只有标准 Lean 公理。详情见[验证记录](../verification/FINAL_RELEASE.md)。
+
+下列历史路线、条件引理和辅助构造保留下来作为研究交接；旧的剩余前提描述不表示本发布入口仍有这些假设。
+
+## 历史路线与外部依赖
 
 [首页](../README.md) · [交接](HANDOFF.md) · [目录](MODULES.md)
 
