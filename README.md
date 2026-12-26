@@ -17,6 +17,8 @@
 
 ## 合作与分支
 
+[分支索引](docs/BRANCHES.md)列出各分支的用途、核对版本、关联 PR 和合并情况。
+
 - [main](https://github.com/Infinilux/ultimate-l-lean/tree/main) 汇集论文推导和已接入的引用证明。向主线提交 PR 时从最新的 `origin/main` 建分支。
 - [references](https://github.com/Infinilux/ultimate-l-lean/tree/references) 单独推进引用结果。Woodin 注 4.4 的工作见[标记迹交接](https://github.com/Infinilux/ultimate-l-lean/blob/references/docs/GH_MARKED_TRACE_HANDOFF.md)。[比较分支](https://github.com/Infinilux/ultimate-l-lean/compare/main...references)可查看待接入的改动。
 
