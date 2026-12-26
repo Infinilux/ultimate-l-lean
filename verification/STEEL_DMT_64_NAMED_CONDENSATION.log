@@ -1,0 +1,14 @@
+Lean 4.36.0; two target modules; -DwarningAsError=true
+'UltimateL.Intro.RankMarker.SteelCaseTwo.named_seed_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.SteelCaseTwo.named_real_set_captured' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.SteelCaseTwo.named_chart_dominates_lcr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.SteelCaseTwo.named_chart_captures_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.SteelCaseTwo.named_chart_fixes_seed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

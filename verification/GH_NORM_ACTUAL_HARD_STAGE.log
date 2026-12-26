@@ -1,0 +1,4 @@
+'UltimateL.Intro.RankMarker.gh_norm_canonical_packed_of_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_norm_hard_checked_main_stage' depends on axioms: [propext, Classical.choice, Quot.sound]

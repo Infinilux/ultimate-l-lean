@@ -1,0 +1,36 @@
+PASS UltimateL_WoodinGHSlidingCardinal
+'UltimateL.Intro.RankMarker.gh_sliding_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_sliding_hard_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_sliding_hard_cardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS UltimateL_WoodinGHSlidingCode
+'UltimateL.Intro.RankMarker.gh_sliding_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_sliding_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS UltimateL_WoodinGHSlidingGap
+'UltimateL.Intro.RankMarker.gh_sliding_old_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_sliding_gap_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS UltimateL_WoodinGHSlidingHartogs
+'UltimateL.Intro.RankMarker.gh_sliding_not_hartogs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_sliding_hard_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS UltimateL_WoodinGHSlidingInterpreter
+'UltimateL.Intro.RankMarker.gh_sliding_interpreter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_sliding_moschovakis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_sliding_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS UltimateL_WoodinGHSlidingLimitGap
+'UltimateL.Intro.RankMarker.gh_indexed_gap_singular_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS UltimateL_WoodinGHSlidingMatrix
+'UltimateL.Intro.RankMarker.gh_sliding_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS UltimateL_WoodinGHSlidingPrograms
+'UltimateL.Intro.RankMarker.gh_sliding_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_sliding_responses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_sliding_program_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS UltimateL_WoodinGHSlidingRelation
+'UltimateL.Intro.RankMarker.gh_sliding_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_sliding_old_map' depends on axioms: [propext, Classical.choice, Quot.sound]

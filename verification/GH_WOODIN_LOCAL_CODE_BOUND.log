@@ -1,0 +1,18 @@
+Lean 4.36.0, -DwarningAsError=true, targeted modules and genuine imports; no full Lake build.
+=== UltimateL_WoodinGHRelativePacketRead ===
+'UltimateL.Intro.RankMarker.gh_packet_la_read_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_relative_seed_exact_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_packet_la_read_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== UltimateL_WoodinGHWoodinLocalCodeBound ===
+'UltimateL.Intro.RankMarker.gh_relative_od_ordinal_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_woodin_local_packet_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_woodin_local_hod_power_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_woodin_relative_hod_collapse_generic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_woodin_local_code_representatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_woodin_local_filter_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]

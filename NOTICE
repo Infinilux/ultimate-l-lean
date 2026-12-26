@@ -1,0 +1,11 @@
+Ultimate-L Lean formalization
+Copyright 2026 the repository contributors.
+
+This project includes or depends on YesMetaZFC. Its original license and notice
+are retained in third_party/YesMetaZFC/LICENSE and third_party/YesMetaZFC/NOTICE.
+Upstream notices and attributions remain applicable to the corresponding material.
+
+Mathematical source: Alejandro Poveda, The Failure of the Ultimate-L Conjecture,
+arXiv:2612.36019. The Lean implementation and auxiliary constructions are by
+this project's contributors; the paper's mathematical result is attributable
+to its author. See docs/collab-source-map.md and docs/history for sources.

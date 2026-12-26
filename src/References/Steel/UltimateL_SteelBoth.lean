@@ -67,4 +67,5 @@ theorem countable_steel_of_selection (sel : CountableTowerTreeSelection.{u})
     (fun A sub ub => sel c wf s a R real A sub ub)
 
 #print axioms tower_ordinals
+#print axioms countable_steel_of_selection
 end UltimateL.Sealing

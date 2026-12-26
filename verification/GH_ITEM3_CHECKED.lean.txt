@@ -1,0 +1,19 @@
+import UltimateL_WoodinGHTracedScaleSource
+namespace UltimateL.Intro.RankMarker
+#check gh_ub_fixed_presentation
+#check gh_ub_scale
+#check gh_traced_scale_source
+#check gh_traced_rank_source
+#check gh_traced_infinity_borel_checked
+#check gh_traced_local_ad_plus_checked
+#print GhTracedScaleSource
+#print GhTracedRankSource
+#print GhTraced
+#print GhLocalADPlus
+#print axioms gh_ub_fixed_presentation
+#print axioms gh_ub_scale
+#print axioms gh_traced_scale_source
+#print axioms gh_traced_rank_source
+#print axioms gh_traced_infinity_borel_checked
+#print axioms gh_traced_local_ad_plus_checked
+end UltimateL.Intro.RankMarker

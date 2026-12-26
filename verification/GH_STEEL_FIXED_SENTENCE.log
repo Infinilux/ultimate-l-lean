@@ -1,0 +1,7 @@
+Lean 4.36.0. Targeted strict replay of three registered modules; not a full repository build.
+Checking UltimateL_WoodinGHSteelMarkedCompiler.lean (-DwarningAsError=true)
+Checking UltimateL_WoodinGHSteelMarkedParameters.lean (-DwarningAsError=true)
+Checking UltimateL_WoodinGHSteelMarkedLower.lean (-DwarningAsError=true)
+'UltimateL.Intro.RankMarker.SteelMarked.fixedSentence_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.SteelMarked.finite_parameter_scs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.SteelMarked.fixed_of_steel68' depends on axioms: [propext, Classical.choice, Quot.sound]

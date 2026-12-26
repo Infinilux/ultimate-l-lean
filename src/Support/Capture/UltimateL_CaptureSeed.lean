@@ -106,7 +106,9 @@ theorem fine_identity (d : Nu_rep_m I S) (id : Nu_identity_d Z d) (y : (Q).Domai
         ((cone i).mp hi).2⟩⟩
 
 include h in
-theorem FineSeed : ∃ j s, Seed C L δ T j s := by
+/-- Retain the exact constant representatives of the chosen fine seed,
+so comparisons with the bounded ground realization use the same map. -/
+theorem FineSeedWithImages : ∃ j s, Seed C L δ T j s ∧ ∀ x, Im x (j x) := by
   obtain ⟨j,im⟩ := Classical.axiomOfChoice (nu_image_total_l I h.ultra.1 Z)
   have el : Elementary M Q j := by
     intro n φ fc ρ τ ij
@@ -122,7 +124,7 @@ theorem FineSeed : ∃ j s, Seed C L δ T j s := by
   have convert (x : M.Domain) (y : (Q).Domain) : Im x y ↔ j x = y :=
     ⟨fun u => (nu_image_eq_l I h.ultra.1 h.ultra.2.1 (im x) u).mpr rfl,
      by rintro rfl; exact im _⟩
-  refine ⟨j,s,el,?_,?_,?_,?_⟩
+  refine ⟨j,s,⟨el,?_,?_,?_,?_⟩,im⟩
   · intro y
     exact (fine_identity (C := C) h d id y).trans
       (exists_congr fun x => and_congr Iff.rfl (convert x y))
@@ -134,6 +136,11 @@ theorem FineSeed : ∃ j s, Seed C L δ T j s := by
   · intro X sm y
     exact (small_image (C := C) h sm (im _) y).trans
       (exists_congr fun x => and_congr Iff.rfl (convert x y))
+
+include h in
+theorem FineSeed : ∃ j s, Seed C L δ T j s := by
+  obtain ⟨j,s,seed,_⟩ := FineSeedWithImages (C := C) h
+  exact ⟨j,s,seed⟩
 end
 
 /-- Internal supercompactness suffices to construct an actual ZFC

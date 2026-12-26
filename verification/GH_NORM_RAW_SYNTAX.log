@@ -1,0 +1,5 @@
+'UltimateL.Intro.RankMarker.gh_norm_virtual_signed_replies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_norm_chart_cone_at_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_norm_concrete_raw_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_norm_raw_exists_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_norm_raw_main_minimum_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

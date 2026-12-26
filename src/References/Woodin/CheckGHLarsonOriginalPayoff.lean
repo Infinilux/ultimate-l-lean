@@ -1,0 +1,15 @@
+import UltimateL_WoodinGHLarsonComparisonPayoff
+import UltimateL_WoodinGHLarsonOriginalPayoffProjection
+import CheckGHLarsonOrdinalProjection
+
+open UltimateL.Intro.RankMarker
+#print axioms gh_larson_actual_arithmetic_measure
+#print axioms gh_larson_actual_omega_two_product
+#print axioms gh_larson_read_numbered_degree_exact
+#print axioms gh_larson_exact_of_actual_low_product
+#print axioms gh_larson_direct_row_exact_of_low_product
+#print axioms gh_larson_9_4_of_strong_ordinal_code
+#print axioms gh_larson_original_payoff_direct_projection
+#print axioms gh_larson_native_source_of_comparison_row
+#print axioms gh_larson_comparison_row_exact_of_low_product
+#print axioms gh_larson_original_payoff_comparison_projection

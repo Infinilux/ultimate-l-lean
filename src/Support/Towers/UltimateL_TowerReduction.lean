@@ -135,7 +135,7 @@ theorem tower_reduction (wf : WellFounded D.mem) (enum : Nat → D.Domain)
     exact level
   rw [spec.representative] at tb
   obtain ⟨_,bound,modal⟩ := use_level C real.toRankData (box t b tb) cl
-  apply s.no_rejection real.toRankData (spec.lam.symm ▸ lim)
+  apply s.no_rejection wf real.toRankData (spec.lam.symm ▸ lim)
     (V:=B) (spec.lam.symm ▸ base) (spec.lam.symm ▸ small) bound modal
     ((eq idx).symm ▸ tv idx) wi (spec.tower.symm ▸ nw) val same
   rw [spec.tower,spec.order,spec.condition,eq]

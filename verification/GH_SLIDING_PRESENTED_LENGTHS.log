@@ -1,0 +1,9 @@
+'UltimateL.Intro.RankMarker.gh_sliding_hard_presented_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_sliding_hard_not_below_omega_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_sliding_hard_presented_hartogs_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UltimateL.Intro.RankMarker.gh_sliding_hard_above_omega_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UltimateL.Intro.RankMarker.gh_sliding_hard_scs_height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
