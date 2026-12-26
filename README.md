@@ -1,46 +1,40 @@
-# Ultimate-L 的 Lean 4 形式化
+# Ultimate-L 引用证明 · Steel 与 Woodin
 
-本项目形式化 Alejandro Poveda 的 *The Failure of the Ultimate-L Conjecture*。**主结论仍有未证前提。** [证明路线](docs/PROOF_MAP.md) 逐项区分论文中的推导、引用的结果与本项目为 Lean 补写的证明。
+**阅读范围**　[references](https://github.com/Infinilux/ultimate-l-lean/tree/references) 汇集 Steel 与 Woodin 的引用证明。[main](https://github.com/Infinilux/ultimate-l-lean/tree/main) 给出 Poveda 原文的推导。[PR #31](https://github.com/Infinilux/ultimate-l-lean/pull/31) 将固定标记见证用于迹分离，目标为 `references`。下文分别标出各段证明所在的版本。
 
-## 两条工作分支
+[证明路线](docs/PROOF_MAP.md) · [标记图交接记录](docs/GH_MARKED_TRACE_HANDOFF.md) · [源码目录](docs/MODULES.md) · [文献出处](docs/collab-source-map.md) · [分支索引](https://github.com/Infinilux/ultimate-l-lean/blob/main/docs/BRANCHES.md)
 
-- [main](https://github.com/Infinilux/ultimate-l-lean/tree/main) 维护 Poveda 原文的推理，引用结果以显式前提接入。参见 [§3.7](src/Paper/Section3/UltimateL_PovedaWeakSealingCitation.lean) 和 [§3.8–3.9](src/Paper/Section3/UltimateL_PovedaCitation.lean)。
-- [references](https://github.com/Infinilux/ultimate-l-lean/tree/references) 补证 Steel、Woodin 等引用结果。[查看待接入的改动](https://github.com/Infinilux/ultimate-l-lean/compare/main...references)。
-
-两条分支共享基础库和已接入的证明。协作者继续向 `main` 提交 PR。
+引用证明的基线为 [79c084f9](https://github.com/Infinilux/ultimate-l-lean/commit/79c084f9df3ff5845f623b4f91df620f3caba0c9)。Woodin 注 4.4 在 §3.8 中的作用是给出迹分离。
 
 ## 从哪里读
 
 | 要看什么 | 源码入口 | 证明范围 |
 | --- | --- | --- |
-| Poveda 的论文主线 | [第 2 节](src/Paper/Section2) · [第 3 节](src/Paper/Section3) | 定态塔、正向包含、比较及条件推论 |
-| Steel 反向包含 | [完整塔](src/References/Steel/UltimateL_SteelFullProof.lean) · [可数塔](src/References/Steel/UltimateL_SteelCriterion.lean) | 完整塔有独立证明，可数塔仍有缺口 |
-| Woodin 点态捕获 | [定理 2.7(1)](src/References/Woodin/UltimateL_WoodinBridge.lean) | 已接通条件推导，仍需证明下降条件 |
-| UB 标度与 GH 共同迹模型 | [UB 标度](src/References/Woodin/UBScaleSourceFinal.lean) · [GH 接口](src/References/Woodin/UBScaleGhTraceComplete.lean) | 全 UB 比较集、实际序数值及完整标度极限公理；原 GH 来源前提已由原生证明给出 |
-| 项目补证 | [测度系统](src/Support/MeasureSystems) · [测度树](src/Support/MeasuredTrees) | 有限轨道、测度池、截面及下降见证 |
-| 各部分如何连接 | [下游组装](src/Integration/UltimateL_DownstreamMaster.lean) · [接口检查](CheckExternal.lean) | 显式列出保留的前提和模型范围 |
+| 固定原测试 | [GhFixedGoal](src/References/Woodin/UltimateL_WoodinGHFamilyAlternatives.lean) · [GhUnpresentedTests](src/References/Woodin/UltimateL_WoodinGHUnpresentedTests.lean) | 在原模型中固定 `x, f, g` 和 `decode`。若能排除所有未呈示的测试，便得到 `Derives ultimateZFC (negative traceSentence)`。 |
+| 普遍 Baire 集的标度 | [UBScaleSourceFinal](src/References/Woodin/UBScaleSourceFinal.lean) · [UBScaleGhTraceComplete](src/References/Woodin/UBScaleGhTraceComplete.lean) | 在外部可数的 ZFC 模型及真类多个 Woodin 基数等条件下构造标度。在迹假设下，小模型的实数集在同一个较大 AD 模型中有 Suslin 表示。见 [PR #28](https://github.com/Infinilux/ultimate-l-lean/pull/28)。 |
+| 固定测试的 Wadge 秩 | [共尾性](src/References/Woodin/RouteAUltimate.lean) · [严格切口](src/References/Woodin/RouteBFixedCut.lean) · [自对偶性](src/References/Woodin/RouteCExact.lean) | 在相应极小性、解码和排序条件下，若首遗漏秩是极限序数，则其共尾性为 ω，首不可呈示秩严格更低，极小成功图的秩恰为首遗漏秩。见 [PR #29](https://github.com/Infinilux/ultimate-l-lean/pull/29)。 |
+| 从双树得到呈示 | [Martin–Steel](src/References/Woodin/UltimateL_WoodinGHMartinTwoSuslin.lean) | `gh_martin_two_suslin` 在 AD、DC 和给定 Θ 下，把集合及其补集的两棵普通 Suslin 树转成 `GhPresented` 和 `GhRawHom`。 |
+| Steel 的有限尾段 | [对称模型](src/References/Woodin/UltimateL_WoodinGHSteelTailSymmetric.lean) · [尾段选择](src/References/Woodin/UltimateL_WoodinGHSteelCofinalTail.lean) | 记录对称模型顶部参数在删去首段时的行为。`gh_steel_choose_finite_tail` 的假设中包括 `Acc M.mem w`。 |
 
-**正在协作** · [BaseHit 接口](src/Support/MeasuredTrees/UltimateL_TdBaseHit.lean) · [任务交接](docs/HANDOFF.md) · [提交 PR](CONTRIBUTING.md) · [目录索引](docs/MODULES.md)
+**见证落在哪个模型里很重要。** 标度覆盖先在较大的迹模型中给出树。要调用原测试的 Martin–Steel 结论，还需要在原来的 `N = L(A, ℝ)` 内给出满足同一测试的集合和它的补集的树。[PR #31 的固定模型定理](https://github.com/Infinilux/ultimate-l-lean/blob/8fd2924f2082186de7945f2a4ed1fdd39cd7f863/src/References/Woodin/ZhuFinal/ColumnZhuActualTraceEndpoint.lean)给出这一步，随后由[迹分离定理](https://github.com/Infinilux/ultimate-l-lean/blob/8fd2924f2082186de7945f2a4ed1fdd39cd7f863/src/References/Woodin/ZhuFinal/ColumnZhuUltimateTraceSeparation.lean)排除 `GhUnpresentedTests`。
 
-## UB 标度补证的范围
+## 论文中的其他引用
 
-在外部可数的对象 ZFC 模型及真类 Woodin 基数前提下，UB 标度端点给出实际投影树、序数值赋范、全 UB 比较集序列和完整标度极限公理。GH 端点沿用原有 TopGamma、Trace 与 Seed 等前提，消去原先的标度来源假设，得到同一 AD 迹模型内对小主种子模型实数集的精确 Suslin 表示。两端点不证明小主种子模型内的 AD+；无穷 Borel 代码与序数决定性的下降，以及 Remark 4.4 的最终标记见证，仍未解决。
+- §3.4 的 [Steel 完整塔证明](src/References/Steel/UltimateL_SteelFullProof.lean) 与[可数塔判据](src/References/Steel/UltimateL_SteelCriterion.lean) 使用不同的塔。两塔在论文主线的组合见[theorem34_both_sc](https://github.com/Infinilux/ultimate-l-lean/blob/9ab75be72d6e5b988acbfce3e8ef1f971c1f3c44/src/Integration/UltimateL_WeakTowerSteel.lean)。
+- §3.7 的正方向见[poveda37_derivation](https://github.com/Infinilux/ultimate-l-lean/blob/9ab75be72d6e5b988acbfce3e8ef1f971c1f3c44/src/Integration/UltimateL_Woodin49.lean)。[§3.8–3.9 的推导](https://github.com/Infinilux/ultimate-l-lean/blob/8fd2924f2082186de7945f2a4ed1fdd39cd7f863/src/References/Woodin/ZhuFinal/ColumnZhuPovedaBridge.lean)显式接收这条定理的类型，§3.9 还保留 `Consistent conjectureTheory`。
 
-## 构建与复验
+## 在本分支复验
 
-使用 [Lean 4.36.0](lean-toolchain) 和 [YesMetaZFC 固定版本](https://github.com/lanxinge/YesMetaZFC/tree/fdf328e5e071457225cbe981b98f7091b7e341b5)。在项目根目录执行
+在仓库根目录使用 Python 3.11+、[Lean 4.36.0](lean-toolchain) 和[锁定的 YesMetaZFC](lake-manifest.json)。
 
 ```sh
+python3 scripts/check_layout.py
 lake update
 lake --wfail build
 lake --wfail build ExternalProofs
 lake env lean -DwarningAsError=true CheckExternal.lean
 ```
 
-[默认入口](UltimateL.lean) 和[外部证明入口](ExternalProofs.lean) 保留原模块名。定理类型中的显式前提不会出现在 `#print axioms` 的输出中，复核时请同时查看二者。
+第一条命令检查模块登记和本地链接。两个构建目标分别对应 [UltimateL.lean](UltimateL.lean) 和 [ExternalProofs.lean](ExternalProofs.lean)。在 [CheckExternal.lean](CheckExternal.lean) 中同时看定理类型和 `#print axioms`，定理参数中的假设只在类型里显示。
 
-[历史记录](docs/history) · [v10 导入提交](https://github.com/Infinilux/ultimate-l-lean/commit/38f98151262541df5eb6a050cfecc90652de3d4d) · [构建流程](.github/workflows/lean-ci.yml)
-
-## Woodin 注 4.4：固定测试的 Wadge 切口
-
-[Route A](src/References/Woodin/RouteAUltimate.lean) 在原标记极小图与 Ready 条件下排除首遗漏 Wadge 秩的不可数共尾情形，直接证明该秩在对象模型内的共尾性为 ω。 [Route B 切口](src/References/Woodin/RouteBFixedCut.lean) 证明实际反例的首不可呈示秩严格低于首遗漏秩；[精确自对偶端点](src/References/Woodin/RouteCExact.lean) 证明最小成功图的秩恰为首遗漏秩并且自对偶。所有端点保留原 N、x、f、g 与 decode；未解决高秩双可数共尾分支，不宣称 Remark 4.4 或最终分离已完成。
+[协作说明](CONTRIBUTING.md) · [历史记录](docs/history) · [构建流程](.github/workflows/lean-ci.yml)
