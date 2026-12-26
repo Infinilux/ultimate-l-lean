@@ -28,7 +28,7 @@ for name, count in Counter(name for _, name in registered).items():
 imports = Counter(
     name
     for path in entries
-    for name in re.findall(r"^import\s+(UltimateL_\w+)", path.read_text("utf-8"), re.M)
+    for name in re.findall(r"^import[ \t]+([A-Za-z_]\w*)[ \t]*(?:--[^\n]*)?$", path.read_text("utf-8"), re.M)
 )
 names = {path.stem for path in sources}
 for name in sorted(names | set(imports)):
