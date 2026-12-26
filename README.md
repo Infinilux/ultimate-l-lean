@@ -1,37 +1,28 @@
-# Ultimate-L 的 Lean 4 形式化
+# 固定标记见证与两棵 Suslin 树
 
-本项目形式化 Alejandro Poveda 的 *The Failure of the Ultimate-L Conjecture*。**主结论仍有未证前提。** [证明路线](docs/PROOF_MAP.md) 逐项区分论文中的推导、引用的结果与本项目为 Lean 补写的证明。
+[论文主线](https://github.com/Infinilux/ultimate-l-lean/tree/main) · [引用证明](https://github.com/Infinilux/ultimate-l-lean/tree/references) · [固定模型与迹分离](https://github.com/Infinilux/ultimate-l-lean/tree/dot/woodin44-final-20261226) · [分支索引](https://github.com/Infinilux/ultimate-l-lean/blob/main/docs/BRANCHES.md)
 
-## 两条工作分支
+本分支保存 [Issue #30](https://github.com/Infinilux/ultimate-l-lean/issues/30) 的专题推导。证明版本 [dd00d002](https://github.com/Infinilux/ultimate-l-lean/commit/dd00d002c1ea9b03832fd4d010e20bd2ce4a34da) 关注指定 Lévy 泛型下的实数空间 ℝ*，以及怎样把给定测试的正负两棵树送回目标模型。先读[模型、参数和复验顺序](Woodin44-Issue30-ActualStarBirth.zh.md)。
 
-- [main](https://github.com/Infinilux/ultimate-l-lean/tree/main) 维护 Poveda 原文的推理，引用结果以显式前提接入。参见 [§3.7](src/Paper/Section3/UltimateL_PovedaWeakSealingCitation.lean) 和 [§3.8–3.9](src/Paper/Section3/UltimateL_PovedaCitation.lean)。
-- [references](https://github.com/Infinilux/ultimate-l-lean/tree/references) 补证 Steel、Woodin 等引用结果。[查看待接入的改动](https://github.com/Infinilux/ultimate-l-lean/compare/main...references)。
+## 沿同一组参数读证明
 
-两条分支共享基础库和已接入的证明。协作者继续向 `main` 提交 PR。
+| 入口 | 结论 |
+| --- | --- |
+| [actual_pair_of_five](UltimateL_WoodinIssue30ActualGroundPair.lean) | 在给定地面和指定参数的条件下得到一对互补树。 |
+| [actual_star_pair](UltimateL_WoodinIssue30ActualStarPair.lean) | 逐点识别两棵树在 ℝ* 上的投影。负侧对应 ℝ* 中不属于 `E` 的实数。 |
+| [signed_birth_of_five](UltimateL_WoodinIssue30FiveBirth.lean) | 在同一个有界阶段得到正、负投影并集，保留 `x, f, g` 上原测试的成功。 |
+| [returns_of_five](UltimateL_WoodinIssue30ReturnFive.lean) | 在给定相容映射、实数空间相合及目标模型所需的 DC 等条件下，把成功见证送回 `N`。 |
+| [strict_return_of_five](UltimateL_WoodinIssue30StrictReturn.lean) | 给定 `N` 自己的 Θ 后，两棵树可以共用同一个 α < Θᴺ 和同一个有限词空间。 |
 
-## 从哪里读
+这些定理位于 `UltimateL.Intro.WeakCollapse.Steel66`。应用时要核对地面中的 Woodin 共尾条件、公式和参数的安放，以及返回 `N` 的映射为何相容。直接从原迹条件出发的定理见 [PR #31](https://github.com/Infinilux/ultimate-l-lean/pull/31) 的[ColumnZhuActualTraceEndpoint](https://github.com/Infinilux/ultimate-l-lean/blob/8fd2924f2082186de7945f2a4ed1fdd39cd7f863/src/References/Woodin/ZhuFinal/ColumnZhuActualTraceEndpoint.lean)。
 
-| 要看什么 | 源码入口 | 证明范围 |
-| --- | --- | --- |
-| Poveda 的论文主线 | [第 2 节](src/Paper/Section2) · [第 3 节](src/Paper/Section3) | 定态塔、正向包含、比较及条件推论 |
-| Steel 反向包含 | [完整塔](src/References/Steel/UltimateL_SteelFullProof.lean) · [可数塔](src/References/Steel/UltimateL_SteelCriterion.lean) | 完整塔有独立证明，可数塔仍有缺口 |
-| Woodin 点态捕获 | [定理 2.7(1)](src/References/Woodin/UltimateL_WoodinBridge.lean) | 已接通条件推导，仍需证明下降条件 |
-| 项目补证 | [测度系统](src/Support/MeasureSystems) · [测度树](src/Support/MeasuredTrees) | 有限轨道、测度池、截面及下降见证 |
-| 各部分如何连接 | [下游组装](src/Integration/UltimateL_DownstreamMaster.lean) · [接口检查](CheckExternal.lean) | 显式列出保留的前提和模型范围 |
+## 两种复验范围
 
-**正在协作** · [BaseHit 接口](src/Support/MeasuredTrees/UltimateL_TdBaseHit.lean) · [任务交接](docs/HANDOFF.md) · [提交 PR](CONTRIBUTING.md) · [目录索引](docs/MODULES.md)
+- **根目录专题文件**　先按[推导记录](Woodin44-Issue30-ActualStarBirth.zh.md)列出的顺序查看各个 `.lean` 和同名 `.log`，例如 [StrictReturn 日志](UltimateL_WoodinIssue30StrictReturn.log)。这些独立文件没有全部纳入根目录的 [Lake 配置](lakefile.toml)，[目录检查脚本](scripts/check_layout.py) 会将根目录中的独立模块标为目录外源码。
+- **下游条件验收**　[验收说明](scripts/issue30/README.md) 记录 1,545 个依赖模块的检查。[组合定理](scripts/issue30/Issue30CombinedAudit.lean) 仍把 `GhTraced` 下的 `GhMarkedSCSBasis` 作为数学输入，§3.9 还保留背景理论的一致性。
 
-## 构建与复验
-
-使用 [Lean 4.36.0](lean-toolchain) 和 [YesMetaZFC 固定版本](https://github.com/lanxinge/YesMetaZFC/tree/fdf328e5e071457225cbe981b98f7091b7e341b5)。在项目根目录执行
+按验收说明备好两个指定提交、[Lean 4.36.0](lean-toolchain) 和[锁定的依赖](lake-manifest.json)后，可在根目录运行下面的命令，复查第二项的固定源码范围。
 
 ```sh
-lake update
-lake --wfail build
-lake --wfail build ExternalProofs
-lake env lean -DwarningAsError=true CheckExternal.lean
+python3 scripts/check_issue30.py
 ```
-
-[默认入口](UltimateL.lean) 和[外部证明入口](ExternalProofs.lean) 保留原模块名。定理类型中的显式前提不会出现在 `#print axioms` 的输出中，复核时请同时查看二者。
-
-[历史记录](docs/history) · [v10 导入提交](https://github.com/Infinilux/ultimate-l-lean/commit/38f98151262541df5eb6a050cfecc90652de3d4d) · [构建流程](.github/workflows/lean-ci.yml)
