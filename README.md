@@ -1,34 +1,22 @@
-# Ultimate-L 的 Lean 4 形式化
+# 普遍 Baire 集的序数标度与共同迹模型
 
-本项目形式化 Alejandro Poveda 的 *The Failure of the Ultimate-L Conjecture*。**主结论仍有未证前提。** [证明路线](docs/PROOF_MAP.md) 逐项区分论文中的推导、引用的结果与本项目为 Lean 补写的证明。
+[论文主线](https://github.com/Infinilux/ultimate-l-lean/tree/main) · [引用证明](https://github.com/Infinilux/ultimate-l-lean/tree/references) · [固定模型与迹分离](https://github.com/Infinilux/ultimate-l-lean/tree/dot/woodin44-final-20261226) · [分支索引](https://github.com/Infinilux/ultimate-l-lean/blob/main/docs/BRANCHES.md)
 
-## 两条工作分支
+本分支保存 [PR #28](https://github.com/Infinilux/ultimate-l-lean/pull/28) 的证明版本 [8ff2470d](https://github.com/Infinilux/ultimate-l-lean/commit/8ff2470dc5e35a6b4d1a73e7b73a07b4b3208ed2)，已合入 [references](https://github.com/Infinilux/ultimate-l-lean/commit/27ee9618aea6ac4c569c81011f67c8e7fc9c1554)。核心问题是如何把每个普遍 Baire 集的标度用于同一个迹模型里的所有投影树。
 
-- [main](https://github.com/Infinilux/ultimate-l-lean/tree/main) 维护 Poveda 原文的推理，引用结果以显式前提接入。参见 [§3.7](src/Paper/Section3/UltimateL_PovedaWeakSealingCitation.lean) 和 [§3.8–3.9](src/Paper/Section3/UltimateL_PovedaCitation.lean)。
-- [references](https://github.com/Infinilux/ultimate-l-lean/tree/references) 补证 Steel、Woodin 等引用结果。[查看待接入的改动](https://github.com/Infinilux/ultimate-l-lean/compare/main...references)。
+## 从单个集合到共同模型
 
-两条分支共享基础库和已接入的证明。协作者继续向 `main` 提交 PR。
+1. [UBScaleSourceFinal](src/References/Woodin/UBScaleSourceFinal.lean) 中的 `ub_source_scale_l` 在外部可数的 ZFC 模型和真类多个 Woodin 基数假设下，从 `AllTreeTests` 构造给定集合的序数标度。`ActualUBOrdinalScale` 记录标度值、比较关系和极限条件。
+2. [UBScaleGhTraceComplete](src/References/Woodin/UBScaleGhTraceComplete.lean) 中的 `gh_individually_ub_scale_l` 通过 [gh_source_certificate](src/References/Woodin/UBScaleGhAdapter.lean) 将普遍 Baire 假设转成树测试，并给出 `GhIndividuallyUBScale`。这一步尚未使用迹假设。
+3. 同一文件中的 `gh_trace_common_ad_scale_cover_l` 再使用 `TopGamma`、`Trace` 和两个 `Seed`。记小模型为 `L = L(A, ℝ)`，共同迹模型为 `D = L(Γ, ℝ)`。结论给出 `D ⊨ AD`、保留底层对象和实数空间的 `FullMap L D`，以及对每个 `B ⊆ ℝ`、`B ∈ L` 在 `D` 中精确投影到其像的树。
 
-## 从哪里读
+树所在的模型决定了这一步的用途。要在 **L 内部** 得到局部 AD⁺ 和固定测试的双树，分别见 [∞-Borel 归档](https://github.com/Infinilux/ultimate-l-lean/tree/woodin44-item3-infinity-borel) 和[固定模型定理](https://github.com/Infinilux/ultimate-l-lean/blob/8fd2924f2082186de7945f2a4ed1fdd39cd7f863/src/References/Woodin/ZhuFinal/ColumnZhuActualTraceEndpoint.lean)。
 
-| 要看什么 | 源码入口 | 证明范围 |
-| --- | --- | --- |
-| Poveda 的论文主线 | [第 2 节](src/Paper/Section2) · [第 3 节](src/Paper/Section3) | 定态塔、正向包含、比较及条件推论 |
-| Steel 反向包含 | [完整塔](src/References/Steel/UltimateL_SteelFullProof.lean) · [可数塔](src/References/Steel/UltimateL_SteelCriterion.lean) | 完整塔有独立证明，可数塔仍有缺口 |
-| Woodin 点态捕获 | [定理 2.7(1)](src/References/Woodin/UltimateL_WoodinBridge.lean) | 已接通条件推导，仍需证明下降条件 |
-| UB 标度与 GH 共同迹模型 | [UB 标度](src/References/Woodin/UBScaleSourceFinal.lean) · [GH 接口](src/References/Woodin/UBScaleGhTraceComplete.lean) | 全 UB 比较集、实际序数值及完整标度极限公理；原 GH 来源前提已由原生证明给出 |
-| 项目补证 | [测度系统](src/Support/MeasureSystems) · [测度树](src/Support/MeasuredTrees) | 有限轨道、测度池、截面及下降见证 |
-| 各部分如何连接 | [下游组装](src/Integration/UltimateL_DownstreamMaster.lean) · [接口检查](CheckExternal.lean) | 显式列出保留的前提和模型范围 |
+## 在本分支复验
 
-**正在协作** · [BaseHit 接口](src/Support/MeasuredTrees/UltimateL_TdBaseHit.lean) · [任务交接](docs/HANDOFF.md) · [提交 PR](CONTRIBUTING.md) · [目录索引](docs/MODULES.md)
+本分支的 [旧版目录检查脚本](scripts/check_layout.py) 仅识别 `UltimateL_` 开头的导入名，会漏计 `UBScale` 模块。可在 [ExternalProofs.lean](ExternalProofs.lean) 中核对实际导入。
 
-## UB 标度补证的范围
-
-在外部可数的对象 ZFC 模型及真类 Woodin 基数前提下，UB 标度端点给出实际投影树、序数值赋范、全 UB 比较集序列和完整标度极限公理。GH 端点沿用原有 TopGamma、Trace 与 Seed 等前提，消去原先的标度来源假设，得到同一 AD 迹模型内对小主种子模型实数集的精确 Suslin 表示。两端点不证明小主种子模型内的 AD+；无穷 Borel 代码与序数决定性的下降，以及 Remark 4.4 的最终标记见证，仍未解决。
-
-## 构建与复验
-
-使用 [Lean 4.36.0](lean-toolchain) 和 [YesMetaZFC 固定版本](https://github.com/lanxinge/YesMetaZFC/tree/fdf328e5e071457225cbe981b98f7091b7e341b5)。在项目根目录执行
+在仓库根目录使用 Python 3.11+、[Lean 4.36.0](lean-toolchain) 和[锁定的 YesMetaZFC](lake-manifest.json)。
 
 ```sh
 lake update
@@ -37,6 +25,4 @@ lake --wfail build ExternalProofs
 lake env lean -DwarningAsError=true CheckExternal.lean
 ```
 
-[默认入口](UltimateL.lean) 和[外部证明入口](ExternalProofs.lean) 保留原模块名。定理类型中的显式前提不会出现在 `#print axioms` 的输出中，复核时请同时查看二者。
-
-[历史记录](docs/history) · [v10 导入提交](https://github.com/Infinilux/ultimate-l-lean/commit/38f98151262541df5eb6a050cfecc90652de3d4d) · [构建流程](.github/workflows/lean-ci.yml)
+两个构建目标分别对应 [UltimateL.lean](UltimateL.lean) 和 [ExternalProofs.lean](ExternalProofs.lean)。在 [CheckExternal.lean](CheckExternal.lean) 中同时看定理类型和 `#print axioms`，定理参数中的假设只在类型里显示。
