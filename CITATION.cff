@@ -3,7 +3,11 @@ message: "If you use this Lean formalization, cite the software and the original
 type: software
 title: "Ultimate-L in Lean 4: formalization of The Failure of the Ultimate-L Conjecture"
 authors:
-  - name: "Infinilux/ultimate-l-lean contributors"
+  - name: "Infinilux"
+  - family-names: Ye
+    given-names: Haoxuan
+    alias: EgoFakeFantasy
+    orcid: "https://orcid.org/0009-0008-9573-5099"
 contact:
   - family-names: Ye
     given-names: Haoxuan
