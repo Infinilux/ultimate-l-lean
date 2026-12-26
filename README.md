@@ -8,6 +8,7 @@ Lean 4 formalization of Alejandro Poveda’s [*The Failure of the Ultimate-L Con
 
 | Result | Lean entry point |
 | --- | --- |
+| §2.1 Π₂-tower maximality | [`theorem_2_1_piTwo`](src/Paper/Section2/UltimateL_PiTwoTower.lean) |
 | §3.7 trace derivation | [`poveda37_derivation`](src/Integration/UltimateL_Woodin49.lean) |
 | Fixed-model SCS witness | [`zhu_actual_fixed_scs_reflection`](src/References/Woodin/ZhuFinal/ColumnZhuActualFixedEndpoint.lean) |
 | Woodin trace separation | [`zhu_ultimate_trace_separation`](src/References/Woodin/ZhuFinal/ColumnZhuUltimateTraceSeparation.lean) |
