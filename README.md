@@ -1,5 +1,9 @@
 # Ultimate-L 引用证明 · Steel 与 Woodin
 
+> **Verified integrated release (2026-12-26):** [Poveda §§3.7–3.9 in one Lean 4 project](https://github.com/Infinilux/ultimate-l-lean/tree/06e6783e9a88055f7b6e9bf021636a9c04424922). The final Corollaries 3.8 and 3.9 are checked, with the original consistency premise retained for 3.9. [Independent verification and reproduction instructions](https://github.com/Infinilux/ultimate-l-lean/blob/06e6783e9a88055f7b6e9bf021636a9c04424922/verification/FINAL_RELEASE.md).
+>
+> **已验证的完整发布版：** [同一 Lean 工程中的 §3.7–3.9](https://github.com/Infinilux/ultimate-l-lean/tree/06e6783e9a88055f7b6e9bf021636a9c04424922)；四项严格云端检查及独立复验通过。PR #31 已合并到 `references`。以下保留本分支原有阅读路线；涉及分支间输入的旧说明不代表发布版仍有缺口。
+
 **阅读范围**　[references](https://github.com/Infinilux/ultimate-l-lean/tree/references) 汇集 Steel 与 Woodin 的引用证明。[main](https://github.com/Infinilux/ultimate-l-lean/tree/main) 给出 Poveda 原文的推导。[PR #31](https://github.com/Infinilux/ultimate-l-lean/pull/31) 将固定标记见证用于迹分离，目标为 `references`。下文分别标出各段证明所在的版本。
 
 [证明路线](docs/PROOF_MAP.md) · [标记图交接记录](docs/GH_MARKED_TRACE_HANDOFF.md) · [源码目录](docs/MODULES.md) · [文献出处](docs/collab-source-map.md) · [分支索引](https://github.com/Infinilux/ultimate-l-lean/blob/main/docs/BRANCHES.md)
