@@ -16,7 +16,7 @@ local_alias "I" => kp_pair_l K
 local_alias "J" => kp_pair_l K₀
 
 include Z W in
-theorem gh_larson_name_full_pull {τ : N.Domain} {p n m : M.Domain}
+theorem gh_larson_name_full_pull_valid {τ : N.Domain} {p n m : M.Domain}
     (hit : GhLarsonNamePair (e.map τ) p n m) :
     ∃ p₀ n₀ m₀, GhLarsonNamePair τ p₀ n₀ m₀ ∧
       e.map p₀=p ∧ e.map n₀=n ∧ e.map m₀=m := by
@@ -33,7 +33,7 @@ theorem gh_larson_name_full_iff {τ p n m : N.Domain} :
     exact ⟨e.map t,image_kpair_l e.map e.full nt,
       (image_entry_iff_l e.map e.inj e.full (KP.exists_pair K₀) Z.1 p t τ).mp pt⟩
   · intro h
-    obtain ⟨p₀,n₀,m₀,h,ep,en,em⟩ := gh_larson_name_full_pull Z W e h
+    obtain ⟨p₀,n₀,m₀,h,ep,en,em⟩ := gh_larson_name_full_pull_valid Z W e h
     exact (e.inj ep) ▸ (e.inj en) ▸ (e.inj em) ▸ h
 
 include Z W in
@@ -73,16 +73,16 @@ theorem gh_larson_forcing_shape_full_push {w A P Q B τ : N.Domain}
     obtain ⟨q₀,p₀,qp₀,rfl,rfl⟩ := pull qp
     exact e.mem.mpr (c.openRow j₀ D₀ jD₀ p₀ q₀ (e.mem.mp pD) qp₀)
   · intro p n m h
-    obtain ⟨p₀,n₀,m₀,h₀,rfl,rfl,rfl⟩ := gh_larson_name_full_pull Z W e h
+    obtain ⟨p₀,n₀,m₀,h₀,rfl,rfl,rfl⟩ := gh_larson_name_full_pull_valid Z W e h
     obtain ⟨pp,nw,mw⟩ := c.nameBound p₀ n₀ m₀ h₀
     exact ⟨e.mem.mpr pp,e.mem.mpr nw,e.mem.mpr mw⟩
   · intro p q n m h qp
     obtain ⟨q₀,p₀,qp₀,rfl,rfl⟩ := pull qp
-    obtain ⟨p₀',n₀,m₀,h₀,hh,rfl,rfl⟩ := gh_larson_name_full_pull Z W e h
+    obtain ⟨p₀',n₀,m₀,h₀,hh,rfl,rfl⟩ := gh_larson_name_full_pull_valid Z W e h
     exact (gh_larson_name_full_iff Z W e).mp (c.nameOpen p₀ q₀ n₀ m₀ ((e.inj hh) ▸ h₀) qp₀)
   · intro p n m m' h h'
-    obtain ⟨p₀,n₀,m₀,h₀,rfl,rfl,rfl⟩ := gh_larson_name_full_pull Z W e h
-    obtain ⟨p₁,n₁,m₁,h₁,pp,nn,rfl⟩ := gh_larson_name_full_pull Z W e h'
+    obtain ⟨p₀,n₀,m₀,h₀,rfl,rfl,rfl⟩ := gh_larson_name_full_pull_valid Z W e h
+    obtain ⟨p₁,n₁,m₁,h₁,pp,nn,rfl⟩ := gh_larson_name_full_pull_valid Z W e h'
     exact congrArg e.map (c.nameSingle p₀ n₀ m₀ m₁ h₀ ((e.inj pp) ▸ (e.inj nn) ▸ h₁))
 
 include Z W in
@@ -99,7 +99,7 @@ theorem gh_larson_exact_digit_rows_full_push {w B τ : N.Domain}
     obtain ⟨m,mw,h⟩ := (rc p₀).mp pc₀
     exact ⟨e.map m,e.mem.mpr mw,(gh_larson_name_full_iff Z W e).mp h⟩
   · rintro ⟨m,mw,h⟩
-    obtain ⟨p₀,n₁,m₀,h₀,rfl,hn,rfl⟩ := gh_larson_name_full_pull Z W e h
+    obtain ⟨p₀,n₁,m₀,h₀,rfl,hn,rfl⟩ := gh_larson_name_full_pull_valid Z W e h
     exact e.mem.mpr ((rc p₀).mpr ⟨m₀,e.mem.mp mw,(e.inj hn) ▸ h₀⟩)
 
 include Z W in
@@ -125,7 +125,7 @@ theorem gh_larson_generic_structure_full_push {w A P Q B τ : N.Domain}
   exact ⟨c,KP.kp_function_image_l K₀ K e.map e.inj e.full src.indexed,
     rows,fun _ g => gh_larson_generic_reads_real Z c rows g⟩
 
-#print axioms gh_larson_name_full_pull
+#print axioms gh_larson_name_full_pull_valid
 #print axioms gh_larson_forcing_shape_full_push
 #print axioms gh_larson_exact_digit_rows_full_push
 #print axioms gh_larson_digit_separation_full_push

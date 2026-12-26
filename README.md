@@ -8,6 +8,30 @@
 
 ## 从哪里读
 
+**本分支的固定模型证明与 §3.8–3.9 推论**　证明版本 [8fd2924f](https://github.com/Infinilux/ultimate-l-lean/commit/8fd2924f2082186de7945f2a4ed1fdd39cd7f863)。最短阅读路径从[迹分离](src/References/Woodin/ZhuFinal/ColumnZhuUltimateTraceSeparation.lean)开始，再沿引用回到[固定测试](src/References/Woodin/ZhuFinal/ColumnZhuActualTraceEndpoint.lean)。
+
+```lean
+import ColumnZhuPovedaBridge
+open UltimateL.RouteCol UltimateL.Intro
+
+#check zhu_ultimate_trace_separation
+#print axioms zhu_ultimate_trace_separation
+#check zhu_cor38_of_trace_derivation
+#check zhu_cor39_of_trace_derivation
+```
+
+| 本分支源码 | 核对重点 |
+| --- | --- |
+| [PrincipalActualADPlus](src/References/Woodin/ZhuFinal/PrincipalActualADPlus.lean) | `gh_trace_local_ad_plus` 将实际迹假设用于指定的主种子模型。 |
+| [ColumnZhuActualFixedEndpoint](src/References/Woodin/ZhuFinal/ColumnZhuActualFixedEndpoint.lean) | `zhu_actual_fixed_scs_reflection` 列出外层模型、树和读法的要求。允许把 `E₀` 换成成功见证 `B`。 |
+| [ColumnZhuActualTraceEndpoint](src/References/Woodin/ZhuFinal/ColumnZhuActualTraceEndpoint.lean) | `zhu_actual_trace_fixed_both` 从原迹条件得到这些输入。`zhu_actual_trace_fixed_graph` 固定 `N, x, f, g, decode`，给出 `B` 和 `ℝ ∖ B` 的投影树，两套标签的序数界均小于原模型的 Θ。 |
+| [ColumnZhuUltimateTraceSeparation](src/References/Woodin/ZhuFinal/ColumnZhuUltimateTraceSeparation.lean) | `zhu_no_unpresented_tests_actual` 排除未呈示测试。`zhu_ultimate_trace_separation` 的完整类型为 `Derives ultimateZFC (negative traceSentence)`。 |
+| [ColumnZhuPovedaBridge](src/References/Woodin/ZhuFinal/ColumnZhuPovedaBridge.lean) | §3.8 接收 §3.7 的迹句推导并推出 `Cor38`。§3.9 在此基础上使用背景理论的一致性。 |
+
+[源码归档与校验值](proof-handoff/woodin44-final/README.md) 对应 3,715 个项目模块。归档与本分支有 31 个同名模块内容不同，另有新增的推论文件。复核当前版本请用 [CheckExternal.lean](CheckExternal.lean) 末尾的九组检查。这里给出的是论文所用的迹分离结论，完整的选择公理断言超出这一结论的范围。
+
+## 共用的引用证明
+
 | 要看什么 | 源码入口 | 证明范围 |
 | --- | --- | --- |
 | 固定原测试 | [GhFixedGoal](src/References/Woodin/UltimateL_WoodinGHFamilyAlternatives.lean) · [GhUnpresentedTests](src/References/Woodin/UltimateL_WoodinGHUnpresentedTests.lean) | 在原模型中固定 `x, f, g` 和 `decode`。若能排除所有未呈示的测试，便得到 `Derives ultimateZFC (negative traceSentence)`。 |

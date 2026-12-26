@@ -10575,3 +10575,35 @@ example (tests : TraceTests.{0}) (descent : CodedDescent) :
 #print axioms UltimateL.Intro.RankMarker.gh_steel_checked_top_drop_first
 #check UltimateL.Intro.RankMarker.gh_steel_choose_finite_tail
 #print axioms UltimateL.Intro.RankMarker.gh_steel_choose_finite_tail
+
+-- Exact fixed-model SCS reflection and trace separation endpoints.
+#check UltimateL.RouteCol.zhu_prepared_outer_forward
+#print axioms UltimateL.RouteCol.zhu_prepared_outer_forward
+#check UltimateL.RouteCol.zhu_actual_fixed_scs_reflection
+#print axioms UltimateL.RouteCol.zhu_actual_fixed_scs_reflection
+#check UltimateL.RouteCol.zhu_actual_trace_fixed_both
+#print axioms UltimateL.RouteCol.zhu_actual_trace_fixed_both
+#check UltimateL.RouteCol.zhu_actual_trace_fixed_graph
+#print axioms UltimateL.RouteCol.zhu_actual_trace_fixed_graph
+#check UltimateL.RouteCol.zhu_actual_trace_fixed_decoder
+#print axioms UltimateL.RouteCol.zhu_actual_trace_fixed_decoder
+#check UltimateL.RouteCol.zhu_no_unpresented_tests_actual
+#print axioms UltimateL.RouteCol.zhu_no_unpresented_tests_actual
+#check UltimateL.RouteCol.zhu_ultimate_trace_separation
+#print axioms UltimateL.RouteCol.zhu_ultimate_trace_separation
+#check UltimateL.Intro.zhu_cor38_of_trace_derivation
+#print axioms UltimateL.Intro.zhu_cor38_of_trace_derivation
+#check UltimateL.Intro.zhu_cor39_of_trace_derivation
+#print axioms UltimateL.Intro.zhu_cor39_of_trace_derivation
+
+/-! Auditing the independent renamed copies used by the final Zhu route. -/
+#check UltimateL.Intro.RankMarker.GhClosedPrewellBelow_zhu
+#check UltimateL.Intro.RankMarker.GhClosedRankBelow_zhu
+#print axioms UltimateL.Intro.RankMarker.gh_larson_name_full_pull_valid
+#print axioms UltimateL.Intro.RankMarker.gh_local_delta_bound_zhu
+#print axioms UltimateL.Intro.RankMarker.gh_local_prewellorder_bound_zhu
+#print axioms UltimateL.Intro.RankMarker.gh_local_prewellorder_code_carrier_zhu
+#print axioms UltimateL.Intro.RankMarker.gh_presented_norm_cardinal_bound_zhu
+#print axioms UltimateL.Intro.RankMarker.gh_presented_norm_quotient_zhu
+#print axioms UltimateL.Intro.RankMarker.gh_uniform_preorder_bound_zhu
+#print axioms UltimateL.Intro.WeakCollapse.OrdinaryMeasures.ordinary_last_coordinate_countable_zhu
